@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-11-29",
   "tasks": [
     {
       "id": "R01",
@@ -991,6 +991,30 @@
         {
           "label": "真实节点交互切片",
           "url": "BracketLug.html#cases"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "phase": "Benchmark",
+      "title": "GINOT基线与GNOT局部改进 · 两个工程基准",
+      "start": "2026-11-26",
+      "due": "2026-11-29",
+      "completed": "2026-11-29",
+      "status": "已完成",
+      "deliverables": "Lug三模型各2种子、DeepJEB三模型各1种子均500轮；完整单文件HTML、训练与验证曲线、最终测试、最好最差各三例、节点切片与峰值/高梯度局部放大",
+      "review": "独立validation选优、统一TEST；参数和额外几何信息披露；无场值插值；保留Lug峰值幅度退步",
+      "dependencies": "L01、P10",
+      "issues": "Lug全场/高梯度相对原版降低14.2%/22.9%，峰幅退步；DeepJEB降低19.7%/13.4%，峰幅降低32.5%；DeepJEB单种子，不宣称普适保证",
+      "page": "OperatorBenchmarks.html",
+      "results": [
+        {
+          "label": "完整报告与方法示意",
+          "url": "OperatorBenchmarks.html"
+        },
+        {
+          "label": "最好最差案例及局部放大",
+          "url": "OperatorBenchmarks.html#cases"
         }
       ]
     }
