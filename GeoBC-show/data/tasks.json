@@ -997,15 +997,14 @@
     {
       "id": "L02",
       "phase": "Benchmark",
-      "title": "GINOT基线与GNOT局部改进 · 两个工程基准",
+      "title": "GINOT/GNOT与TS3/MGN基线 · 两个工程基准",
       "start": "2026-11-26",
       "due": "2026-11-29",
-      "completed": "2026-11-29",
-      "status": "已完成",
-      "deliverables": "Lug三模型各2种子、DeepJEB三模型各1种子均500轮；完整单文件HTML、训练与验证曲线、最终测试、最好最差各三例、节点切片与峰值/高梯度局部放大",
-      "review": "独立validation选优、统一TEST；参数和额外几何信息披露；无场值插值；保留Lug峰值幅度退步",
+      "status": "进行中",
+      "deliverables": "原三模型完整测试；新增TS3/MGN各基准第一种子500轮对照；完整单文件HTML、曲线、最好最差各三例与峰值/高梯度局部放大",
+      "review": "五模型统一第一种子比较；原Lug三模型双种子统计单列；参数和几何输入差异披露；无场值插值",
       "dependencies": "L01、P10",
-      "issues": "Lug全场/高梯度相对原版降低14.2%/22.9%，峰幅退步；DeepJEB降低19.7%/13.4%，峰幅降低32.5%；DeepJEB单种子，不宣称普适保证",
+      "issues": "原三模型：Lug全场/高梯度相对原版降低14.2%/22.9%，峰幅退步；DeepJEB降低19.7%/13.4%，峰幅降低32.5%；新增基线尚无结果时用—，不参与排名",
       "page": "OperatorBenchmarks.html",
       "results": [
         {
