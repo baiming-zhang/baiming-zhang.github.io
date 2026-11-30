@@ -1,0 +1,31 @@
+{
+  "registered_before_timing": true,
+  "registered_before_fresh_test": true,
+  "registered_at": "2026-11-30T07:54:23-07:00",
+  "matched_fresh_native_CPU": true,
+  "reason": "Use identical fresh input prefixes and actual pinned CPU methods for the accuracy-time comparison instead of historical CPU context;estimated additional runtime below1minute from retained old observations",
+  "models_training_data_loss_selection_unchanged": true,
+  "native_methods": [
+    "Actual Aphros particles curvature",
+    "Actual SimLiquid particles curvature"
+  ],
+  "not_PLIC_or_height_function": true,
+  "batches": [
+    4096,
+    65536
+  ],
+  "native_workers": [
+    1,
+    4,
+    8
+  ],
+  "affinity": "Dedicated distinct cores per worker;verify actual affinity;host on a separate core when available",
+  "warmup": "At least10 completed calls and0.5seconds;same as GPU",
+  "repeats": 31,
+  "GPU_boundary": "Inputs and outputs resident,noH2D/D2H;initialization separate",
+  "accuracy": "All GPU/native timing records report q MAE on identical prefix and explicit common finite native support;all native failures retained",
+  "baseline_selection": "Report all12 CPU points;fastest tested thread count per native backend can be a reference,not the slowest CPU",
+  "shared_load_allowed": true,
+  "exclusive_hardware_claim": false,
+  "old_timings": "Retained history only,not substituted for new matched measurements"
+}

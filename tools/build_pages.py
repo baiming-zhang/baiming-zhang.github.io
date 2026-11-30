@@ -107,7 +107,7 @@ def build(source, output, repository, commit):
             stats = data_projects.setdefault(project, dict(files=0, bytes=0))
             stats['files'] += 1
             stats['bytes'] += size
-        resolved_report_resource = name.startswith(('PLIC-VOF/resolved-plic/assets/', 'PLIC-VOF/resolved-plic/downloads/', 'PLIC-VOF/failure-cases/assets/', 'PLIC-VOF/failure-cases/downloads/', 'PLIC-VOF/curvature-10m/assets/', 'PLIC-VOF/curvature-10m/downloads/', 'PLIC-VOF/curvature-10m/models/'))
+        resolved_report_resource = name.startswith(('PLIC-VOF/resolved-plic/assets/', 'PLIC-VOF/resolved-plic/downloads/', 'PLIC-VOF/network-size/assets/', 'PLIC-VOF/network-size/downloads/', 'PLIC-VOF/network-size/models/', 'PLIC-VOF/failure-cases/assets/', 'PLIC-VOF/failure-cases/downloads/', 'PLIC-VOF/curvature-10m/assets/', 'PLIC-VOF/curvature-10m/downloads/', 'PLIC-VOF/curvature-10m/models/'))
         # Archive chunks must remain bounded individually for scientific Git
         # provenance; many sub-MB chunks can still exhaust Pages together.
         # Route ALL ZIPs by the same immutable, byte-preserving mechanism.
