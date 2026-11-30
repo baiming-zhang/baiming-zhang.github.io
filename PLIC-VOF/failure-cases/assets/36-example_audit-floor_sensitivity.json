@@ -1,0 +1,147 @@
+{
+  "method": "CPU fixed frozen weights/logits; compare exact same positive softplus masses with additive1e-6 versus0; no model or deployment change",
+  "interpretation": "For true dry strips f>0,C>0,strictly positive softplus bin masses make raw CDF positive even at epsilon0. Lower-capacity0 does not zero a positive prediction. The floor contributes only the quantified part, not the entire leak.",
+  "examples": [
+    {
+      "letter": "B",
+      "dataset": "circle",
+      "index": 22553,
+      "per_seed": [
+        {
+          "seed": 4101,
+          "saved_truth": 0.0,
+          "frozen_CPU_swept": 1.7958875559997978e-06,
+          "reconstructed_eps1e6_swept": 1.7958875559997978e-06,
+          "counterfactual_eps0_swept": 5.5634515661040496e-08,
+          "eps1e6_contribution_swept_float64": 1.7402531877317518e-06,
+          "eps_contribution_percent_of_current_leak": 96.90212407329292,
+          "softplus_mass_min": 1.3389599758800719e-12,
+          "softplus_mass_sum": 1.1093101501464844,
+          "positive_softplus_covered_sum": 2.092166084821656e-07,
+          "reconstructed_vs_frozen_abs": 0.0
+        },
+        {
+          "seed": 4102,
+          "saved_truth": 0.0,
+          "frozen_CPU_swept": 2.356320237595355e-06,
+          "reconstructed_eps1e6_swept": 2.356320237595355e-06,
+          "counterfactual_eps0_swept": 1.071832613774859e-07,
+          "eps1e6_contribution_swept_float64": 2.2491373407084843e-06,
+          "eps_contribution_percent_of_current_leak": 95.45125933322834,
+          "softplus_mass_min": 6.016740924930097e-13,
+          "softplus_mass_sum": 0.8583164811134338,
+          "positive_softplus_covered_sum": 3.118697691206762e-07,
+          "reconstructed_vs_frozen_abs": 0.0
+        },
+        {
+          "seed": 4103,
+          "saved_truth": 0.0,
+          "frozen_CPU_swept": 2.5230324354197364e-06,
+          "reconstructed_eps1e6_swept": 2.5230324354197364e-06,
+          "counterfactual_eps0_swept": 4.836886446923927e-08,
+          "eps1e6_contribution_swept_float64": 2.4746630303231076e-06,
+          "eps_contribution_percent_of_current_leak": 98.08288611681753,
+          "softplus_mass_min": 3.937491879855287e-13,
+          "softplus_mass_sum": 0.7800937294960022,
+          "positive_softplus_covered_sum": 1.2791207382178982e-07,
+          "reconstructed_vs_frozen_abs": 0.0
+        }
+      ],
+      "mean_eps_contribution_percent": 96.81208984111294
+    },
+    {
+      "letter": "D",
+      "dataset": "physical",
+      "index": 4165,
+      "per_seed": [
+        {
+          "seed": 4101,
+          "saved_truth": 0.0,
+          "frozen_CPU_swept": 1.275489921681583e-05,
+          "reconstructed_eps1e6_swept": 1.275489921681583e-05,
+          "counterfactual_eps0_swept": 1.2436734323273413e-05,
+          "eps1e6_contribution_swept_float64": 3.181636140975834e-07,
+          "eps_contribution_percent_of_current_leak": 2.4944423996555165,
+          "softplus_mass_min": 1.441690528736217e-05,
+          "softplus_mass_sum": 3.9777941703796387,
+          "positive_softplus_covered_sum": 7.956119952723384e-05,
+          "reconstructed_vs_frozen_abs": 0.0
+        },
+        {
+          "seed": 4102,
+          "saved_truth": 0.0,
+          "frozen_CPU_swept": 5.303906618792098e-06,
+          "reconstructed_eps1e6_swept": 5.303906618792098e-06,
+          "counterfactual_eps0_swept": 5.049348601460224e-06,
+          "eps1e6_contribution_swept_float64": 2.5455829221761973e-07,
+          "eps_contribution_percent_of_current_leak": 4.799448981920281,
+          "softplus_mass_min": 4.2104325075342786e-06,
+          "softplus_mass_sum": 4.972175598144531,
+          "positive_softplus_covered_sum": 4.037703911308199e-05,
+          "reconstructed_vs_frozen_abs": 0.0
+        },
+        {
+          "seed": 4103,
+          "saved_truth": 0.0,
+          "frozen_CPU_swept": 7.507814189011697e-06,
+          "reconstructed_eps1e6_swept": 7.5078150985063985e-06,
+          "counterfactual_eps0_swept": 7.403739346045768e-06,
+          "eps1e6_contribution_swept_float64": 1.0407557407174105e-07,
+          "eps_contribution_percent_of_current_leak": 1.3862300191720809,
+          "softplus_mass_min": 3.120648398180492e-05,
+          "softplus_mass_sum": 12.16109848022461,
+          "positive_softplus_covered_sum": 0.00014480267418548465,
+          "reconstructed_vs_frozen_abs": 9.094947017729282e-13
+        }
+      ],
+      "mean_eps_contribution_percent": 2.8933738002492926
+    },
+    {
+      "letter": "E",
+      "dataset": "physical",
+      "index": 4065,
+      "per_seed": [
+        {
+          "seed": 4101,
+          "saved_truth": 0.0,
+          "frozen_CPU_swept": 1.4874090084049385e-06,
+          "reconstructed_eps1e6_swept": 1.4874090084049385e-06,
+          "counterfactual_eps0_swept": 9.856125160467855e-08,
+          "eps1e6_contribution_swept_float64": 1.3888479254930924e-06,
+          "eps_contribution_percent_of_current_leak": 93.37363950635606,
+          "softplus_mass_min": 3.5749986304622894e-11,
+          "softplus_mass_sum": 1.4034500122070312,
+          "positive_softplus_covered_sum": 3.8774865629420674e-07,
+          "reconstructed_vs_frozen_abs": 0.0
+        },
+        {
+          "seed": 4102,
+          "saved_truth": 0.0,
+          "frozen_CPU_swept": 1.8367262555329944e-06,
+          "reconstructed_eps1e6_swept": 1.8367262555329944e-06,
+          "counterfactual_eps0_swept": 1.7487380432612554e-07,
+          "eps1e6_contribution_swept_float64": 1.6618525656372003e-06,
+          "eps_contribution_percent_of_current_leak": 90.47905536445616,
+          "softplus_mass_min": 1.4951002241803124e-11,
+          "softplus_mass_sum": 1.1728917360305786,
+          "positive_softplus_covered_sum": 5.749496949647437e-07,
+          "reconstructed_vs_frozen_abs": 0.0
+        },
+        {
+          "seed": 4103,
+          "saved_truth": 0.0,
+          "frozen_CPU_swept": 1.4955178357922705e-06,
+          "reconstructed_eps1e6_swept": 1.4955178357922705e-06,
+          "counterfactual_eps0_swept": 1.1003044875224077e-07,
+          "eps1e6_contribution_swept_float64": 1.3854873617957797e-06,
+          "eps_contribution_percent_of_current_leak": 92.64265050117568,
+          "softplus_mass_min": 1.7379998482058845e-11,
+          "softplus_mass_sum": 1.4068541526794434,
+          "positive_softplus_covered_sum": 4.339194106250943e-07,
+          "reconstructed_vs_frozen_abs": 0.0
+        }
+      ],
+      "mean_eps_contribution_percent": 92.16511512399597
+    }
+  ]
+}

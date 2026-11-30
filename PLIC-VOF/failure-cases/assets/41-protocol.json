@@ -1,0 +1,17 @@
+{
+  "kind": "Post-hoc diagnostic on previously evaluated frozen test data;future architecture comparison needs a new untouched final test",
+  "primary_baselines": {
+    "flux": "Actual Aphros production PLIC;SimLiquid PLIC also reported separately",
+    "curvature": "Actual Aphros particles curvature;SimLiquid particles also separately;not PLIC"
+  },
+  "model_aggregation": "Mean of three independent absolute errors,not ensemble prediction;all three per-seed errors retained",
+  "loss_definition": "Mean neural absolute error > native absolute error;native failures excluded only from explicit finite comparison and separately counted",
+  "selection": "Representative examples have median positive error excess among all-three-seed losing queries in fixed shape strata;not worst-case cherry-picks",
+  "units": {
+    "flux": "abs(raw float32 centre fraction * predicted transported fraction - exact swept area),unit cell area1",
+    "curvature": "abs(predicted q-exact q),q=kappa*h"
+  },
+  "no_retraining": true,
+  "no_new_simulation": true,
+  "no_original_files_modified": true
+}

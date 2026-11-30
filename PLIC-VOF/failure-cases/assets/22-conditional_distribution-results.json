@@ -1,0 +1,2904 @@
+{
+  "state": "complete",
+  "elapsed_seconds": 2.6559999999881256,
+  "metric": "abs(float64(original float32 center VOF)*float64(predicted ratio)-float64 exact swept volume);average three absolute errors,never absolute error of ensemble prediction",
+  "seeds": [
+    4101,
+    4102,
+    4103
+  ],
+  "baseline": "native_aphros_production_flux",
+  "query_id_alignment_checked": true,
+  "support": "resolved flag requires both local and conservative structural R/h>=4;comparison additionally local R/h<=512 because random set has no larger radius support",
+  "orientation": "Offline weighted 3x3 VOF gradient only. theta restores declared phase,0..360;full partitions retain face-relative orientation and signs;folded partitions used only as sensitivity. No model input changed.",
+  "source_structure": [
+    {
+      "dataset": "random_circle",
+      "total_rows": 32768,
+      "parent_geometries": 32768,
+      "unique_sample_ids": 32768,
+      "resolved_rows": 32768,
+      "common_R4_512_rows": 32768,
+      "rows_per_parent_min": 1,
+      "rows_per_parent_max": 1,
+      "query_id_unique": true,
+      "prediction_paths": [
+        "plic-pareto-resolved-20261126\\flux_blind_test\\predictions\\circle\\flux_compact_s5_w64_b16__sixteen_courants_seed4101_stage2_r1.npz",
+        "plic-pareto-resolved-20261126\\flux_blind_test\\predictions\\circle\\flux_compact_s5_w64_b16__sixteen_courants_seed4102_stage2_r1.npz",
+        "plic-pareto-resolved-20261126\\flux_blind_test\\predictions\\circle\\flux_compact_s5_w64_b16__sixteen_courants_seed4103_stage2_r1.npz",
+        "plic-pareto-resolved-20261126\\flux_blind_test\\predictions\\circle\\native_aphros_production_flux.npz"
+      ]
+    },
+    {
+      "dataset": "physical",
+      "total_rows": 15552,
+      "parent_geometries": 48,
+      "unique_sample_ids": 1728,
+      "resolved_rows": 14976,
+      "common_R4_512_rows": 4680,
+      "rows_per_parent_min": 324,
+      "rows_per_parent_max": 324,
+      "query_id_unique": true,
+      "prediction_paths": [
+        "plic-pareto-resolved-20261126\\flux_blind_test\\predictions\\physical\\flux_compact_s5_w64_b16__sixteen_courants_seed4101_stage2_r1.npz",
+        "plic-pareto-resolved-20261126\\flux_blind_test\\predictions\\physical\\flux_compact_s5_w64_b16__sixteen_courants_seed4102_stage2_r1.npz",
+        "plic-pareto-resolved-20261126\\flux_blind_test\\predictions\\physical\\flux_compact_s5_w64_b16__sixteen_courants_seed4103_stage2_r1.npz",
+        "plic-pareto-resolved-20261126\\flux_blind_test\\predictions\\physical\\native_aphros_production_flux.npz"
+      ]
+    }
+  ],
+  "partition_definitions": [
+    {
+      "name": "angle_only",
+      "direction": "folded",
+      "angle_edges": [
+        5,
+        15,
+        30
+      ]
+    },
+    {
+      "name": "angle_radius",
+      "direction": "folded",
+      "angle_edges": [
+        5,
+        15,
+        30
+      ],
+      "radius_edges": [
+        8,
+        32,
+        128
+      ]
+    },
+    {
+      "name": "folded_joint",
+      "direction": "folded",
+      "angle_edges": [
+        5,
+        15,
+        30
+      ],
+      "radius_edges": [
+        8,
+        32,
+        128
+      ],
+      "fraction_edges": [
+        0.2,
+        0.5,
+        0.8
+      ],
+      "courant_edges": [
+        1e-12,
+        0.05,
+        0.25,
+        0.5,
+        0.75,
+        0.999999999999
+      ],
+      "phase": true
+    },
+    {
+      "name": "primary_full_joint",
+      "direction": "full",
+      "angle_width": 30,
+      "radius_edges": [
+        8,
+        32,
+        128
+      ],
+      "fraction_edges": [
+        0.2,
+        0.5,
+        0.8
+      ],
+      "courant_edges": [
+        1e-12,
+        0.05,
+        0.25,
+        0.5,
+        0.75,
+        0.999999999999
+      ],
+      "phase": true
+    },
+    {
+      "name": "fine_full_joint",
+      "direction": "full",
+      "angle_width": 15,
+      "radius_edges": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "fraction_edges": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "courant_edges": [
+        1e-12,
+        0.05,
+        0.25,
+        0.5,
+        0.75,
+        0.999999999999
+      ],
+      "phase": true
+    }
+  ],
+  "comparisons": [
+    {
+      "specification": "angle_only",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 3060,
+      "overlap_a": 11569,
+      "overlap_b": 3060,
+      "coverage_a": 0.353057861328125,
+      "coverage_b": 1.0,
+      "shared_cells": 2,
+      "histogram_overlap_mass": 0.353057861328125,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 3060,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028028766860204986,
+        "plic_mae": 7.697136991183645e-05,
+        "ratio": 3.6414535550438214,
+        "mean_excess": 0.0002033162986902134,
+        "seed_maes": [
+          0.0002983198330104627,
+          0.00026852026712297094,
+          0.00027402290567271576
+        ],
+        "losing_query_fraction": 0.7447712418300638,
+        "weight_ess": 3059.999999999988,
+        "parent_weight_ess": 15.879120879120958
+      },
+      "shared_unweighted_a": {
+        "n": 11569,
+        "parent_geometries": 11569,
+        "neural_mae": 0.00038342642805949006,
+        "plic_mae": 0.0002632423690268977,
+        "ratio": 1.4565528698015635,
+        "mean_excess": 0.00012018405903259236,
+        "seed_maes": [
+          0.000394181854068863,
+          0.0003850857829535078,
+          0.0003710116471560997
+        ],
+        "losing_query_fraction": 0.687872763419483,
+        "weight_ess": 11568.999999999996,
+        "parent_weight_ess": 11568.999999999996
+      },
+      "shared_unweighted_b": {
+        "n": 3060,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028028766860204986,
+        "plic_mae": 7.697136991183645e-05,
+        "ratio": 3.6414535550438214,
+        "mean_excess": 0.0002033162986902134,
+        "seed_maes": [
+          0.0002983198330104627,
+          0.00026852026712297094,
+          0.00027402290567271576
+        ],
+        "losing_query_fraction": 0.7447712418300638,
+        "weight_ess": 3059.999999999988,
+        "parent_weight_ess": 15.879120879120958
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 11569,
+            "parent_geometries": 11569,
+            "neural_mae": 0.0003475690589641145,
+            "plic_mae": 0.0002386722732445468,
+            "ratio": 1.456260730411658,
+            "mean_excess": 0.0001088967857195677,
+            "seed_maes": [
+              0.00035919087801357613,
+              0.00034866741947943484,
+              0.00033484887939933255
+            ],
+            "losing_query_fraction": 0.688090101247082,
+            "weight_ess": 10621.889582782216,
+            "parent_weight_ess": 10621.889582782216
+          },
+          "b": {
+            "n": 3060,
+            "parent_geometries": 16,
+            "neural_mae": 0.0002802876686020498,
+            "plic_mae": 7.697136991183644e-05,
+            "ratio": 3.641453555043821,
+            "mean_excess": 0.00020331629869021337,
+            "seed_maes": [
+              0.0002983198330104627,
+              0.00026852026712297083,
+              0.0002740229056727157
+            ],
+            "losing_query_fraction": 0.7447712418300637,
+            "weight_ess": 3059.999999999988,
+            "parent_weight_ess": 15.879120879120958
+          },
+          "b_minus_a_neural_mae": -6.72813903620647e-05,
+          "b_minus_a_excess": 9.441951297064566e-05,
+          "b_over_a_neural_mae": 0.8064229578933512,
+          "standardized_mean_difference": {
+            "folded_angle": -0.05484002644737755,
+            "log2_radius": 0.37433915849879895,
+            "center_fraction": -0.00036431753848245916,
+            "courant": -0.08496470664438681,
+            "cos_theta": -0.7969863810687153,
+            "sin_theta": -0.7933181787403893,
+            "phase": 0.006690078063171423
+          },
+          "maximum_absolute_smd": 0.7969863810687153
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 11569,
+            "parent_geometries": 11569,
+            "neural_mae": 0.00038342642805949006,
+            "plic_mae": 0.0002632423690268977,
+            "ratio": 1.4565528698015635,
+            "mean_excess": 0.00012018405903259236,
+            "seed_maes": [
+              0.000394181854068863,
+              0.0003850857829535078,
+              0.0003710116471560997
+            ],
+            "losing_query_fraction": 0.687872763419483,
+            "weight_ess": 11568.999999999996,
+            "parent_weight_ess": 11568.999999999996
+          },
+          "b": {
+            "n": 3060,
+            "parent_geometries": 16,
+            "neural_mae": 0.0003208951729789178,
+            "plic_mae": 8.256635723282661e-05,
+            "ratio": 3.8865124214458713,
+            "mean_excess": 0.00023832881574609117,
+            "seed_maes": [
+              0.0003422200575628239,
+              0.0003082085797432005,
+              0.000312256881630729
+            ],
+            "losing_query_fraction": 0.7490958279506126,
+            "weight_ess": 2835.8727384891044,
+            "parent_weight_ess": 14.552956488802076
+          },
+          "b_minus_a_neural_mae": -6.253125508057228e-05,
+          "b_minus_a_excess": 0.00011814475671349881,
+          "b_over_a_neural_mae": 0.8369145929845234,
+          "standardized_mean_difference": {
+            "folded_angle": -0.13544793733543814,
+            "log2_radius": 0.36304827945702245,
+            "center_fraction": -0.0047286589560050375,
+            "courant": -0.06915666026908428,
+            "cos_theta": -0.7831445414066529,
+            "sin_theta": -0.7787595984057036,
+            "phase": 0.007347320177410643
+          },
+          "maximum_absolute_smd": 0.7831445414066529
+        }
+      ],
+      "comparison": "physical_circle"
+    },
+    {
+      "specification": "angle_radius",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 3060,
+      "overlap_a": 9814,
+      "overlap_b": 3060,
+      "coverage_a": 0.29949951171875,
+      "coverage_b": 1.0,
+      "shared_cells": 6,
+      "histogram_overlap_mass": 0.29949951171875,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 3060,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028028766860204986,
+        "plic_mae": 7.697136991183645e-05,
+        "ratio": 3.6414535550438214,
+        "mean_excess": 0.0002033162986902134,
+        "seed_maes": [
+          0.0002983198330104627,
+          0.00026852026712297094,
+          0.00027402290567271576
+        ],
+        "losing_query_fraction": 0.7447712418300638,
+        "weight_ess": 3059.999999999988,
+        "parent_weight_ess": 15.879120879120958
+      },
+      "shared_unweighted_a": {
+        "n": 9814,
+        "parent_geometries": 9814,
+        "neural_mae": 0.00034835994121660115,
+        "plic_mae": 0.00020760240204294864,
+        "ratio": 1.6780149833937503,
+        "mean_excess": 0.0001407575391736525,
+        "seed_maes": [
+          0.00035903899554871405,
+          0.0003481832226407785,
+          0.00033785760546031074
+        ],
+        "losing_query_fraction": 0.7074587324230658,
+        "weight_ess": 9813.99999999998,
+        "parent_weight_ess": 9813.99999999998
+      },
+      "shared_unweighted_b": {
+        "n": 3060,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028028766860204986,
+        "plic_mae": 7.697136991183645e-05,
+        "ratio": 3.6414535550438214,
+        "mean_excess": 0.0002033162986902134,
+        "seed_maes": [
+          0.0002983198330104627,
+          0.00026852026712297094,
+          0.00027402290567271576
+        ],
+        "losing_query_fraction": 0.7447712418300638,
+        "weight_ess": 3059.999999999988,
+        "parent_weight_ess": 15.879120879120958
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 9814,
+            "parent_geometries": 9814,
+            "neural_mae": 0.000311680107550912,
+            "plic_mae": 0.0001749468365986043,
+            "ratio": 1.7815704108215842,
+            "mean_excess": 0.00013673327095230773,
+            "seed_maes": [
+              0.00032151842893281355,
+              0.00031176228018851317,
+              0.0003017596135314093
+            ],
+            "losing_query_fraction": 0.7221505187445706,
+            "weight_ess": 8695.842617201966,
+            "parent_weight_ess": 8695.842617201966
+          },
+          "b": {
+            "n": 3060,
+            "parent_geometries": 16,
+            "neural_mae": 0.0002802876686020498,
+            "plic_mae": 7.697136991183645e-05,
+            "ratio": 3.6414535550438205,
+            "mean_excess": 0.00020331629869021334,
+            "seed_maes": [
+              0.0002983198330104627,
+              0.00026852026712297083,
+              0.00027402290567271576
+            ],
+            "losing_query_fraction": 0.7447712418300638,
+            "weight_ess": 3059.999999999988,
+            "parent_weight_ess": 15.879120879120958
+          },
+          "b_minus_a_neural_mae": -3.1392438948862217e-05,
+          "b_minus_a_excess": 6.658302773790561e-05,
+          "b_over_a_neural_mae": 0.8992799405918636,
+          "standardized_mean_difference": {
+            "folded_angle": -0.05640251513312295,
+            "log2_radius": -0.04082238468972482,
+            "center_fraction": -0.0046497559021567,
+            "courant": -0.0864777825377503,
+            "cos_theta": -0.7949442448804609,
+            "sin_theta": -0.7859393223985662,
+            "phase": -0.0015229700676196137
+          },
+          "maximum_absolute_smd": 0.7949442448804609
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 9814,
+            "parent_geometries": 9814,
+            "neural_mae": 0.00034835994121660126,
+            "plic_mae": 0.0002076024020429487,
+            "ratio": 1.6780149833937505,
+            "mean_excess": 0.00014075753917365256,
+            "seed_maes": [
+              0.0003590389955487141,
+              0.00034818322264077854,
+              0.00033785760546031074
+            ],
+            "losing_query_fraction": 0.7074587324230658,
+            "weight_ess": 9813.99999999998,
+            "parent_weight_ess": 9813.99999999998
+          },
+          "b": {
+            "n": 3060,
+            "parent_geometries": 16,
+            "neural_mae": 0.0003202540596546466,
+            "plic_mae": 9.047510264360048e-05,
+            "ratio": 3.539692692211595,
+            "mean_excess": 0.0002297789570110461,
+            "seed_maes": [
+              0.00034146765353312885,
+              0.0003074723097537589,
+              0.000311822215677052
+            ],
+            "losing_query_fraction": 0.7359273873079006,
+            "weight_ess": 2768.103521340158,
+            "parent_weight_ess": 14.519956523441309
+          },
+          "b_minus_a_neural_mae": -2.8105881561954677e-05,
+          "b_minus_a_excess": 8.902141783739354e-05,
+          "b_over_a_neural_mae": 0.9193194215620815,
+          "standardized_mean_difference": {
+            "folded_angle": -0.13966342223482878,
+            "log2_radius": -0.02048049550205439,
+            "center_fraction": -0.007343338672892788,
+            "courant": -0.06332918989757154,
+            "cos_theta": -0.7834413679281663,
+            "sin_theta": -0.7771622955147408,
+            "phase": 0.0034644489526573425
+          },
+          "maximum_absolute_smd": 0.7834413679281663
+        }
+      ],
+      "comparison": "physical_circle"
+    },
+    {
+      "specification": "folded_joint",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 3060,
+      "overlap_a": 6743,
+      "overlap_b": 3048,
+      "coverage_a": 0.205780029296875,
+      "coverage_b": 0.996078431372549,
+      "shared_cells": 184,
+      "histogram_overlap_mass": 0.20272332484426062,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 3060,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028028766860204986,
+        "plic_mae": 7.697136991183645e-05,
+        "ratio": 3.6414535550438214,
+        "mean_excess": 0.0002033162986902134,
+        "seed_maes": [
+          0.0002983198330104627,
+          0.00026852026712297094,
+          0.00027402290567271576
+        ],
+        "losing_query_fraction": 0.7447712418300638,
+        "weight_ess": 3059.999999999988,
+        "parent_weight_ess": 15.879120879120958
+      },
+      "shared_unweighted_a": {
+        "n": 6743,
+        "parent_geometries": 6743,
+        "neural_mae": 0.0003141060983410424,
+        "plic_mae": 0.0001384665471573665,
+        "ratio": 2.2684619844247473,
+        "mean_excess": 0.00017563955118367593,
+        "seed_maes": [
+          0.0003250581346733018,
+          0.0003136249395195749,
+          0.00030363522083025097
+        ],
+        "losing_query_fraction": 0.7449206584606204,
+        "weight_ess": 6742.999999999985,
+        "parent_weight_ess": 6742.999999999985
+      },
+      "shared_unweighted_b": {
+        "n": 3048,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028139114155535644,
+        "plic_mae": 7.727438499628388e-05,
+        "ratio": 3.64145430039836,
+        "mean_excess": 0.00020411675655907256,
+        "seed_maes": [
+          0.0002994942987370307,
+          0.00026957741172399773,
+          0.00027510171420504074
+        ],
+        "losing_query_fraction": 0.7477034120734937,
+        "weight_ess": 3047.9999999999914,
+        "parent_weight_ess": 15.869793374876917
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 6743,
+            "parent_geometries": 6743,
+            "neural_mae": 0.00026332487309571877,
+            "plic_mae": 9.296818842390297e-05,
+            "ratio": 2.8324191055014207,
+            "mean_excess": 0.0001703566846718158,
+            "seed_maes": [
+              0.0002724125007936514,
+              0.00025993303920366945,
+              0.00025762907928983544
+            ],
+            "losing_query_fraction": 0.743467410098255,
+            "weight_ess": 4102.2362966062565,
+            "parent_weight_ess": 4102.2362966062565
+          },
+          "b": {
+            "n": 3048,
+            "parent_geometries": 16,
+            "neural_mae": 0.00028139114155535644,
+            "plic_mae": 7.727438499628391e-05,
+            "ratio": 3.6414543003983586,
+            "mean_excess": 0.00020411675655907253,
+            "seed_maes": [
+              0.0002994942987370308,
+              0.0002695774117239978,
+              0.0002751017142050408
+            ],
+            "losing_query_fraction": 0.7477034120734937,
+            "weight_ess": 3047.9999999999914,
+            "parent_weight_ess": 15.869793374876917
+          },
+          "b_minus_a_neural_mae": 1.806626845963767e-05,
+          "b_minus_a_excess": 3.376007188725673e-05,
+          "b_over_a_neural_mae": 1.0686082869698017,
+          "standardized_mean_difference": {
+            "folded_angle": -0.06575333938881125,
+            "log2_radius": -0.043237211474266714,
+            "center_fraction": 0.002606398512194309,
+            "courant": -0.0145058568253451,
+            "cos_theta": -0.7917585970849005,
+            "sin_theta": -0.7803338860801746,
+            "phase": -2.4536119000255503e-14
+          },
+          "maximum_absolute_smd": 0.7917585970849005
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 6743,
+            "parent_geometries": 6743,
+            "neural_mae": 0.0003093277434598009,
+            "plic_mae": 0.00013229444005764753,
+            "ratio": 2.338176444338937,
+            "mean_excess": 0.0001770333034021534,
+            "seed_maes": [
+              0.00031978666431295004,
+              0.0003084180830024471,
+              0.0002997784830640055
+            ],
+            "losing_query_fraction": 0.7461983524281817,
+            "weight_ess": 6708.274410395414,
+            "parent_weight_ess": 6708.274410395414
+          },
+          "b": {
+            "n": 3048,
+            "parent_geometries": 16,
+            "neural_mae": 0.0003898914862118285,
+            "plic_mae": 0.00011375838501706565,
+            "ratio": 3.4273648149394726,
+            "mean_excess": 0.0002761331011947629,
+            "seed_maes": [
+              0.0004240115053781437,
+              0.00037941429654014266,
+              0.00036624865671719913
+            ],
+            "losing_query_fraction": 0.7480576081409993,
+            "weight_ess": 1962.1927766080673,
+            "parent_weight_ess": 14.628696833047572
+          },
+          "b_minus_a_neural_mae": 8.05637427520276e-05,
+          "b_minus_a_excess": 9.909979779260949e-05,
+          "b_over_a_neural_mae": 1.2604478403745165,
+          "standardized_mean_difference": {
+            "folded_angle": -0.11964639395672981,
+            "log2_radius": -0.023094932143571115,
+            "center_fraction": 0.007337260062018687,
+            "courant": -0.011054358240175808,
+            "cos_theta": -0.8141536752053727,
+            "sin_theta": -0.7937018492706627,
+            "phase": -5.373482422607973e-14
+          },
+          "maximum_absolute_smd": 0.8141536752053727
+        }
+      ],
+      "comparison": "physical_circle"
+    },
+    {
+      "specification": "primary_full_joint",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 3060,
+      "overlap_a": 3726,
+      "overlap_b": 3048,
+      "coverage_a": 0.11370849609375,
+      "coverage_b": 0.996078431372549,
+      "shared_cells": 202,
+      "histogram_overlap_mass": 0.11352922028186274,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 3060,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028028766860204986,
+        "plic_mae": 7.697136991183645e-05,
+        "ratio": 3.6414535550438214,
+        "mean_excess": 0.0002033162986902134,
+        "seed_maes": [
+          0.0002983198330104627,
+          0.00026852026712297094,
+          0.00027402290567271576
+        ],
+        "losing_query_fraction": 0.7447712418300638,
+        "weight_ess": 3059.999999999988,
+        "parent_weight_ess": 15.879120879120958
+      },
+      "shared_unweighted_a": {
+        "n": 3726,
+        "parent_geometries": 3726,
+        "neural_mae": 0.00035478210070420354,
+        "plic_mae": 0.000165930281292469,
+        "ratio": 2.1381395724802275,
+        "mean_excess": 0.00018885181941173454,
+        "seed_maes": [
+          0.00036835638138024034,
+          0.00035733413676547845,
+          0.0003386557839668918
+        ],
+        "losing_query_fraction": 0.7297369833601737,
+        "weight_ess": 3725.9999999999977,
+        "parent_weight_ess": 3725.9999999999977
+      },
+      "shared_unweighted_b": {
+        "n": 3048,
+        "parent_geometries": 16,
+        "neural_mae": 0.0002813911151868121,
+        "plic_mae": 7.727435862773963e-05,
+        "ratio": 3.6414552017491544,
+        "mean_excess": 0.00020411675655907248,
+        "seed_maes": [
+          0.00029949427236848646,
+          0.0002695773853554535,
+          0.00027510168783649645
+        ],
+        "losing_query_fraction": 0.7477034120734937,
+        "weight_ess": 3047.9999999999914,
+        "parent_weight_ess": 15.869793374876917
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 3726,
+            "parent_geometries": 3726,
+            "neural_mae": 0.00029337290830536064,
+            "plic_mae": 0.00010687844672535463,
+            "ratio": 2.744921144477712,
+            "mean_excess": 0.000186494461580006,
+            "seed_maes": [
+              0.00030415057135452456,
+              0.00029057220481675227,
+              0.00028539594874480486
+            ],
+            "losing_query_fraction": 0.7459388504164893,
+            "weight_ess": 2409.648183733549,
+            "parent_weight_ess": 2409.648183733549
+          },
+          "b": {
+            "n": 3048,
+            "parent_geometries": 16,
+            "neural_mae": 0.0002813911151868122,
+            "plic_mae": 7.727435862773965e-05,
+            "ratio": 3.6414552017491544,
+            "mean_excess": 0.00020411675655907256,
+            "seed_maes": [
+              0.0002994942723684865,
+              0.0002695773853554535,
+              0.0002751016878364965
+            ],
+            "losing_query_fraction": 0.7477034120734937,
+            "weight_ess": 3047.9999999999914,
+            "parent_weight_ess": 15.869793374876917
+          },
+          "b_minus_a_neural_mae": -1.1981793118548423e-05,
+          "b_minus_a_excess": 1.7622294979066552e-05,
+          "b_over_a_neural_mae": 0.9591584881243463,
+          "standardized_mean_difference": {
+            "folded_angle": -0.329236208677168,
+            "log2_radius": -0.04330880721814602,
+            "center_fraction": 0.005845740949137276,
+            "courant": -0.015711363620521494,
+            "cos_theta": 0.01605466121136598,
+            "sin_theta": 0.006978011128779314,
+            "phase": -1.9984014443252534e-14
+          },
+          "maximum_absolute_smd": 0.329236208677168
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 3726,
+            "parent_geometries": 3726,
+            "neural_mae": 0.0003531593511925278,
+            "plic_mae": 0.0001659051124202029,
+            "ratio": 2.128682751487785,
+            "mean_excess": 0.00018725423877232486,
+            "seed_maes": [
+              0.00036668767874946953,
+              0.00035573780263199446,
+              0.0003370525721961194
+            ],
+            "losing_query_fraction": 0.7298129639564483,
+            "weight_ess": 3725.0596932510566,
+            "parent_weight_ess": 3725.0596932510566
+          },
+          "b": {
+            "n": 3048,
+            "parent_geometries": 16,
+            "neural_mae": 0.00033997853258903765,
+            "plic_mae": 0.00010425743671440902,
+            "ratio": 3.260952343575607,
+            "mean_excess": 0.00023572109587462865,
+            "seed_maes": [
+              0.00036796195102708535,
+              0.0003298305291545909,
+              0.00032214311758543655
+            ],
+            "losing_query_fraction": 0.7407305694230631,
+            "weight_ess": 1567.295165966805,
+            "parent_weight_ess": 15.158820630359235
+          },
+          "b_minus_a_neural_mae": -1.3180818603490121e-05,
+          "b_minus_a_excess": 4.846685710230378e-05,
+          "b_over_a_neural_mae": 0.9626774186808819,
+          "standardized_mean_difference": {
+            "folded_angle": -0.40635845505625373,
+            "log2_radius": -0.034730439577003086,
+            "center_fraction": 0.0052362616119961645,
+            "courant": -0.0041031047972141495,
+            "cos_theta": -0.006430028701470798,
+            "sin_theta": -0.012540115048818442,
+            "phase": -4.096944749506885e-14
+          },
+          "maximum_absolute_smd": 0.40635845505625373
+        }
+      ],
+      "comparison": "physical_circle"
+    },
+    {
+      "specification": "primary_full_joint",
+      "minimum_rows_per_cell": 5,
+      "eligible_a": 32768,
+      "eligible_b": 3060,
+      "overlap_a": 2698,
+      "overlap_b": 2728,
+      "coverage_a": 0.08233642578125,
+      "coverage_b": 0.8915032679738563,
+      "shared_cells": 120,
+      "histogram_overlap_mass": 0.08233642578125,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 3060,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028028766860204986,
+        "plic_mae": 7.697136991183645e-05,
+        "ratio": 3.6414535550438214,
+        "mean_excess": 0.0002033162986902134,
+        "seed_maes": [
+          0.0002983198330104627,
+          0.00026852026712297094,
+          0.00027402290567271576
+        ],
+        "losing_query_fraction": 0.7447712418300638,
+        "weight_ess": 3059.999999999988,
+        "parent_weight_ess": 15.879120879120958
+      },
+      "shared_unweighted_a": {
+        "n": 2698,
+        "parent_geometries": 2698,
+        "neural_mae": 0.00032251280318833654,
+        "plic_mae": 0.00010982507704051629,
+        "ratio": 2.9366043883525457,
+        "mean_excess": 0.00021268772614782024,
+        "seed_maes": [
+          0.0003313836700669869,
+          0.0003211072180801332,
+          0.00031504752141788976
+        ],
+        "losing_query_fraction": 0.7642698295033339,
+        "weight_ess": 2698.000000000008,
+        "parent_weight_ess": 2698.000000000008
+      },
+      "shared_unweighted_b": {
+        "n": 2728,
+        "parent_geometries": 16,
+        "neural_mae": 0.00027328766833360557,
+        "plic_mae": 7.38204895065323e-05,
+        "ratio": 3.702057113959162,
+        "mean_excess": 0.00019946717882707326,
+        "seed_maes": [
+          0.0002875649813339657,
+          0.00026002048836625875,
+          0.0002722775353005922
+        ],
+        "losing_query_fraction": 0.7859237536656886,
+        "weight_ess": 2728.0000000000095,
+        "parent_weight_ess": 15.663905166026831
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 2698,
+            "parent_geometries": 2698,
+            "neural_mae": 0.0002965337455229865,
+            "plic_mae": 9.571115092366512e-05,
+            "ratio": 3.0982152305271975,
+            "mean_excess": 0.0002008225945993214,
+            "seed_maes": [
+              0.00030677237833183827,
+              0.0002925097580915648,
+              0.00029031910014555627
+            ],
+            "losing_query_fraction": 0.7868017131754029,
+            "weight_ess": 2198.4681237706523,
+            "parent_weight_ess": 2198.4681237706523
+          },
+          "b": {
+            "n": 2728,
+            "parent_geometries": 16,
+            "neural_mae": 0.00027328766833360546,
+            "plic_mae": 7.382048950653228e-05,
+            "ratio": 3.7020571139591616,
+            "mean_excess": 0.00019946717882707318,
+            "seed_maes": [
+              0.0002875649813339656,
+              0.00026002048836625875,
+              0.00027227753530059207
+            ],
+            "losing_query_fraction": 0.7859237536656886,
+            "weight_ess": 2728.00000000001,
+            "parent_weight_ess": 15.663905166026831
+          },
+          "b_minus_a_neural_mae": -2.3246077189381068e-05,
+          "b_minus_a_excess": -1.3554157722482304e-06,
+          "b_over_a_neural_mae": 0.9216073126908955,
+          "standardized_mean_difference": {
+            "folded_angle": -0.31674248689183954,
+            "log2_radius": -0.04257476315806912,
+            "center_fraction": 0.004766453159614531,
+            "courant": -0.022408416490106497,
+            "cos_theta": 0.020491951632989242,
+            "sin_theta": 0.01251082060763839,
+            "phase": 0.0
+          },
+          "maximum_absolute_smd": 0.31674248689183954
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 2698,
+            "parent_geometries": 2698,
+            "neural_mae": 0.00032251280318833654,
+            "plic_mae": 0.00010982507704051629,
+            "ratio": 2.9366043883525457,
+            "mean_excess": 0.00021268772614782024,
+            "seed_maes": [
+              0.00033138367006698696,
+              0.0003211072180801332,
+              0.00031504752141788976
+            ],
+            "losing_query_fraction": 0.7642698295033339,
+            "weight_ess": 2698.000000000008,
+            "parent_weight_ess": 2698.000000000008
+          },
+          "b": {
+            "n": 2728,
+            "parent_geometries": 16,
+            "neural_mae": 0.0002922505255786901,
+            "plic_mae": 8.653341386039479e-05,
+            "ratio": 3.3773141788925694,
+            "mean_excess": 0.0002057171117182953,
+            "seed_maes": [
+              0.0003060400608978428,
+              0.0002767896660193842,
+              0.0002939218498188434
+            ],
+            "losing_query_fraction": 0.7645887123353614,
+            "weight_ess": 2204.0099914139505,
+            "parent_weight_ess": 15.287358572216858
+          },
+          "b_minus_a_neural_mae": -3.0262277609646455e-05,
+          "b_minus_a_excess": -6.970614429524941e-06,
+          "b_over_a_neural_mae": 0.9061672054241694,
+          "standardized_mean_difference": {
+            "folded_angle": -0.27834228019134116,
+            "log2_radius": -0.030687031410066498,
+            "center_fraction": 0.007248907755375552,
+            "courant": -0.02770185483876243,
+            "cos_theta": 0.020105307620518743,
+            "sin_theta": 0.010692014442077777,
+            "phase": 2.8978612454357815e-14
+          },
+          "maximum_absolute_smd": 0.27834228019134116
+        }
+      ],
+      "comparison": "physical_circle"
+    },
+    {
+      "specification": "fine_full_joint",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 3060,
+      "overlap_a": 3787,
+      "overlap_b": 2897,
+      "coverage_a": 0.115570068359375,
+      "coverage_b": 0.9467320261437908,
+      "shared_cells": 970,
+      "histogram_overlap_mass": 0.11555227641186683,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 3060,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028028766860204986,
+        "plic_mae": 7.697136991183645e-05,
+        "ratio": 3.6414535550438214,
+        "mean_excess": 0.0002033162986902134,
+        "seed_maes": [
+          0.0002983198330104627,
+          0.00026852026712297094,
+          0.00027402290567271576
+        ],
+        "losing_query_fraction": 0.7447712418300638,
+        "weight_ess": 3059.999999999988,
+        "parent_weight_ess": 15.879120879120958
+      },
+      "shared_unweighted_a": {
+        "n": 3787,
+        "parent_geometries": 3787,
+        "neural_mae": 0.000355585328129534,
+        "plic_mae": 0.00028722849194032815,
+        "ratio": 1.2379876582835907,
+        "mean_excess": 6.835683618920587e-05,
+        "seed_maes": [
+          0.0003611927065134262,
+          0.00035973652485294045,
+          0.00034582675302223537
+        ],
+        "losing_query_fraction": 0.7010826511750715,
+        "weight_ess": 3786.9999999999777,
+        "parent_weight_ess": 3786.9999999999777
+      },
+      "shared_unweighted_b": {
+        "n": 2897,
+        "parent_geometries": 16,
+        "neural_mae": 0.00029069032368204603,
+        "plic_mae": 7.876440001316175e-05,
+        "ratio": 3.6906308387224542,
+        "mean_excess": 0.00021192592366888429,
+        "seed_maes": [
+          0.00030896344730438916,
+          0.0002784612368462553,
+          0.00028464628689549363
+        ],
+        "losing_query_fraction": 0.7697618225750791,
+        "weight_ess": 2896.9999999999873,
+        "parent_weight_ess": 15.82606359006067
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 3787,
+            "parent_geometries": 3787,
+            "neural_mae": 0.00023630082856337782,
+            "plic_mae": 0.00016705375233811172,
+            "ratio": 1.414519729464754,
+            "mean_excess": 6.92470762252661e-05,
+            "seed_maes": [
+              0.0002426347677773528,
+              0.00023105568983444182,
+              0.00023521202807833883
+            ],
+            "losing_query_fraction": 0.7324575330702365,
+            "weight_ess": 1457.3695920569405,
+            "parent_weight_ess": 1457.3695920569405
+          },
+          "b": {
+            "n": 2897,
+            "parent_geometries": 16,
+            "neural_mae": 0.00029069032368204603,
+            "plic_mae": 7.876440001316175e-05,
+            "ratio": 3.6906308387224542,
+            "mean_excess": 0.00021192592366888429,
+            "seed_maes": [
+              0.00030896344730438916,
+              0.0002784612368462553,
+              0.00028464628689549363
+            ],
+            "losing_query_fraction": 0.7697618225750791,
+            "weight_ess": 2896.9999999999873,
+            "parent_weight_ess": 15.82606359006067
+          },
+          "b_minus_a_neural_mae": 5.4389495118668216e-05,
+          "b_minus_a_excess": 0.0001426788474436182,
+          "b_over_a_neural_mae": 1.2301705645694785,
+          "standardized_mean_difference": {
+            "folded_angle": -0.21232803256339194,
+            "log2_radius": -0.06431234014522275,
+            "center_fraction": -0.003934590724122458,
+            "courant": -0.012707475365146775,
+            "cos_theta": -0.01383682397415524,
+            "sin_theta": -0.010990635349450726,
+            "phase": -3.563821217026475e-14
+          },
+          "maximum_absolute_smd": 0.21232803256339194
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 3787,
+            "parent_geometries": 3787,
+            "neural_mae": 0.0003556086757512447,
+            "plic_mae": 0.000287142743848068,
+            "ratio": 1.238438662895146,
+            "mean_excess": 6.846593190317673e-05,
+            "seed_maes": [
+              0.00036122690485071516,
+              0.00035974356109307715,
+              0.00034585556130994194
+            ],
+            "losing_query_fraction": 0.7010926161653801,
+            "weight_ess": 3786.9846352390005,
+            "parent_weight_ess": 3786.9846352390005
+          },
+          "b": {
+            "n": 2897,
+            "parent_geometries": 16,
+            "neural_mae": 0.00045151958410268484,
+            "plic_mae": 0.0001103808971967429,
+            "ratio": 4.090559105511676,
+            "mean_excess": 0.00034113868690594196,
+            "seed_maes": [
+              0.0004859380209114974,
+              0.00042322508228128194,
+              0.0004453956491152754
+            ],
+            "losing_query_fraction": 0.7681531080545667,
+            "weight_ess": 1249.6998580239992,
+            "parent_weight_ess": 10.483915246593666
+          },
+          "b_minus_a_neural_mae": 9.591090835144012e-05,
+          "b_minus_a_excess": 0.00027267275500276523,
+          "b_over_a_neural_mae": 1.2697091350452083,
+          "standardized_mean_difference": {
+            "folded_angle": -0.49726590834210876,
+            "log2_radius": -0.05409247189275884,
+            "center_fraction": -0.001803303591597935,
+            "courant": 0.0010604669896791435,
+            "cos_theta": -0.011518864635949224,
+            "sin_theta": -0.013801097301043262,
+            "phase": -3.0864701505692764e-14
+          },
+          "maximum_absolute_smd": 0.49726590834210876
+        }
+      ],
+      "comparison": "physical_circle"
+    },
+    {
+      "specification": "fine_full_joint",
+      "minimum_rows_per_cell": 5,
+      "eligible_a": 32768,
+      "eligible_b": 3060,
+      "overlap_a": 444,
+      "overlap_b": 563,
+      "coverage_a": 0.0135498046875,
+      "coverage_b": 0.18398692810457518,
+      "shared_cells": 71,
+      "histogram_overlap_mass": 0.0135498046875,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 3060,
+        "parent_geometries": 16,
+        "neural_mae": 0.00028028766860204986,
+        "plic_mae": 7.697136991183645e-05,
+        "ratio": 3.6414535550438214,
+        "mean_excess": 0.0002033162986902134,
+        "seed_maes": [
+          0.0002983198330104627,
+          0.00026852026712297094,
+          0.00027402290567271576
+        ],
+        "losing_query_fraction": 0.7447712418300638,
+        "weight_ess": 3059.999999999988,
+        "parent_weight_ess": 15.879120879120958
+      },
+      "shared_unweighted_a": {
+        "n": 444,
+        "parent_geometries": 444,
+        "neural_mae": 0.00018694231233159746,
+        "plic_mae": 4.6763993998055976e-05,
+        "ratio": 3.997569419313689,
+        "mean_excess": 0.0001401783183335415,
+        "seed_maes": [
+          0.00018862819008275814,
+          0.0001911237260709293,
+          0.00018107502084110496
+        ],
+        "losing_query_fraction": 0.8333333333333329,
+        "weight_ess": 444.0000000000003,
+        "parent_weight_ess": 444.0000000000003
+      },
+      "shared_unweighted_b": {
+        "n": 563,
+        "parent_geometries": 12,
+        "neural_mae": 0.00020989542068713864,
+        "plic_mae": 5.83013429320689e-05,
+        "ratio": 3.6001815761208613,
+        "mean_excess": 0.00015159407775506976,
+        "seed_maes": [
+          0.00021126641252986654,
+          0.0002040661765398847,
+          0.0002143536729916646
+        ],
+        "losing_query_fraction": 0.7921847246891648,
+        "weight_ess": 562.9999999999995,
+        "parent_weight_ess": 11.000138816588562
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 444,
+            "parent_geometries": 444,
+            "neural_mae": 0.00016705960752716806,
+            "plic_mae": 5.5368767182368776e-05,
+            "ratio": 3.017217395809479,
+            "mean_excess": 0.00011169084034479929,
+            "seed_maes": [
+              0.00016673728900032842,
+              0.000169845981302888,
+              0.00016459555227828768
+            ],
+            "losing_query_fraction": 0.8093948236488202,
+            "weight_ess": 383.99022768419,
+            "parent_weight_ess": 383.99022768419
+          },
+          "b": {
+            "n": 563,
+            "parent_geometries": 12,
+            "neural_mae": 0.00020989542068713867,
+            "plic_mae": 5.830134293206891e-05,
+            "ratio": 3.6001815761208613,
+            "mean_excess": 0.00015159407775506976,
+            "seed_maes": [
+              0.0002112664125298666,
+              0.00020406617653988474,
+              0.00021435367299166462
+            ],
+            "losing_query_fraction": 0.792184724689165,
+            "weight_ess": 562.9999999999995,
+            "parent_weight_ess": 11.000138816588562
+          },
+          "b_minus_a_neural_mae": 4.283581315997061e-05,
+          "b_minus_a_excess": 3.9903237410270466e-05,
+          "b_over_a_neural_mae": 1.2564103543281966,
+          "standardized_mean_difference": {
+            "folded_angle": 0.20588241437118068,
+            "log2_radius": -0.07792637536702805,
+            "center_fraction": 0.019882018959345233,
+            "courant": -0.0369827805126842,
+            "cos_theta": -0.006740577198646609,
+            "sin_theta": -0.009800516411729236,
+            "phase": 5.5536475003291485e-15
+          },
+          "maximum_absolute_smd": 0.20588241437118068
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 444,
+            "parent_geometries": 444,
+            "neural_mae": 0.00018694231233159746,
+            "plic_mae": 4.6763993998055976e-05,
+            "ratio": 3.997569419313689,
+            "mean_excess": 0.0001401783183335415,
+            "seed_maes": [
+              0.00018862819008275814,
+              0.0001911237260709293,
+              0.00018107502084110496
+            ],
+            "losing_query_fraction": 0.8333333333333329,
+            "weight_ess": 444.0000000000003,
+            "parent_weight_ess": 444.0000000000003
+          },
+          "b": {
+            "n": 563,
+            "parent_geometries": 12,
+            "neural_mae": 0.00024575860548302494,
+            "plic_mae": 5.090982743701163e-05,
+            "ratio": 4.827331339653246,
+            "mean_excess": 0.00019484877804601332,
+            "seed_maes": [
+              0.00024685432294880286,
+              0.00023991157039942844,
+              0.00025050992310084343
+            ],
+            "losing_query_fraction": 0.8247398372398375,
+            "weight_ess": 482.13476456556776,
+            "parent_weight_ess": 10.6094576539155
+          },
+          "b_minus_a_neural_mae": 5.881629315142748e-05,
+          "b_minus_a_excess": 5.467045971247183e-05,
+          "b_over_a_neural_mae": 1.3146226898440168,
+          "standardized_mean_difference": {
+            "folded_angle": 0.23541517544426777,
+            "log2_radius": -0.08283210053925846,
+            "center_fraction": 0.009312066626992471,
+            "courant": -0.03675922751901302,
+            "cos_theta": 0.0009747437103630287,
+            "sin_theta": -0.004602570988332683,
+            "phase": 6.233459506116165e-15
+          },
+          "maximum_absolute_smd": 0.23541517544426777
+        }
+      ],
+      "comparison": "physical_circle"
+    },
+    {
+      "specification": "angle_only",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 1620,
+      "overlap_a": 11569,
+      "overlap_b": 1620,
+      "coverage_a": 0.353057861328125,
+      "coverage_b": 1.0,
+      "shared_cells": 2,
+      "histogram_overlap_mass": 0.353057861328125,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 1620,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001295663701446749,
+        "plic_mae": 1.832296585521402e-05,
+        "ratio": 7.071255339801075,
+        "mean_excess": 0.00011124340428946088,
+        "seed_maes": [
+          0.00013480262519322274,
+          0.00012747613727406666,
+          0.0001264203479667352
+        ],
+        "losing_query_fraction": 0.8580246913580236,
+        "weight_ess": 1620.0000000000032,
+        "parent_weight_ess": 13.064516129032231
+      },
+      "shared_unweighted_a": {
+        "n": 11569,
+        "parent_geometries": 11569,
+        "neural_mae": 0.00038342642805949006,
+        "plic_mae": 0.0002632423690268977,
+        "ratio": 1.4565528698015635,
+        "mean_excess": 0.00012018405903259236,
+        "seed_maes": [
+          0.000394181854068863,
+          0.0003850857829535078,
+          0.0003710116471560997
+        ],
+        "losing_query_fraction": 0.687872763419483,
+        "weight_ess": 11568.999999999996,
+        "parent_weight_ess": 11568.999999999996
+      },
+      "shared_unweighted_b": {
+        "n": 1620,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001295663701446749,
+        "plic_mae": 1.832296585521402e-05,
+        "ratio": 7.071255339801075,
+        "mean_excess": 0.00011124340428946088,
+        "seed_maes": [
+          0.00013480262519322274,
+          0.00012747613727406666,
+          0.0001264203479667352
+        ],
+        "losing_query_fraction": 0.8580246913580236,
+        "weight_ess": 1620.0000000000032,
+        "parent_weight_ess": 13.064516129032231
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 11569,
+            "parent_geometries": 11569,
+            "neural_mae": 0.0003141600027681671,
+            "plic_mae": 0.00021577980423632175,
+            "ratio": 1.4559286670966645,
+            "mean_excess": 9.838019853184536e-05,
+            "seed_maes": [
+              0.0003265890582238222,
+              0.0003147356731587977,
+              0.0003011552769218816
+            ],
+            "losing_query_fraction": 0.6882925994191155,
+            "weight_ess": 8680.70007403838,
+            "parent_weight_ess": 8680.70007403838
+          },
+          "b": {
+            "n": 1620,
+            "parent_geometries": 16,
+            "neural_mae": 0.0001295663701446749,
+            "plic_mae": 1.8322965855214013e-05,
+            "ratio": 7.071255339801078,
+            "mean_excess": 0.0001112434042894609,
+            "seed_maes": [
+              0.00013480262519322271,
+              0.0001274761372740666,
+              0.00012642034796673518
+            ],
+            "losing_query_fraction": 0.8580246913580236,
+            "weight_ess": 1620.0000000000036,
+            "parent_weight_ess": 13.064516129032231
+          },
+          "b_minus_a_neural_mae": -0.0001845936326234922,
+          "b_minus_a_excess": 1.2863205757615538e-05,
+          "b_over_a_neural_mae": 0.41242159728489625,
+          "standardized_mean_difference": {
+            "folded_angle": -0.26702410497276,
+            "log2_radius": 1.1147070212016281,
+            "center_fraction": 0.0037042361105115514,
+            "courant": -0.10099001380093306,
+            "cos_theta": -0.7966048483871613,
+            "sin_theta": -0.7936411544947006,
+            "phase": 0.006077715832033359
+          },
+          "maximum_absolute_smd": 1.1147070212016281
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 11569,
+            "parent_geometries": 11569,
+            "neural_mae": 0.00038342642805949006,
+            "plic_mae": 0.0002632423690268977,
+            "ratio": 1.4565528698015635,
+            "mean_excess": 0.00012018405903259236,
+            "seed_maes": [
+              0.000394181854068863,
+              0.0003850857829535078,
+              0.0003710116471560997
+            ],
+            "losing_query_fraction": 0.687872763419483,
+            "weight_ess": 11568.999999999996,
+            "parent_weight_ess": 11568.999999999996
+          },
+          "b": {
+            "n": 1620,
+            "parent_geometries": 16,
+            "neural_mae": 0.00012698808213581678,
+            "plic_mae": 2.117697565653063e-05,
+            "ratio": 5.99651641459274,
+            "mean_excess": 0.00010581110647928616,
+            "seed_maes": [
+              0.00013304581229810162,
+              0.0001242435096966483,
+              0.0001236749244127004
+            ],
+            "losing_query_fraction": 0.8573276302108628,
+            "weight_ess": 1240.3875665493226,
+            "parent_weight_ess": 8.521797346791024
+          },
+          "b_minus_a_neural_mae": -0.0002564383459236733,
+          "b_minus_a_excess": -1.4372952553306202e-05,
+          "b_over_a_neural_mae": 0.3311928256445435,
+          "standardized_mean_difference": {
+            "folded_angle": -0.527041511183505,
+            "log2_radius": 0.9870747298505332,
+            "center_fraction": -0.0047344195612943115,
+            "courant": -0.11304562770147944,
+            "cos_theta": -0.7998577641994467,
+            "sin_theta": -0.7954224235756062,
+            "phase": 0.007347320177419876
+          },
+          "maximum_absolute_smd": 0.9870747298505332
+        }
+      ],
+      "comparison": "ellipse"
+    },
+    {
+      "specification": "angle_radius",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 1620,
+      "overlap_a": 8748,
+      "overlap_b": 1620,
+      "coverage_a": 0.2669677734375,
+      "coverage_b": 1.0,
+      "shared_cells": 5,
+      "histogram_overlap_mass": 0.24714219835069445,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 1620,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001295663701446749,
+        "plic_mae": 1.832296585521402e-05,
+        "ratio": 7.071255339801075,
+        "mean_excess": 0.00011124340428946088,
+        "seed_maes": [
+          0.00013480262519322274,
+          0.00012747613727406666,
+          0.0001264203479667352
+        ],
+        "losing_query_fraction": 0.8580246913580236,
+        "weight_ess": 1620.0000000000032,
+        "parent_weight_ess": 13.064516129032231
+      },
+      "shared_unweighted_a": {
+        "n": 8748,
+        "parent_geometries": 8748,
+        "neural_mae": 0.000362125428131785,
+        "plic_mae": 0.00021167743986945243,
+        "ratio": 1.7107417226659496,
+        "mean_excess": 0.00015044798826233257,
+        "seed_maes": [
+          0.0003724663138530708,
+          0.00036233379503829724,
+          0.00035157617550398714
+        ],
+        "losing_query_fraction": 0.7241655235482348,
+        "weight_ess": 8748.000000000013,
+        "parent_weight_ess": 8748.000000000013
+      },
+      "shared_unweighted_b": {
+        "n": 1620,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001295663701446749,
+        "plic_mae": 1.832296585521402e-05,
+        "ratio": 7.071255339801075,
+        "mean_excess": 0.00011124340428946088,
+        "seed_maes": [
+          0.00013480262519322274,
+          0.00012747613727406666,
+          0.0001264203479667352
+        ],
+        "losing_query_fraction": 0.8580246913580236,
+        "weight_ess": 1620.0000000000032,
+        "parent_weight_ess": 13.064516129032231
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 8748,
+            "parent_geometries": 8748,
+            "neural_mae": 0.00026478631150713555,
+            "plic_mae": 0.00012552695862158016,
+            "ratio": 2.109397968490367,
+            "mean_excess": 0.0001392593528855554,
+            "seed_maes": [
+              0.000273082634721871,
+              0.0002648890570111522,
+              0.00025638724278838365
+            ],
+            "losing_query_fraction": 0.7792334782723487,
+            "weight_ess": 4562.692364616047,
+            "parent_weight_ess": 4562.692364616047
+          },
+          "b": {
+            "n": 1620,
+            "parent_geometries": 16,
+            "neural_mae": 0.0001295663701446749,
+            "plic_mae": 1.8322965855214013e-05,
+            "ratio": 7.071255339801078,
+            "mean_excess": 0.0001112434042894609,
+            "seed_maes": [
+              0.00013480262519322271,
+              0.0001274761372740666,
+              0.00012642034796673518
+            ],
+            "losing_query_fraction": 0.8580246913580236,
+            "weight_ess": 1620.0000000000036,
+            "parent_weight_ess": 13.064516129032231
+          },
+          "b_minus_a_neural_mae": -0.00013521994136246065,
+          "b_minus_a_excess": -2.8015948596094492e-05,
+          "b_over_a_neural_mae": 0.4893242758932548,
+          "standardized_mean_difference": {
+            "folded_angle": -0.27060530932244053,
+            "log2_radius": 0.16944316042748164,
+            "center_fraction": -0.024581686862646238,
+            "courant": -0.12117299917259201,
+            "cos_theta": -0.7954609874929444,
+            "sin_theta": -0.7796432670677929,
+            "phase": -0.016708444816740116
+          },
+          "maximum_absolute_smd": 0.7954609874929444
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 8748,
+            "parent_geometries": 8748,
+            "neural_mae": 0.0003579678868428301,
+            "plic_mae": 0.00020275484103339823,
+            "ratio": 1.7655207886447695,
+            "mean_excess": 0.0001552130458094319,
+            "seed_maes": [
+              0.00036788552114052297,
+              0.00035859090762814646,
+              0.0003474272317598212
+            ],
+            "losing_query_fraction": 0.7340345773909743,
+            "weight_ess": 8573.987232624591,
+            "parent_weight_ess": 8573.987232624591
+          },
+          "b": {
+            "n": 1620,
+            "parent_geometries": 16,
+            "neural_mae": 0.00012656462613220402,
+            "plic_mae": 2.8919215555281268e-05,
+            "ratio": 4.376488908914772,
+            "mean_excess": 9.764541057692275e-05,
+            "seed_maes": [
+              0.0001333302603202084,
+              0.00012357037572577865,
+              0.00012279324235062506
+            ],
+            "losing_query_fraction": 0.8240612324182539,
+            "weight_ess": 938.1874192053601,
+            "parent_weight_ess": 6.93685418033786
+          },
+          "b_minus_a_neural_mae": -0.0002314032607106261,
+          "b_minus_a_excess": -5.7567635232509145e-05,
+          "b_over_a_neural_mae": 0.35356419048777316,
+          "standardized_mean_difference": {
+            "folded_angle": -0.5901262504200995,
+            "log2_radius": 0.19220230964101329,
+            "center_fraction": -0.013102393924943001,
+            "courant": -0.1336498002553737,
+            "cos_theta": -0.7911492744089924,
+            "sin_theta": -0.7856662716124577,
+            "phase": -0.0014056013289014586
+          },
+          "maximum_absolute_smd": 0.7911492744089924
+        }
+      ],
+      "comparison": "ellipse"
+    },
+    {
+      "specification": "folded_joint",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 1620,
+      "overlap_a": 5721,
+      "overlap_b": 1614,
+      "coverage_a": 0.174591064453125,
+      "coverage_b": 0.9962962962962963,
+      "shared_cells": 138,
+      "histogram_overlap_mass": 0.1665121196228781,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 1620,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001295663701446749,
+        "plic_mae": 1.832296585521402e-05,
+        "ratio": 7.071255339801075,
+        "mean_excess": 0.00011124340428946088,
+        "seed_maes": [
+          0.00013480262519322274,
+          0.00012747613727406666,
+          0.0001264203479667352
+        ],
+        "losing_query_fraction": 0.8580246913580236,
+        "weight_ess": 1620.0000000000032,
+        "parent_weight_ess": 13.064516129032231
+      },
+      "shared_unweighted_a": {
+        "n": 5721,
+        "parent_geometries": 5721,
+        "neural_mae": 0.00032328858961128566,
+        "plic_mae": 0.00013014873741036242,
+        "ratio": 2.483993283714679,
+        "mean_excess": 0.00019313985220092324,
+        "seed_maes": [
+          0.000332231652312348,
+          0.00032078625361203967,
+          0.00031684786290946896
+        ],
+        "losing_query_fraction": 0.7692711064499177,
+        "weight_ess": 5720.999999999972,
+        "parent_weight_ess": 5720.999999999972
+      },
+      "shared_unweighted_b": {
+        "n": 1614,
+        "parent_geometries": 16,
+        "neural_mae": 0.00013004802112209044,
+        "plic_mae": 1.83910725787654e-05,
+        "ratio": 7.071258109885651,
+        "mean_excess": 0.00011165694854332504,
+        "seed_maes": [
+          0.0001353037418027891,
+          0.00012795001786906364,
+          0.00012689030369441865
+        ],
+        "losing_query_fraction": 0.8612143742255266,
+        "weight_ess": 1614.0000000000002,
+        "parent_weight_ess": 13.069678299785203
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 5721,
+            "parent_geometries": 5721,
+            "neural_mae": 0.0001862563421024871,
+            "plic_mae": 4.9314770692283134e-05,
+            "ratio": 3.7768875224970446,
+            "mean_excess": 0.00013694157141020397,
+            "seed_maes": [
+              0.00019127378695800784,
+              0.00018443331844512396,
+              0.00018306192090432948
+            ],
+            "losing_query_fraction": 0.8160280669158444,
+            "weight_ess": 2108.5747937046876,
+            "parent_weight_ess": 2108.5747937046876
+          },
+          "b": {
+            "n": 1614,
+            "parent_geometries": 16,
+            "neural_mae": 0.00013004802112209044,
+            "plic_mae": 1.83910725787654e-05,
+            "ratio": 7.071258109885651,
+            "mean_excess": 0.00011165694854332504,
+            "seed_maes": [
+              0.0001353037418027891,
+              0.00012795001786906364,
+              0.00012689030369441865
+            ],
+            "losing_query_fraction": 0.8612143742255266,
+            "weight_ess": 1614.0000000000002,
+            "parent_weight_ess": 13.069678299785203
+          },
+          "b_minus_a_neural_mae": -5.620832098039667e-05,
+          "b_minus_a_excess": -2.5284622866878935e-05,
+          "b_over_a_neural_mae": 0.6982206332095356,
+          "standardized_mean_difference": {
+            "folded_angle": -0.2768780065343186,
+            "log2_radius": 0.17290142476011625,
+            "center_fraction": 0.008025189507203509,
+            "courant": 0.012667261171384604,
+            "cos_theta": -0.8200658255805853,
+            "sin_theta": -0.7849624690160328,
+            "phase": 1.6209268604287144e-14
+          },
+          "maximum_absolute_smd": 0.8200658255805853
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 5721,
+            "parent_geometries": 5721,
+            "neural_mae": 0.00032011740604464796,
+            "plic_mae": 0.00012207123832521033,
+            "ratio": 2.622381901229037,
+            "mean_excess": 0.00019804616771943763,
+            "seed_maes": [
+              0.00032886958043592895,
+              0.0003183446142272989,
+              0.0003131380234707161
+            ],
+            "losing_query_fraction": 0.7784760156262389,
+            "weight_ess": 5630.409455941852,
+            "parent_weight_ess": 5630.409455941852
+          },
+          "b": {
+            "n": 1614,
+            "parent_geometries": 16,
+            "neural_mae": 0.00014640024390654406,
+            "plic_mae": 3.250856660434256e-05,
+            "ratio": 4.503435838570244,
+            "mean_excess": 0.00011389167730220149,
+            "seed_maes": [
+              0.00015387873319794212,
+              0.00014380150183351345,
+              0.0001415204966881766
+            ],
+            "losing_query_fraction": 0.8560281850531791,
+            "weight_ess": 633.5123952884676,
+            "parent_weight_ess": 6.197115926383353
+          },
+          "b_minus_a_neural_mae": -0.0001737171621381039,
+          "b_minus_a_excess": -8.415449041723614e-05,
+          "b_over_a_neural_mae": 0.45733296953594915,
+          "standardized_mean_difference": {
+            "folded_angle": -0.6211028241665812,
+            "log2_radius": 0.2234502064459778,
+            "center_fraction": 0.00017798472396881305,
+            "courant": 0.043528023542581395,
+            "cos_theta": -0.8365561730284187,
+            "sin_theta": -0.7991169715683493,
+            "phase": -3.253002334078399e-14
+          },
+          "maximum_absolute_smd": 0.8365561730284187
+        }
+      ],
+      "comparison": "ellipse"
+    },
+    {
+      "specification": "primary_full_joint",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 1620,
+      "overlap_a": 3329,
+      "overlap_b": 1618,
+      "coverage_a": 0.101593017578125,
+      "coverage_b": 0.9987654320987654,
+      "shared_cells": 178,
+      "histogram_overlap_mass": 0.09919456199363427,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 1620,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001295663701446749,
+        "plic_mae": 1.832296585521402e-05,
+        "ratio": 7.071255339801075,
+        "mean_excess": 0.00011124340428946088,
+        "seed_maes": [
+          0.00013480262519322274,
+          0.00012747613727406666,
+          0.0001264203479667352
+        ],
+        "losing_query_fraction": 0.8580246913580236,
+        "weight_ess": 1620.0000000000032,
+        "parent_weight_ess": 13.064516129032231
+      },
+      "shared_unweighted_a": {
+        "n": 3329,
+        "parent_geometries": 3329,
+        "neural_mae": 0.0003315124909049849,
+        "plic_mae": 0.00014980218282871694,
+        "ratio": 2.2130017376584865,
+        "mean_excess": 0.00018171030807626797,
+        "seed_maes": [
+          0.0003424357890111161,
+          0.0003335764171727339,
+          0.00031852526653110486
+        ],
+        "losing_query_fraction": 0.7383598678281778,
+        "weight_ess": 3329.000000000011,
+        "parent_weight_ess": 3329.000000000011
+      },
+      "shared_unweighted_b": {
+        "n": 1618,
+        "parent_geometries": 16,
+        "neural_mae": 0.00012972650793081022,
+        "plic_mae": 1.8345596343092903e-05,
+        "ratio": 7.071261435426279,
+        "mean_excess": 0.00011138091158771732,
+        "seed_maes": [
+          0.00013496923548250833,
+          0.00012763369133601086,
+          0.0001265765969739114
+        ],
+        "losing_query_fraction": 0.8590852904820783,
+        "weight_ess": 1618.000000000001,
+        "parent_weight_ess": 13.06010416458803
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 3329,
+            "parent_geometries": 3329,
+            "neural_mae": 0.0002509189159104589,
+            "plic_mae": 7.503724748029302e-05,
+            "ratio": 3.3439248418108294,
+            "mean_excess": 0.0001758816684301659,
+            "seed_maes": [
+              0.0002599989344104004,
+              0.0002480127924065622,
+              0.00024474502091441396
+            ],
+            "losing_query_fraction": 0.8133539383511654,
+            "weight_ess": 1647.9184977267648,
+            "parent_weight_ess": 1647.9184977267648
+          },
+          "b": {
+            "n": 1618,
+            "parent_geometries": 16,
+            "neural_mae": 0.00012972650793081027,
+            "plic_mae": 1.8345596343092906e-05,
+            "ratio": 7.071261435426281,
+            "mean_excess": 0.00011138091158771736,
+            "seed_maes": [
+              0.00013496923548250836,
+              0.00012763369133601092,
+              0.00012657659697391146
+            ],
+            "losing_query_fraction": 0.8590852904820783,
+            "weight_ess": 1617.9999999999952,
+            "parent_weight_ess": 13.06010416458803
+          },
+          "b_minus_a_neural_mae": -0.00012119240797964863,
+          "b_minus_a_excess": -6.450075684244853e-05,
+          "b_over_a_neural_mae": 0.5170056926959764,
+          "standardized_mean_difference": {
+            "folded_angle": -0.8675369334047799,
+            "log2_radius": 0.17723097703576926,
+            "center_fraction": 0.015383714506934099,
+            "courant": 0.009180577992424017,
+            "cos_theta": 0.01966166210117266,
+            "sin_theta": 0.01211452391402833,
+            "phase": 5.995204332975818e-15
+          },
+          "maximum_absolute_smd": 0.8675369334047799
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 3329,
+            "parent_geometries": 3329,
+            "neural_mae": 0.0003323616631489102,
+            "plic_mae": 0.00014668306537295094,
+            "ratio": 2.2658489056242432,
+            "mean_excess": 0.0001856785977759593,
+            "seed_maes": [
+              0.0003432990310143127,
+              0.00033516638605233606,
+              0.00031861957238008194
+            ],
+            "losing_query_fraction": 0.7420818625244241,
+            "weight_ess": 3310.3006601262823,
+            "parent_weight_ess": 3310.3006601262823
+          },
+          "b": {
+            "n": 1618,
+            "parent_geometries": 16,
+            "neural_mae": 0.00014962868728066257,
+            "plic_mae": 3.822208892144923e-05,
+            "ratio": 3.9147176803488333,
+            "mean_excess": 0.00011140659835921334,
+            "seed_maes": [
+              0.00015472043099591193,
+              0.00014832079710607783,
+              0.0001458448337399979
+            ],
+            "losing_query_fraction": 0.8203815384435786,
+            "weight_ess": 523.7794442762116,
+            "parent_weight_ess": 8.675178194882491
+          },
+          "b_minus_a_neural_mae": -0.00018273297586824766,
+          "b_minus_a_excess": -7.427199941674594e-05,
+          "b_over_a_neural_mae": 0.4501983949142276,
+          "standardized_mean_difference": {
+            "folded_angle": -0.6768923506957556,
+            "log2_radius": 0.25141350131720136,
+            "center_fraction": 0.006316918540497195,
+            "courant": 0.030381621427487633,
+            "cos_theta": 0.0038891964045348064,
+            "sin_theta": -0.0037938881853688683,
+            "phase": -1.121493609961829e-14
+          },
+          "maximum_absolute_smd": 0.6768923506957556
+        }
+      ],
+      "comparison": "ellipse"
+    },
+    {
+      "specification": "primary_full_joint",
+      "minimum_rows_per_cell": 5,
+      "eligible_a": 32768,
+      "eligible_b": 1620,
+      "overlap_a": 1966,
+      "overlap_b": 1436,
+      "coverage_a": 0.05999755859375,
+      "coverage_b": 0.8864197530864197,
+      "shared_cells": 88,
+      "histogram_overlap_mass": 0.05999755859375,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 1620,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001295663701446749,
+        "plic_mae": 1.832296585521402e-05,
+        "ratio": 7.071255339801075,
+        "mean_excess": 0.00011124340428946088,
+        "seed_maes": [
+          0.00013480262519322274,
+          0.00012747613727406666,
+          0.0001264203479667352
+        ],
+        "losing_query_fraction": 0.8580246913580236,
+        "weight_ess": 1620.0000000000032,
+        "parent_weight_ess": 13.064516129032231
+      },
+      "shared_unweighted_a": {
+        "n": 1966,
+        "parent_geometries": 1966,
+        "neural_mae": 0.0003224989584339046,
+        "plic_mae": 8.535387404190706e-05,
+        "ratio": 3.778375171062113,
+        "mean_excess": 0.00023714508439199756,
+        "seed_maes": [
+          0.0003330952189818352,
+          0.00032146507960184297,
+          0.00031293657671803535
+        ],
+        "losing_query_fraction": 0.8407934893184115,
+        "weight_ess": 1965.9999999999995,
+        "parent_weight_ess": 1965.9999999999995
+      },
+      "shared_unweighted_b": {
+        "n": 1436,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001344346259619177,
+        "plic_mae": 1.6027551887899022e-05,
+        "ratio": 8.387720526639962,
+        "mean_excess": 0.00011840707407401868,
+        "seed_maes": [
+          0.00013969376697771485,
+          0.00013227235075821946,
+          0.0001313377601498189
+        ],
+        "losing_query_fraction": 0.9052924791086369,
+        "weight_ess": 1435.9999999999989,
+        "parent_weight_ess": 13.42091013225026
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 1966,
+            "parent_geometries": 1966,
+            "neural_mae": 0.00025426586558965507,
+            "plic_mae": 6.392326831941466e-05,
+            "ratio": 3.977673111442424,
+            "mean_excess": 0.0001903425972702404,
+            "seed_maes": [
+              0.0002634405413351987,
+              0.00024996111908974543,
+              0.00024939593634402144
+            ],
+            "losing_query_fraction": 0.864358569600119,
+            "weight_ess": 1403.071894010933,
+            "parent_weight_ess": 1403.071894010933
+          },
+          "b": {
+            "n": 1436,
+            "parent_geometries": 16,
+            "neural_mae": 0.00013443462596191772,
+            "plic_mae": 1.6027551887899026e-05,
+            "ratio": 8.387720526639962,
+            "mean_excess": 0.0001184070740740187,
+            "seed_maes": [
+              0.00013969376697771488,
+              0.0001322723507582195,
+              0.00013133776014981894
+            ],
+            "losing_query_fraction": 0.9052924791086369,
+            "weight_ess": 1435.9999999999986,
+            "parent_weight_ess": 13.42091013225026
+          },
+          "b_minus_a_neural_mae": -0.00011983123962773734,
+          "b_minus_a_excess": -7.19355231962217e-05,
+          "b_over_a_neural_mae": 0.5287167652258679,
+          "standardized_mean_difference": {
+            "folded_angle": -0.9197761982354796,
+            "log2_radius": 0.17509090166771898,
+            "center_fraction": 0.009732939856764702,
+            "courant": 0.0068968244485343505,
+            "cos_theta": 0.020326337581105833,
+            "sin_theta": 0.012794554257318003,
+            "phase": -1.1546319456101674e-14
+          },
+          "maximum_absolute_smd": 0.9197761982354796
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 1966,
+            "parent_geometries": 1966,
+            "neural_mae": 0.0003224989584339045,
+            "plic_mae": 8.535387404190704e-05,
+            "ratio": 3.7783751710621125,
+            "mean_excess": 0.00023714508439199748,
+            "seed_maes": [
+              0.00033309521898183516,
+              0.00032146507960184297,
+              0.00031293657671803535
+            ],
+            "losing_query_fraction": 0.8407934893184115,
+            "weight_ess": 1966.0,
+            "parent_weight_ess": 1966.0
+          },
+          "b": {
+            "n": 1436,
+            "parent_geometries": 16,
+            "neural_mae": 0.0001572012419667114,
+            "plic_mae": 2.046558208083869e-05,
+            "ratio": 7.681249492233803,
+            "mean_excess": 0.00013673565988587272,
+            "seed_maes": [
+              0.00016112670689753138,
+              0.00015607131806510472,
+              0.00015440570093749813
+            ],
+            "losing_query_fraction": 0.8975460142549313,
+            "weight_ess": 1013.811431505965,
+            "parent_weight_ess": 12.800991236105231
+          },
+          "b_minus_a_neural_mae": -0.0001652977164671931,
+          "b_minus_a_excess": -0.00010040942450612476,
+          "b_over_a_neural_mae": 0.48744728581481445,
+          "standardized_mean_difference": {
+            "folded_angle": -0.9043453268813418,
+            "log2_radius": 0.21164130757452906,
+            "center_fraction": -0.0038824950877517053,
+            "courant": 0.01539827387343776,
+            "cos_theta": 0.015514420263917566,
+            "sin_theta": 0.005147152084540619,
+            "phase": -2.464982116416708e-14
+          },
+          "maximum_absolute_smd": 0.9043453268813418
+        }
+      ],
+      "comparison": "ellipse"
+    },
+    {
+      "specification": "fine_full_joint",
+      "minimum_rows_per_cell": 1,
+      "eligible_a": 32768,
+      "eligible_b": 1620,
+      "overlap_a": 1843,
+      "overlap_b": 1550,
+      "coverage_a": 0.056243896484375,
+      "coverage_b": 0.9567901234567902,
+      "shared_cells": 493,
+      "histogram_overlap_mass": 0.056243896484375,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 1620,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001295663701446749,
+        "plic_mae": 1.832296585521402e-05,
+        "ratio": 7.071255339801075,
+        "mean_excess": 0.00011124340428946088,
+        "seed_maes": [
+          0.00013480262519322274,
+          0.00012747613727406666,
+          0.0001264203479667352
+        ],
+        "losing_query_fraction": 0.8580246913580236,
+        "weight_ess": 1620.0000000000032,
+        "parent_weight_ess": 13.064516129032231
+      },
+      "shared_unweighted_a": {
+        "n": 1843,
+        "parent_geometries": 1843,
+        "neural_mae": 0.0002680208256102757,
+        "plic_mae": 0.0001832917331796144,
+        "ratio": 1.4622635781813034,
+        "mean_excess": 8.472909243066126e-05,
+        "seed_maes": [
+          0.0002729266020312282,
+          0.0002684657567698868,
+          0.0002626701180297119
+        ],
+        "losing_query_fraction": 0.7504069451980466,
+        "weight_ess": 1843.0000000000007,
+        "parent_weight_ess": 1843.0000000000007
+      },
+      "shared_unweighted_b": {
+        "n": 1550,
+        "parent_geometries": 16,
+        "neural_mae": 0.00013380403406824723,
+        "plic_mae": 1.8932551135367088e-05,
+        "ratio": 7.067406453126839,
+        "mean_excess": 0.00011487148293288013,
+        "seed_maes": [
+          0.0001395813238057638,
+          0.0001312660895808666,
+          0.00013056468881811144
+        ],
+        "losing_query_fraction": 0.8819354838709688,
+        "weight_ess": 1550.0000000000005,
+        "parent_weight_ess": 13.123825547349565
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 1843,
+            "parent_geometries": 1843,
+            "neural_mae": 0.00016770713768465948,
+            "plic_mae": 6.846058468720916e-05,
+            "ratio": 2.4496889480406825,
+            "mean_excess": 9.924655299745031e-05,
+            "seed_maes": [
+              0.00017546018236586091,
+              0.00016500036164128934,
+              0.0001626608690468282
+            ],
+            "losing_query_fraction": 0.8282508960573475,
+            "weight_ess": 783.2066351158016,
+            "parent_weight_ess": 783.2066351158016
+          },
+          "b": {
+            "n": 1550,
+            "parent_geometries": 16,
+            "neural_mae": 0.00013380403406824728,
+            "plic_mae": 1.893255113536709e-05,
+            "ratio": 7.067406453126841,
+            "mean_excess": 0.00011487148293288019,
+            "seed_maes": [
+              0.0001395813238057638,
+              0.00013126608958086662,
+              0.00013056468881811144
+            ],
+            "losing_query_fraction": 0.8819354838709689,
+            "weight_ess": 1550.0000000000005,
+            "parent_weight_ess": 13.12382554734956
+          },
+          "b_minus_a_neural_mae": -3.3903103616412194e-05,
+          "b_minus_a_excess": 1.5624929935429874e-05,
+          "b_over_a_neural_mae": 0.797843406759703,
+          "standardized_mean_difference": {
+            "folded_angle": -0.2787532697752182,
+            "log2_radius": 0.10062132767596572,
+            "center_fraction": -0.017764802589975787,
+            "courant": 0.013854396939974171,
+            "cos_theta": -0.009233173036039486,
+            "sin_theta": -0.00794758050421913,
+            "phase": 9.54792596010513e-15
+          },
+          "maximum_absolute_smd": 0.2787532697752182
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 1843,
+            "parent_geometries": 1843,
+            "neural_mae": 0.0002680208256102757,
+            "plic_mae": 0.0001832917331796144,
+            "ratio": 1.4622635781813034,
+            "mean_excess": 8.472909243066126e-05,
+            "seed_maes": [
+              0.0002729266020312282,
+              0.0002684657567698868,
+              0.0002626701180297119
+            ],
+            "losing_query_fraction": 0.7504069451980466,
+            "weight_ess": 1843.0000000000007,
+            "parent_weight_ess": 1843.0000000000007
+          },
+          "b": {
+            "n": 1550,
+            "parent_geometries": 16,
+            "neural_mae": 0.00013315254384406095,
+            "plic_mae": 2.847269576497551e-05,
+            "ratio": 4.67649937129778,
+            "mean_excess": 0.00010467984807908544,
+            "seed_maes": [
+              0.00014114218050452837,
+              0.0001279350658656605,
+              0.00013038038516199397
+            ],
+            "losing_query_fraction": 0.8570934521558509,
+            "weight_ess": 649.5677761555988,
+            "parent_weight_ess": 7.029787054179871
+          },
+          "b_minus_a_neural_mae": -0.00013486828176621473,
+          "b_minus_a_excess": 1.9950755648424174e-05,
+          "b_over_a_neural_mae": 0.49679924513655405,
+          "standardized_mean_difference": {
+            "folded_angle": -0.5467294385193614,
+            "log2_radius": 0.11080846366287103,
+            "center_fraction": 0.00681661985123643,
+            "courant": 0.030165232891868003,
+            "cos_theta": -0.024185926558136037,
+            "sin_theta": -0.02880921133685759,
+            "phase": -9.992079294668239e-15
+          },
+          "maximum_absolute_smd": 0.5467294385193614
+        }
+      ],
+      "comparison": "ellipse"
+    },
+    {
+      "specification": "fine_full_joint",
+      "minimum_rows_per_cell": 5,
+      "eligible_a": 32768,
+      "eligible_b": 1620,
+      "overlap_a": 304,
+      "overlap_b": 365,
+      "coverage_a": 0.00927734375,
+      "coverage_b": 0.22530864197530864,
+      "shared_cells": 49,
+      "histogram_overlap_mass": 0.00927734375,
+      "raw_a": {
+        "n": 32768,
+        "parent_geometries": 32768,
+        "neural_mae": 0.00048580814274128625,
+        "plic_mae": 0.0006916442661664588,
+        "ratio": 0.702395966403293,
+        "mean_excess": -0.00020583612342517257,
+        "seed_maes": [
+          0.0004886844700068826,
+          0.0004823354593722867,
+          0.00048640449884468915
+        ],
+        "losing_query_fraction": 0.590087890625,
+        "weight_ess": 32768.0,
+        "parent_weight_ess": 32768.0
+      },
+      "raw_b": {
+        "n": 1620,
+        "parent_geometries": 16,
+        "neural_mae": 0.0001295663701446749,
+        "plic_mae": 1.832296585521402e-05,
+        "ratio": 7.071255339801075,
+        "mean_excess": 0.00011124340428946088,
+        "seed_maes": [
+          0.00013480262519322274,
+          0.00012747613727406666,
+          0.0001264203479667352
+        ],
+        "losing_query_fraction": 0.8580246913580236,
+        "weight_ess": 1620.0000000000032,
+        "parent_weight_ess": 13.064516129032231
+      },
+      "shared_unweighted_a": {
+        "n": 304,
+        "parent_geometries": 304,
+        "neural_mae": 0.00013993566378228415,
+        "plic_mae": 1.5368295899942873e-05,
+        "ratio": 9.105476930776971,
+        "mean_excess": 0.00012456736788234128,
+        "seed_maes": [
+          0.00014634423571412324,
+          0.00013706245262790247,
+          0.00013640030300482672
+        ],
+        "losing_query_fraction": 0.9111842105263155,
+        "weight_ess": 303.99999999999994,
+        "parent_weight_ess": 303.99999999999994
+      },
+      "shared_unweighted_b": {
+        "n": 365,
+        "parent_geometries": 14,
+        "neural_mae": 0.00013917046979198638,
+        "plic_mae": 1.1426413171315433e-05,
+        "ratio": 12.17971621587746,
+        "mean_excess": 0.00012774405662067096,
+        "seed_maes": [
+          0.00014553513690171118,
+          0.0001345876651075182,
+          0.00013738860736672967
+        ],
+        "losing_query_fraction": 0.9205479452054797,
+        "weight_ess": 364.99999999999983,
+        "parent_weight_ess": 12.801479773229547
+      },
+      "estimates": [
+        {
+          "target": "physical_on_common_cells",
+          "a": {
+            "n": 304,
+            "parent_geometries": 304,
+            "neural_mae": 0.00013566032574883693,
+            "plic_mae": 1.4710729685572298e-05,
+            "ratio": 9.2218624533552,
+            "mean_excess": 0.00012094959606326463,
+            "seed_maes": [
+              0.00014611185974923864,
+              0.00013091040755453123,
+              0.00012995870994274094
+            ],
+            "losing_query_fraction": 0.9198173515981738,
+            "weight_ess": 277.2651409188272,
+            "parent_weight_ess": 277.2651409188272
+          },
+          "b": {
+            "n": 365,
+            "parent_geometries": 14,
+            "neural_mae": 0.00013917046979198638,
+            "plic_mae": 1.1426413171315433e-05,
+            "ratio": 12.17971621587746,
+            "mean_excess": 0.00012774405662067096,
+            "seed_maes": [
+              0.00014553513690171118,
+              0.0001345876651075182,
+              0.0001373886073667297
+            ],
+            "losing_query_fraction": 0.9205479452054797,
+            "weight_ess": 364.9999999999997,
+            "parent_weight_ess": 12.801479773229547
+          },
+          "b_minus_a_neural_mae": 3.51014404314945e-06,
+          "b_minus_a_excess": 6.794460557406329e-06,
+          "b_over_a_neural_mae": 1.0258745069626927,
+          "standardized_mean_difference": {
+            "folded_angle": -0.17533215871009142,
+            "log2_radius": 0.0915674261804031,
+            "center_fraction": -0.0027010444061169874,
+            "courant": 0.013965661263343511,
+            "cos_theta": 0.0022309041808885525,
+            "sin_theta": -0.007734094167545852,
+            "phase": -3.44460135124715e-15
+          },
+          "maximum_absolute_smd": 0.17533215871009142
+        },
+        {
+          "target": "symmetric_overlap",
+          "a": {
+            "n": 304,
+            "parent_geometries": 304,
+            "neural_mae": 0.00013993566378228415,
+            "plic_mae": 1.5368295899942873e-05,
+            "ratio": 9.105476930776971,
+            "mean_excess": 0.00012456736788234128,
+            "seed_maes": [
+              0.00014634423571412324,
+              0.00013706245262790247,
+              0.00013640030300482672
+            ],
+            "losing_query_fraction": 0.9111842105263155,
+            "weight_ess": 303.99999999999994,
+            "parent_weight_ess": 303.99999999999994
+          },
+          "b": {
+            "n": 365,
+            "parent_geometries": 14,
+            "neural_mae": 0.00013131286355323607,
+            "plic_mae": 1.2459719727628162e-05,
+            "ratio": 10.538990155778798,
+            "mean_excess": 0.00011885314382560791,
+            "seed_maes": [
+              0.00013452567929151318,
+              0.00013009620379764644,
+              0.0001293167075705485
+            ],
+            "losing_query_fraction": 0.9129510566188197,
+            "weight_ess": 330.5634480352302,
+            "parent_weight_ess": 12.463501522571105
+          },
+          "b_minus_a_neural_mae": -8.622800229048078e-06,
+          "b_minus_a_excess": -5.714224056733365e-06,
+          "b_over_a_neural_mae": 0.9383802527819951,
+          "standardized_mean_difference": {
+            "folded_angle": -0.13340214928519203,
+            "log2_radius": 0.09979287765014738,
+            "center_fraction": -0.014885950029848476,
+            "courant": 0.016021555160995654,
+            "cos_theta": 0.00705543021602839,
+            "sin_theta": -0.005125247184296861,
+            "phase": 1.2221978954124005e-15
+          },
+          "maximum_absolute_smd": 0.13340214928519203
+        }
+      ],
+      "comparison": "ellipse"
+    }
+  ],
+  "caliper_matches": [
+    {
+      "state": "complete",
+      "rule": {
+        "angle_degrees": 5,
+        "log2_radius": 0.5,
+        "center_fraction": 0.1,
+        "courant_absolute": 0.1,
+        "courant_interior_ratio": [
+          0.5,
+          2
+        ],
+        "phase": "exact",
+        "courant_endpoint_class": "exact0/exact1/interior",
+        "minimum_candidates": 3,
+        "nearest_neighbors_maximum": 5,
+        "distance": "sum of squared caliper-normalized angle/log2R/f/C deviations",
+        "replacement": true,
+        "thresholds_tuned": false
+      },
+      "eligible_random": 32768,
+      "eligible_physical": 3060,
+      "matched_physical": 872,
+      "coverage_physical": 0.2849673202614379,
+      "unique_random_parents": 1661,
+      "coverage_random": 0.050689697265625,
+      "matched_physical_parents": 16,
+      "pair_count": 3198,
+      "maximum_random_parent_reuse": 10,
+      "random_parent_reuse_quantiles": {
+        "0.5": 1.0,
+        "0.9": 4.0,
+        "0.95": 5.0,
+        "1": 10.0
+      },
+      "candidates_all_target_quantiles": {
+        "0": 0.0,
+        "0.25": 1.0,
+        "0.5": 2.0,
+        "0.75": 3.0,
+        "1": 9.0
+      },
+      "a": {
+        "n": 1661,
+        "parent_geometries": 1661,
+        "neural_mae": 0.0003225154776235985,
+        "plic_mae": 0.00012479189979639613,
+        "ratio": 2.584426378232864,
+        "mean_excess": 0.00019772357782720236,
+        "seed_maes": [
+          0.00032576613296057496,
+          0.0003266759704100907,
+          0.00031510432950012984
+        ],
+        "losing_query_fraction": 0.7656727828746178,
+        "weight_ess": 1138.6905182834746,
+        "parent_weight_ess": 1138.6905182834746
+      },
+      "b": {
+        "n": 872,
+        "parent_geometries": 16,
+        "neural_mae": 0.00034742096338802054,
+        "plic_mae": 9.657788283670883e-05,
+        "ratio": 3.597313931342129,
+        "mean_excess": 0.0002508430805513117,
+        "seed_maes": [
+          0.00036159243526634656,
+          0.0003403113123193499,
+          0.0003403591425783653
+        ],
+        "losing_query_fraction": 0.7683486238532109,
+        "weight_ess": 871.9999999999994,
+        "parent_weight_ess": 14.927051433058523
+      },
+      "b_over_a_neural_mae": 1.0772226063317456,
+      "b_minus_a_excess": 5.311950272410935e-05,
+      "standardized_mean_difference": {
+        "folded_angle": -0.029553880231828273,
+        "log2_radius": -0.0008194274934309757,
+        "center_fraction": 0.002356083487128487,
+        "courant": -0.006704666001910463,
+        "cos_theta": 0.00034445080654802937,
+        "sin_theta": -0.001990867611869798,
+        "phase": 1.288024722787016e-14
+      },
+      "maximum_absolute_smd": 0.029553880231828273,
+      "pair_delta_quantiles": {
+        "angle_difference_degrees": {
+          "0.5": 2.4108453524670637,
+          "0.9": 4.447592584064171,
+          "0.95": 4.70379964487426,
+          "1": 4.9987457002695805
+        },
+        "log2R_difference": {
+          "0.5": 0.25007386638582974,
+          "0.9": 0.4507946727073839,
+          "0.95": 0.4760290800064943,
+          "1": 0.4998623512948077
+        },
+        "center_fraction_difference": {
+          "0.5": 0.04973745346069336,
+          "0.9": 0.09087295830249786,
+          "0.95": 0.09555913805961608,
+          "1": 0.09999549388885498
+        },
+        "courant_difference": {
+          "0.5": 0.046609580516815186,
+          "0.9": 0.08899858295917512,
+          "0.95": 0.09399980939924715,
+          "1": 0.09990721940994263
+        }
+      },
+      "resolution_coverage": [
+        {
+          "N": 32,
+          "eligible": 576,
+          "matched": 171
+        },
+        {
+          "N": 64,
+          "eligible": 576,
+          "matched": 165
+        },
+        {
+          "N": 128,
+          "eligible": 576,
+          "matched": 151
+        },
+        {
+          "N": 256,
+          "eligible": 576,
+          "matched": 159
+        },
+        {
+          "N": 512,
+          "eligible": 576,
+          "matched": 167
+        },
+        {
+          "N": 1024,
+          "eligible": 180,
+          "matched": 59
+        }
+      ],
+      "comparison": "physical_circle"
+    },
+    {
+      "state": "complete",
+      "rule": {
+        "angle_degrees": 5,
+        "log2_radius": 0.5,
+        "center_fraction": 0.1,
+        "courant_absolute": 0.1,
+        "courant_interior_ratio": [
+          0.5,
+          2
+        ],
+        "phase": "exact",
+        "courant_endpoint_class": "exact0/exact1/interior",
+        "minimum_candidates": 3,
+        "nearest_neighbors_maximum": 5,
+        "distance": "sum of squared caliper-normalized angle/log2R/f/C deviations",
+        "replacement": true,
+        "thresholds_tuned": false
+      },
+      "eligible_random": 32768,
+      "eligible_physical": 1620,
+      "matched_physical": 398,
+      "coverage_physical": 0.24567901234567902,
+      "unique_random_parents": 794,
+      "coverage_random": 0.02423095703125,
+      "matched_physical_parents": 16,
+      "pair_count": 1447,
+      "maximum_random_parent_reuse": 10,
+      "random_parent_reuse_quantiles": {
+        "0.5": 1.0,
+        "0.9": 3.0,
+        "0.95": 5.0,
+        "1": 10.0
+      },
+      "candidates_all_target_quantiles": {
+        "0": 0.0,
+        "0.25": 0.0,
+        "0.5": 1.0,
+        "0.75": 2.0,
+        "1": 10.0
+      },
+      "a": {
+        "n": 794,
+        "parent_geometries": 794,
+        "neural_mae": 0.0002288112377860992,
+        "plic_mae": 3.4508816110240445e-05,
+        "ratio": 6.630515432785298,
+        "mean_excess": 0.00019430242167585877,
+        "seed_maes": [
+          0.000240475797067828,
+          0.00022848197796599123,
+          0.00021747593832447838
+        ],
+        "losing_query_fraction": 0.8704355108877725,
+        "weight_ess": 520.7602996049466,
+        "parent_weight_ess": 520.7602996049466
+      },
+      "b": {
+        "n": 398,
+        "parent_geometries": 16,
+        "neural_mae": 0.00020056472582715993,
+        "plic_mae": 2.490641370174285e-05,
+        "ratio": 8.052734055932156,
+        "mean_excess": 0.00017565831212541707,
+        "seed_maes": [
+          0.00021110104854698,
+          0.00019658381028885,
+          0.00019400931864564978
+        ],
+        "losing_query_fraction": 0.8869346733668333,
+        "weight_ess": 398.0000000000003,
+        "parent_weight_ess": 12.797220875747309
+      },
+      "b_over_a_neural_mae": 0.8765510285585487,
+      "b_minus_a_excess": -1.8644109550441696e-05,
+      "standardized_mean_difference": {
+        "folded_angle": -0.13275852285290796,
+        "log2_radius": -0.008993096837249437,
+        "center_fraction": -0.007070320317992551,
+        "courant": 0.00280846696724201,
+        "cos_theta": -0.0014639483021727025,
+        "sin_theta": -0.0017833184105367798,
+        "phase": 1.6654186489907643e-15
+      },
+      "maximum_absolute_smd": 0.13275852285290796,
+      "pair_delta_quantiles": {
+        "angle_difference_degrees": {
+          "0.5": 2.491657391982244,
+          "0.9": 4.33377270118126,
+          "0.95": 4.655789548866335,
+          "1": 4.99716333145858
+        },
+        "log2R_difference": {
+          "0.5": 0.25087212895445177,
+          "0.9": 0.45183313976483885,
+          "0.95": 0.46960321329273214,
+          "1": 0.49959313385840076
+        },
+        "center_fraction_difference": {
+          "0.5": 0.05026577413082123,
+          "0.9": 0.08936371207237244,
+          "0.95": 0.09417224824428558,
+          "1": 0.09999817609786987
+        },
+        "courant_difference": {
+          "0.5": 0.04451896250247955,
+          "0.9": 0.08880773186683655,
+          "0.95": 0.09446781724691392,
+          "1": 0.09997498989105225
+        }
+      },
+      "resolution_coverage": [
+        {
+          "N": 32,
+          "eligible": 180,
+          "matched": 47
+        },
+        {
+          "N": 64,
+          "eligible": 396,
+          "matched": 104
+        },
+        {
+          "N": 128,
+          "eligible": 576,
+          "matched": 159
+        },
+        {
+          "N": 256,
+          "eligible": 396,
+          "matched": 78
+        },
+        {
+          "N": 512,
+          "eligible": 72,
+          "matched": 10
+        }
+      ],
+      "comparison": "ellipse"
+    }
+  ],
+  "limitations": [
+    "Post-hoc diagnostic,not a blind model selection test or a causal shape effect.",
+    "Physical samples have16 independent parent geometries per family;offset/transform/N rows are dependent. No query-IID significance or confidence claims.",
+    "No common physical N:random N=-1,h=1 describes a cell-normalized radius sweep;matching N would yield zero support. Physical resolution is reported separately.",
+    "Common-cell estimates exclude unsupported rows. Coverage and overlap mass are estimand-specific;none is the full physical/random population.",
+    "Finite bins leave within-bin imbalance and omit higher geometry derivatives;fine-bin and min5 sensitivities change both resolution and overlap population.",
+    "This estimates between-evaluation-distribution composition effects;it does not measure training density or prove a training-distribution failure.",
+    "Parent-geometry mean CSV is descriptive only;R4..512 selections contain different numbers ofN per parent."
+  ]
+}
