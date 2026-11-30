@@ -74,8 +74,19 @@ def main():
       '<figure>'+img('actual_vof_examples')+'<figcaption>a–d为曲率输入，e–h为通量输入；各格横纵尺度相同。具体形状、真值和预测见下表。通量行还使用Courant数作为输入，完整数据可在下方下载。</figcaption></figure>',et,
       '<h2>真实大网格整体结果也保留</h2><p>已完成的10个真实网格通量场景中，9个的网络平均误差更低；多液滴512网格约高0.02%，接近持平。上面的局部失败并不推翻这些整体结果，但提醒我们不能只用整体均值决定补什么数据。</p>',grid,
       '<h2>这对后续网络大小消融意味着什么</h2><p>先保持数据和分布不变，比较加深、加宽和延长训练后，上述平面、小曲率、圆形、椭圆的弱项有没有改善；同时测GPU驻留推理时间。若训练样本本身也拟合不好，应优先查优化和表达能力；若训练误差很低而新测试误差高，再重点查数据分布和泛化。后续最终验证将使用新生成的独立测试集，不继续拿这些已经分析过的样本挑模型。全程不引入几何先验。</p>']
+    distribution_path=R/'shape_distribution_check.json';paired_path=R/'shape_pair_check.json'
+    if distribution_path.exists() and paired_path.exists():
+        dist=json.loads(distribution_path.read_text());paired=json.loads(paired_path.read_text());random=next(r for r in dist['records'] if r['dataset']=='circle' and r['scope']=='all_resolved')
+        angle_table=tbl(['随机圆弧的局部方向（离网格轴）','查询数','网络误差 ×10⁻⁴','PLIC误差 ×10⁻⁴','误差倍数'],[[r['angle']+'°',f"{r['samples']:,}",f"{r['neural_mae']*1e4:.3f}",f"{r['native_mae']*1e4:.3f}",f"{r['ratio']:.2f}×"] for r in random['angle_groups']])
+        paired_ellipse=next(r for r in paired['records'] if r['original_shape']=='ellipse');v=paired_ellipse
+        pair_table=tbl(['同一局部条件','网络误差 ×10⁻⁴','PLIC误差 ×10⁻⁴','误差倍数'],[['原椭圆',f"{v['original_neural_mae']*1e4:.4f}",f"{v['original_PLIC_mae']*1e4:.4f}",f"{v['original_neural_over_PLIC']:.2f}×"],['局部贴合圆',f"{v['tangent_circle_neural_mae']*1e4:.4f}",f"{v['tangent_circle_PLIC_mae']*1e4:.4f}",f"{v['tangent_circle_neural_over_PLIC']:.2f}×"]])
+        change=100*abs(v['tangent_circle_neural_mae']/v['original_neural_mae']-1)
+        insert='<h2>不能概括成“圆好，椭圆差”</h2><p>随机圆弧只有35.3%的输入接近网格轴方向（15°内），物理圆形和椭圆测试则全部落在这个范围。同一批随机圆弧按方向分组后，接近轴方向时网络也更差，较斜方向时才更好。方向由实际VOF邻格变化估计，仅用于解释数据；半径、位置和Courant分布也仍有差异，不能凭形状名称归因。</p>'+angle_table+f'<p>又对16个椭圆的{v["queries"]:,}条查询作了配对检查：用同一最近界面点、切线和局部曲率构造贴合圆，保留原来的Courant数、相位和轴交换。网络误差只变化了<strong>{change:.2f}%</strong>，两种形状都约为PLIC的7倍，说明这批失败主要不是“椭圆”这个形状名称造成的。</p>'+pair_table+'<p class="note">配对只使用局部半径4–512格的共同范围，所以不能与上面全尺度椭圆的19.89倍直接当作同一组数字。贴合圆保留局部二阶几何，高阶变化不同；中心液量未强行调整，实测平均差约7×10⁻⁸。生成这些对照使用离线几何，网络推理仍只接收VOF与Courant数。</p>'
+        marker='<h2>实际送进网络的数据长这样</h2>';parts=[p.replace(marker,insert+marker) for p in parts]
     parts.append('<details><summary>完整表格、逐查询误差、代表窗口与分析代码</summary><p>传统曲率方法在131,072条测试中有3条非有限输出，原样保留；对比表使用明确的131,069条共同有限输入。通量只统计原定R/h≥4的可分辨范围。没有修改原数据。</p>')
-    for file in ['protocol.json','strata.csv','examples.json','per_query_errors.npz','true_grid_cases.csv','analyze.py','report.py']:
+    files=['protocol.json','strata.csv','examples.json','per_query_errors.npz','true_grid_cases.csv','analyze.py','report.py']
+    if distribution_path.exists() and paired_path.exists():files+=['shape_distribution_check.json','shape_pair_check.json','shape_pair_data.npz','shape_distribution.py','shape_pair_check.py']
+    for file in files:
         blob=(R/file).read_bytes();parts.append('<p><a download="'+file+'" href="data:application/octet-stream;base64,'+base64.b64encode(blob).decode()+'">'+html.escape(file)+'</a></p>')
     parts.append('</details></main></html>');report=''.join(parts);(R/'report.html').write_text(report,encoding='utf-8');dest=W/'output/html/NeuralVOF-failure-cases.html';dest.parent.mkdir(exist_ok=True,parents=True);dest.write_text(report,encoding='utf-8')
     (R/'report_complete.json').write_text(json.dumps(dict(state='awaiting_visual_review',html=str(dest),figures=2,examples=8,full_strata=len(rows),train_bin_positive_excess_seen_percent=seen_contribution),ensure_ascii=False,indent=2))
