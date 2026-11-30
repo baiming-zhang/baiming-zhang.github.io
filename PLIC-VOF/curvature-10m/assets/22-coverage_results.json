@@ -1,0 +1,648 @@
+{
+  "state": "complete",
+  "seconds": 4.231307562999973,
+  "protocol": {
+    "kind": "Post-hoc explanatory diagnostic;no model,training,selection or data changed",
+    "population": "Only the registered circle/cubic geometry family,not arbitrary9D/25D VOF space",
+    "state_variables": {
+      "circle": [
+        "centre polar angle",
+        "centre distance minus radius",
+        "log radius"
+      ],
+      "cubic_nonplane": [
+        "a",
+        "b",
+        "c2",
+        "c3"
+      ],
+      "plane": [
+        "a",
+        "b"
+      ]
+    },
+    "dimensions": {
+      "circle": 3,
+      "cubic_nonplane": 4,
+      "plane": 2
+    },
+    "marginal_bins": [
+      16,
+      32,
+      64
+    ],
+    "edges": "Each family coordinate fixed validation marginal quantiles;duplicate extrema removed;identical edges reused at all training counts",
+    "primary": "Fixed validation sample mass in bins occupied by training;represents this target distribution at stated bin resolution,not global volume coverage or an accuracy guarantee",
+    "secondary": "Occupied boxes/all Cartesian marginal-bin combinations;includes possibly unreachable combinations;never called full physical-state coverage",
+    "symmetry": "Untransformed parent geometry;phase/axis augmentations not counted as independent;these counts do not distinguish3x3/5x5 because their parent samples are identical",
+    "uniform_toy": "Expected occupied fraction=1-(1-1/M)^N;density N/M is average samples/bin,not coverage;real samplers are nonuniform"
+  },
+  "records": [
+    {
+      "family": "circle",
+      "dimensions": 3,
+      "nominal_bins_per_coordinate": 16,
+      "actual_axis_bins": [
+        16,
+        16,
+        16
+      ],
+      "cartesian_boxes": 4096,
+      "total_training_geometries": 131072,
+      "family_training_geometries": 65536,
+      "occupied_boxes": 4096,
+      "cartesian_box_occupancy": 1.0,
+      "samples_per_cartesian_box": 16.0,
+      "validation_samples": 65536,
+      "validation_hits": 65536,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 0.9999998876844417
+    },
+    {
+      "family": "circle",
+      "dimensions": 3,
+      "nominal_bins_per_coordinate": 16,
+      "actual_axis_bins": [
+        16,
+        16,
+        16
+      ],
+      "cartesian_boxes": 4096,
+      "total_training_geometries": 1000000,
+      "family_training_geometries": 500044,
+      "occupied_boxes": 4096,
+      "cartesian_box_occupancy": 1.0,
+      "samples_per_cartesian_box": 122.0810546875,
+      "validation_samples": 65536,
+      "validation_hits": 65536,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 1.0
+    },
+    {
+      "family": "circle",
+      "dimensions": 3,
+      "nominal_bins_per_coordinate": 16,
+      "actual_axis_bins": [
+        16,
+        16,
+        16
+      ],
+      "cartesian_boxes": 4096,
+      "total_training_geometries": 10000000,
+      "family_training_geometries": 5000000,
+      "occupied_boxes": 4096,
+      "cartesian_box_occupancy": 1.0,
+      "samples_per_cartesian_box": 1220.703125,
+      "validation_samples": 65536,
+      "validation_hits": 65536,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 1.0
+    },
+    {
+      "family": "circle",
+      "dimensions": 3,
+      "nominal_bins_per_coordinate": 32,
+      "actual_axis_bins": [
+        32,
+        32,
+        32
+      ],
+      "cartesian_boxes": 32768,
+      "total_training_geometries": 131072,
+      "family_training_geometries": 65536,
+      "occupied_boxes": 28133,
+      "cartesian_box_occupancy": 0.858551025390625,
+      "samples_per_cartesian_box": 2.0,
+      "validation_samples": 65536,
+      "validation_hits": 56534,
+      "target_validation_mass_covered": 0.862640380859375,
+      "uniform_expected_occupancy": 0.8646688468894733
+    },
+    {
+      "family": "circle",
+      "dimensions": 3,
+      "nominal_bins_per_coordinate": 32,
+      "actual_axis_bins": [
+        32,
+        32,
+        32
+      ],
+      "cartesian_boxes": 32768,
+      "total_training_geometries": 1000000,
+      "family_training_geometries": 500044,
+      "occupied_boxes": 32766,
+      "cartesian_box_occupancy": 0.99993896484375,
+      "samples_per_cartesian_box": 15.2601318359375,
+      "validation_samples": 65536,
+      "validation_hits": 65533,
+      "target_validation_mass_covered": 0.9999542236328125,
+      "uniform_expected_occupancy": 0.9999997642195335
+    },
+    {
+      "family": "circle",
+      "dimensions": 3,
+      "nominal_bins_per_coordinate": 32,
+      "actual_axis_bins": [
+        32,
+        32,
+        32
+      ],
+      "cartesian_boxes": 32768,
+      "total_training_geometries": 10000000,
+      "family_training_geometries": 5000000,
+      "occupied_boxes": 32768,
+      "cartesian_box_occupancy": 1.0,
+      "samples_per_cartesian_box": 152.587890625,
+      "validation_samples": 65536,
+      "validation_hits": 65536,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 1.0
+    },
+    {
+      "family": "circle",
+      "dimensions": 3,
+      "nominal_bins_per_coordinate": 64,
+      "actual_axis_bins": [
+        64,
+        64,
+        62
+      ],
+      "cartesian_boxes": 253952,
+      "total_training_geometries": 131072,
+      "family_training_geometries": 65536,
+      "occupied_boxes": 57337,
+      "cartesian_box_occupancy": 0.2257788873487903,
+      "samples_per_cartesian_box": 0.25806451612903225,
+      "validation_samples": 65536,
+      "validation_hits": 15217,
+      "target_validation_mass_covered": 0.2321929931640625,
+      "uniform_expected_occupancy": 0.22745500366784402
+    },
+    {
+      "family": "circle",
+      "dimensions": 3,
+      "nominal_bins_per_coordinate": 64,
+      "actual_axis_bins": [
+        64,
+        64,
+        62
+      ],
+      "cartesian_boxes": 253952,
+      "total_training_geometries": 1000000,
+      "family_training_geometries": 500044,
+      "occupied_boxes": 214724,
+      "cartesian_box_occupancy": 0.8455298639112904,
+      "samples_per_cartesian_box": 1.9690492691532258,
+      "validation_samples": 65536,
+      "validation_hits": 56229,
+      "target_validation_mass_covered": 0.8579864501953125,
+      "uniform_expected_occupancy": 0.8604110359661044
+    },
+    {
+      "family": "circle",
+      "dimensions": 3,
+      "nominal_bins_per_coordinate": 64,
+      "actual_axis_bins": [
+        64,
+        64,
+        62
+      ],
+      "cartesian_boxes": 253952,
+      "total_training_geometries": 10000000,
+      "family_training_geometries": 5000000,
+      "occupied_boxes": 252844,
+      "cartesian_box_occupancy": 0.995636970766129,
+      "samples_per_cartesian_box": 19.68876008064516,
+      "validation_samples": 65536,
+      "validation_hits": 65536,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 0.9999999971863939
+    },
+    {
+      "family": "cubic_nonplane",
+      "dimensions": 4,
+      "nominal_bins_per_coordinate": 16,
+      "actual_axis_bins": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "cartesian_boxes": 65536,
+      "total_training_geometries": 131072,
+      "family_training_geometries": 52309,
+      "occupied_boxes": 25857,
+      "cartesian_box_occupancy": 0.3945465087890625,
+      "samples_per_cartesian_box": 0.7981719970703125,
+      "validation_samples": 52233,
+      "validation_hits": 39270,
+      "target_validation_mass_covered": 0.7518235598185056,
+      "uniform_expected_occupancy": 0.5498516512703674
+    },
+    {
+      "family": "cubic_nonplane",
+      "dimensions": 4,
+      "nominal_bins_per_coordinate": 16,
+      "actual_axis_bins": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "cartesian_boxes": 65536,
+      "total_training_geometries": 1000000,
+      "family_training_geometries": 399090,
+      "occupied_boxes": 45803,
+      "cartesian_box_occupancy": 0.6988983154296875,
+      "samples_per_cartesian_box": 6.089630126953125,
+      "validation_samples": 52233,
+      "validation_hits": 51386,
+      "target_validation_mass_covered": 0.9837841977294047,
+      "uniform_expected_occupancy": 0.9977338583054004
+    },
+    {
+      "family": "cubic_nonplane",
+      "dimensions": 4,
+      "nominal_bins_per_coordinate": 16,
+      "actual_axis_bins": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "cartesian_boxes": 65536,
+      "total_training_geometries": 10000000,
+      "family_training_geometries": 3994767,
+      "occupied_boxes": 55045,
+      "cartesian_box_occupancy": 0.8399200439453125,
+      "samples_per_cartesian_box": 60.95530700683594,
+      "validation_samples": 52233,
+      "validation_hits": 52201,
+      "target_validation_mass_covered": 0.999387360480922,
+      "uniform_expected_occupancy": 1.0
+    },
+    {
+      "family": "cubic_nonplane",
+      "dimensions": 4,
+      "nominal_bins_per_coordinate": 32,
+      "actual_axis_bins": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "cartesian_boxes": 1048576,
+      "total_training_geometries": 131072,
+      "family_training_geometries": 52309,
+      "occupied_boxes": 48471,
+      "cartesian_box_occupancy": 0.046225547790527344,
+      "samples_per_cartesian_box": 0.04988574981689453,
+      "validation_samples": 52233,
+      "validation_hits": 7145,
+      "target_validation_mass_covered": 0.13679091761912968,
+      "uniform_expected_occupancy": 0.04866191378473101
+    },
+    {
+      "family": "cubic_nonplane",
+      "dimensions": 4,
+      "nominal_bins_per_coordinate": 32,
+      "actual_axis_bins": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "cartesian_boxes": 1048576,
+      "total_training_geometries": 1000000,
+      "family_training_geometries": 399090,
+      "occupied_boxes": 259059,
+      "cartesian_box_occupancy": 0.24705791473388672,
+      "samples_per_cartesian_box": 0.3806018829345703,
+      "validation_samples": 52233,
+      "validation_hits": 29580,
+      "target_validation_mass_covered": 0.5663086554477055,
+      "uniform_expected_occupancy": 0.3165501954915024
+    },
+    {
+      "family": "cubic_nonplane",
+      "dimensions": 4,
+      "nominal_bins_per_coordinate": 32,
+      "actual_axis_bins": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "cartesian_boxes": 1048576,
+      "total_training_geometries": 10000000,
+      "family_training_geometries": 3994767,
+      "occupied_boxes": 631519,
+      "cartesian_box_occupancy": 0.6022634506225586,
+      "samples_per_cartesian_box": 3.809706687927246,
+      "validation_samples": 52233,
+      "validation_hits": 50884,
+      "target_validation_mass_covered": 0.974173415273869,
+      "uniform_expected_occupancy": 0.9778453640082552
+    },
+    {
+      "family": "cubic_nonplane",
+      "dimensions": 4,
+      "nominal_bins_per_coordinate": 64,
+      "actual_axis_bins": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "cartesian_boxes": 16777216,
+      "total_training_geometries": 131072,
+      "family_training_geometries": 52309,
+      "occupied_boxes": 51998,
+      "cartesian_box_occupancy": 0.0030993223190307617,
+      "samples_per_cartesian_box": 0.003117859363555908,
+      "validation_samples": 52233,
+      "validation_hits": 659,
+      "target_validation_mass_covered": 0.0126165450960121,
+      "uniform_expected_occupancy": 0.0031130039802218933
+    },
+    {
+      "family": "cubic_nonplane",
+      "dimensions": 4,
+      "nominal_bins_per_coordinate": 64,
+      "actual_axis_bins": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "cartesian_boxes": 16777216,
+      "total_training_geometries": 1000000,
+      "family_training_geometries": 399090,
+      "occupied_boxes": 382261,
+      "cartesian_box_occupancy": 0.022784531116485596,
+      "samples_per_cartesian_box": 0.023787617683410645,
+      "validation_samples": 52233,
+      "validation_hits": 4194,
+      "target_validation_mass_covered": 0.08029406696915743,
+      "uniform_expected_occupancy": 0.02350692309380911
+    },
+    {
+      "family": "cubic_nonplane",
+      "dimensions": 4,
+      "nominal_bins_per_coordinate": 64,
+      "actual_axis_bins": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "cartesian_boxes": 16777216,
+      "total_training_geometries": 10000000,
+      "family_training_geometries": 3994767,
+      "occupied_boxes": 2902306,
+      "cartesian_box_occupancy": 0.17299091815948486,
+      "samples_per_cartesian_box": 0.23810666799545288,
+      "validation_samples": 52233,
+      "validation_hits": 23772,
+      "target_validation_mass_covered": 0.45511458273505256,
+      "uniform_expected_occupancy": 0.211881386015943
+    },
+    {
+      "family": "plane",
+      "dimensions": 2,
+      "nominal_bins_per_coordinate": 16,
+      "actual_axis_bins": [
+        16,
+        16
+      ],
+      "cartesian_boxes": 256,
+      "total_training_geometries": 131072,
+      "family_training_geometries": 13227,
+      "occupied_boxes": 256,
+      "cartesian_box_occupancy": 1.0,
+      "samples_per_cartesian_box": 51.66796875,
+      "validation_samples": 13303,
+      "validation_hits": 13303,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 1.0
+    },
+    {
+      "family": "plane",
+      "dimensions": 2,
+      "nominal_bins_per_coordinate": 16,
+      "actual_axis_bins": [
+        16,
+        16
+      ],
+      "cartesian_boxes": 256,
+      "total_training_geometries": 1000000,
+      "family_training_geometries": 100866,
+      "occupied_boxes": 256,
+      "cartesian_box_occupancy": 1.0,
+      "samples_per_cartesian_box": 394.0078125,
+      "validation_samples": 13303,
+      "validation_hits": 13303,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 1.0
+    },
+    {
+      "family": "plane",
+      "dimensions": 2,
+      "nominal_bins_per_coordinate": 16,
+      "actual_axis_bins": [
+        16,
+        16
+      ],
+      "cartesian_boxes": 256,
+      "total_training_geometries": 10000000,
+      "family_training_geometries": 1005233,
+      "occupied_boxes": 256,
+      "cartesian_box_occupancy": 1.0,
+      "samples_per_cartesian_box": 3926.69140625,
+      "validation_samples": 13303,
+      "validation_hits": 13303,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 1.0
+    },
+    {
+      "family": "plane",
+      "dimensions": 2,
+      "nominal_bins_per_coordinate": 32,
+      "actual_axis_bins": [
+        32,
+        32
+      ],
+      "cartesian_boxes": 1024,
+      "total_training_geometries": 131072,
+      "family_training_geometries": 13227,
+      "occupied_boxes": 975,
+      "cartesian_box_occupancy": 0.9521484375,
+      "samples_per_cartesian_box": 12.9169921875,
+      "validation_samples": 13303,
+      "validation_hits": 13301,
+      "target_validation_mass_covered": 0.9998496579718861,
+      "uniform_expected_occupancy": 0.9999975594897503
+    },
+    {
+      "family": "plane",
+      "dimensions": 2,
+      "nominal_bins_per_coordinate": 32,
+      "actual_axis_bins": [
+        32,
+        32
+      ],
+      "cartesian_boxes": 1024,
+      "total_training_geometries": 1000000,
+      "family_training_geometries": 100866,
+      "occupied_boxes": 976,
+      "cartesian_box_occupancy": 0.953125,
+      "samples_per_cartesian_box": 98.501953125,
+      "validation_samples": 13303,
+      "validation_hits": 13303,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 1.0
+    },
+    {
+      "family": "plane",
+      "dimensions": 2,
+      "nominal_bins_per_coordinate": 32,
+      "actual_axis_bins": [
+        32,
+        32
+      ],
+      "cartesian_boxes": 1024,
+      "total_training_geometries": 10000000,
+      "family_training_geometries": 1005233,
+      "occupied_boxes": 976,
+      "cartesian_box_occupancy": 0.953125,
+      "samples_per_cartesian_box": 981.6728515625,
+      "validation_samples": 13303,
+      "validation_hits": 13303,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 1.0
+    },
+    {
+      "family": "plane",
+      "dimensions": 2,
+      "nominal_bins_per_coordinate": 64,
+      "actual_axis_bins": [
+        64,
+        64
+      ],
+      "cartesian_boxes": 4096,
+      "total_training_geometries": 131072,
+      "family_training_geometries": 13227,
+      "occupied_boxes": 3557,
+      "cartesian_box_occupancy": 0.868408203125,
+      "samples_per_cartesian_box": 3.229248046875,
+      "validation_samples": 13303,
+      "validation_hits": 12695,
+      "target_validation_mass_covered": 0.9542960234533564,
+      "uniform_expected_occupancy": 0.9604283492151544
+    },
+    {
+      "family": "plane",
+      "dimensions": 2,
+      "nominal_bins_per_coordinate": 64,
+      "actual_axis_bins": [
+        64,
+        64
+      ],
+      "cartesian_boxes": 4096,
+      "total_training_geometries": 1000000,
+      "family_training_geometries": 100866,
+      "occupied_boxes": 3819,
+      "cartesian_box_occupancy": 0.932373046875,
+      "samples_per_cartesian_box": 24.62548828125,
+      "validation_samples": 13303,
+      "validation_hits": 13303,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 0.9999999999798637
+    },
+    {
+      "family": "plane",
+      "dimensions": 2,
+      "nominal_bins_per_coordinate": 64,
+      "actual_axis_bins": [
+        64,
+        64
+      ],
+      "cartesian_boxes": 4096,
+      "total_training_geometries": 10000000,
+      "family_training_geometries": 1005233,
+      "occupied_boxes": 3822,
+      "cartesian_box_occupancy": 0.93310546875,
+      "samples_per_cartesian_box": 245.418212890625,
+      "validation_samples": 13303,
+      "validation_hits": 13303,
+      "target_validation_mass_covered": 1.0,
+      "uniform_expected_occupancy": 1.0
+    }
+  ],
+  "overall": [
+    {
+      "nominal_bins_per_coordinate": 16,
+      "training_geometries": 131072,
+      "validation_samples": 131072,
+      "validation_hits": 118109,
+      "target_validation_mass_covered": 0.9011001586914062
+    },
+    {
+      "nominal_bins_per_coordinate": 16,
+      "training_geometries": 1000000,
+      "validation_samples": 131072,
+      "validation_hits": 130225,
+      "target_validation_mass_covered": 0.9935379028320312
+    },
+    {
+      "nominal_bins_per_coordinate": 16,
+      "training_geometries": 10000000,
+      "validation_samples": 131072,
+      "validation_hits": 131040,
+      "target_validation_mass_covered": 0.999755859375
+    },
+    {
+      "nominal_bins_per_coordinate": 32,
+      "training_geometries": 131072,
+      "validation_samples": 131072,
+      "validation_hits": 76980,
+      "target_validation_mass_covered": 0.587310791015625
+    },
+    {
+      "nominal_bins_per_coordinate": 32,
+      "training_geometries": 1000000,
+      "validation_samples": 131072,
+      "validation_hits": 108416,
+      "target_validation_mass_covered": 0.8271484375
+    },
+    {
+      "nominal_bins_per_coordinate": 32,
+      "training_geometries": 10000000,
+      "validation_samples": 131072,
+      "validation_hits": 129723,
+      "target_validation_mass_covered": 0.9897079467773438
+    },
+    {
+      "nominal_bins_per_coordinate": 64,
+      "training_geometries": 131072,
+      "validation_samples": 131072,
+      "validation_hits": 28571,
+      "target_validation_mass_covered": 0.21797943115234375
+    },
+    {
+      "nominal_bins_per_coordinate": 64,
+      "training_geometries": 1000000,
+      "validation_samples": 131072,
+      "validation_hits": 73726,
+      "target_validation_mass_covered": 0.5624847412109375
+    },
+    {
+      "nominal_bins_per_coordinate": 64,
+      "training_geometries": 10000000,
+      "validation_samples": 131072,
+      "validation_hits": 102611,
+      "target_validation_mass_covered": 0.7828598022460938
+    }
+  ],
+  "model_results_not_used_to_choose_bins": true
+}

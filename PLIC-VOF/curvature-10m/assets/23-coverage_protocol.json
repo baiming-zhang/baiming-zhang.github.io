@@ -1,0 +1,36 @@
+{
+  "kind": "Post-hoc explanatory diagnostic;no model,training,selection or data changed",
+  "population": "Only the registered circle/cubic geometry family,not arbitrary9D/25D VOF space",
+  "state_variables": {
+    "circle": [
+      "centre polar angle",
+      "centre distance minus radius",
+      "log radius"
+    ],
+    "cubic_nonplane": [
+      "a",
+      "b",
+      "c2",
+      "c3"
+    ],
+    "plane": [
+      "a",
+      "b"
+    ]
+  },
+  "dimensions": {
+    "circle": 3,
+    "cubic_nonplane": 4,
+    "plane": 2
+  },
+  "marginal_bins": [
+    16,
+    32,
+    64
+  ],
+  "edges": "Each family coordinate fixed validation marginal quantiles;duplicate extrema removed;identical edges reused at all training counts",
+  "primary": "Fixed validation sample mass in bins occupied by training;represents this target distribution at stated bin resolution,not global volume coverage or an accuracy guarantee",
+  "secondary": "Occupied boxes/all Cartesian marginal-bin combinations;includes possibly unreachable combinations;never called full physical-state coverage",
+  "symmetry": "Untransformed parent geometry;phase/axis augmentations not counted as independent;these counts do not distinguish3x3/5x5 because their parent samples are identical",
+  "uniform_toy": "Expected occupied fraction=1-(1-1/M)^N;density N/M is average samples/bin,not coverage;real samplers are nonuniform"
+}
