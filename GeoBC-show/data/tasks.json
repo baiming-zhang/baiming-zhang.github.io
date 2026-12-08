@@ -974,55 +974,47 @@
     {
       "id": "L01",
       "phase": "Benchmark",
-      "title": "Bracket Lug · GNOT局部变化改进",
+      "title": "Bracket Lug · 结果与消融",
       "start": "2026-11-24",
       "due": "2026-11-25",
       "status": "进行中",
-      "deliverables": "GINOT与改进GNOT各2种子500轮；原始GNOT同主干补充对照；六案例交互切片、LaTeX原理与误差图",
+      "deliverables": "同一固定端点对比基线与改进版。含峰值注意力、冻结分支、权重微调、等预算消融和典型案例。",
       "review": "2160 TRAIN /240 validation /600 TEST；train-only归一化；验证集与测试集分开；近等参数、非等算力；如实展示峰幅退步",
       "dependencies": "P10",
       "issues": "原始GNOT第1种子训练完成，第2种子续训中；第1种子验证集全场改善13.3%、高梯度改善23.3%、峰幅误差增大41.7%；原始GNOT测试待补",
-      "page": "BracketLug.html",
+      "page": "LugStageResults.html",
       "results": [
         {
-          "label": "改进原理与实验结果",
-          "url": "BracketLug.html"
+          "label": "Bracket Lug · 结果与消融",
+          "url": "LugStageResults.html"
         },
         {
-          "label": "真实节点交互切片",
-          "url": "BracketLug.html#cases"
+          "label": "两基准汇总",
+          "url": "OperatorBenchmarks.html"
         }
       ]
     },
     {
       "id": "L02",
       "phase": "Benchmark",
-      "title": "GNOT 应力场改进与峰值特训对照",
+      "title": "DeepJEB · 结果与迁移对照",
       "start": "2026-11-26",
       "due": "2026-12-01",
       "completed": "2026-12-01",
       "status": "已完成",
-      "deliverables": "在 GNOT 上结合全场应力监督与网格边梯度监督，再沿材料连通边做局部特征修正。固定 500 轮的第一种子结果中，改进版在 Lug 和 DeepJEB 的全场及高梯度区误差均低于原版。Lug 原版 GNOT 的全场误差也低于已测的 GINOT、TS3 和 MeshGraphNet；DeepJEB 的原版 GNOT 与 GINOT 有同端点结果。",
+      "deliverables": "对照原版 GNOT、GINOT 与迁移后的改进版，展示全场、高梯度区、峰值及局部案例。",
       "review": "相比上次，补齐了峰值注意力特训、冻结主干分支、注意力权重微调、容量与训练预算对照。Lug 首组严格对照支持保留原目标续训：同一小时，全场、峰值幅度和峰位均优于加峰值损失。",
       "dependencies": "L01、P10",
       "issues": "用户澄清目标为收益／代价超过10倍；六组均符合，注意力权重幅值与方向分解校准约107倍；旧90%门槛仅作为历史口径保留。没有重训或重选检查点，其他队列暂缓",
-      "page": "OperatorBenchmarks.html",
+      "page": "DeepJEBStageResults.html",
       "results": [
         {
-          "label": "两基准汇总与案例",
-          "url": "OperatorBenchmarks.html"
-        },
-        {
-          "label": "Lug 阶段结果",
-          "url": "LugStageResults.html"
-        },
-        {
-          "label": "DeepJEB 阶段结果",
+          "label": "DeepJEB · 结果与迁移对照",
           "url": "DeepJEBStageResults.html"
         },
         {
-          "label": "Lug 续训严格对照",
-          "url": "LugStrictLossControl.html"
+          "label": "两基准汇总",
+          "url": "OperatorBenchmarks.html"
         }
       ]
     }
