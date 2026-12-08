@@ -2,6 +2,31 @@
   "updates": [
     {
       "task": "L02",
+      "date": "2026-12-08",
+      "title": "GNOT 应力场改进与峰值特训对照",
+      "summary": "在 GNOT 上结合全场应力监督与网格边梯度监督，再沿材料连通边做局部特征修正。固定 500 轮的第一种子结果中，改进版在 Lug 和 DeepJEB 的全场及高梯度区误差均低于原版。Lug 原版 GNOT 的全场误差也低于已测的 GINOT、TS3 和 MeshGraphNet；DeepJEB 的原版 GNOT 与 GINOT 有同端点结果。",
+      "review": "相比上次，补齐了峰值注意力特训、冻结主干分支、注意力权重微调、容量与训练预算对照。Lug 首组严格对照支持保留原目标续训：同一小时，全场、峰值幅度和峰位均优于加峰值损失。",
+      "links": [
+        {
+          "label": "两基准汇总与案例",
+          "url": "OperatorBenchmarks.html"
+        },
+        {
+          "label": "Lug 阶段结果",
+          "url": "LugStageResults.html"
+        },
+        {
+          "label": "DeepJEB 阶段结果",
+          "url": "DeepJEBStageResults.html"
+        },
+        {
+          "label": "Lug 续训严格对照",
+          "url": "LugStrictLossControl.html"
+        }
+      ]
+    },
+    {
+      "task": "L02",
       "date": "2026-12-01",
       "title": "GNOT全场与峰值修正实验",
       "summary": "用户澄清验收为峰值收益至少为全场代价的10倍；既有六组结果均符合。注意力权重幅值与方向分解校准综合最好（约107倍），末层单头注意力校准峰幅误差最低；已补完整中文名称和实现说明、加粗最好结果，不重训或重新选检查点。",
@@ -1055,5 +1080,5 @@
       ]
     }
   ],
-  "updated": "2026-12-01"
+  "updated": "2026-12-08"
 }
