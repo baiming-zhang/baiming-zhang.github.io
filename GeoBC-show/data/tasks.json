@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "tasks": [
     {
       "id": "R01",
@@ -668,28 +668,44 @@
       "phase": "第2–3周",
       "title": "模型结构探索",
       "due": "2026-11-08",
-      "status": "未开始",
-      "deliverables": "少量有针对性的结构/特征改动及对比结果",
+      "status": "进行中",
+      "deliverables": "开展 GNOT 结构消融与峰值方法探索。",
       "review": "先确认 baseline 能拟合，每次改变一个主要因素并人工 review",
       "dependencies": "M01，COPV 对比依赖 C06",
       "start": "2026-10-28",
-      "issues": "",
+      "issues": "已完成 Lug A/B/C/D 对照。后续以只加梯度监督的 GNOT 为基线。",
       "page": "E01.html",
-      "results": []
+      "results": [
+        {
+          "label": "结构消融结果",
+          "url": "LugStageResults.html#lug-factorial"
+        }
+      ],
+      "status_updated_on": "2026-12-10"
     },
     {
       "id": "F01",
       "phase": "第3周",
       "title": "结果整理与复现检查",
       "due": "2026-11-10",
-      "status": "未开始",
-      "deliverables": "数据说明、配置、模型结果与精简群汇报",
+      "status": "进行中",
+      "deliverables": "整理公开基准的固定端点结果、逐种子指标和研究脉络。",
       "review": "多放可视化，重点讲有效方法，失败方法简述并保留内部记录",
       "dependencies": "C06、E01",
       "start": "2026-11-09",
-      "issues": "",
+      "issues": "Lug 双种子表和两基准结果已归档，复现与汇总继续进行。",
       "page": "F01.html",
-      "results": []
+      "results": [
+        {
+          "label": "研究脉络与下一步",
+          "url": "ResearchProgress.html"
+        },
+        {
+          "label": "两基准汇总",
+          "url": "OperatorBenchmarks.html#lug-factorial"
+        }
+      ],
+      "status_updated_on": "2026-12-10"
     },
     {
       "id": "M03",
@@ -976,14 +992,22 @@
       "phase": "Benchmark",
       "title": "Bracket Lug · 结果与消融",
       "start": "2026-11-24",
-      "due": "2026-11-25",
-      "status": "进行中",
-      "deliverables": "同一固定端点对比基线与改进版。含峰值注意力、冻结分支、权重微调、等预算消融和典型案例。",
-      "review": "2160 TRAIN /240 validation /600 TEST；train-only归一化；验证集与测试集分开；近等参数、非等算力；如实展示峰幅退步",
+      "due": "2026-12-10",
+      "status": "已完成",
+      "deliverables": "Lug 双种子消融中，只加梯度监督的 GNOT 四项平均误差最低。与原版相比，全场误差降低 33.4%，高梯度区误差降低约 30.5%。额外的边界特征和材料连通局部修正在两个种子上的全场增益方向相反。",
+      "review": "500 轮、34,000 步固定端点，两个种子均在相同的 600 个 Lug 案例上测试。",
       "dependencies": "P10",
-      "issues": "原始GNOT第1种子训练完成，第2种子续训中；第1种子验证集全场改善13.3%、高梯度改善23.3%、峰幅误差增大41.7%；原始GNOT测试待补",
+      "issues": "DeepJEB 待补同协议纯梯度组。",
       "page": "LugStageResults.html",
       "results": [
+        {
+          "label": "双种子消融",
+          "url": "LugStageResults.html#lug-factorial"
+        },
+        {
+          "label": "逐种子 CSV",
+          "url": "data/lug-ablation-fixed500.csv"
+        },
         {
           "label": "Bracket Lug · 结果与消融",
           "url": "LugStageResults.html"
@@ -992,7 +1016,8 @@
           "label": "两基准汇总",
           "url": "OperatorBenchmarks.html"
         }
-      ]
+      ],
+      "completed": "2026-12-10"
     },
     {
       "id": "L02",

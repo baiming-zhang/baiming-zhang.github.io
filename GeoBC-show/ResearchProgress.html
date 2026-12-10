@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoBC · 研究脉络</title><link href="assets/access.css" rel="stylesheet"><script src="assets/access.js"></script><link href="assets/style.css" rel="stylesheet"></head><body><header><a class="brand" href="index.html">GeoBC<span> / research log</span></a><nav><a href="index.html#bracket-lug">05 / Benchmark</a></nav></header><main><h1>研究脉络与下一步</h1><section class="notice"><b>当前主线</b><p>用原版 GNOT 加网格边梯度监督，在保持全场精度的同时验证峰值幅度和高应力区的位置。Lug 双种子消融已完成，DeepJEB 下一步优先补纯梯度组。</p><p><a href="LugStageResults.html#lug-factorial">Lug 四组消融</a> · <a href="DeepJEBStageResults.html">DeepJEB 固定端点</a> · <a href="OperatorBenchmarks.html#lug-factorial">两基准汇总</a></p></section>
+<section class="task-group"><div class="group-heading"><h2>研究脉络</h2></div>
+<table><thead><tr><th>阶段</th><th>验证了什么</th><th>结果</th></tr></thead><tbody>
+<tr><td>早期 DeepJEB 探索</td><td>尝试用现成工程数据检验神经算子</td><td>为后续回到公开基准、做同协议比较确定了方向。</td></tr>
+<tr><td>Connecting rod 与 COPV · 10–11 月</td><td>打通几何、有限元求解、网格和数据质量检查</td><td>已形成实验数据与训练对照。生成结果与精度覆盖还有缺口。<br><a href="M01.html">Rod</a> · <a href="M02.html">COPV</a></td></tr>
+<tr><td>Plate · 11 月 11–21 日</td><td>用已有 5 例测试整段输出、3/1/1 泛化、闭环自回归和载荷历史编码</td><td>观察到闭环推进与跨案例泛化的瓶颈。<br><a href="P03.html">泛化</a> · <a href="P04.html">闭环推进</a> · <a href="P05.html">顺序算子</a></td></tr>
+<tr><td>公开基准复现 · 11 月下旬</td><td>用 GINOT 建立参考，再把原版 GNOT 放进同划分、同端点对照</td><td>首种子全场误差，Lug 原版 GNOT 0.3367%、GINOT 0.7000%；DeepJEB 原版 GNOT 31.41%、GINOT 35.85%。</td></tr>
+<tr><td>峰值专门优化 · 12 月 1–7 日</td><td>测试新增峰值注意力、冻结分支、权重微调、容量与训练预算</td><td>部分校正降低了峰值幅度误差。全参数加峰值项的等步数对照，全场误差升 43.6%，幅度误差降 11.0%，峰位也变远。<br><a href="LugStrictLossControl.html">严格续训对照</a></td></tr>
+<tr><td>Lug 双种子消融 · 12 月 10 日</td><td>拆开网格边梯度监督与边界特征／材料连通局部修正</td><td>梯度监督组四项均值最低。结构组合对全场和高梯度区的额外收益随种子变化。<br><a href="LugStageResults.html#lug-factorial">逐种子结果</a></td></tr>
+</tbody></table></section>
+<section class="task-group"><div class="group-heading"><h2>接下来验证什么</h2></div>
+<ol>
+<li><b>在 DeepJEB 补纯梯度组。</b> 同一初值、划分、优化器和固定端点，与原版及完整改进版比较。先确认 Lug 找到的收益能否跨数据集复现。</li>
+<li><b>区分跳到近似等高峰和漏掉危险区。</b> 从现有预测统计峰位距离的中位数和 P95、真实近峰区命中率，以及最大值接近却落在远处的案例。阈值先在验证集确定。</li>
+<li><b>用同一应力场预测峰值与位置。</b> 以纯梯度组为基线，先对照高应力加权，再评估连通热点区域的空间匹配。固定预算，保留全场误差约束，分别报告幅度、位置和热点漏检。</li>
+</ol></section>
+</main></body></html>

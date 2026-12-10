@@ -1,6 +1,53 @@
 {
   "updates": [
     {
+      "task": "L01",
+      "date": "2026-12-10",
+      "title": "Lug 四组双种子消融完成",
+      "summary": "Lug 双种子消融中，只加梯度监督的 GNOT 四项平均误差最低。与原版相比，全场误差降低 33.4%，高梯度区误差降低约 30.5%。额外的边界特征和材料连通局部修正在两个种子上的全场增益方向相反。",
+      "review": "500 轮、34,000 步固定端点，两个种子均在相同的 600 个 Lug 案例上测试。",
+      "links": [
+        {
+          "label": "双种子消融",
+          "url": "LugStageResults.html#lug-factorial"
+        },
+        {
+          "label": "逐种子 CSV",
+          "url": "data/lug-ablation-fixed500.csv"
+        }
+      ]
+    },
+    {
+      "task": "E01",
+      "date": "2026-12-10",
+      "title": "模型结构探索 · 进行中",
+      "summary": "开展 GNOT 结构消融与峰值方法探索。",
+      "review": "已完成 Lug A/B/C/D 对照。后续以只加梯度监督的 GNOT 为基线。",
+      "links": [
+        {
+          "label": "结构消融结果",
+          "url": "LugStageResults.html#lug-factorial"
+        }
+      ]
+    },
+    {
+      "task": "F01",
+      "date": "2026-12-10",
+      "title": "结果整理与复现检查 · 进行中",
+      "summary": "整理公开基准的固定端点结果、逐种子指标和研究脉络。",
+      "review": "Lug 双种子表和两基准结果已归档，复现与汇总继续进行。",
+      "links": [
+        {
+          "label": "研究脉络与下一步",
+          "url": "ResearchProgress.html"
+        },
+        {
+          "label": "两基准汇总",
+          "url": "OperatorBenchmarks.html#lug-factorial"
+        }
+      ]
+    },
+    {
       "task": "L02",
       "date": "2026-12-08",
       "title": "GNOT 应力场改进与峰值特训对照",
@@ -21,6 +68,19 @@
         },
         {
           "label": "Lug 续训严格对照",
+          "url": "LugStrictLossControl.html"
+        }
+      ]
+    },
+    {
+      "task": "L01",
+      "date": "2026-12-07",
+      "title": "Lug 全参数峰值损失严格对照",
+      "summary": "首组等预算对照完成。等一小时原目标的全场、峰值幅度与峰位距离更好。",
+      "review": "同初值和 Adam 状态。首个配对完成后停止余下重复。",
+      "links": [
+        {
+          "label": "严格续训对照",
           "url": "LugStrictLossControl.html"
         }
       ]
@@ -85,6 +145,70 @@
       ]
     },
     {
+      "task": "M03",
+      "date": "2026-11-06",
+      "title": "XYZ-only从头训练20000步完成",
+      "summary": "同20例各100原节点、同991359参数OFormer及未训练初值；XYZ-only平均VM相对L2 12.756%，50维组 12.822%。新增同节点点云、GT和逐点CSV。",
+      "review": "仅TRAIN局部拟合；47维固定补零使5123个输入权重无梯度；新XYZ用绝对毫米坐标，旧组先除以L，不能称纯删除特征单因素对照。",
+      "links": [
+        {
+          "label": "XYZ-only / 50维输入结果",
+          "url": "M03.html#xyz-only"
+        },
+        {
+          "label": "0095相同步数点云",
+          "url": "viewers/m03-xyz-only-case0095.html?focus=local&render=nodes"
+        }
+      ]
+    },
+    {
+      "task": "M03",
+      "date": "2026-11-06",
+      "title": "0095有限元检查：区分原积分点应力与节点恢复标签",
+      "summary": "原求解应力和数据编号复算吻合；相距1.43微米的节点标签77.30/132.47MPa受相邻薄单元及体积平均权重显著影响。同一case另做610N两次积分敏感性求解，原标签不替换。",
+      "review": "节点GT为单元4GP最大VM的相邻体积平均；不能把模型1%训练误差等同FE物理精度，也不据此判定所有模型残差只有一个原因。",
+      "links": [
+        {
+          "label": "单case诊断",
+          "url": "M03.html#fe-diagnosis"
+        },
+        {
+          "label": "完整计算与证据",
+          "url": "assets/m03-fe-case0095-v1/report.html"
+        }
+      ]
+    },
+    {
+      "task": "M03",
+      "date": "2026-11-06",
+      "title": "0095单case XYZ-only100点拟合完成",
+      "summary": "991359总参数OFormer同纯初值，从头20000步；单例100点VM相对L2 11.808%，20例XYZ在同点 14.029%。输入100×3，监督应力100×1，mask外灰色。",
+      "review": "单例统计量仅本100点；20例组归一化范围不同。结果为训练拟合，未外推泛化。47个补零通道使5123个输入权重无梯度。",
+      "links": [
+        {
+          "label": "单例结果与同节点对照",
+          "url": "M03.html#xyz-single0095"
+        },
+        {
+          "label": "单例 /20例XYZ点云",
+          "url": "viewers/m03-single0095-xyz.html?focus=local&render=nodes"
+        }
+      ]
+    },
+    {
+      "task": "M03",
+      "date": "2026-11-06",
+      "title": "单例拟合直接展示为原节点点云",
+      "summary": "M03主图默认0095单例XYZ的20000步结果，沿用0.24mm原节点点云、共同色标和区域外灰色mask；保留之前的20例、全局/局部对照切换。",
+      "review": "仅更新展示入口和默认步数；GT、预测、几何及训练结果完全不变。",
+      "links": [
+        {
+          "label": "单例原节点点云",
+          "url": "viewers/m03-single0095-xyz.html?focus=local&render=nodes&step=20000"
+        }
+      ]
+    },
+    {
       "task": "M01",
       "date": "2026-11-05",
       "title": "OFormer近百万参数补充实验完成",
@@ -115,177 +239,528 @@
       ]
     },
     {
-      "task": "R01",
-      "date": "2026-10-24",
-      "title": "整理几何与网格交付",
-      "summary": "发布参数化CAD脚本、参数范围和7个可交互的真实网格样例。",
-      "review": "R01几何交付完成；自动建网20例仅7例通过，剩余13例由R03跟踪。",
+      "task": "M02",
+      "date": "2026-11-04",
+      "title": "M02收尾完成：数据、模型结果与结论归档",
+      "summary": "2026-11-04按执行人收尾指示，M02已完成。1000例FE数据与质控、四模型独立100-test、19/19组TRAIN20消融及最终结论均已交付；代码与重要结果已归档GitHub。全部配置仍未达到每例U、VM同时≤1%；负VM保留原值。TRAIN20为单seed固定预算拟合，不外推普遍因果或泛化，生产资格未放行。",
+      "review": "本次收尾核对已有数据放行、交付及归档记录；TRAIN20与独立测试分别解释。该完成状态表示阶段交付收尾，不新增FE重算、模型重训或网格/生产资格验证。",
       "links": [
         {
-          "label": "三维查看器",
-          "url": "viewers/meshes.html"
-        }
-      ]
-    },
-    {
-      "task": "R02",
-      "date": "2026-10-24",
-      "title": "Cal满载对比已交付；完整FEn已启动",
-      "summary": "同一0006弯曲工况，粗Cal与细Cal已有满载位移和应力。完整FEn使用相同细网格，GPU线性代数、CPU装配。 发布快照：FEn已完成满载，正在卸载；完整结果与交叉复核待完成。",
-      "review": "细Cal完整卸载未完成；资源保护停止原因未细分。完整FEn结果与交叉复核尚待完成。",
-      "links": [
-        {
-          "label": "结果对比",
-          "url": "viewers/cal-comparison.html"
-        }
-      ]
-    },
-    {
-      "task": "R03",
-      "date": "2026-10-24",
-      "title": "网格质量与逐点差异",
-      "summary": "自动建网7/20通过；2048相同物理点位移相对L2差1.29147%，最大绝对差0.0543256mm。另交付跨单元平均显示。",
-      "review": "网格差异不是细网格真实误差；完整卸载、应力ROI、平衡及三方完整复核仍待完成。",
-      "links": [
-        {
-          "label": "2048点数据",
-          "url": "data/common-2048-point-differences.csv"
-        }
-      ]
-    },
-    {
-      "task": "R02",
-      "date": "2026-10-24",
-      "title": "完整连杆FEn完成，满载与细Cal逐点复核通过",
-      "summary": "同223582节点曲边网格，FEn完整20状态1371.911秒；逐节点位移相对L2差1.06144e-7，同GP张量相对差1.58026e-7。",
-      "review": "满载求解器一致性、FEn平衡及3个ROI检查通过；Cal卸载不完整，未批准三方全路径验收或1000样本释放。",
-      "links": [
-        {
-          "label": "四栏三维结果",
-          "url": "viewers/cal-comparison.html"
+          "label": "19组最终结论与比较",
+          "url": "assets/copv-final-20261103-v1/FINAL_CONCLUSIONS.html"
         },
         {
-          "label": "复核指标",
-          "url": "data/fine_Cal_FEn_review.json"
+          "label": "1000例数据与质控",
+          "url": "C05.html"
+        },
+        {
+          "label": "四模型独立100test最终结果",
+          "url": "C06.html#test100-results"
+        },
+        {
+          "label": "19/19组TRAIN20消融结果",
+          "url": "viewers/copv-final-results.html?scope=train20"
         }
       ]
     },
     {
-      "task": "R03",
-      "date": "2026-10-24",
-      "title": "完整连杆FEn完成，满载与细Cal逐点复核通过",
-      "summary": "同223582节点曲边网格，FEn完整20状态1371.911秒；逐节点位移相对L2差1.06144e-7，同GP张量相对差1.58026e-7。",
-      "review": "满载求解器一致性、FEn平衡及3个ROI检查通过；Cal卸载不完整，未批准三方全路径验收或1000样本释放。",
+      "task": "C06",
+      "date": "2026-11-03",
+      "title": "19/19组消融全部交付：最终结论、完整曲线和场对照",
+      "summary": "损失、几何特征与容量消融19/19组全部完成6000次真实更新及独立CPU、PDF视觉审核；固定20例训练拟合与独立100-test分别展示。 原56输入relative-FNO的TRAIN20全局与最差误差最均衡（984,668参数；U平均/最差2.025%/2.948%，VM 1.839%/2.364%）；masked log-TS3的U平均最低，为1.595%。独立test100中TS3的U平均最低，MGN的U最差及VM平均、最差误差最低。 所有配置均未达到每例U、VM同时≤1%；负VM保留原值。TRAIN20为单seed固定预算拟合，不能外推普遍因果或泛化。 用户授权的项目训练checkpoint已在本地与Sockeye清理并核验；预测、完整曲线、报告与审核证据保留。旧checkpoint SHA仅为历史证据，当前无权重下载。",
+      "review": "20例TRAIN结果已归档；1000例使用同一800/100/100划分，验证集选模型、测试集独立评估。",
       "links": [
         {
-          "label": "四栏三维结果",
-          "url": "viewers/cal-comparison.html"
+          "label": "19组最终结论与比较",
+          "url": "assets/copv-final-20261103-v1/FINAL_CONCLUSIONS.html"
         },
         {
-          "label": "复核指标",
-          "url": "data/fine_Cal_FEn_review.json"
+          "label": "独立100test四模型完整结果",
+          "url": "viewers/copv-final-results.html?scope=test100"
+        },
+        {
+          "label": "100test平均与最差CSV",
+          "url": "assets/copv-completed-20261102-v1/combined_test_mean_worst.csv"
+        },
+        {
+          "label": "独立TRAIN20消融：19/19组",
+          "url": "C06.html#train20-ablation-results"
+        },
+        {
+          "label": "已完成20例四模型结果 · 平均/最差、曲线和场对照",
+          "url": "viewers/copv-train20.html"
+        },
+        {
+          "label": "四模型平均/最差CSV",
+          "url": "assets/copv-train20-v1/summary.csv"
+        },
+        {
+          "label": "全部80条逐例误差CSV",
+          "url": "assets/copv-train20-v1/per_case.csv"
+        },
+        {
+          "label": "四模型对比图PDF",
+          "url": "assets/copv-train20-v1/comparison.pdf"
+        },
+        {
+          "label": "完整实际训练曲线PDF",
+          "url": "assets/copv-train20-v1/curves.pdf"
+        },
+        {
+          "label": "指标定义与审核来源JSON",
+          "url": "assets/copv-train20-v1/summary.json"
         }
       ]
     },
     {
-      "task": "R01",
-      "date": "2026-10-24",
-      "title": "交付页改为几何模型直接展示",
-      "summary": "R01默认显示普通几何外形；任务页以可交互交付物和两段简短总结为主，详细内容折叠在页末。",
-      "review": "新增UBC PhysAI密码和昵称入口，支持带昵称的公开文字修改；原始计算结果与验收状态不变。",
+      "task": "M02",
+      "date": "2026-11-03",
+      "title": "全部结果进入review：独立测试与TRAIN20分别评估",
+      "summary": "数据和计算结果已全部交付；M02人工review保持进行中。所有配置均未达到每例U、VM同时≤1%；负VM保留原值。TRAIN20为单seed固定预算拟合，不能外推普遍因果或泛化。",
+      "review": "人工 review 工况、mesh、求解参数和批量数据质量",
       "links": [
         {
-          "label": "几何交付页",
-          "url": "R01.html"
+          "label": "19组最终结论与比较",
+          "url": "assets/copv-final-20261103-v1/FINAL_CONCLUSIONS.html"
+        },
+        {
+          "label": "1000例数据与质控",
+          "url": "C05.html"
+        },
+        {
+          "label": "四模型独立100test最终结果",
+          "url": "C06.html#test100-results"
+        },
+        {
+          "label": "19/19组TRAIN20消融结果",
+          "url": "viewers/copv-final-results.html?scope=train20"
         }
       ]
     },
     {
-      "task": "R02",
-      "date": "2026-10-24",
-      "title": "R02/R03验收完成：粗Cal、细Cal与GPU FEn消融通过",
-      "summary": "粗Cal/细Cal用于网格敏感性，细Cal/同网格GPU FEn用于求解器与CUDA后端一致性；GPU FEn完整20状态1371.911秒。",
-      "review": "位移相对L2差1.06144e-7，原始GP von Mises体积加权相对L2差1.52369e-7，平衡与3个ROI通过。跨单元平均仅作显示；验证范围为0006未屈服分支。",
+      "task": "M01",
+      "date": "2026-11-02",
+      "title": "九组损失、几何特征与容量对照完成",
+      "summary": "同20TRAIN、每组6000 updates，三次完整评估及CPU保存预测复核全部完成。新页以可切换图片、小表格和短评呈现，完整数据与历史记录折叠保留。",
+      "review": "AI审阅 · Codex（ChatGPT）：PEAK改善峰区，LOG未改善应力；GEOM改善均值，切片收益不单调，FNO模态增加有效。0095尖峰仍明显漏掉；不作泛化或受控吞吐结论。M01整体保持进行中。",
       "links": [
         {
-          "label": "三方消融查看器",
-          "url": "viewers/cal-comparison.html"
+          "label": "本轮结果与评审",
+          "url": "M01.html#m01-current-review"
         },
         {
-          "label": "复核指标",
-          "url": "data/fine_Cal_FEn_review.json"
+          "label": "完整数值与口径",
+          "url": "assets/m01-loss-geometry-capacity6000-v1/report.json"
         }
       ]
     },
     {
-      "task": "R03",
-      "date": "2026-10-24",
-      "title": "R02/R03验收完成：粗Cal、细Cal与GPU FEn消融通过",
-      "summary": "粗Cal/细Cal用于网格敏感性，细Cal/同网格GPU FEn用于求解器与CUDA后端一致性；GPU FEn完整20状态1371.911秒。",
-      "review": "位移相对L2差1.06144e-7，原始GP von Mises体积加权相对L2差1.52369e-7，平衡与3个ROI通过。跨单元平均仅作显示；验证范围为0006未屈服分支。",
+      "task": "C05",
+      "date": "2026-11-01",
+      "title": "C05完成：1000例FE与模型输入放行",
+      "summary": "1000 个不同几何与压力的 FE 样本及模型输入已生成、审核并放行，固定划分为 800 train / 100 validation / 100 test；每例 48,977 个原生节点、11,520 个 Quad9。 全 1000 例独立 FE 审核通过。最大 MPC 残差 1.415e-9、能量功误差 5.589e-10、节点 VM 恢复相对差 6.402e-17；训练尺度仅由 800 个训练样本统计。高压为线弹性数学外推，生产资格未放行。",
+      "review": "汇总有效/失败数量，保留可复现配置和完整场数据",
       "links": [
         {
-          "label": "三方消融查看器",
-          "url": "viewers/cal-comparison.html"
+          "label": "数据设计与固定划分",
+          "url": "assets/copv-completed-20261102-v1/dataset/dataset_design.pdf"
         },
         {
-          "label": "复核指标",
-          "url": "data/fine_Cal_FEn_review.json"
+          "label": "1000例FE放行审核",
+          "url": "assets/copv-completed-20261102-v1/dataset/FE_RELEASE_PROOF_VERIFICATION.json"
+        },
+        {
+          "label": "1000例模型输入放行审核",
+          "url": "assets/copv-completed-20261102-v1/dataset/PREPARED_RELEASE_PROOF_VERIFICATION.json"
         }
       ]
     },
     {
-      "task": "R01",
-      "date": "2026-10-24",
-      "title": "评论改为页面内追加，昵称区分人工与AI",
-      "summary": "新评论在当前页面提交并持久保存；作者可编辑本人评论，保留修改版本，AI审核统一署名ChatGPT。",
-      "review": "保留baiming已提交的人工审核原文；不再覆盖总结，不再通过GitHub跳转提交。",
+      "task": "C06",
+      "date": "2026-11-01",
+      "title": "C06完成：四模型独立100test最终结果",
+      "summary": "MGN、TS3、FNO、PointNet 编码 FNO 均完成 6000 次实际更新。下列为验证集选定 checkpoint 在独立 100-test 上的最终结果，原始逐例指标、曲线及场对照已发布。 任务完成表示固定训练预算与结果交付完成；四种方法均未达到全部测试样本 U、VM 各 ≤1%。负 VM 保留原值。结论限于本几何族和均匀等效壁线弹性 FE 模型，生产资格未放行。",
+      "review": "20例TRAIN结果已归档；1000例使用同一800/100/100划分，验证集选模型、测试集独立评估。",
       "links": [
         {
-          "label": "评论与审阅",
-          "url": "R01.html"
+          "label": "独立100test四模型完整结果",
+          "url": "viewers/copv-final-results.html?scope=test100"
+        },
+        {
+          "label": "100test平均与最差CSV",
+          "url": "assets/copv-completed-20261102-v1/combined_test_mean_worst.csv"
+        },
+        {
+          "label": "独立TRAIN20消融：13/19组",
+          "url": "C06.html#train20-ablation-results"
+        },
+        {
+          "label": "已完成20例四模型结果 · 平均/最差、曲线和场对照",
+          "url": "viewers/copv-train20.html"
+        },
+        {
+          "label": "四模型平均/最差CSV",
+          "url": "assets/copv-train20-v1/summary.csv"
+        },
+        {
+          "label": "全部80条逐例误差CSV",
+          "url": "assets/copv-train20-v1/per_case.csv"
+        },
+        {
+          "label": "四模型对比图PDF",
+          "url": "assets/copv-train20-v1/comparison.pdf"
+        },
+        {
+          "label": "完整实际训练曲线PDF",
+          "url": "assets/copv-train20-v1/curves.pdf"
+        },
+        {
+          "label": "指标定义与审核来源JSON",
+          "url": "assets/copv-train20-v1/summary.json"
         }
       ]
     },
     {
-      "task": "R04",
-      "date": "2026-10-24",
-      "title": "R04启动：20几何细网格GPU FEn小批量",
-      "summary": "冻结20个几何ID；7个合格细网格准备35个GPU FEn峰值加载样本，13个网格失败作为显式质控结果保留。",
-      "review": "只允许质量门槛通过的曲边TET10细网格进入求解。单GPU串行，失败不自动重试，不使用CalculiX。",
+      "task": "M02",
+      "date": "2026-11-01",
+      "title": "M02进行中：数据与结果review，13组消融已交付",
+      "summary": "COPV 数据与结果 checkpoint 进入人工 review：1000 例数据和四模型独立测试结果已交付；损失、几何与容量消融继续推进，目前 13/19 组交付。 审核数据划分、质控与模型误差，比较已有结果并记录下一步。M02 保持进行中；不将训练集消融与独立测试混合汇总。",
+      "review": "人工 review 工况、mesh、求解参数和批量数据质量",
       "links": [
         {
-          "label": "R04任务页",
-          "url": "R04.html"
+          "label": "1000例数据与质控",
+          "url": "C05.html"
         },
         {
-          "label": "R03网格审核",
-          "url": "R03.html"
+          "label": "四模型独立100test最终结果",
+          "url": "C06.html#test100-results"
+        },
+        {
+          "label": "13/19组TRAIN20消融结果",
+          "url": "viewers/copv-final-results.html?scope=train20"
         }
       ]
     },
     {
-      "task": "R04",
-      "date": "2026-10-24",
-      "title": "R04完成：35个GPU FEn候选样本完成质控",
-      "summary": "7个合格细网格完成5工况候选矩阵；22例接受（21例新算、1例复用），批量墙钟3小时15分43秒。",
-      "review": "12例PETSc CUDA迭代不收敛，1例触发屈服范围保护；13个网格门槛失败从未求解。成功结果通过身份、哈希、10状态、CUDA后端、数值有限性和正Jacobian核验。",
+      "task": "C04",
+      "date": "2026-10-30",
+      "title": "Rod量级原生网格与C03风格检查器",
+      "summary": "新增48,977原生节点／11,520 Quad9网格的三维剖切、完整二维节点及粗细同步检查；保留原E历史场。",
+      "review": "AI审阅 · Codex：同几何材料，粗网格与不同分布检查通过，最大积分点张量差0.8802%是网格间差异而非真值误差。20个粗网格V100场已核验，网络训练未宣称完成。",
       "links": [
         {
-          "label": "多 case 交互查看器",
-          "url": "viewers/r04-compare.html"
+          "label": "打开网格检查器",
+          "url": "viewers/copv-rod-mesh.html"
         },
         {
-          "label": "R04质控看板",
-          "url": "viewers/r04-quality.html"
+          "label": "完整网格核验",
+          "url": "assets/copv-rod-mesh-v1/FINAL_VERIFICATION.json"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-30",
+      "title": "C04完成：COPV模型与内压场交付",
+      "summary": "原生粗网格与实际内压有限元模型已交付；C04保留模型查看。",
+      "review": "本页保留COPV模型查看与有限元依据。结论限于均匀等效壁线弹性模型，高压为数学外推，生产标签仍为0。",
+      "links": [
+        {
+          "label": "COPV模型与内压场",
+          "url": "C04.html"
+        }
+      ]
+    },
+    {
+      "task": "C05",
+      "date": "2026-10-30",
+      "title": "1000例COPV数据生成进行中",
+      "summary": "已冻结1000个不同几何与压力的设计，800/100/100划分；每例48,977原生节点、11,520个Quad9。先GPU求解验证，再以4个独立GPU分片生成真实FE标签。",
+      "review": "输入设计已核验；最终FE有效数和测试结果待真实完成后报告。",
+      "links": [
+        {
+          "label": "1000例几何与采样设计",
+          "url": "assets/copv-supervised1000-v1/dataset_design.png"
         },
         {
-          "label": "质控汇总",
-          "url": "data/r04-quality-summary.json"
+          "label": "设计与800/100/100划分",
+          "url": "assets/copv-supervised1000-v1/experiment_spec.json"
+        }
+      ]
+    },
+    {
+      "task": "C06",
+      "date": "2026-10-30",
+      "title": "四模型训练与对比进行中",
+      "summary": "已发布MGN、TS3、FNO和PointNet编码FNO的20例完成结果；四种方法各完成6000次实际更新并通过独立CPU审核。1000例实验仍在进行中，C06保持进行中。",
+      "review": "这部分是同一几何、20个压力幅值的TRAIN拟合，四种方法均未达到全20例位移与节点VM各≤1%。平均/最差为逐例相对L2的算术平均/最大值；TS3 p01的负VM保留原值。",
+      "links": [
+        {
+          "label": "已完成20例四模型结果 · 平均/最差、曲线和场对照",
+          "url": "viewers/copv-train20.html"
         },
         {
-          "label": "样本清单",
-          "url": "data/r04-sample-manifest.csv"
+          "label": "四模型平均/最差CSV",
+          "url": "assets/copv-train20-v1/summary.csv"
+        },
+        {
+          "label": "全部80条逐例误差CSV",
+          "url": "assets/copv-train20-v1/per_case.csv"
+        },
+        {
+          "label": "四模型对比图PDF",
+          "url": "assets/copv-train20-v1/comparison.pdf"
+        },
+        {
+          "label": "完整实际训练曲线PDF",
+          "url": "assets/copv-train20-v1/curves.pdf"
+        },
+        {
+          "label": "指标定义与审核来源JSON",
+          "url": "assets/copv-train20-v1/summary.json"
+        },
+        {
+          "label": "进行中的1000例设计",
+          "url": "assets/copv-supervised1000-v1/dataset_design.png"
+        }
+      ]
+    },
+    {
+      "task": "C06",
+      "date": "2026-10-30",
+      "title": "C06先发布已完成的四模型20例阶段结果",
+      "summary": "已发布MGN、TS3、FNO和PointNet编码FNO的20例完成结果；四种方法各完成6000次实际更新并通过独立CPU审核。1000例实验仍在进行中，C06保持进行中。",
+      "review": "这部分是同一几何、20个压力幅值的TRAIN拟合，四种方法均未达到全20例位移与节点VM各≤1%。平均/最差为逐例相对L2的算术平均/最大值；TS3 p01的负VM保留原值。",
+      "links": [
+        {
+          "label": "已完成20例四模型结果 · 平均/最差、曲线和场对照",
+          "url": "viewers/copv-train20.html"
+        },
+        {
+          "label": "四模型平均/最差CSV",
+          "url": "assets/copv-train20-v1/summary.csv"
+        },
+        {
+          "label": "全部80条逐例误差CSV",
+          "url": "assets/copv-train20-v1/per_case.csv"
+        },
+        {
+          "label": "四模型对比图PDF",
+          "url": "assets/copv-train20-v1/comparison.pdf"
+        },
+        {
+          "label": "完整实际训练曲线PDF",
+          "url": "assets/copv-train20-v1/curves.pdf"
+        },
+        {
+          "label": "指标定义与审核来源JSON",
+          "url": "assets/copv-train20-v1/summary.json"
+        },
+        {
+          "label": "进行中的1000例设计",
+          "url": "assets/copv-supervised1000-v1/dataset_design.png"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-29",
+      "title": "均匀等效壁收敛研究与V100内压幅值场",
+      "summary": "当前简化分支完成不同网格／分布对照及20个实际压力求解；模型、同色标对比与收敛证据已更新。",
+      "review": "AI审阅 · Codex：仅限均匀等效正交各向异性线弹性模型。高压场为数学外推，未认证本几何额定承压能力；原详细装配版仍单独hold。",
+      "links": [
+        {
+          "label": "查看模型与详情",
+          "url": "C04.html"
+        },
+        {
+          "label": "逐例核验",
+          "url": "assets/copv-pressure20-v1/FINAL_VERIFICATION.json"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-28",
+      "title": "Sockeye V100：7份真实复算场、统一色标对比与三维模型",
+      "summary": "058/063/081的q6与q8，加078 q6，均通过原生检查。可查看位移、纤维应力、金属von Mises应力的PNG/PDF和三维BC/载荷，三组同网格积分敏感性指标来自实际FP64全场。",
+      "review": "q6/q8为装配积分阶数；应力显示为原单元积分点体积均值。积分差异不代表真值误差或网格h收敛，生产标签仍0，粗网格未替换。",
+      "links": [
+        {
+          "label": "统一色标对比与积分敏感性",
+          "url": "C04.html#sockeye-results"
+        },
+        {
+          "label": "已完成场三维模型",
+          "url": "viewers/copv-c04-sockeye.html?case=058_q8&bc=1&loads=0"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-28",
+      "title": "Sockeye全部10场与分析完成：新增3模型，局部应力仍hold",
+      "summary": "058/063/081/078各q6/q8，加085/092各q8，全部完成并通过原生检查。新增078 q8、085 q8、092 q8模型，更新10场统一色标PNG/PDF及四组积分对照；已有7模型保持不变。",
+      "review": "058/085、058/092各235物理探针全部匹配，但下端Ti应力张量采样L2差51.8%/76.5%；这些是网格间差异，不是真值误差。局部应力h收敛未认证，生产标签0。",
+      "links": [
+        {
+          "label": "10场对比图与最终网格敏感性",
+          "url": "C04.html#sockeye-results"
+        },
+        {
+          "label": "全部完成场三维模型",
+          "url": "viewers/copv-c04-sockeye.html?case=092_q8&bc=1&loads=0"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-27",
+      "title": "C04 继续局部网格修复：保留 024–029 与曲边候选检查",
+      "summary": "024–026 未通过；027 消除非正 J 且逐材料体积通过，SICN 仍未通过；028–029 同步补强根部圆周尺寸。",
+      "review": "原研究字段链完成；新增网格修复进行中，原 SICN / 逐材料体积门槛未全部通过，生产放行记录为 0。",
+      "links": [
+        {
+          "label": "C04 网格修复进展",
+          "url": "viewers/copv-c04-repair.html"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-27",
+      "title": "C04 继续局部网格修复：版本记录与曲边候选检查",
+      "summary": "0018六阶已完成515.21秒并通过原生核验；八阶attempt001在装配前因GPU利用率85%超过授权30%保护中止，RAM/空闲显存通过，无数值发散证据。失败完整保留，队列待资源后只建新attempt002，绝不重算六阶。新增完成场8份/独立GPU几何4个，生产0。",
+      "review": "0018六阶已完成515.21秒并通过原生核验；八阶attempt001在装配前因GPU利用率85%超过授权30%保护中止，RAM/空闲显存通过，无数值发散证据。失败完整保留，队列待资源后只建新attempt002，绝不重算六阶。新增完成场8份/独立GPU几何4个，生产0。",
+      "links": [
+        {
+          "label": "C04 0002：曲边GPU场与三维BC/载荷",
+          "url": "viewers/copv-c04-curved.html?case=copv_c04_0002&q=8&bc=1&loads=1"
+        }
+      ]
+    },
+    {
+      "task": "C03",
+      "date": "2026-10-26",
+      "title": "GPU 网格与阶次核对完成，生产质量门槛保留",
+      "summary": "已完成同一详细构造的 h6/h4、P1/P2 与端口闭合对照。P2 节点位移峰值差 0.0352%、应变能差 0.00744%；全部实际场保留三维 BC/载荷开关。",
+      "review": "研究核对完成，生产网格未放行：薄胶层和极区补强仍低于 SICN≥0.05；两个较粗建网尝试 PLC 相交失败并保留。P2 整体响应稳定不等于局部尖角峰值收敛。",
+      "links": [
+        {
+          "label": "同步三维对照",
+          "url": "viewers/copv-c03-compare.html?v=c03-1"
+        },
+        {
+          "label": "完整核对",
+          "url": "data/copv-c03-review.json"
+        }
+      ]
+    },
+    {
+      "id": "m01_checkpoint_summary_v1",
+      "task": "M01",
+      "date": "2026-10-26",
+      "title": "连杆阶段汇总与离线PDF",
+      "summary": "1000条选定有效满载数据、四个代表场与六组TS3/MGN训练拟合已汇总为图和四页离线报告。",
+      "review": "1000=985原工况+15授权新工况，原失败保留；模型只报告TRAIN拟合，不设误差通过线，不宣称泛化或逐例稳定认证。",
+      "links": [
+        {
+          "label": "M01阶段总结",
+          "url": "M01.html"
+        },
+        {
+          "label": "离线PDF",
+          "url": "assets/m01-checkpoint-v1/GeoBC_M01_summary.pdf"
+        }
+      ]
+    },
+    {
+      "id": "m01_scope_correction_v100_v1",
+      "task": "M01",
+      "date": "2026-10-26",
+      "title": "M01保持进行中：V100全量训练待完成",
+      "summary": "已交付的数据汇总与本地1/5/20条拟合不是M01结项；用户明确还未在V100上完整训练全部1000个场。",
+      "review": "状态更正为进行中。阶段PDF同步标明V100全量训练待完成，现有模型图仅代表本地小规模拟合。",
+      "links": [
+        {
+          "label": "阶段总结",
+          "url": "M01.html"
+        },
+        {
+          "label": "进行中版本PDF",
+          "url": "assets/m01-checkpoint-v1/GeoBC_M01_summary.pdf?v=m01-progress-v2"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-26",
+      "title": "C04 已启动：20 个详细几何与 GPU 参数化核对",
+      "summary": "20 个不同参数的详细 CAD 已生成，正在修复并筛查生产网格。GPU 参数化验证通过；该验证不计入 20 个试跑标签。",
+      "review": "生产标签目前为 0。保留 C03 的 SICN≥0.05 和体积误差≤0.1% 门槛；相交及资源停止记录保留，未通过网格不送入生产求解。",
+      "links": [
+        {
+          "label": "20 几何与真实三维 BC/载荷",
+          "url": "viewers/copv-c04-pilot.html?v=c04-2"
+        },
+        {
+          "label": "试跑进度 JSON",
+          "url": "data/copv-c04-progress.json"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-26",
+      "title": "C04 P2 原始数据链验证通过，隔离研究试跑启动",
+      "summary": "20 个详细 CAD 与修订版材料分区就绪。414 万自由度 P2 CUDA 原始数据链验证通过，20 个隔离研究算例正在 CPU 建网 / GPU 求解双通道试跑。",
+      "review": "生产标签仍为 0。687 万单元候选通过面质量和材料体积误差门槛，但保留 262 个低 SICN 单元。另行冻结隔离研究试跑，结果不进入生产训练；失败 ID 与记录保留。",
+      "links": [
+        {
+          "label": "20 几何与真实三维 BC/载荷",
+          "url": "viewers/copv-c04-pilot.html?v=c04-2"
+        },
+        {
+          "label": "试跑进度 JSON",
+          "url": "data/copv-c04-progress.json"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-26",
+      "title": "C04 研究试跑完成：18 个真实 GPU P2 场，2 个失败保留，生产标签仍为 0",
+      "summary": "C04 小批量研究试跑完成：20 个冻结几何中，18 个完成真实三维 GPU-FEniCSx P2 及原始字段检查，2 个保留失败；全部成功算例可打开三维 BC / 载荷。",
+      "review": "生产合格标签仍为 0。原 SICN≥0.05 与材料区体积误差≤0.1% 门槛未放宽；0000、0011 在保留的重试中出现非正 Jacobian，未进入 FE。C05 量产前仍须修复网格。",
+      "links": [
+        {
+          "label": "20 几何与全部成功 GPU 场",
+          "url": "viewers/copv-c04-pilot.html?v=c04-3"
+        },
+        {
+          "label": "最终研究核对",
+          "url": "data/copv-c04-review.json"
+        },
+        {
+          "label": "20 输入 / 18 场对应 CSV",
+          "url": "data/copv-c04-final-sample-manifest.csv"
+        }
+      ]
+    },
+    {
+      "task": "C04",
+      "date": "2026-10-26",
+      "title": "C04 失败问题定位：保留原始异常、优化翻转实例与薄层网格证据",
+      "summary": "完成4个指定输入的问题定位：8次阶段诊断、原始单元空间分布和同CAD面偏差检查，原尝试全部保留。",
+      "review": "项目生产放行记录仍为 0；SICN≥0.05 与逐材料区体积误差≤0.1% 是原项目筛选门槛，并非行业统一标准。新增失败诊断：首轮 Netgen 访问异常，复现捕捉 Relocate3D 诱发翻转；固定种子单线程对照可重复。薄胶层、极区补强与曲面离散仍需修复，诊断不等于修复验收。",
+      "links": [
+        {
+          "label": "失败日志与问题定位",
+          "url": "viewers/copv-c04-failures.html"
+        },
+        {
+          "label": "下载诊断证据",
+          "url": "data/copv-c04-diagnosis-evidence.zip"
         }
       ]
     },
@@ -490,595 +965,180 @@
       ]
     },
     {
-      "task": "C03",
-      "date": "2026-10-26",
-      "title": "GPU 网格与阶次核对完成，生产质量门槛保留",
-      "summary": "已完成同一详细构造的 h6/h4、P1/P2 与端口闭合对照。P2 节点位移峰值差 0.0352%、应变能差 0.00744%；全部实际场保留三维 BC/载荷开关。",
-      "review": "研究核对完成，生产网格未放行：薄胶层和极区补强仍低于 SICN≥0.05；两个较粗建网尝试 PLC 相交失败并保留。P2 整体响应稳定不等于局部尖角峰值收敛。",
+      "task": "R01",
+      "date": "2026-10-24",
+      "title": "整理几何与网格交付",
+      "summary": "发布参数化CAD脚本、参数范围和7个可交互的真实网格样例。",
+      "review": "R01几何交付完成；自动建网20例仅7例通过，剩余13例由R03跟踪。",
       "links": [
         {
-          "label": "同步三维对照",
-          "url": "viewers/copv-c03-compare.html?v=c03-1"
-        },
-        {
-          "label": "完整核对",
-          "url": "data/copv-c03-review.json"
+          "label": "三维查看器",
+          "url": "viewers/meshes.html"
         }
       ]
     },
     {
-      "id": "m01_checkpoint_summary_v1",
-      "task": "M01",
-      "date": "2026-10-26",
-      "title": "连杆阶段汇总与离线PDF",
-      "summary": "1000条选定有效满载数据、四个代表场与六组TS3/MGN训练拟合已汇总为图和四页离线报告。",
-      "review": "1000=985原工况+15授权新工况，原失败保留；模型只报告TRAIN拟合，不设误差通过线，不宣称泛化或逐例稳定认证。",
+      "task": "R02",
+      "date": "2026-10-24",
+      "title": "Cal满载对比已交付；完整FEn已启动",
+      "summary": "同一0006弯曲工况，粗Cal与细Cal已有满载位移和应力。完整FEn使用相同细网格，GPU线性代数、CPU装配。 发布快照：FEn已完成满载，正在卸载；完整结果与交叉复核待完成。",
+      "review": "细Cal完整卸载未完成；资源保护停止原因未细分。完整FEn结果与交叉复核尚待完成。",
       "links": [
         {
-          "label": "M01阶段总结",
-          "url": "M01.html"
-        },
-        {
-          "label": "离线PDF",
-          "url": "assets/m01-checkpoint-v1/GeoBC_M01_summary.pdf"
+          "label": "结果对比",
+          "url": "viewers/cal-comparison.html"
         }
       ]
     },
     {
-      "id": "m01_scope_correction_v100_v1",
-      "task": "M01",
-      "date": "2026-10-26",
-      "title": "M01保持进行中：V100全量训练待完成",
-      "summary": "已交付的数据汇总与本地1/5/20条拟合不是M01结项；用户明确还未在V100上完整训练全部1000个场。",
-      "review": "状态更正为进行中。阶段PDF同步标明V100全量训练待完成，现有模型图仅代表本地小规模拟合。",
+      "task": "R03",
+      "date": "2026-10-24",
+      "title": "网格质量与逐点差异",
+      "summary": "自动建网7/20通过；2048相同物理点位移相对L2差1.29147%，最大绝对差0.0543256mm。另交付跨单元平均显示。",
+      "review": "网格差异不是细网格真实误差；完整卸载、应力ROI、平衡及三方完整复核仍待完成。",
       "links": [
         {
-          "label": "阶段总结",
-          "url": "M01.html"
-        },
-        {
-          "label": "进行中版本PDF",
-          "url": "assets/m01-checkpoint-v1/GeoBC_M01_summary.pdf?v=m01-progress-v2"
+          "label": "2048点数据",
+          "url": "data/common-2048-point-differences.csv"
         }
       ]
     },
     {
-      "task": "C04",
-      "date": "2026-10-26",
-      "title": "C04 已启动：20 个详细几何与 GPU 参数化核对",
-      "summary": "20 个不同参数的详细 CAD 已生成，正在修复并筛查生产网格。GPU 参数化验证通过；该验证不计入 20 个试跑标签。",
-      "review": "生产标签目前为 0。保留 C03 的 SICN≥0.05 和体积误差≤0.1% 门槛；相交及资源停止记录保留，未通过网格不送入生产求解。",
+      "task": "R02",
+      "date": "2026-10-24",
+      "title": "完整连杆FEn完成，满载与细Cal逐点复核通过",
+      "summary": "同223582节点曲边网格，FEn完整20状态1371.911秒；逐节点位移相对L2差1.06144e-7，同GP张量相对差1.58026e-7。",
+      "review": "满载求解器一致性、FEn平衡及3个ROI检查通过；Cal卸载不完整，未批准三方全路径验收或1000样本释放。",
       "links": [
         {
-          "label": "20 几何与真实三维 BC/载荷",
-          "url": "viewers/copv-c04-pilot.html?v=c04-2"
+          "label": "四栏三维结果",
+          "url": "viewers/cal-comparison.html"
         },
         {
-          "label": "试跑进度 JSON",
-          "url": "data/copv-c04-progress.json"
+          "label": "复核指标",
+          "url": "data/fine_Cal_FEn_review.json"
         }
       ]
     },
     {
-      "task": "C04",
-      "date": "2026-10-26",
-      "title": "C04 P2 原始数据链验证通过，隔离研究试跑启动",
-      "summary": "20 个详细 CAD 与修订版材料分区就绪。414 万自由度 P2 CUDA 原始数据链验证通过，20 个隔离研究算例正在 CPU 建网 / GPU 求解双通道试跑。",
-      "review": "生产标签仍为 0。687 万单元候选通过面质量和材料体积误差门槛，但保留 262 个低 SICN 单元。另行冻结隔离研究试跑，结果不进入生产训练；失败 ID 与记录保留。",
+      "task": "R03",
+      "date": "2026-10-24",
+      "title": "完整连杆FEn完成，满载与细Cal逐点复核通过",
+      "summary": "同223582节点曲边网格，FEn完整20状态1371.911秒；逐节点位移相对L2差1.06144e-7，同GP张量相对差1.58026e-7。",
+      "review": "满载求解器一致性、FEn平衡及3个ROI检查通过；Cal卸载不完整，未批准三方全路径验收或1000样本释放。",
       "links": [
         {
-          "label": "20 几何与真实三维 BC/载荷",
-          "url": "viewers/copv-c04-pilot.html?v=c04-2"
+          "label": "四栏三维结果",
+          "url": "viewers/cal-comparison.html"
         },
         {
-          "label": "试跑进度 JSON",
-          "url": "data/copv-c04-progress.json"
+          "label": "复核指标",
+          "url": "data/fine_Cal_FEn_review.json"
         }
       ]
     },
     {
-      "task": "C04",
-      "date": "2026-10-26",
-      "title": "C04 研究试跑完成：18 个真实 GPU P2 场，2 个失败保留，生产标签仍为 0",
-      "summary": "C04 小批量研究试跑完成：20 个冻结几何中，18 个完成真实三维 GPU-FEniCSx P2 及原始字段检查，2 个保留失败；全部成功算例可打开三维 BC / 载荷。",
-      "review": "生产合格标签仍为 0。原 SICN≥0.05 与材料区体积误差≤0.1% 门槛未放宽；0000、0011 在保留的重试中出现非正 Jacobian，未进入 FE。C05 量产前仍须修复网格。",
+      "task": "R01",
+      "date": "2026-10-24",
+      "title": "交付页改为几何模型直接展示",
+      "summary": "R01默认显示普通几何外形；任务页以可交互交付物和两段简短总结为主，详细内容折叠在页末。",
+      "review": "新增UBC PhysAI密码和昵称入口，支持带昵称的公开文字修改；原始计算结果与验收状态不变。",
       "links": [
         {
-          "label": "20 几何与全部成功 GPU 场",
-          "url": "viewers/copv-c04-pilot.html?v=c04-3"
-        },
-        {
-          "label": "最终研究核对",
-          "url": "data/copv-c04-review.json"
-        },
-        {
-          "label": "20 输入 / 18 场对应 CSV",
-          "url": "data/copv-c04-final-sample-manifest.csv"
+          "label": "几何交付页",
+          "url": "R01.html"
         }
       ]
     },
     {
-      "task": "C04",
-      "date": "2026-10-26",
-      "title": "C04 失败问题定位：保留原始异常、优化翻转实例与薄层网格证据",
-      "summary": "完成4个指定输入的问题定位：8次阶段诊断、原始单元空间分布和同CAD面偏差检查，原尝试全部保留。",
-      "review": "项目生产放行记录仍为 0；SICN≥0.05 与逐材料区体积误差≤0.1% 是原项目筛选门槛，并非行业统一标准。新增失败诊断：首轮 Netgen 访问异常，复现捕捉 Relocate3D 诱发翻转；固定种子单线程对照可重复。薄胶层、极区补强与曲面离散仍需修复，诊断不等于修复验收。",
+      "task": "R02",
+      "date": "2026-10-24",
+      "title": "R02/R03验收完成：粗Cal、细Cal与GPU FEn消融通过",
+      "summary": "粗Cal/细Cal用于网格敏感性，细Cal/同网格GPU FEn用于求解器与CUDA后端一致性；GPU FEn完整20状态1371.911秒。",
+      "review": "位移相对L2差1.06144e-7，原始GP von Mises体积加权相对L2差1.52369e-7，平衡与3个ROI通过。跨单元平均仅作显示；验证范围为0006未屈服分支。",
       "links": [
         {
-          "label": "失败日志与问题定位",
-          "url": "viewers/copv-c04-failures.html"
+          "label": "三方消融查看器",
+          "url": "viewers/cal-comparison.html"
         },
         {
-          "label": "下载诊断证据",
-          "url": "data/copv-c04-diagnosis-evidence.zip"
+          "label": "复核指标",
+          "url": "data/fine_Cal_FEn_review.json"
         }
       ]
     },
     {
-      "task": "C04",
-      "date": "2026-10-27",
-      "title": "C04 继续局部网格修复：保留 024–029 与曲边候选检查",
-      "summary": "024–026 未通过；027 消除非正 J 且逐材料体积通过，SICN 仍未通过；028–029 同步补强根部圆周尺寸。",
-      "review": "原研究字段链完成；新增网格修复进行中，原 SICN / 逐材料体积门槛未全部通过，生产放行记录为 0。",
+      "task": "R03",
+      "date": "2026-10-24",
+      "title": "R02/R03验收完成：粗Cal、细Cal与GPU FEn消融通过",
+      "summary": "粗Cal/细Cal用于网格敏感性，细Cal/同网格GPU FEn用于求解器与CUDA后端一致性；GPU FEn完整20状态1371.911秒。",
+      "review": "位移相对L2差1.06144e-7，原始GP von Mises体积加权相对L2差1.52369e-7，平衡与3个ROI通过。跨单元平均仅作显示；验证范围为0006未屈服分支。",
       "links": [
         {
-          "label": "C04 网格修复进展",
-          "url": "viewers/copv-c04-repair.html"
+          "label": "三方消融查看器",
+          "url": "viewers/cal-comparison.html"
+        },
+        {
+          "label": "复核指标",
+          "url": "data/fine_Cal_FEn_review.json"
         }
       ]
     },
     {
-      "task": "C04",
-      "date": "2026-10-27",
-      "title": "C04 继续局部网格修复：版本记录与曲边候选检查",
-      "summary": "0018六阶已完成515.21秒并通过原生核验；八阶attempt001在装配前因GPU利用率85%超过授权30%保护中止，RAM/空闲显存通过，无数值发散证据。失败完整保留，队列待资源后只建新attempt002，绝不重算六阶。新增完成场8份/独立GPU几何4个，生产0。",
-      "review": "0018六阶已完成515.21秒并通过原生核验；八阶attempt001在装配前因GPU利用率85%超过授权30%保护中止，RAM/空闲显存通过，无数值发散证据。失败完整保留，队列待资源后只建新attempt002，绝不重算六阶。新增完成场8份/独立GPU几何4个，生产0。",
+      "task": "R01",
+      "date": "2026-10-24",
+      "title": "评论改为页面内追加，昵称区分人工与AI",
+      "summary": "新评论在当前页面提交并持久保存；作者可编辑本人评论，保留修改版本，AI审核统一署名ChatGPT。",
+      "review": "保留baiming已提交的人工审核原文；不再覆盖总结，不再通过GitHub跳转提交。",
       "links": [
         {
-          "label": "C04 0002：曲边GPU场与三维BC/载荷",
-          "url": "viewers/copv-c04-curved.html?case=copv_c04_0002&q=8&bc=1&loads=1"
+          "label": "评论与审阅",
+          "url": "R01.html"
         }
       ]
     },
     {
-      "task": "C04",
-      "date": "2026-10-28",
-      "title": "Sockeye V100：7份真实复算场、统一色标对比与三维模型",
-      "summary": "058/063/081的q6与q8，加078 q6，均通过原生检查。可查看位移、纤维应力、金属von Mises应力的PNG/PDF和三维BC/载荷，三组同网格积分敏感性指标来自实际FP64全场。",
-      "review": "q6/q8为装配积分阶数；应力显示为原单元积分点体积均值。积分差异不代表真值误差或网格h收敛，生产标签仍0，粗网格未替换。",
+      "task": "R04",
+      "date": "2026-10-24",
+      "title": "R04启动：20几何细网格GPU FEn小批量",
+      "summary": "冻结20个几何ID；7个合格细网格准备35个GPU FEn峰值加载样本，13个网格失败作为显式质控结果保留。",
+      "review": "只允许质量门槛通过的曲边TET10细网格进入求解。单GPU串行，失败不自动重试，不使用CalculiX。",
       "links": [
         {
-          "label": "统一色标对比与积分敏感性",
-          "url": "C04.html#sockeye-results"
+          "label": "R04任务页",
+          "url": "R04.html"
         },
         {
-          "label": "已完成场三维模型",
-          "url": "viewers/copv-c04-sockeye.html?case=058_q8&bc=1&loads=0"
+          "label": "R03网格审核",
+          "url": "R03.html"
         }
       ]
     },
     {
-      "task": "C04",
-      "date": "2026-10-28",
-      "title": "Sockeye全部10场与分析完成：新增3模型，局部应力仍hold",
-      "summary": "058/063/081/078各q6/q8，加085/092各q8，全部完成并通过原生检查。新增078 q8、085 q8、092 q8模型，更新10场统一色标PNG/PDF及四组积分对照；已有7模型保持不变。",
-      "review": "058/085、058/092各235物理探针全部匹配，但下端Ti应力张量采样L2差51.8%/76.5%；这些是网格间差异，不是真值误差。局部应力h收敛未认证，生产标签0。",
+      "task": "R04",
+      "date": "2026-10-24",
+      "title": "R04完成：35个GPU FEn候选样本完成质控",
+      "summary": "7个合格细网格完成5工况候选矩阵；22例接受（21例新算、1例复用），批量墙钟3小时15分43秒。",
+      "review": "12例PETSc CUDA迭代不收敛，1例触发屈服范围保护；13个网格门槛失败从未求解。成功结果通过身份、哈希、10状态、CUDA后端、数值有限性和正Jacobian核验。",
       "links": [
         {
-          "label": "10场对比图与最终网格敏感性",
-          "url": "C04.html#sockeye-results"
+          "label": "多 case 交互查看器",
+          "url": "viewers/r04-compare.html"
         },
         {
-          "label": "全部完成场三维模型",
-          "url": "viewers/copv-c04-sockeye.html?case=092_q8&bc=1&loads=0"
-        }
-      ]
-    },
-    {
-      "task": "C04",
-      "date": "2026-10-29",
-      "title": "均匀等效壁收敛研究与V100内压幅值场",
-      "summary": "当前简化分支完成不同网格／分布对照及20个实际压力求解；模型、同色标对比与收敛证据已更新。",
-      "review": "AI审阅 · Codex：仅限均匀等效正交各向异性线弹性模型。高压场为数学外推，未认证本几何额定承压能力；原详细装配版仍单独hold。",
-      "links": [
-        {
-          "label": "查看模型与详情",
-          "url": "C04.html"
+          "label": "R04质控看板",
+          "url": "viewers/r04-quality.html"
         },
         {
-          "label": "逐例核验",
-          "url": "assets/copv-pressure20-v1/FINAL_VERIFICATION.json"
-        }
-      ]
-    },
-    {
-      "task": "C04",
-      "date": "2026-10-30",
-      "title": "Rod量级原生网格与C03风格检查器",
-      "summary": "新增48,977原生节点／11,520 Quad9网格的三维剖切、完整二维节点及粗细同步检查；保留原E历史场。",
-      "review": "AI审阅 · Codex：同几何材料，粗网格与不同分布检查通过，最大积分点张量差0.8802%是网格间差异而非真值误差。20个粗网格V100场已核验，网络训练未宣称完成。",
-      "links": [
-        {
-          "label": "打开网格检查器",
-          "url": "viewers/copv-rod-mesh.html"
+          "label": "质控汇总",
+          "url": "data/r04-quality-summary.json"
         },
         {
-          "label": "完整网格核验",
-          "url": "assets/copv-rod-mesh-v1/FINAL_VERIFICATION.json"
-        }
-      ]
-    },
-    {
-      "task": "C04",
-      "date": "2026-10-30",
-      "title": "C04完成：COPV模型与内压场交付",
-      "summary": "原生粗网格与实际内压有限元模型已交付；C04保留模型查看。",
-      "review": "本页保留COPV模型查看与有限元依据。结论限于均匀等效壁线弹性模型，高压为数学外推，生产标签仍为0。",
-      "links": [
-        {
-          "label": "COPV模型与内压场",
-          "url": "C04.html"
-        }
-      ]
-    },
-    {
-      "task": "C05",
-      "date": "2026-10-30",
-      "title": "1000例COPV数据生成进行中",
-      "summary": "已冻结1000个不同几何与压力的设计，800/100/100划分；每例48,977原生节点、11,520个Quad9。先GPU求解验证，再以4个独立GPU分片生成真实FE标签。",
-      "review": "输入设计已核验；最终FE有效数和测试结果待真实完成后报告。",
-      "links": [
-        {
-          "label": "1000例几何与采样设计",
-          "url": "assets/copv-supervised1000-v1/dataset_design.png"
-        },
-        {
-          "label": "设计与800/100/100划分",
-          "url": "assets/copv-supervised1000-v1/experiment_spec.json"
-        }
-      ]
-    },
-    {
-      "task": "C06",
-      "date": "2026-10-30",
-      "title": "四模型训练与对比进行中",
-      "summary": "已发布MGN、TS3、FNO和PointNet编码FNO的20例完成结果；四种方法各完成6000次实际更新并通过独立CPU审核。1000例实验仍在进行中，C06保持进行中。",
-      "review": "这部分是同一几何、20个压力幅值的TRAIN拟合，四种方法均未达到全20例位移与节点VM各≤1%。平均/最差为逐例相对L2的算术平均/最大值；TS3 p01的负VM保留原值。",
-      "links": [
-        {
-          "label": "已完成20例四模型结果 · 平均/最差、曲线和场对照",
-          "url": "viewers/copv-train20.html"
-        },
-        {
-          "label": "四模型平均/最差CSV",
-          "url": "assets/copv-train20-v1/summary.csv"
-        },
-        {
-          "label": "全部80条逐例误差CSV",
-          "url": "assets/copv-train20-v1/per_case.csv"
-        },
-        {
-          "label": "四模型对比图PDF",
-          "url": "assets/copv-train20-v1/comparison.pdf"
-        },
-        {
-          "label": "完整实际训练曲线PDF",
-          "url": "assets/copv-train20-v1/curves.pdf"
-        },
-        {
-          "label": "指标定义与审核来源JSON",
-          "url": "assets/copv-train20-v1/summary.json"
-        },
-        {
-          "label": "进行中的1000例设计",
-          "url": "assets/copv-supervised1000-v1/dataset_design.png"
-        }
-      ]
-    },
-    {
-      "task": "C06",
-      "date": "2026-10-30",
-      "title": "C06先发布已完成的四模型20例阶段结果",
-      "summary": "已发布MGN、TS3、FNO和PointNet编码FNO的20例完成结果；四种方法各完成6000次实际更新并通过独立CPU审核。1000例实验仍在进行中，C06保持进行中。",
-      "review": "这部分是同一几何、20个压力幅值的TRAIN拟合，四种方法均未达到全20例位移与节点VM各≤1%。平均/最差为逐例相对L2的算术平均/最大值；TS3 p01的负VM保留原值。",
-      "links": [
-        {
-          "label": "已完成20例四模型结果 · 平均/最差、曲线和场对照",
-          "url": "viewers/copv-train20.html"
-        },
-        {
-          "label": "四模型平均/最差CSV",
-          "url": "assets/copv-train20-v1/summary.csv"
-        },
-        {
-          "label": "全部80条逐例误差CSV",
-          "url": "assets/copv-train20-v1/per_case.csv"
-        },
-        {
-          "label": "四模型对比图PDF",
-          "url": "assets/copv-train20-v1/comparison.pdf"
-        },
-        {
-          "label": "完整实际训练曲线PDF",
-          "url": "assets/copv-train20-v1/curves.pdf"
-        },
-        {
-          "label": "指标定义与审核来源JSON",
-          "url": "assets/copv-train20-v1/summary.json"
-        },
-        {
-          "label": "进行中的1000例设计",
-          "url": "assets/copv-supervised1000-v1/dataset_design.png"
-        }
-      ]
-    },
-    {
-      "task": "M01",
-      "date": "2026-11-02",
-      "title": "九组损失、几何特征与容量对照完成",
-      "summary": "同20TRAIN、每组6000 updates，三次完整评估及CPU保存预测复核全部完成。新页以可切换图片、小表格和短评呈现，完整数据与历史记录折叠保留。",
-      "review": "AI审阅 · Codex（ChatGPT）：PEAK改善峰区，LOG未改善应力；GEOM改善均值，切片收益不单调，FNO模态增加有效。0095尖峰仍明显漏掉；不作泛化或受控吞吐结论。M01整体保持进行中。",
-      "links": [
-        {
-          "label": "本轮结果与评审",
-          "url": "M01.html#m01-current-review"
-        },
-        {
-          "label": "完整数值与口径",
-          "url": "assets/m01-loss-geometry-capacity6000-v1/report.json"
-        }
-      ]
-    },
-    {
-      "task": "C05",
-      "date": "2026-11-01",
-      "title": "C05完成：1000例FE与模型输入放行",
-      "summary": "1000 个不同几何与压力的 FE 样本及模型输入已生成、审核并放行，固定划分为 800 train / 100 validation / 100 test；每例 48,977 个原生节点、11,520 个 Quad9。 全 1000 例独立 FE 审核通过。最大 MPC 残差 1.415e-9、能量功误差 5.589e-10、节点 VM 恢复相对差 6.402e-17；训练尺度仅由 800 个训练样本统计。高压为线弹性数学外推，生产资格未放行。",
-      "review": "汇总有效/失败数量，保留可复现配置和完整场数据",
-      "links": [
-        {
-          "label": "数据设计与固定划分",
-          "url": "assets/copv-completed-20261102-v1/dataset/dataset_design.pdf"
-        },
-        {
-          "label": "1000例FE放行审核",
-          "url": "assets/copv-completed-20261102-v1/dataset/FE_RELEASE_PROOF_VERIFICATION.json"
-        },
-        {
-          "label": "1000例模型输入放行审核",
-          "url": "assets/copv-completed-20261102-v1/dataset/PREPARED_RELEASE_PROOF_VERIFICATION.json"
-        }
-      ]
-    },
-    {
-      "task": "C06",
-      "date": "2026-11-01",
-      "title": "C06完成：四模型独立100test最终结果",
-      "summary": "MGN、TS3、FNO、PointNet 编码 FNO 均完成 6000 次实际更新。下列为验证集选定 checkpoint 在独立 100-test 上的最终结果，原始逐例指标、曲线及场对照已发布。 任务完成表示固定训练预算与结果交付完成；四种方法均未达到全部测试样本 U、VM 各 ≤1%。负 VM 保留原值。结论限于本几何族和均匀等效壁线弹性 FE 模型，生产资格未放行。",
-      "review": "20例TRAIN结果已归档；1000例使用同一800/100/100划分，验证集选模型、测试集独立评估。",
-      "links": [
-        {
-          "label": "独立100test四模型完整结果",
-          "url": "viewers/copv-final-results.html?scope=test100"
-        },
-        {
-          "label": "100test平均与最差CSV",
-          "url": "assets/copv-completed-20261102-v1/combined_test_mean_worst.csv"
-        },
-        {
-          "label": "独立TRAIN20消融：13/19组",
-          "url": "C06.html#train20-ablation-results"
-        },
-        {
-          "label": "已完成20例四模型结果 · 平均/最差、曲线和场对照",
-          "url": "viewers/copv-train20.html"
-        },
-        {
-          "label": "四模型平均/最差CSV",
-          "url": "assets/copv-train20-v1/summary.csv"
-        },
-        {
-          "label": "全部80条逐例误差CSV",
-          "url": "assets/copv-train20-v1/per_case.csv"
-        },
-        {
-          "label": "四模型对比图PDF",
-          "url": "assets/copv-train20-v1/comparison.pdf"
-        },
-        {
-          "label": "完整实际训练曲线PDF",
-          "url": "assets/copv-train20-v1/curves.pdf"
-        },
-        {
-          "label": "指标定义与审核来源JSON",
-          "url": "assets/copv-train20-v1/summary.json"
-        }
-      ]
-    },
-    {
-      "task": "M02",
-      "date": "2026-11-01",
-      "title": "M02进行中：数据与结果review，13组消融已交付",
-      "summary": "COPV 数据与结果 checkpoint 进入人工 review：1000 例数据和四模型独立测试结果已交付；损失、几何与容量消融继续推进，目前 13/19 组交付。 审核数据划分、质控与模型误差，比较已有结果并记录下一步。M02 保持进行中；不将训练集消融与独立测试混合汇总。",
-      "review": "人工 review 工况、mesh、求解参数和批量数据质量",
-      "links": [
-        {
-          "label": "1000例数据与质控",
-          "url": "C05.html"
-        },
-        {
-          "label": "四模型独立100test最终结果",
-          "url": "C06.html#test100-results"
-        },
-        {
-          "label": "13/19组TRAIN20消融结果",
-          "url": "viewers/copv-final-results.html?scope=train20"
-        }
-      ]
-    },
-    {
-      "task": "C06",
-      "date": "2026-11-03",
-      "title": "19/19组消融全部交付：最终结论、完整曲线和场对照",
-      "summary": "损失、几何特征与容量消融19/19组全部完成6000次真实更新及独立CPU、PDF视觉审核；固定20例训练拟合与独立100-test分别展示。 原56输入relative-FNO的TRAIN20全局与最差误差最均衡（984,668参数；U平均/最差2.025%/2.948%，VM 1.839%/2.364%）；masked log-TS3的U平均最低，为1.595%。独立test100中TS3的U平均最低，MGN的U最差及VM平均、最差误差最低。 所有配置均未达到每例U、VM同时≤1%；负VM保留原值。TRAIN20为单seed固定预算拟合，不能外推普遍因果或泛化。 用户授权的项目训练checkpoint已在本地与Sockeye清理并核验；预测、完整曲线、报告与审核证据保留。旧checkpoint SHA仅为历史证据，当前无权重下载。",
-      "review": "20例TRAIN结果已归档；1000例使用同一800/100/100划分，验证集选模型、测试集独立评估。",
-      "links": [
-        {
-          "label": "19组最终结论与比较",
-          "url": "assets/copv-final-20261103-v1/FINAL_CONCLUSIONS.html"
-        },
-        {
-          "label": "独立100test四模型完整结果",
-          "url": "viewers/copv-final-results.html?scope=test100"
-        },
-        {
-          "label": "100test平均与最差CSV",
-          "url": "assets/copv-completed-20261102-v1/combined_test_mean_worst.csv"
-        },
-        {
-          "label": "独立TRAIN20消融：19/19组",
-          "url": "C06.html#train20-ablation-results"
-        },
-        {
-          "label": "已完成20例四模型结果 · 平均/最差、曲线和场对照",
-          "url": "viewers/copv-train20.html"
-        },
-        {
-          "label": "四模型平均/最差CSV",
-          "url": "assets/copv-train20-v1/summary.csv"
-        },
-        {
-          "label": "全部80条逐例误差CSV",
-          "url": "assets/copv-train20-v1/per_case.csv"
-        },
-        {
-          "label": "四模型对比图PDF",
-          "url": "assets/copv-train20-v1/comparison.pdf"
-        },
-        {
-          "label": "完整实际训练曲线PDF",
-          "url": "assets/copv-train20-v1/curves.pdf"
-        },
-        {
-          "label": "指标定义与审核来源JSON",
-          "url": "assets/copv-train20-v1/summary.json"
-        }
-      ]
-    },
-    {
-      "task": "M02",
-      "date": "2026-11-03",
-      "title": "全部结果进入review：独立测试与TRAIN20分别评估",
-      "summary": "数据和计算结果已全部交付；M02人工review保持进行中。所有配置均未达到每例U、VM同时≤1%；负VM保留原值。TRAIN20为单seed固定预算拟合，不能外推普遍因果或泛化。",
-      "review": "人工 review 工况、mesh、求解参数和批量数据质量",
-      "links": [
-        {
-          "label": "19组最终结论与比较",
-          "url": "assets/copv-final-20261103-v1/FINAL_CONCLUSIONS.html"
-        },
-        {
-          "label": "1000例数据与质控",
-          "url": "C05.html"
-        },
-        {
-          "label": "四模型独立100test最终结果",
-          "url": "C06.html#test100-results"
-        },
-        {
-          "label": "19/19组TRAIN20消融结果",
-          "url": "viewers/copv-final-results.html?scope=train20"
-        }
-      ]
-    },
-    {
-      "task": "M02",
-      "date": "2026-11-04",
-      "title": "M02收尾完成：数据、模型结果与结论归档",
-      "summary": "2026-11-04按执行人收尾指示，M02已完成。1000例FE数据与质控、四模型独立100-test、19/19组TRAIN20消融及最终结论均已交付；代码与重要结果已归档GitHub。全部配置仍未达到每例U、VM同时≤1%；负VM保留原值。TRAIN20为单seed固定预算拟合，不外推普遍因果或泛化，生产资格未放行。",
-      "review": "本次收尾核对已有数据放行、交付及归档记录；TRAIN20与独立测试分别解释。该完成状态表示阶段交付收尾，不新增FE重算、模型重训或网格/生产资格验证。",
-      "links": [
-        {
-          "label": "19组最终结论与比较",
-          "url": "assets/copv-final-20261103-v1/FINAL_CONCLUSIONS.html"
-        },
-        {
-          "label": "1000例数据与质控",
-          "url": "C05.html"
-        },
-        {
-          "label": "四模型独立100test最终结果",
-          "url": "C06.html#test100-results"
-        },
-        {
-          "label": "19/19组TRAIN20消融结果",
-          "url": "viewers/copv-final-results.html?scope=train20"
-        }
-      ]
-    },
-    {
-      "task": "M03",
-      "date": "2026-11-06",
-      "title": "XYZ-only从头训练20000步完成",
-      "summary": "同20例各100原节点、同991359参数OFormer及未训练初值；XYZ-only平均VM相对L2 12.756%，50维组 12.822%。新增同节点点云、GT和逐点CSV。",
-      "review": "仅TRAIN局部拟合；47维固定补零使5123个输入权重无梯度；新XYZ用绝对毫米坐标，旧组先除以L，不能称纯删除特征单因素对照。",
-      "links": [
-        {
-          "label": "XYZ-only / 50维输入结果",
-          "url": "M03.html#xyz-only"
-        },
-        {
-          "label": "0095相同步数点云",
-          "url": "viewers/m03-xyz-only-case0095.html?focus=local&render=nodes"
-        }
-      ]
-    },
-    {
-      "task": "M03",
-      "date": "2026-11-06",
-      "title": "0095有限元检查：区分原积分点应力与节点恢复标签",
-      "summary": "原求解应力和数据编号复算吻合；相距1.43微米的节点标签77.30/132.47MPa受相邻薄单元及体积平均权重显著影响。同一case另做610N两次积分敏感性求解，原标签不替换。",
-      "review": "节点GT为单元4GP最大VM的相邻体积平均；不能把模型1%训练误差等同FE物理精度，也不据此判定所有模型残差只有一个原因。",
-      "links": [
-        {
-          "label": "单case诊断",
-          "url": "M03.html#fe-diagnosis"
-        },
-        {
-          "label": "完整计算与证据",
-          "url": "assets/m03-fe-case0095-v1/report.html"
-        }
-      ]
-    },
-    {
-      "task": "M03",
-      "date": "2026-11-06",
-      "title": "0095单case XYZ-only100点拟合完成",
-      "summary": "991359总参数OFormer同纯初值，从头20000步；单例100点VM相对L2 11.808%，20例XYZ在同点 14.029%。输入100×3，监督应力100×1，mask外灰色。",
-      "review": "单例统计量仅本100点；20例组归一化范围不同。结果为训练拟合，未外推泛化。47个补零通道使5123个输入权重无梯度。",
-      "links": [
-        {
-          "label": "单例结果与同节点对照",
-          "url": "M03.html#xyz-single0095"
-        },
-        {
-          "label": "单例 /20例XYZ点云",
-          "url": "viewers/m03-single0095-xyz.html?focus=local&render=nodes"
-        }
-      ]
-    },
-    {
-      "task": "M03",
-      "date": "2026-11-06",
-      "title": "单例拟合直接展示为原节点点云",
-      "summary": "M03主图默认0095单例XYZ的20000步结果，沿用0.24mm原节点点云、共同色标和区域外灰色mask；保留之前的20例、全局/局部对照切换。",
-      "review": "仅更新展示入口和默认步数；GT、预测、几何及训练结果完全不变。",
-      "links": [
-        {
-          "label": "单例原节点点云",
-          "url": "viewers/m03-single0095-xyz.html?focus=local&render=nodes&step=20000"
+          "label": "样本清单",
+          "url": "data/r04-sample-manifest.csv"
         }
       ]
     }
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-10"
 }
