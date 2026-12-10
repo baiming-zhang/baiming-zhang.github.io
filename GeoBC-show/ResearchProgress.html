@@ -1,4 +1,18 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoBC · 研究脉络</title><link href="assets/access.css" rel="stylesheet"><script src="assets/access.js"></script><link href="assets/style.css" rel="stylesheet"></head><body><header><a class="brand" href="index.html">GeoBC<span> / research log</span></a><nav><a href="index.html#bracket-lug">05 / Benchmark</a></nav></header><main><h1>研究脉络与下一步</h1><section class="notice"><b>当前主线</b><p>用原版 GNOT 加网格边梯度监督，在保持全场精度的同时验证峰值幅度和高应力区的位置。Lug 双种子消融已完成，DeepJEB 下一步优先补纯梯度组。</p><p><a href="LugStageResults.html#lug-factorial">Lug 四组消融</a> · <a href="DeepJEBStageResults.html">DeepJEB 固定端点</a> · <a href="OperatorBenchmarks.html#lug-factorial">两基准汇总</a></p></section>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoBC · 研究脉络</title><link href="assets/access.css" rel="stylesheet"><script src="assets/access.js"></script><link href="assets/style.css" rel="stylesheet"><style id="geobc-light-reading">
+body{background:#fff}
+.button,.status-filters button.selected{background:#edf5f2;color:#194a42;border:1px solid #a7c6bb}
+.roadmap a,.notice{background:#f7faf9}
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:14px 0}
+.result-chart{margin:0;padding:10px 0;border-top:1px solid #cfded8}
+.result-chart th,.result-chart td{border:none;background:#fff;padding:3px 5px;font-size:13px;white-space:nowrap}
+.result-chart th{text-align:left;letter-spacing:0;text-transform:none}
+.result-chart td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar-track{height:8px;background:#f1f5f3;border-radius:2px;min-width:36px}
+.bar-fill{display:block;height:100%;background:#c7d3cf;border-radius:2px}
+.bar-fill.gradient{background:#77aa9b}
+.results-caption{font-size:13px;color:#536870}
+@media(max-width:520px){.results-grid{grid-template-columns:1fr}}
+</style></head><body><header><a class="brand" href="index.html">GeoBC<span> / research log</span></a><nav><a href="index.html#bracket-lug">05 / Benchmark</a></nav></header><main><h1>研究脉络与下一步</h1><section class="notice"><b>当前结果</b><p>Lug 选只加梯度监督的 GNOT。下一步在 DeepJEB 复核，并检查峰位偏差来自哪里。</p><p><a href="LugStageResults.html#lug-factorial">Lug 消融</a> · <a href="DeepJEBStageResults.html">DeepJEB 结果</a></p></section>
 <section class="task-group"><div class="group-heading"><h2>研究脉络</h2></div>
 <table><thead><tr><th>阶段</th><th>验证了什么</th><th>结果</th></tr></thead><tbody>
 <tr><td>早期 DeepJEB 探索</td><td>尝试用现成工程数据检验神经算子</td><td>为后续回到公开基准、做同协议比较确定了方向。</td></tr>
