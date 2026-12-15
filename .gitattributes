@@ -1,0 +1,44 @@
+# C02 source evidence includes byte-level execution hashes.
+GeoBC-show/source/copv-c02/** -text whitespace=cr-at-eol
+GeoBC-show/data/copv-c02-material-load-contract.json -text whitespace=cr-at-eol
+
+GeoBC-show/source/copv-c03/** -text whitespace=cr-at-eol
+GeoBC-show/data/copv-c03-contract.json -text whitespace=cr-at-eol
+
+GeoBC-show/source/copv-c03/evidence/*/ksp_view.txt -whitespace
+GeoBC-show/source/copv-c04/** -text whitespace=cr-at-eol
+
+VariDrainage/transfer/data/*.csv -text
+
+VariDrainage/transfer/logs/*.txt -text
+
+VariDrainage/drainage/data/** -text
+
+VariDrainage/drainage/logs/*.txt -text
+
+VariDrainage/motion/data/** -text whitespace=cr-at-eol
+VariDrainage/motion/logs/*.txt -text whitespace=cr-at-eol
+
+VariDrainage/edge-memory/**/data/** -text whitespace=cr-at-eol
+
+VariDrainage/nonlinear-edge/logs/*.txt -text whitespace=cr-at-eol
+
+VariDrainage/moving-interface/run_at_execution.py -text
+VariDrainage/moving-interface/logs/** -text whitespace=cr-at-eol
+
+VariDrainage/curved-edge/logs/** -text whitespace=cr-at-eol
+VariDrainage/curved-edge/run_at_execution.py -text
+
+VariDrainage/edge-physics/logs/** -text -whitespace
+VariDrainage/edge-physics/run_at_execution.py -text
+
+VariDrainage/edge-physics/initial/run_at_execution.py -text
+
+VariDrainage/prepared-edge/logs/** -text -whitespace
+VariDrainage/prepared-edge/run_at_execution.py -text whitespace=cr-at-eol
+
+VariDrainage/film-side/logs/** -text -whitespace
+VariDrainage/film-side/run_at_execution.py -text whitespace=cr-at-eol
+
+# Preserve Cold Surge evidence bytes used by release SHA256.
+project/cold-surge/literature/evidence/** -text

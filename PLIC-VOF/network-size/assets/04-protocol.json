@@ -1,0 +1,260 @@
+{
+  "registered_before_new_training": true,
+  "operator": "curvature",
+  "stencils": [
+    3,
+    5
+  ],
+  "seeds": [
+    4101,
+    4102,
+    4103
+  ],
+  "configurations": [
+    {
+      "id": "s5_d2_w184",
+      "stencil": 5,
+      "depth": 2,
+      "width": 184,
+      "parameters": 39009,
+      "roles": [
+        "original_anchor",
+        "matched_parameters"
+      ]
+    },
+    {
+      "id": "s3_d2_w192",
+      "stencil": 3,
+      "depth": 2,
+      "width": 192,
+      "parameters": 39169,
+      "roles": [
+        "width",
+        "fixed_width_depth",
+        "original_anchor",
+        "matched_parameters"
+      ]
+    },
+    {
+      "id": "s3_d1_w192",
+      "stencil": 3,
+      "depth": 1,
+      "width": 192,
+      "parameters": 2113,
+      "roles": [
+        "fixed_width_depth"
+      ]
+    },
+    {
+      "id": "s5_d1_w192",
+      "stencil": 5,
+      "depth": 1,
+      "width": 192,
+      "parameters": 5185,
+      "roles": [
+        "fixed_width_depth"
+      ]
+    },
+    {
+      "id": "s3_d2_w96",
+      "stencil": 3,
+      "depth": 2,
+      "width": 96,
+      "parameters": 10369,
+      "roles": [
+        "width"
+      ]
+    },
+    {
+      "id": "s5_d2_w96",
+      "stencil": 5,
+      "depth": 2,
+      "width": 96,
+      "parameters": 11905,
+      "roles": [
+        "width"
+      ]
+    },
+    {
+      "id": "s5_d8_w72",
+      "stencil": 5,
+      "depth": 8,
+      "width": 72,
+      "parameters": 38737,
+      "roles": [
+        "matched_parameters"
+      ]
+    },
+    {
+      "id": "s5_d4_w109",
+      "stencil": 5,
+      "depth": 4,
+      "width": 109,
+      "parameters": 38914,
+      "roles": [
+        "matched_parameters"
+      ]
+    },
+    {
+      "id": "s3_d4_w112",
+      "stencil": 3,
+      "depth": 4,
+      "width": 112,
+      "parameters": 39201,
+      "roles": [
+        "matched_parameters"
+      ]
+    },
+    {
+      "id": "s3_d8_w74",
+      "stencil": 3,
+      "depth": 8,
+      "width": 74,
+      "parameters": 39665,
+      "roles": [
+        "matched_parameters"
+      ]
+    },
+    {
+      "id": "s5_d2_w192",
+      "stencil": 5,
+      "depth": 2,
+      "width": 192,
+      "parameters": 42241,
+      "roles": [
+        "width",
+        "fixed_width_depth"
+      ]
+    },
+    {
+      "id": "s3_d4_w192",
+      "stencil": 3,
+      "depth": 4,
+      "width": 192,
+      "parameters": 113281,
+      "roles": [
+        "fixed_width_depth"
+      ]
+    },
+    {
+      "id": "s5_d4_w192",
+      "stencil": 5,
+      "depth": 4,
+      "width": 192,
+      "parameters": 116353,
+      "roles": [
+        "fixed_width_depth"
+      ]
+    },
+    {
+      "id": "s3_d2_w384",
+      "stencil": 3,
+      "depth": 2,
+      "width": 384,
+      "parameters": 152065,
+      "roles": [
+        "width"
+      ]
+    },
+    {
+      "id": "s5_d2_w384",
+      "stencil": 5,
+      "depth": 2,
+      "width": 384,
+      "parameters": 158209,
+      "roles": [
+        "width"
+      ]
+    },
+    {
+      "id": "s3_d8_w192",
+      "stencil": 3,
+      "depth": 8,
+      "width": 192,
+      "parameters": 261505,
+      "roles": [
+        "fixed_width_depth"
+      ]
+    },
+    {
+      "id": "s5_d8_w192",
+      "stencil": 5,
+      "depth": 8,
+      "width": 192,
+      "parameters": 264577,
+      "roles": [
+        "fixed_width_depth"
+      ]
+    }
+  ],
+  "scope": "Only depth,width and total optimization budget vary;fixed data,loss,activation,symmetry,phase gate,precision,optimizer and sample ordering",
+  "data": {
+    "source": "curvature-data-scale-10m-20261130",
+    "training_independent_parents": 10000000,
+    "validation_independent_parents": 131072,
+    "distribution_unchanged": true,
+    "train_probe_count": 131072,
+    "train_probe_seed": 202611300441,
+    "final_test": {
+      "count": 131072,
+      "seed": 202611300544,
+      "stencil": 7,
+      "generation": "Only after every architecture/seed weight selection is frozen",
+      "previous_test": "Previous test is diagnostic development data;never used for new model selection;new final test checked against train,validation and previous test"
+    }
+  },
+  "architecture": {
+    "hidden_depths": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "width_sweep": [
+      96,
+      192,
+      384
+    ],
+    "fixed_width_depth": 192,
+    "parameter_control": "Additional4/8-hidden-layer widths nearest original39k parameter count for each stencil",
+    "components": "Linear+GELU hidden layers,linear scalar q output;unchanged row-reflection average and pure-phase gate",
+    "forbidden": [
+      "geometric priors",
+      "height functions",
+      "geometric feature block",
+      "analytic curvature/normal inference",
+      "planar SVD block",
+      "geometric fallback"
+    ]
+  },
+  "training": {
+    "budgets": [
+      24000,
+      96000
+    ],
+    "batch": 2048,
+    "loss": "unweighted q MSE",
+    "optimizer": "AdamW,weight_decay1e-5",
+    "schedule": "First24k exactly original:7e-4 until1500 then cosine7e-6;continue24k->96k with common7e-5 cosine7e-7;no result-dependent schedule",
+    "paired_order": "Same per-seed no-replacement geometry order and symmetry draws across configurations;fixed10M bank",
+    "selection": "Lowest validation q MAE at1000-update checks for each budget and seed;96k selection may retain24k best",
+    "original_anchors": "Reuse completed exact24k optimizer/model/order/augmentation checkpoints;do not retrain those first24k",
+    "precision": "FP32,TF32off,noAMP",
+    "convergence": "Report curves and last-best positions;96k is a longer fixed budget,not automatic proof of convergence"
+  },
+  "diagnosis": "Evaluate same MAE/MSE on fixed training probe and independent validation/fresh test;hold out plane/small/large curvature strata",
+  "timing": {
+    "boundary": "Single local curvature inference;GPU inputs/outputs resident,noH2D/D2H",
+    "batches": [
+      4096,
+      65536
+    ],
+    "warmup": ">=10calls and>=0.5s",
+    "repeats": 31,
+    "shared_GPU_allowed": true,
+    "exclusive_hardware_claim": false,
+    "CPU_reference": "Earlier pinned native timing reused only as labelled context;no unfair new CPU comparison"
+  },
+  "failure_localization": "operator-failure-diagnostic-20261130/report.html",
+  "all_seeds_retained": true
+}

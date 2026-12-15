@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>③ DRIFT｜从排液到黑膜：研究规划 · 2026-11-11</title>
+<style>
+:root{--bg:#f4f6f8;--paper:#fff;--ink:#202b39;--muted:#59697b;--line:#d7dfe8;--blue:#30628b;--blue-soft:#eaf0f6;--red:#b4544f;--red-soft:#f8edeb}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}main{max-width:1110px;margin:auto;padding:45px 28px 75px}h1{font:700 35px/1.45 "SimSun",serif;margin:14px 0}h2{font-size:23px;line-height:1.5;margin:0 0 18px;color:var(--blue)}h3{font-size:18px;line-height:1.6;margin:24px 0 8px}p{margin:10px 0}a{color:var(--blue);text-underline-offset:3px}.eyebrow,.meta{font-size:13px;color:var(--muted)}.en{font-size:18px;line-height:1.65}.lead{font-size:19px}.box,section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:26px 29px;margin:23px 0}.box{border-left:5px solid var(--blue)}.caution{background:var(--red-soft);border-left:4px solid var(--red);padding:13px 18px}.note{border-left:3px solid var(--blue);padding-left:15px}.sub,small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{background:white;border:1px solid var(--line);padding:17px;border-radius:8px}.metric b{display:block;font-size:25px;color:var(--blue)}nav{display:flex;flex-wrap:wrap;gap:8px 19px;margin:24px 0}li{margin:7px 0}ul,ol{padding-left:23px}.scroll{overflow:auto}table{width:100%;min-width:690px;border-collapse:collapse;font-size:14px;line-height:1.8}th,td{text-align:left;vertical-align:top;padding:12px 11px;border-bottom:1px solid var(--line)}th{background:var(--blue-soft)}.tag{display:inline-block;border-radius:4px;background:var(--blue-soft);color:var(--blue);font-size:12px;padding:2px 7px}.pending{background:var(--red-soft);color:#95413d}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flow span{padding:8px 12px;background:var(--blue-soft);border-radius:5px}.equation{font-family:Consolas,"Microsoft YaHei",monospace;background:#f3f6f9;padding:14px 17px;overflow-wrap:anywhere;font-size:14px}code{font:0.9em Consolas,monospace;background:var(--blue-soft);padding:2px 4px}.refs{font-size:14px;overflow-wrap:anywhere}.refs li{margin-bottom:11px}footer{font-size:13px;color:var(--muted)}section{scroll-margin-top:16px}@media(max-width:680px){main{padding:24px 14px 45px}h1{font-size:27px}.box,section{padding:21px 17px}.grid{grid-template-columns:1fr}.lead{font-size:17px}.en{font-size:16px}h2{font-size:21px}}@media print{body{background:white;font-size:10.5pt}main{padding:0;max-width:none}nav{display:none}section,.box{border-radius:0;break-inside:auto}h2,h3{break-after:avoid}table{min-width:0;font-size:9pt}.scroll{overflow:visible}tr,.grid,.caution{break-inside:avoid}a{color:inherit}}
+</style></head>
+<body><section id="method-review-20261118"><h2>2026-11-18｜统一方法与创新综述</h2><p>已将原始C1主线、状态化局部边缘候选、方法演变与文献边界统一整理，包含最新空间未收敛结果。研究计算仍暂停。<a href="method-review/">阅读完整综述与架构图</a></p></section><section style="max-width:1100px;margin:24px auto;padding:22px;background:white;border:1px solid #d9dfe2"><h2>2026-11-13｜非线性局部接口推进</h2><p>已完成一维非线性过渡条带与显式区域的液量、压力功和毛细形变功对照；3组合格脉冲，21/58后续尝试通过全部严格门槛，失败完整保留。下一步接入已有运动粒子膜与表活输运，不以状态数减少替代真实成本优势。<a href="nonlinear-edge/">结果与完整限制</a></p></section><section style="max-width:1100px;margin:24px auto;padding:22px;background:white;border:1px solid #d9dfe2"><h2>2026-11-13｜Stateful Edge Exchange 方法探索</h2><p>已查阅动态弯月面、表活弛豫和保持耗散降阶的已有研究，完成带状态边界的线性数值诊断。创新候选仍是局部—整体守恒耦合及其适用域，尚未完成C1。下一步优先测试非均匀、非线性边缘，再接入整体运动膜。<a href="edge-memory/">文献、计算与未达标检查</a></p></section><main><p><a href="./">← VariDrainage 研究主页</a></p>
+<header><div class="eyebrow">VARIATIONAL FILMS · ③ DRIFT · 修订版 2026-11-11</div>
+<h1>从排液到黑膜：<br/>边缘再生与可溶表面活性剂的守恒粒子模拟</h1>
+<p class="en">From Drainage to Black Films: Conservative Particle Simulation of Marginal Regeneration and Soluble Surfactant Dynamics</p>
+<p class="sub">SIGGRAPH 2027 研究规划 · 依据原始 bubble_siggraph_plan.html 的③主线展开 · 研究提案，尚非已完成贡献</p></header>
+<div class="box"><p class="lead"><strong>核心问题：</strong>为什么侧边生成的薄膜元能够改变整张皂膜的排液规律？能否从边缘夹缩、表面活性剂响应和液体交换出发，在不预设经验排液律的条件下，预测条纹下降、边缘再生以及随后黑膜的形成？</p>
+<p><strong>拟主攻的方法：</strong>局部解析膜—弯月面交界，将得到的液量、表活和能量交换以守恒方式接入整体粒子膜；检验界面恢复是否需要有限速率状态。以独立边界通量、完整条纹轨迹和黑膜压力—厚度数据约束方法。</p>
+<p class="caution">创新不建立在“变分”这个名字或一次指数吻合上，而建立在新的边缘处理及其可检验预测上。边缘交换和吸附动力学已有先例；下面三项贡献均是待验证候选，不能写成首创或已实现。</p></div>
+<div class="grid"><div class="metric"><b>78 天</b>从 2026-11-11 到 2027-01-28 论文截止</div><div class="metric"><b>60 天</b>到 2027-01-10 内部主要结果冻结</div><div class="metric"><b>1.6–1.8 → ?</b>既有加密指数仍与实验不符；不把 0.70 写入求解器</div></div>
+<nav><a href="#original">原始 idea</a><a href="#novelty">候选创新</a><a href="#baseline">已有基础</a><a href="#hypotheses">关键预测</a><a href="#method">方法路线</a><a href="#validation">实验包</a><a href="#figures">论文图表</a><a href="#schedule">时间表</a><a href="#gates">检查点</a><a href="#execution">执行规范</a><a href="#sources">文献</a></nav>
+<section id="original"><h2>01｜保留原始项目的研究对象和目标</h2>
+<p>原始总体规划将③定义为<strong>“从排液到黑膜”</strong>：从第一性原理模拟排液、marginal regeneration 和黑斑，不编码经验排液律，并与实验定量对照；列出的缺口是 Monier 指数、计算成本和黑膜开洞。本修订沿这条链展开，不将项目缩成一个通用“变分求解器”。</p>
+<div class="scroll"><table><thead><tr><th>原始要求</th><th>本规划的具体展开</th><th>如何判断完成</th></tr></thead><tbody>
+<tr><td>排液、边缘再生、黑膜</td><td>从交界处夹缩和薄膜元生成，追踪其对中心变薄及黑膜形成的作用</td><td>既有时间序列与机制消融，也有物理单位下的独立验证</td></tr>
+<tr><td>不编码经验排液律</td><td>由能量、耗散及边界解析产生通量；经验标度仅在输出端比较</td><td>冻结参数后预测保留工况；不以目标指数反拟合闭合</td></tr>
+<tr><td>与 Monier 等定量对照</td><td>同装置比较 z(h,t)、T(h)、绝对时间和宽度/几何响应</td><td>不仅报告 n，还报告轨迹残差、测量误差与跨条件误差</td></tr>
+<tr><td>降成本、黑膜开洞</td><td>局部解析避免整膜均匀加密；独立列出开孔触发与 CODA 接口</td><td>同精度全成本比较；开孔未完成时不宣称破裂，形成黑膜仍须验证</td></tr>
+</tbody></table></div>
+<p>原文中“高精度粒子”是方法方向；当前 Brookshaw/SPH 算子仍有已知误差，不把“高精度”当作既有定理。高阶算子属于 PUMA，GPU 后端属于 HASTE；它们的成果不自动成为③的创新。</p></section>
+<section id="novelty"><h2>02｜将创新落实为三个可以被否证的贡献</h2>
+<h3>C1．从局部边缘解析得到整体排液的边界交换</h3>
+<p><span class="tag pending">优先主攻 · 待实现</span> 针对整膜无法承担的边缘分辨率，建立含切向自由度的局部膜—弯月面算例，解析夹缩、薄膜元生成和交换。以保守接口把局部液量/表活通量接入整体粒子膜；只有在局部时间尺度与整膜演化可分离、误差可控时，才把局部模型缩减为较便宜的边界算子。</p>
+<p><strong>候选新意：</strong>不是首次研究交换，而是在有限成本下把尚未解析的边缘过程转成可验证的整体边界处理，并预测其引起的整体排液。必须与现有固定化学势储库、均匀加密参照及已有交换模型比较。[R3–R4]</p>
+<p><strong>最有辨识度的新结果目标：</strong>由局部解独立预测有效交换系数、生成薄膜元与相邻厚膜的厚度比，以及它们随界面状态的变化；再检验这些预测是否解释整体条纹的时间尺度和指数。把文献测得的交换系数仅作外部检验，不能先把该系数作为输入，再宣称已经预测它。若局部模型只能给出依赖未知系数的通量，应坦陈为闭合模型，并缩小主张。</p>
+<p><strong>必须留下的证据：</strong>局部通量和夹缩收敛；局部/整体接口收支相消；未参与闭合构建的几何和材料条件下仍有预测能力。如果边缘过程没有尺度分离，则保留局部随时间演化的粒子区域，不强行发明一条通用代数通量律。</p>
+<h3>C2．检验界面恢复对边缘再生和初态依赖的作用</h3>
+<p><span class="tag pending">条件性扩展 · 先做小诊断</span> 将当前瞬时局部平衡与有限速率表面—体相交换比较，检验不同拉膜/停留历程是否使相同厚度和弯月面半径下的边缘通量不同。可选状态是表面浓度与体相浓度；只有胶束弛豫时间和诊断结果要求时，才增加胶束动力学变量。</p>
+<p><strong>候选新意：</strong>不是发明吸附/解吸，而是提出并验证“界面恢复—边缘交换—宏观排液”之间的具体联系，以及能处理该联系的守恒粒子耦合。应给出实测系数或文献范围、适用尺度与反例，不允许为得到 n≈0.70 调节交换速率。[R5–R6]</p>
+<p>若合理时间尺度下有限速率响应迅速回到平衡、整体输出无可辨变化，就放弃其作为主贡献，继续 C1。若比较样品的全部状态变量均相同，不能再凭空声称仍有“记忆”；历史效应必须由显式内部状态或有依据的非局部时间模型表达。</p>
+<h3>C3．用同一材料与边界描述连接排液、再生和黑膜</h3>
+<p><span class="tag pending">最终验证贡献 · 待形成</span> 在明确的适用范围内，以同一套能量/耗散及材料输入预测条纹、再生通量和分离压控制的黑膜状态。黑膜形成不能依靠把粒子直接标黑；若需要成核触发，则必须区分确定性失稳、异质缺陷与热涨落，按机制选择噪声和统计检验。</p>
+<p><strong>候选新意：</strong>验证整条因果链并在保留工况中预测多种观测量，而非为不同现象配置彼此无关的参数。不同材料的黑膜实验应使用各自独立测得的物性，不承诺一个参数组能跨溶液通用。[R2、R11–R12]</p>
+<p class="note">最低可成稿组合是 C1 的独立方法贡献，加一组主实验和一组保留工况；C2 是否进入论文由证据决定。只有 C3 的动态黑膜也通过时，最终题目才保留 Black-Film Formation。目标仍覆盖原始完整链条，投稿范围随实际证据收缩。</p></section>
+<section id="baseline"><h2>03｜已有基础与新增工作必须分开</h2>
+<p class="meta">源码核对基点：<code>afcdf5a3e8618dd9df89cf4c842e3edab640c49e</code>。下表是继承文档与代码状态，本次修订没有运行新模拟。</p>
+<div class="scroll"><table><thead><tr><th>当前基础</th><th>已有证据</th><th>不能据此宣称</th></tr></thead><tbody>
+<tr><td>图通量排液、能量/耗散、SDS 热力学、SI 单位</td><td>排液子步、导数和守恒检验；开发记录为115项检查通过</td><td>首次变分薄膜、首次粒子薄膜或完整模型已实验验证</td></tr>
+<tr><td>4×5 mm框架SDS膜，6 s物理时间</td><td>既有计算约2.2 h；终态平均厚度约0.958 μm</td><td>复现了16×5 mm实验装置，或得到正确条纹指数</td></tr>
+<tr><td>2×2.5 mm框架，dx 50–25 μm</td><td>既有条纹指数约1.6–1.8，均值变薄近收敛</td><td>侧边夹缩和边界总通量也已收敛</td></tr>
+<tr><td>6 μm可溶膜约50 ms落到3.7 μm</td><td>存在快速初始损失；需要重查实验初态和张力响应</td><td>瞬时平衡一定是唯一错误，或实际拉出的厚膜一定不应初始拉伸</td></tr>
+<tr><td>无量纲黑斑/羽流；SI分离压入口</td><td>有定性场景与材料参数入口</td><td>已验证SI动态黑膜，或黑膜形成等于真正开孔</td></tr>
+</tbody></table></div>
+<p>现有排液使用<strong>步内冻结迁移率的隐式能量更新</strong>；整体采用力学—排液—输运/再分配等分裂。弯月面是固定化学势储库，可溶表活局部再分配是平衡处理。新规划不把它们改称“全物理单体无条件耗散”或“有限速率模型”。</p></section>
+<section id="hypotheses"><h2>04｜在写大模型前，先区分三个解释</h2>
+<div class="scroll"><table><thead><tr><th>假设</th><th>最小可区分试验</th><th>预期判据与否证方式</th></tr></thead><tbody>
+<tr><td>H0：装置、初态或分析口径造成差距</td><td>合成条纹验证；核对实验几何、拉膜时间原点、材料张力和拟合区间</td><td>仅修正比较方式即可解释差距时，先修正验证链，不把差异包装为新机制</td></tr>
+<tr><td>H1：未解析的边缘交换控制整体排液</td><td>同材料/几何下，仅改变边缘局部分辨率与接口处理；先一维夹缩，再二维边缘再生</td><td>通量、薄膜元厚度比及中心条纹协同变化，并趋向收敛，才支持C1；只有最薄一列变深不够</td></tr>
+<tr><td>H2：界面恢复改变瞬态弹性与边缘交换</td><td>均匀面积阶跃/周期扰动；同初始厚度、不同准备历程；平衡/动力学/不溶极限对照</td><td>独立张力响应与边缘通量均支持、且系数有物理依据，才推进C2；合理速率无效则否证</td></tr>
+</tbody></table></div>
+<h3>比“指数吻合”更有辨识度的预测</h3>
+<ul><li><strong>几何预测：</strong>冻结材料输入后改变框架宽度、边界曲率或局部弯月面条件，预测交换量、薄膜元统计和T(h)如何共同变化；不能只重拟合另一个n。</li>
+<li><strong>准备历程预测：</strong>若有限速率机制成立，在相同h和r下，不同拉膜/停留历程导致可测的张力、表活分配与早期通量差异；充分弛豫后差异应减弱。没有配套实验数据时只能作为数值预测，不能称为已实验验证。</li>
+<li><strong>黑膜预测：</strong>在匹配化学条件下改变外压或边界吸力，比较稳定厚度及动态前沿；薄膜压力平衡与黑斑成核是两项不同检验。</li></ul>
+<p>先估计交换、跨膜扩散、边缘流动和整膜排液的时间尺度。可用 τ<sub>exchange</sub>/τ<sub>edge</sub> 等比值组织结果，但不提前宣布存在通用塌缩曲线，也不凭一次消融宣布因果成立。</p></section>
+<section id="method"><h2>05｜方法展开：局部解析、守恒耦合、物理黑膜</h2>
+<div class="flow"><span>已冻结的物理基线</span> → <span>一维夹缩检验</span> → <span>二维局部边缘</span> → <span>整体守恒交换</span> → <span>条纹与黑膜验证</span></div>
+<h3>A．明确两种液体输运，避免重复计数</h3>
+<p>把膜表面材料运动携带的液体与相对表面的排液通量分别记账。示意连续式如下；它只是变量组织，既有润滑理论是起点，不能把这条质量方程称为新方程。</p>
+<div class="equation">∂<sub>t</sub>h + ∇<sub>s</sub>·(h u<sub>s</sub> + q) = 0<br/>相对运动接口 Γ：J<sub>V</sub> = [h(u<sub>s</sub> − v<sub>Γ</sub>) + q]·n<sub>Γ</sub></div>
+<p>其中u<sub>s</sub>、q及迁移率须从同一速度分解推导，核对与Chomaz自由膜近似的阶次，不能把面内流动和Poiseuille通量重复加入。实际表活流量还需分别包含两侧表面输运、体相随液体对流和适用的扩散项。</p>
+<h3>B．先解析一个边缘，再决定是否降阶</h3>
+<p>一维横截面用于检查压力、夹缩、通量与边界条件；<strong>它不能产生或验证二维羽流</strong>。随后建立具有沿边方向自由度的局部区域，使用一致材料模型和有几何来源的弯月面条件。局部域尺寸、沿边边界、扰动幅度均做敏感性检查；扰动不用于调出指定羽流形状。</p>
+<p>局部与整体接口交换液量、表活及相应功，接口两侧收支等大反向。降阶候选输入包括厚度、化学势、界面状态和曲率，输出为交换通量及可验证的不确定性。若离线构建近似，应公开局部样本、适用范围与保留样本误差；不以实验的n、z(h,t)作训练或拟合目标。</p>
+<h3>C．按证据加入表面交换动力学</h3>
+<p>以两侧表面量和体相溶质量为状态，保持总表活收支。近线性响应区可由化学势差和正耗散给出交换；远离平衡时核对质量作用律、详细平衡与凸耗散势，不能随意塞入常系数二次形式。文献缺失的速率先给范围分析；不能把范围扫描最接近实验的点称为预测。</p>
+<p>数值上先保证局部交换与排液子步的可行性、守恒及相应耗散，再检查力学、输运、重映射和边界功组成的完整收支。冻结迁移率、分裂误差及非线性未收敛步均报告。不预先承诺一次Newton解全部变量。</p>
+<h3>D．从分离压到黑膜，而非把粒子涂黑</h3>
+<p>按相同溶液的表面张力、盐、温度与外压选择分离压及短程作用；逐项注明测量来源和建模选择。先验证压力—厚度，再检验排液到稳定薄膜、前沿和液量重分布。黑膜过渡区域需要解析或单独论证正则化尺度；不能把任意加宽的前沿当作材料预测。</p>
+<p>如确需热涨落，噪声协方差应与离散迁移率及温度相容，状态依赖噪声的随机解释/漂移也需核对。不得把加在粗层的任意噪声幅度称为实温涨落；多个种子只在热成核场景必要，确定性平衡检查不靠随机种子增加工作量。</p></section>
+<section id="validation"><h2>06｜最小实验包：每个新主张对应独立证据</h2>
+<div class="scroll"><table><thead><tr><th>编号</th><th>问题与对照</th><th>必须交付 / 验收</th></tr></thead><tbody>
+<tr><td>E0 分析与装置</td><td>合成轨迹恢复已知指数；核对同装置、初态、张力、z方向与时间原点</td><td>冻结分析协议、参数表和不确定性；不适用t<sub>max</sub>时不强拟合</td></tr>
+<tr><td>E1 边缘局部</td><td>一维参照→二维局部；固定储库与新接口；至少两档边缘加密、时间步减半</td><td>拟设门槛：积分通量及夹缩宽度/深度变化&lt;10%，主要厚度量变化&lt;2%；若观察到更严格精度需求，调整并记录理由</td></tr>
+<tr><td>E2 机制辨识</td><td>小幅面积响应；平衡/有限速率/不溶极限；控制准备历程</td><td>守恒、已知极限和张力响应；无可辨效应即撤销H2主张。不溶对照不是同溶液实验替代</td></tr>
+<tr><td>E3 主定量验证</td><td>Monier表I：W16×H5mm，D250μm，η1.5mPa·s；与原模型同条件比较</td><td>完整z(h,t)、T(h)、n、时间尺度及残差；该工况n=0.70±0.23，十八组统计0.70±0.14分开报告</td></tr>
+<tr><td>E4 保留条件</td><td>冻结参数后选择另一宽度/高度/黏度工况；R4边界通量作独立约束</td><td>先确认装置相容性，给无重调的预测及误差；若只得到一个指数，证据不闭环</td></tr>
+<tr><td>E5 物理黑膜</td><td>同材料压力—厚度与SI动态形成；适用时比较前沿或成核统计</td><td>不借用TTAB或非离子体系的厚度常数替代SDS；缺数据时区分数值自洽与实验验证</td></tr>
+<tr><td>E6 方法与成本</td><td>同方程、同精度的保守隐式参照；原边界/新边界/可选动力学；粗整膜+局部与均匀细参照</td><td>全成本、峰值内存、误差、守恒及未收敛步；不能只挑显式失稳基线或只报CG迭代数</td></tr>
+</tbody></table></div>
+<p>本表百分比是拟定的内部数值检查目标，不是已达到的误差，也不是实验吻合的替代标准。实验接受范围由实际测量误差、初态/参数不确定性和拟合稳定性决定，不能只要求某次n落进一个区间。</p>
+<p>对比范围必须更新：Ishida2020、Huang2020、thin-film SPH2021、MELP2022、涡粒子—网格2024、Lalli–Giusti2024，以及2025–2026交换研究。能复现的相同算例做直接对照；不能复现或物理范围不一致时，明确写模型层面对比，不虚构性能结论。[R7–R14]</p></section>
+<section id="figures"><h2>07｜六组论文图：先证明机制，再制作主视觉</h2>
+<ol><li><strong>从排液到黑膜的主视觉：</strong>真实计算状态和物理时间；标明哪些是实参预测、哪些只是定性演示。</li>
+<li><strong>局部—整体方法：</strong>交界解析区域、材料运动与相对通量、接口液量/表活/功的收支。</li>
+<li><strong>机制图：</strong>边缘分辨率和通量、界面响应及必要的消融；H2未成立时不制作“界面记忆导致排液”的结论图。</li>
+<li><strong>同装置与保留工况：</strong>完整条纹轨迹、T(h)、绝对时间、几何/宽度响应；同时展示失效范围。</li>
+<li><strong>黑膜：</strong>匹配材料的压力—厚度图、SI动态形成与前沿；有统计主张才展示多种子区间。</li>
+<li><strong>数值和成本：</strong>局部/整体收敛、时间步、收支、整体耗时与峰值内存。</li></ol>
+<p>新增科学图用学术红蓝配色，输出PNG并同时输出可行的矢量PDF；粒子场按圆盘绘制，观看页可离线打开。图形学视觉表达服务于已验证的物理过程。</p></section>
+<section id="schedule"><h2>08｜78天推进表：按证据逐步增加复杂度</h2>
+<p>2026-11-11核对官方日期：提交表单及冲突信息2027-01-21、论文01-28、上传01-29，均22:00 UTC；投稿细则仍待公布。内部主要结果冻结01-10、正文定稿01-25。[R1]</p>
+<div class="scroll"><table><thead><tr><th>日期</th><th>主任务</th><th>交付和决策</th></tr></thead><tbody>
+<tr><td>11/11–11/15</td><td>E0冻结基线与分析；整理已有6s结果；确认当前机器短算例成本</td><td>可比较的参数/分析协议；不重跑已冻结且数据完整的长算例</td></tr>
+<tr><td>11/16–11/22</td><td>一维夹缩与均匀界面响应；筛查H0/H1/H2</td><td>11/22选择C1主攻的具体边界问题；决定是否保留有限速率扩展</td></tr>
+<tr><td>11/23–11/29</td><td>二维局部边缘与守恒接口原型；小规模黑膜平衡材料核对</td><td>局部/整体接口收支、空间步长检查；若无尺度分离就保留在线局部区域</td></tr>
+<tr><td>11/30–12/06</td><td>整体小框架旧/新方法对照；有证据时接入C2</td><td>12/06需要方法增量与独立机制证据；不能只有视觉变化</td></tr>
+<tr><td>12/07–12/20</td><td>同实验装置主验证及一组保留工况；SI动态黑膜短跑</td><td>图③④初稿、独立边界检验；12/20确认投稿核心和黑膜范围</td></tr>
+<tr><td>12/21–01/03</td><td>SI动态黑膜、必要统计、成本消融与失效范围</td><td>六组图主数据基本齐备；方法和实验章节随结果整理</td></tr>
+<tr><td>01/04–01/10</td><td>独立复跑主结果、检查复现证据，补最后关键缺口</td><td>01/10冻结结果与主张，形成完整初稿</td></tr>
+<tr><td>01/11–01/20</td><td>共同作者审阅、视频、补充材料、匿名与引用检查</td><td>可投稿版本；01/18准备登记材料</td></tr>
+<tr><td>01/21–01/28</td><td>按正式细则登记；正文修订与上传核对</td><td>01/25内部定稿，留三天上传检查</td></tr>
+</tbody></table></div>
+<p>阶段日期是研究组织安排，不是对运行速度和机制成立的保证；不同时开展全套边界、胶束、三维几何、GPU和破裂拓扑重写。</p></section>
+<section id="gates"><h2>09｜什么结果值得继续，什么结果应当收缩</h2>
+<ul><li><strong>11/22：</strong>H0成立则先修验证；H1成立则集中边缘处理；H2有独立响应证据才加入交换动力学。均无证据时用局部守恒/量纲和边界输入审计定位，不直接扩大参数扫描。</li>
+<li><strong>12/06：</strong>若新边界只改变n但局部通量不收敛，不进入大装置长跑；若降阶误差不可控，使用在线局部解析或缩小场景。没有独立方法增量时重新审视论文定位。</li>
+<li><strong>12/20：</strong>至少需要一个可验证的方法贡献、主实验和保留条件。只有漂亮羽流或一个指数吻合，不能视为SIGGRAPH证据完成。</li>
+<li><strong>01/10：</strong>排液与方法成立、动态黑膜未闭环，则采用不含黑膜的题目；核心实验和独立贡献仍不成立，则保留研究记录并调整投稿节奏。</li></ul>
+<p><strong>题目随证据确定：</strong>当前用“从排液到黑膜”作为研究范围；若C1与全链验证成立，可用 <em>Conservative Particle Simulation of Soap-Film Drainage and Black-Film Formation with Resolved Border Exchange</em>。若只完成排液，使用 <em>Conservative Particle Simulation of Soap-Film Drainage with Resolved Border Exchange</em>。尚不使用First、Parameter-Free或已验证的Predictive作为结论性标签。</p></section>
+<section id="execution"><h2>10｜范围、资源和复现纪律</h2>
+<p><strong>③负责：</strong>单膜热力学、局部膜—弯月面物理、排液与实验条纹、物理黑膜；代码进入<code>thin_film/</code>。局部有限储库可作为单膜边界诊断，但不另写⑥的Plateau网络。<strong>⑥负责：</strong>网络液量、运动耦合和泡沫事件；真正开孔后的液环/液滴归CODA，空气动力学归GUST，高阶算子归PUMA，GPU后端归HASTE。跨项目依赖由所属分支实现再审查合入。</p>
+<p><strong>黑膜开洞仍列为扩展目标：</strong>在形成黑膜与临界厚度证据之后，记录可能的失稳/成核判据、事件前液量与动量，并与CODA协商接口；没有物理破裂验证时不加任意厚度阈值宣称预测。不会为了保留原文“开洞”一词把液环和碎裂并入③核心时间表。</p>
+<p><strong>成本先测：</strong>既有小规模约35–60分钟/物理秒是历史记录，当前机器和新局部模型均先跑0.1–0.5s或更短诊断测成本。先做符号分解复用和组装剖析，不依赖HASTE按时交付。与⑥并行时按实际精力保留工作上限，不将未经确认的70/30比例写作团队承诺。</p>
+<p>主装置长跑启动前先写出总步数、实测每步成本、所需分辨率和可承担的墙钟预算。若预算无法覆盖16×5 mm装置及必要重复，应优化或选有完整参数的另一已发表装置，并重新声明验证对象；不能以小框架替代后仍声称复现原装置。</p>
+<p><strong>长运行：</strong>记录提交、完整环境、参数、日志、帧位置、墙钟、内存及未收敛步；日志进<code>results/logs/</code>，超过5MB帧不入Git。用户要求：每次训练预计超过2小时，启动时设置每30分钟监视任务；本项目若启动超过2小时的模拟也采用同样监视频率，检查进度、收支、求解失败与输出增长。没有启动长任务时不创建空监视任务。</p>
+<p><strong>分支：</strong>继续使用<code>p3-codex-development</code>的独立工作树；不切换其他会话分支，不重建归档分支，只显式暂存本项目路径。结果变化时同步README、RESULTS和结果页。每次运行清理本次VF_*环境变量。</p>
+<p class="caution">这份规划只修订研究问题、方法候选和验收标准。本轮未实现C1/C2/C3、未运行新实验，也未把此前的定性黑斑或数值检查升级为实验验证。</p></section>
+<section class="refs" id="sources"><h2>11｜文献依据与本地入口</h2>
+<p>本规划依据原始总体HTML、当前③交接/源码，以及本地26条定向查新记录（22篇PDF，4条全文未取得）。不是穷尽所有文献的首创性证明。可溶薄膜梯度动力学、Onsager时间离散、曲面Rayleighian、边缘交换均已有先例；区别须落到自由皂膜的具体离散、边界预测及验证范围。</p>
+<ol>
+<li id="r1">[R1] <a href="https://s2027.siggraph.org/program/technical-papers/">SIGGRAPH 2027 Technical Papers</a>，2026-11-11核对日期；正式细则待公布。</li>
+<li id="r2">[R2] Monier et al., <a href="https://arxiv.org/abs/2401.03931">Self-similar and Universal Dynamics in Drainage of Mobile Soap Films</a>, PR Fluids 9, 124001 (2024)。主实验、Table I与轨迹测量定义。</li>
+<li id="r3">[R3] Vigna-Brummer et al., <a href="https://arxiv.org/abs/2503.00630">Flowing Menisci: Coupled Dynamics and Liquid Exchange with Soap Films</a>, PRL 135, 094001 (2025)。膜供液改变弯月面的直接近邻。</li>
+<li id="r4">[R4] Vigna-Brummer et al., <a href="https://arxiv.org/abs/2605.27108">Quantifying the liquid flow between a soap film and a vertical meniscus</a> (2026预印本)。独立交换系数与稳态/瞬态检验。</li>
+<li id="r5">[R5] Chomaz, <a href="https://yakari.polytechnique.fr/Django-pub/documents/chomaz2001rp-1pp.pdf">The dynamics of a viscous soap film with soluble surfactant</a>, JFM 442, 387–409 (2001)。自由膜连续物理来源。</li>
+<li id="r6">[R6] Thiele, Archer &amp; Pismen, <a href="https://arxiv.org/abs/1609.00946">Gradient dynamics models for liquid films with soluble surfactant</a>, PR Fluids 1, 083903 (2016)。基底薄膜的多场热力学和吸附先例，不与自由膜直接混同。</li>
+<li id="r7">[R7] Ishida et al., <a href="https://cs.uwaterloo.ca/~thachisu/spthick.pdf">A Model for Soap Film Dynamics with Evolving Thickness</a>, SIGGRAPH 2020。动态厚度与非流形网格。</li>
+<li id="r8">[R8] Huang et al., <a href="https://light.informatik.uni-bonn.de/light.informatik.uni-bonn.de/chemomechanical-simulation-of-soap-film-flow-on-spherical-bubbles/index.html">Chemomechanical Simulation of Soap Film Flow on Spherical Bubbles</a>, SIGGRAPH 2020。固定球面化学力学及隐式更新。</li>
+<li id="r9">[R9] Wang et al., <a href="https://arxiv.org/abs/2105.07656">Thin-Film Smoothed Particle Hydrodynamics Fluid</a>, SIGGRAPH 2021；Deng et al., <a href="https://yitongdeng.github.io/MELP_Project.github.io/">MELP</a>, SIGGRAPH 2022。必须说明与团队已有粒子薄膜工作的增量；MELP黑斑段落为预设种子标记与附加界面力。</li>
+<li id="r10">[R10] Tao et al., <a href="https://taoningxiao.github.io/files/VortexBubble.pdf">A Vortex Particle-on-Mesh Method for Soap Film Simulation</a>, SIGGRAPH 2024。更新图形学对照范围。</li>
+<li id="r11">[R11] Lalli &amp; Giusti, <a href="https://doi.org/10.1017/jfm.2024.335">Thin film modelling of magnetic soap films</a>, JFM 986, A7 (2024)。已有分离压、稳定黑膜及定性再生模拟。</li>
+<li id="r12">[R12] Schwartz &amp; Roy, <a href="https://doi.org/10.1006/jcis.1999.6426">Modeling Draining Flow in Mobile and Immobile Soap Films</a> (1999)；Casteletto et al., <a href="https://doi.org/10.1103/PhysRevLett.90.048302">Stability of Soap Films: Hysteresis and Nucleation of Black Films</a> (2003)。本地全文尚未取得，已核对摘要；后者还需补查2005 Comment/Reply。</li>
+<li id="r13">[R13] Chen, Liu &amp; Xu, <a href="https://arxiv.org/abs/2406.12652">The Onsager principle and structure preserving numerical schemes</a> (2024)。通量约束和最小化时间离散的通用先例。</li>
+<li id="r14">[R14] Zhu, Saintillan &amp; Chern, <a href="https://arxiv.org/abs/2407.14025">Stokes flow of an evolving fluid film with arbitrary shape and topology</a>, JFM 1003, R1 (2025)。曲面离散Rayleighian先例，与厚度排液问题有别。</li>
+<li id="r15">[R15] Aradian et al., <a href="https://arxiv.org/abs/cond-mat/0105318">Marginal pinching in soap films</a> (2001)。局部夹缩标度，只作适用极限下的诊断。</li>
+<li id="r16">[R16] Monier et al., <a href="https://arxiv.org/abs/2511.08194">Soap Film Drainage Using a Centrifugal Thin Film Balance</a>, Soft Matter 22, 2339–2349 (2026)。初始拉伸与有效重力效应；Ziapkoff et al., <a href="https://arxiv.org/abs/2607.06363">Stabilising Evaporating Soap Films with Salt</a> (2026)。蒸发与材料依赖边界。</li>
+</ol>
+<p>本页是2026-11-11研究规划。以下新增方法均是候选贡献，进展以研究主页中的实测记录为准。</p>
+</section>
+<footer>③研究规划修订 · 2026-11-11 · 原始目标：从排液到黑膜 · 核心候选：局部边缘解析与整体守恒交换 · 所有新增机制和性能主张待验证 · 开发分支 p3-codex-development</footer>
+</main></body></html>

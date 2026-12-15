@@ -1,0 +1,136 @@
+{
+  "files": [
+    {
+      "path": "plic-pareto-resolved-20261126/deployment_selection_locked.json",
+      "sha256": "4337f1a5f33ededf4b31f1a3bc1b708f17e8a21901ebe0165f31c8746fc4249a"
+    },
+    {
+      "path": "plic-pareto-resolved-20261126/stage2_courant_objective/train_stage2.py",
+      "sha256": "23420d3d242f278a028843b535d0a389caf3e19cd4682965dc8227a1a175b582"
+    },
+    {
+      "path": "plic-pareto-resolved-20261126/stage2_courant_objective/protocol.json",
+      "sha256": "44f6c6870138d129c696b75f5c99a9dbafbaf95ec8c7bc84fec2fecdac09ee9e"
+    },
+    {
+      "path": "plic-pareto-resolved-20261126/stage2_courant_objective/training_protocol.json",
+      "sha256": "fa008b923ded3bca24e7f49956a82295ea6597b62142fae58728398c57eef982"
+    },
+    {
+      "path": "plic-pareto-resolved-20261126/train_resolved.py",
+      "sha256": "05dc0bd7d1d974b3f46bb36bbd6f2096b3518ef026982918b1fd4b92c614946b"
+    },
+    {
+      "path": "plic-pareto-resolved-20261126/data/generation_protocol.json",
+      "sha256": "d30ee4b653304ea26c1f5eee1dcdffddde12cdeecd4d11bf707c9a7e728f4d4f"
+    },
+    {
+      "path": "operator-ablation-20261122/03-data-stencil/protocol.json",
+      "sha256": "babd0759c49d3ea817a08b8353b05c882fbd4704272064cdad24648817840961"
+    },
+    {
+      "path": "operator-ablation-20261122/03-data-stencil/data/enhanced_train.npz",
+      "sha256": "1b600b721fbd41071fa84ba774d0bd2fcfb342d4d8bd3cf699dc331efd79225e"
+    },
+    {
+      "path": "plic-pareto-resolved-20261126/data/train.npz",
+      "sha256": "1c327cb9ba93e93a13d4e2dc228285a5142b19d48aafae93412bb5a654d8ef0f"
+    },
+    {
+      "path": "plic-pareto-resolved-20261126/data/train_multic.npz",
+      "sha256": "ef6842d6f85133e6815fdbfcd55700913b09dee66cd7494bf51ea545600ac9f2"
+    }
+  ],
+  "stage1": "compact_s5_w64_b16 initialized from scratch,12000 steps;50:50 resolved enhanced cubic/newcircle mixture,single stored C;ratio+volume MSE",
+  "stage2": "Initialized from stage1 selected checkpoints,12000 steps;0.5 old transported-volume L1 +0.5 circle transported-volume L1. Old batch512,new basebatch256 with all16C averaged perbase. Uniform base sampling with replacement.",
+  "augmentations": "independent0.5 phase complement and0.5 row reflection. No flux transpose augmentation. Row-reflection also hard averaged in model.",
+  "Cgrid": [
+    0.03125,
+    0.09375,
+    0.15625,
+    0.21875,
+    0.28125,
+    0.34375,
+    0.40625,
+    0.46875,
+    0.53125,
+    0.59375,
+    0.65625,
+    0.71875,
+    0.78125,
+    0.84375,
+    0.90625,
+    0.96875
+  ],
+  "circle_original_stored_C_used_in_stage2_training": false,
+  "curvature_10M_bank_used_for_this_flux": false,
+  "geometry_independent_count": 261982,
+  "C16_targets_are_not_independent_geometries": true,
+  "model": {
+    "architecture": "compact_monotone_flux_v1",
+    "linear_sizes": [
+      25,
+      64,
+      64,
+      16
+    ],
+    "hidden_layers": 2,
+    "hidden_width": 64,
+    "linear_layers_including_output": 3,
+    "activation": "GELU",
+    "trainable_parameters": 6864,
+    "parameter_formula": "26*64+65*64+65*16",
+    "stencil": "5x5 raw VOF",
+    "courant_input": "C used by deterministic CDF decoder;not concatenated to MLP",
+    "head": "16 positive softplus masses,normalized cumulative piecewise-linear CDF;row-reflection mass average;capacity bounds and hard C0/C1 endpoints",
+    "seeds": [
+      4101,
+      4102,
+      4103
+    ],
+    "selected_stage2_steps": [
+      11400,
+      12000,
+      12000
+    ]
+  },
+  "old_generator": "operator-ablation-20261122/03-data-stencil/run_training.py:sample_coeff/make_data;stored random50% Cartesian transpose and50% phase before online augmentation,stored C uniform[0,1]",
+  "state_bins": {
+    "q_abs": [
+      0.0,
+      0.001953125,
+      0.0078125,
+      0.03125,
+      0.125,
+      0.2500001
+    ],
+    "folded_gradient_angle_degrees": [
+      0.0,
+      5.0,
+      15.0,
+      30.0,
+      45.00001
+    ],
+    "f": [
+      0.0,
+      0.002,
+      0.05,
+      0.2,
+      0.8,
+      0.95,
+      0.998,
+      1.000001
+    ],
+    "C": [
+      0.0,
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95,
+      1.000001
+    ],
+    "interpretation": "Coarse bin occupancy only;not completeness of derivatives or labels. q=0 included in first bin."
+  },
+  "local_mass_definition": "Sum of actual training objective probability within joint metric balls r=.02/.04: .5*old_count/(4*Nold)+.5*new_count/(4*16*Ncircle). Exact virtual augmentation/C variants,not independent geometry counts."
+}

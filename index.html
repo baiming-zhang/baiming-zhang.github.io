@@ -1,0 +1,1306 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta name="msvalidate.01" content="5F375DE5AAE017237DCC8104C2E0E75E" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LTHBZJCJWX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LTHBZJCJWX');
+  </script>
+
+  <meta charset="UTF-8">
+  <link rel="alternate" hreflang="en" href="https://baiming-zhang.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://baiming-zhang.github.io/cn/">
+  <title>Baiming</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="icon" type="image/png" href="/images/cat.jpg">
+  <script defer src="/homepage-analytics.js?v=5"></script>
+
+  <style>
+    html {
+      background: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    h2 {
+      font-weight: 800;
+    }
+
+    body {
+      background: #ffffff;
+      zoom: 1.15;
+    }
+
+    .site-shell {
+      display: flex;
+      align-items: stretch;
+      gap: 34px;
+      width: calc(100% - 28px);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .site-content {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+      max-width: 1000px;
+    }
+
+    .section-anchor {
+      scroll-margin-top: 28px;
+    }
+
+    .side-nav {
+      position: sticky;
+      top: 0;
+      flex: 0 0 189px;
+      align-self: flex-start;
+      display: flex;
+      flex-direction: column;
+      height: 86vh;
+      min-height: 620px;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 28px 18px 28px 24px;
+      overflow: hidden;
+      border-right: 0;
+      background: #ffffff;
+      box-shadow: none;
+      transform: translateX(-16px);
+    }
+
+    .side-nav-links {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(17px, 2.8vh, 30px);
+      transform: translateY(-3px);
+    }
+
+    .side-nav a {
+      position: relative;
+      isolation: isolate;
+      display: block;
+      padding: 9px 10px 9px 24px;
+      border-radius: 9px;
+      color: #686864;
+      font-size: 12.5px;
+      line-height: 1.3;
+      transform: scale(1);
+      transform-origin: left center;
+      transition: color 350ms ease, background-color 350ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .side-nav a::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(232, 232, 227, 0.96) 0%, rgba(242, 242, 238, 0.65) 58%, rgba(255, 255, 255, 0) 100%);
+      box-shadow: 0 3px 10px rgba(20, 20, 18, 0.035);
+      content: "";
+      pointer-events: none;
+      opacity: 0;
+      transform: scaleX(0.35);
+      transform-origin: left center;
+      transition: opacity 900ms ease, transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .side-nav a::before {
+      position: absolute;
+      top: 50%;
+      left: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #bebeb8;
+      content: "";
+      transform: translateY(-50%);
+      transition: background-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    }
+
+    .side-nav a:hover,
+    .side-nav a:focus {
+      color: #20201e;
+      background: rgba(239, 239, 235, 0.9);
+      transform: translateX(3px) scale(1.035);
+    }
+
+    .side-nav a.active {
+      color: #171715;
+      font-weight: 800;
+      background: transparent;
+      transform: translateX(4px) scale(1.13);
+    }
+
+    .side-nav a.active::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .side-nav a.active::before {
+      background: #2f2f2c;
+      box-shadow: 0 0 0 3px rgba(47, 47, 44, 0.10);
+      transform: translateY(-50%) scale(1.16);
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width:1000px;
+      border: 0;
+      border-spacing: 0;
+      border-collapse: separate;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .inner-table {
+      width: 100%;
+      border: 0;
+      border-spacing: 0;
+      border-collapse: separate;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .header-table {
+      width: 100%;
+      border: 0;
+      border-spacing: 0;
+      border-collapse: separate;
+      margin-right: auto;
+      margin-left: -6px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-info {
+      padding: 2.5%;
+      width: 65%;
+      vertical-align: middle;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    .profile-cell {
+      padding: 2.5%;
+      width: 35%;
+      max-width: 35%;
+      vertical-align: middle;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    .profile-photo {
+      width: 80%;
+      max-width: 100%;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .name-title {
+      text-align: left;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.0;
+      margin-bottom: 20px;
+    }
+
+    .chinese-name {
+      font-size: 20px;
+      color: #888;
+    }
+
+    .name-title a {
+      font: inherit;
+      color: inherit;
+    }
+
+    .name-title a:hover,
+    .name-title a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .contact-links {
+      text-align: center;
+      margin-top: 18px;
+      line-height: 1.8;
+    }
+
+    .contact-links img {
+      height: 15px;
+      vertical-align: -2px;
+      margin-right: 0;
+    }
+
+    .section-cell {
+      padding: 16px;
+      width: 100%;
+      vertical-align: middle;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    .inner-table.section-anchor h2::before {
+      content: "";
+      display: block;
+      border-top: 1px solid #e1e5e9;
+      margin-bottom: 14px;
+    }
+
+    .news-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .news-list li {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .news-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .news-date {
+      margin-right: 6px;
+      color: #66717f;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .awards-list li,
+    #other-experience li {
+      margin-bottom: 12px;
+    }
+
+    .awards-list li:last-child,
+    #other-experience li:last-child {
+      margin-bottom: 0;
+    }
+
+    .projects-table {
+      width: 100%;
+      border: 0;
+      border-spacing: 0 10px;
+      border-collapse: separate;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .projects-table.compact-note-gap {
+      margin-top: -12px;
+    }
+
+    .projects-table.funding-projects {
+      margin-top: -12px;
+      margin-bottom: -12px;
+    }
+
+    #awards .section-cell {
+      padding-bottom: 4px;
+    }
+
+    #awards .section-cell h2 {
+      margin-bottom: 0;
+    }
+
+    .projects-table.awards-projects {
+      border-spacing: 0 2px;
+      margin-top: -4px;
+    }
+
+    .awards-list-table {
+      margin-top: -12px;
+    }
+
+    .awards-projects .project-image-cell,
+    .awards-projects .project-text-cell {
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .experience-projects .project-image-cell {
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .experience-projects .project-text-cell {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .project-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .project-image-cell {
+      padding: 16px;
+      width: 20%;
+      vertical-align: middle;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    .project-image {
+      width: 160px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .experience-fluid-video {
+      filter: brightness(1.18);
+    }
+
+    .climate-video {
+      -webkit-clip-path: ellipse(33.9% 41.6% at 49.4% 50.5%);
+      clip-path: ellipse(33.9% 41.6% at 49.4% 50.5%);
+    }
+
+    .project-text-cell {
+      padding: 20px;
+      width: 80%;
+      vertical-align: middle;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    .publication-status {
+      color: #000;
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .funding-note {
+      margin: 7px 0 0;
+      color: #555;
+      font-size: 0.95em;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+
+    .footer-text {
+      text-align: center;
+      font-size: 13px;
+      color: #999;
+    }
+
+    @media screen and (max-width: 1100px) {
+      .site-shell {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .site-content {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .section-anchor {
+        scroll-margin-top: 66px;
+      }
+
+      .side-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: block;
+        width: 100%;
+        margin: 0 0 8px;
+        padding: 8px 10px;
+        border: 0;
+        border-bottom: 0;
+        border-radius: 0;
+        background: #ffffff;
+        box-shadow: none;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transform: none;
+        min-height: 0;
+        height: auto;
+      }
+
+      .side-nav-links {
+        display: flex;
+        flex: none;
+        flex-direction: row;
+        gap: 3px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        transform: none;
+      }
+
+      .side-nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .side-nav a {
+        flex: 0 0 auto;
+        padding: 7px 10px 7px 19px;
+        white-space: nowrap;
+      }
+
+      .side-nav a:hover,
+      .side-nav a:focus {
+        transform: none;
+      }
+
+      .side-nav a.active {
+        transform: scale(1.07);
+      }
+    }
+
+    @media screen and (max-width: 760px) {
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        zoom: 1;
+        margin: 0;
+        padding: 0 14px;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .page-wrap {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .side-nav {
+        width: calc(100% + 28px);
+        margin-left: -14px;
+        padding-right: 14px;
+        padding-left: 14px;
+      }
+
+      .header-table {
+        margin-left: 0;
+      }
+
+      .header-row {
+        display: block;
+      }
+
+      .header-info,
+      .profile-cell {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 18px 4px 8px 4px;
+        text-align: center;
+        box-sizing: border-box;
+      }
+
+      .profile-cell {
+        display: block;
+        padding-top: 22px;
+        padding-bottom: 4px;
+      }
+
+      .profile-photo {
+        width: 46%;
+        max-width: 190px;
+        min-width: 130px;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .name-title {
+        text-align: center;
+        font-size: 28px;
+        line-height: 1.15;
+        margin-top: 4px;
+        margin-bottom: 16px;
+      }
+
+      .chinese-name {
+        display: block;
+        font-size: 18px;
+        margin-top: 6px;
+      }
+
+      .header-info p:not(.name-title):not(.contact-links) {
+        text-align: left !important;
+        margin-left: 2px;
+        margin-right: 2px;
+      }
+
+      .header-info .name-title {
+        text-align: center !important;
+      }
+
+      .header-info .contact-links {
+        display: block;
+        width: 100%;
+        text-align: center !important;
+        margin: 16px auto 0 auto;
+        line-height: 2.0;
+      }
+
+      .header-info .contact-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 2px 3px;
+        white-space: nowrap;
+      }
+
+      .section-cell {
+        padding: 14px 4px;
+      }
+
+      .section-cell h2 {
+        font-size: 22px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+
+      .projects-table,
+      .projects-table tbody,
+      .project-row {
+        display: block;
+        width: 100% !important;
+      }
+
+      .projects-table {
+        border-spacing: 0;
+      }
+
+      .project-row {
+        padding: 10px 0 18px 0;
+        margin-bottom: 18px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .project-image-cell,
+      .project-text-cell {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 8px 4px;
+        text-align: center;
+        box-sizing: border-box;
+      }
+
+      .project-image-cell {
+        display: block !important;
+        padding: 8px 4px 12px;
+        text-align: center;
+      }
+
+      .project-image {
+        display: block !important;
+        width: auto;
+        max-width: min(100%, 280px);
+        max-height: 220px;
+        margin: 0 auto;
+        object-fit: contain;
+      }
+
+      .project-text-cell {
+        text-align: left;
+      }
+
+      .awards-projects .project-row {
+        padding-top: 4px;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+      }
+
+      .awards-projects .project-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .awards-projects .project-image-cell {
+        padding-bottom: 4px;
+      }
+
+      .awards-projects .project-text-cell {
+        padding-top: 2px;
+      }
+
+      .experience-projects .project-row {
+        padding-top: 5px;
+        padding-bottom: 9px;
+        margin-bottom: 9px;
+      }
+
+      .experience-projects .project-image-cell {
+        padding-top: 4px;
+        padding-bottom: 6px;
+      }
+
+      .experience-projects .project-text-cell {
+        padding-top: 4px;
+        padding-bottom: 4px;
+      }
+
+      .project-text-cell .papertitle,
+      .project-text-cell em {
+        display: block;
+        text-align: left;
+      }
+
+      .project-text-cell p {
+        display: block;
+        text-align: left !important;
+      }
+
+      ul {
+        padding-left: 20px !important;
+      }
+
+      li {
+        margin-bottom: 12px;
+      }
+
+      .footer-text {
+        font-size: 12px;
+        line-height: 1.5;
+        padding-bottom: 18px;
+      }
+    }
+
+    @media screen and (max-width: 420px) {
+      body {
+        padding: 0 12px;
+        font-size: 14.5px;
+      }
+
+      .name-title {
+        font-size: 25px;
+      }
+
+      .chinese-name {
+        font-size: 17px;
+      }
+
+      .profile-photo {
+        width: 52%;
+      }
+
+      .contact-links {
+        font-size: 14px;
+      }
+
+      .project-image {
+        max-width: min(88vw, 260px);
+        max-height: 210px;
+      }
+
+      .side-nav {
+        width: calc(100% + 24px);
+        margin-left: -12px;
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .side-nav a,
+      .side-nav a::before,
+      .side-nav a::after {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-shell">
+    <nav class="side-nav" aria-label="Page sections">
+      <div class="side-nav-links">
+        <a href="#about" class="active" aria-current="true">About</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <!-- <a href="/project/">Projects</a> -->
+        <a href="#education">Education</a>
+        <!-- <a href="#ongoing-research">Ongoing Research</a> -->
+        <a href="#awards">Awards</a>
+        <a href="#collaboration">Collaboration</a>
+        <!-- <a href="#funding">Funding</a> -->
+        <!-- <a href="#research-experience">Research Experience</a> -->
+        <!-- <a href="#other-experience">Other Experience</a> -->
+      </div>
+    </nav>
+
+    <main class="site-content">
+  <table class="page-wrap">
+    <tbody>
+      <tr>
+        <td style="padding:0px">
+
+          <!-- ================== HEADER ================== -->
+          <table class="header-table section-anchor" id="about">
+            <tbody>
+              <tr class="header-row">
+                <td class="header-info">
+                  <p class="name-title">
+                    <span>Baiming Zhang</span>
+                    <span class="chinese-name"><a href="/cn/" lang="zh-CN" aria-label="张柏铭（中文版）">张柏铭</a></span>
+                  </p>
+
+                  <p style="text-align:left;">
+                    I'm a senior undergraduate in Engineering Mechanics at <a href="https://www.zju.edu.cn/english/">Zhejiang University</a>, working under the guidance of
+                    <a href="https://shiyingxiong.github.io/">Prof. Shiying Xiong</a>. My research lies at the intersection of
+                    scientific machine learning and scientific computing, focusing on neural operators and computational methods
+                    for PDEs, with applications to fluid systems, Schrödinger-type models, and reduced-order modeling.
+                  </p>
+
+                  <p style="text-align:left;">
+                    I am fortunate to collaborate with <a href="https://wang-mengdi.github.io/">Mengdi Wang</a>, a postdoctoral fellow in the
+                    <a href="https://chensiyuan030105.github.io/physai-demo/">PhysAI Lab</a> at the
+                    <a href="https://www.ubc.ca/">University of British Columbia</a>, and
+                    <a href="https://peterchencyc.com/">Prof. Peter Yichen Chen</a>, who directs the lab. I am now registered as a
+                    <a href="https://global.ubc.ca/visiting-international-research-students">Visiting International Research Student (VIRS)</a> at
+                    <a href="https://www.ubc.ca/">UBC</a> and will spend four months conducting research there.
+                    <!-- I am also collaborating with <a href="https://dgp.toronto.edu/~zhecheng/">Zhecheng Wang</a> from the
+                    <a href="https://www.dgp.toronto.edu/">Dynamic Graphics Project</a>, led by
+                    <a href="https://www.dgp.toronto.edu/~eitan/">Prof. Eitan Grinspun</a> at the
+                    <a href="https://www.utoronto.ca/">University of Toronto</a>. In parallel, I am collaborating with
+                    <a href="https://scholar.google.com/citations?user=ML80AjoAAAAJ&amp;hl=en">Zituo Chen</a>, a Ph.D. candidate in
+                    <a href="https://deng.mit.edu/people.html">Prof. Sili Deng</a>'s group at the
+                    <a href="https://www.mit.edu/">Massachusetts Institute of Technology</a>. -->
+                  </p>
+
+                  <p style="text-align:left;">
+                    Previously, I worked in the <a href="http://qulab.zju.edu.cn/">Zhejiang Key Laboratory of Micro-Nano Quantum Chips and Quantum Control</a> on quantum and atomic physics related topics, including
+                    Rydberg atoms, Raman effects, EIT, laser frequency stabilization, and related theoretical modeling,
+                    under the supervision of <a href="https://scholar.google.com/citations?user=D7t-HiMAAAAJ&amp;hl=en">Prof. Dawei Wang</a>
+                    and <a href="https://scholar.google.com/citations?user=osoObSwAAAAJ&amp;hl=zh-CN&amp;oi=ao">Prof. Xingqi Xu</a>.
+                  </p>
+
+                  <p class="contact-links">
+                    <a href="mailto:baimingzhang@zju.edu.cn">
+                      <img src="images/gmail.svg"
+                           style="filter: invert(34%) sepia(94%) saturate(2273%) hue-rotate(342deg) brightness(94%) contrast(98%);"
+                           alt="Email icon">
+                      Email
+                    </a>
+                    &nbsp;/&nbsp;
+
+                    <a href="data/CV_Baiming_Zhang.pdf">
+                      <img src="images/readdotcv.svg"
+                           style="filter: invert(49%) sepia(63%) saturate(441%) hue-rotate(130deg) brightness(92%) contrast(90%);"
+                           alt="CV icon">
+                      CV
+                    </a>
+                    &nbsp;/&nbsp;
+
+                    <a href="https://github.com/baiming-zhang">
+                      <img src="images/github.svg"
+                           style="filter: invert(9%) sepia(6%) saturate(0%) hue-rotate(180deg) brightness(90%) contrast(95%);"
+                           alt="GitHub icon">
+                      Github
+                    </a>
+                    &nbsp;/&nbsp;
+
+                    <a href="https://orcid.org/0009-0006-9003-781X">
+                      <img src="images/orcid.svg"
+                           style="filter: invert(73%) sepia(38%) saturate(747%) hue-rotate(36deg) brightness(95%) contrast(90%);"
+                           alt="ORCID icon">
+                      ORCID
+                    </a>
+                  </p>
+                </td>
+
+                <td class="profile-cell">
+                  <img src="images/my-pic.jpg"
+                       alt="Baiming Zhang profile photo"
+                       class="profile-photo">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- ================== NEWS ================== -->
+          <table class="inner-table section-anchor" id="news">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <h2 style="text-align:left;">News</h2>
+                  <ul class="news-list" style="text-align:left;">
+                    <li><span class="news-date">[2026.10]</span><a href="https://arxiv.org/abs/2610.33925">NEB</a> was released on arXiv.</li>
+                    <li><span class="news-date">[2026.10]</span><a href="https://baiming-zhang.github.io/Orbit-Workspace/">Orbit Workspace</a> is now available as an open-source project. Welcome to try it! 😊</li>
+                    <li><span class="news-date">[2026.09]</span>Ranked 1/55 by GPA in my major at Zhejiang University for the 2025&ndash;2026 academic year.</li>
+                    <!-- <li><span class="news-date">[2026.09]</span>Received funding from the National Natural Science Foundation of China (NSFC)!</li> -->
+                    <li><span class="news-date">[2026.09]</span><a href="https://arxiv.org/abs/2609.07752">LGNO</a> was released on arXiv.</li>
+                    <li><span class="news-date">[2026.09]</span><a href="https://arxiv.org/abs/2609.03069">LatentDDM</a> was released on arXiv.</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- ================== PUBLICATIONS ================== -->
+          <table class="inner-table section-anchor" id="publications">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <h2 style="text-align:left;">Publications</h2>
+                  <span style="font-size: 0.85em;">
+                    Authors with * are corresponding authors.
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="projects-table compact-note-gap">
+            <tbody>
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/neb.png" class="project-image" alt="Neural Eigenfluid Bases overview">
+                </td>
+                <td class="project-text-cell">
+                  <a href="https://arxiv.org/abs/2610.33925" class="papertitle"><strong>Neural Eigenfluid Bases: Spectral Objectives, Gauge, and Topology</strong></a>
+                  <br>
+                  <em><b>Baiming Zhang</b>, <a href="https://shiyingxiong.github.io/">Shiying Xiong</a>, <a href="https://dgp.toronto.edu/~zhecheng/">Zhecheng Wang</a>*</em>
+                  <br>
+                  <span class="publication-status">arXiv 2026</span>
+                  <p style="text-align:left;">
+                    Neural eigenfluid bases provide continuous, physically constrained representations for reduced-order fluid simulation,
+                    connecting spectral objectives, gauge fixing, and topology.
+                  </p>
+                </td>
+              </tr>
+
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/lgno.png" class="project-image" alt="Local gradient neural operator overview">
+                </td>
+                <td class="project-text-cell">
+                  <a href="https://arxiv.org/abs/2609.07752" class="papertitle"><strong>Local gradient neural operator</strong></a>
+                  <br>
+                  <em><b>Baiming Zhang</b>, <a href="https://scholar.google.com/citations?user=0QsuwaAAAAAJ&amp;hl=en">Jinsong Tang</a>*, Ying Xu*, Lihua Chen, <a href="https://shiyingxiong.github.io/">Shiying Xiong</a></em>
+                  <br>
+                  <span class="publication-status">arXiv 2026</span>
+                  <p style="text-align:left;">
+                    A lightweight local-to-global framework learns PDE solution operators from compact local representations,
+                    aiming for efficient prediction with improved stability and interpretability.
+                  </p>
+                </td>
+              </tr>
+
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/learnable-composition.png" class="project-image" alt="Learnable Composition for Neural Operators overview">
+                </td>
+                <td class="project-text-cell">
+                  <a href="https://arxiv.org/abs/2609.03069" class="papertitle"><strong>Learnable composition for neural operators</strong></a>
+                  <br>
+                  <em><a href="https://scholar.google.com/citations?user=ML80AjoAAAAJ&amp;hl=en">Zituo Chen</a>, <b>Baiming Zhang</b>, <a href="https://deng.mit.edu/people.html">Sili Deng</a>*</em>
+                  <br>
+                  <span class="publication-status">NeurIPS 2026 AI for Science Workshop</span>
+                  <p style="text-align:left;">
+                    LatentDDM pairs pretrained local neural operators with a lightweight learnable composition module,
+                    enabling efficient transfer to larger domains and previously unseen operating conditions.
+                  </p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <!-- ================== EDUCATION ================== -->
+          <table class="inner-table section-anchor" id="education">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <h2 style="text-align:left;">Education</h2>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="projects-table education-table">
+            <tbody>
+              <tr class="project-row">
+                <td class="project-image-cell" style="text-align:center;">
+                  <img src="images/zju-emblem.png" style="width:110px;max-width:100%;height:auto;" alt="Zhejiang University emblem">
+                </td>
+                <td class="project-text-cell">
+                  <a href="https://www.zju.edu.cn/english/"><strong>Zhejiang University</strong></a><br>
+                  Sep 2023 &ndash; Jun 2027 (expected)<br>
+                  Bachelor's degree, Engineering Mechanics
+                </td>
+              </tr>
+              <tr class="project-row">
+                <td class="project-image-cell" style="text-align:center;">
+                  <span role="img" aria-label="University of British Columbia crest" style="display:inline-block;width:52px;height:80px;background:url('images/ubc-brand-sprite.png') no-repeat 0 0;"></span>
+                </td>
+                <td class="project-text-cell">
+                  <a href="https://www.ubc.ca/"><strong>University of British Columbia</strong></a><br>
+                  Oct 2026 &ndash; Jan 2027 (expected)<br>
+                  Visiting International Research Student
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+
+          <!-- ================== RESEARCH ================== -->
+          <!-- Temporarily hidden from the homepage; source retained for later restoration. -->
+          <div hidden>
+          <table class="inner-table section-anchor" id="ongoing-research">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <h2 style="text-align:left;">Ongoing Research</h2>
+                    <span style="font-size: 0.85em;">
+                      Note: The following works are ongoing research projects. They may be under submission,
+                      in drafting, or at the conceptual stage, and
+                      should<b style="font-size: inherit;"> NOT</b> be regarded as final published versions. 
+                      <br>
+                      Animations are for illustration only and do not reproduce manuscript figures.
+                      Authors with * are corresponding authors.
+                    </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- ================== PROJECTS ================== -->
+          <table class="projects-table compact-note-gap">
+            <tbody>
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <a href="https://zbming.tailc06670.ts.net">
+                    <img src="images/eigenfluid.png?v=508ff6a" class="project-image" alt="Gauge-Canonical Eigenfluids interface">
+                  </a>
+                </td>
+                <td class="project-text-cell">
+                  <span class="papertitle"><strong>Gauge-Canonical Eigenfluids: Geometry-Conditioned Neural Spectra for Incompressible Flow</strong></span>
+                  <br>
+                  <em><b>Baiming Zhang</b>, <a href="https://shiyingxiong.github.io/">Shiying Xiong</a>, <a href="https://dgp.toronto.edu/~zhecheng/">Zhecheng Wang</a>*</em>
+                  <p style="text-align:left;">
+                    Exploring learned representations for complex flow systems, with a focus on preserving broad physical
+                    structure while supporting efficient prediction across varying geometric settings.
+                  </p>
+                </td>
+              </tr>
+
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <video class="project-image climate-video" autoplay muted loop playsinline preload="metadata"
+                    poster="images/climate-vortex-poster.png?v=20260929d"
+                    aria-label="Illustrative global vortex and climate dynamics animation">
+                    <source src="images/climate-vortex.mp4?v=20260929d" type="video/mp4">
+                  </video>
+                </td>
+                <td class="project-text-cell">
+                  <span class="papertitle"><strong>Vortex-Guided Dynamics of Localized Climate Anomalies</strong></span>
+                  <br>
+                  <em><b>Baiming Zhang</b>, <a href="https://scholar.google.com/citations?user=ML80AjoAAAAJ&amp;hl=en">Zituo Chen</a>, <a href="https://shiyingxiong.github.io/">Shiying Xiong</a></em>
+                  <p style="text-align:left;">
+                    Studying broad connections between organized flow patterns and localized climate behavior through idealized
+                    computational experiments, with emphasis on qualitative mechanisms rather than site-specific forecasts.
+                  </p>
+                </td>
+              </tr>
+
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/isf.png" class="project-image" alt="Data-driven Hamiltonian continuum dynamics overview">
+                </td>
+                <td class="project-text-cell">
+                  <span class="papertitle"><strong>Data-driven Hamiltonian continuum dynamics</strong></span>
+                  <br>
+                  <em><a href="https://scholar.google.com/citations?user=0QsuwaAAAAAJ&amp;hl=en">Jinsong Tang</a>, <b>Baiming Zhang</b>, Ziteng Wang, Jia Xiong, Yanru Wang, <a href="https://scholar.google.com/citations?user=M_7HIwsAAAAJ&amp;hl=en">Yekang Jie</a>, Yunlong Qiu, <a href="https://yanjundream.github.io/author/shengze-cai-%E8%94%A1%E5%A3%B0%E6%B3%BD/">Shengze Cai</a>, <a href="https://shiyingxiong.github.io/">Shiying Xiong</a>*</em>
+                  <p></p>
+                  <p style="text-align:left;">
+                    Investigating data-driven descriptions of structured continuum systems, with an emphasis on linking general
+                    physical principles, compact representations, and reliable computation.
+                  </p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+          </div>
+
+          <!-- ================== AWARDS ================== -->
+          <table class="inner-table section-anchor" id="awards">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <h2 style="text-align:left;">Awards</h2>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="projects-table awards-projects">
+            <tbody>
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/award-101.png" class="project-image" alt="Excellent oral presentation at the Mechanics 101 Educational Initiative undergraduate academic forum" loading="lazy">
+                </td>
+                <td class="project-text-cell">
+                  <strong>Excellent Oral Presentation Award</strong>, Mechanics “101 Educational Initiative” Undergraduate Academic Forum, May 2026
+                </td>
+              </tr>
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/award-gold.jpg" class="project-image" alt="World Gold Medal award ceremony" loading="lazy">
+                </td>
+                <td class="project-text-cell">
+                  <strong>World Gold Medal!</strong> (Top 0.1%), International College Student Engineering Mechanics Competition, Apr 2025
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="inner-table awards-list-table">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <ul class="awards-list" style="text-align:left; padding-left:18px; margin-top:10px;">
+                    <li>Chinese National Zhou Peiyuan Mechanics Competition, First Prize, Nov 2025</li>
+                    <li>Zhejiang Provincial Government Scholarship, 2023–2024 and 2024–2025</li>
+                    <li>China Aerospace Scholarship, 2024–2025</li>
+                    <li>Chu Kochen Honors College Scholarship for Outstanding Students, 2024–2025</li>
+                    <li>Mathematics Competition for College Students, First Prize, Nov 2023</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- ================== MISC ================== -->
+          <table class="inner-table section-anchor" id="collaboration">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <h2 style="text-align:left;">Collaboration</h2>
+                  <p style="text-align:left;">
+                    I am open to any academic collaboration related to fluid dynamics, scientific
+                    machine learning, neural operators, and physical modeling.
+                    Please feel free to contact me!
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- ================== FUNDING ==================
+          <table class="inner-table section-anchor" id="funding">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <h2 style="text-align:left;">Funding</h2>
+                  <span style="font-size: 0.85em;">Only projects led by me as the Principal Student Investigator are listed here.</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="projects-table funding-projects compact-note-gap">
+            <tbody>
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/nsfc.png?v=20260911b" class="project-image" alt="Fluid vortex evolution and localized cold anomaly project overview">
+                </td>
+                <td class="project-text-cell">
+                  <span><strong>National Natural Science Foundation of China (NSFC)</strong>, CNY 100,000, Sep 2026 &ndash; Jun 2027</span>
+                  <p class="funding-note" style="text-align:left;">
+                    Study on the Climatic Dynamical Mechanisms of Localized Cold Anomalies Based on Fluid Vortex Evolution
+                  </p>
+                </td>
+              </tr>
+
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/noise-ai.gif" class="project-image" alt="Rotating noise inversion project animation">
+                </td>
+                <td class="project-text-cell">
+                  <span><strong>Zhejiang University Future Academic Star Fund</strong>, CNY 20,000, Jun 2026 &ndash; Jun 2027</span>
+                  <p class="funding-note" style="text-align:left;">
+                    Physics-Constrained AI Time-Domain Inversion for Rotating Noise Sources under Complex Operating Conditions
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          -->
+
+          <!-- ================== EXPERIENCE ==================
+          <table class="inner-table section-anchor" id="research-experience">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <h2 style="text-align:left;">Research Experience</h2>
+                  <span style="font-size: 0.85em;">Images and animations are for illustration only and may be sourced from internal materials. Please do not redistribute them.</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="projects-table compact-note-gap experience-projects">
+            <tbody>
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <video class="project-image experience-fluid-video" autoplay muted loop playsinline preload="metadata" aria-label="Fluid simulation animation">
+                    <source src="images/experience-fluid.mp4?v=297116b6ce77" type="video/mp4">
+                  </video>
+                </td>
+                <td class="project-text-cell">
+                  <strong>Machine Learning in Fluid and PDE Systems</strong><br>
+                  Under Prof. <a href="https://shiyingxiong.github.io/">Shiying Xiong</a><br>
+                  Jan 2025 – Present<br>
+                  Scientific machine learning, neural operators, PDE learning, and physically informed modeling.
+                </td>
+              </tr>
+
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/experience-quantum-history.png" class="project-image" alt="Fluid mechanics and quantum computing research overview" loading="lazy">
+                </td>
+                <td class="project-text-cell">
+                  <strong>Fluid Mechanics and Quantum Computing</strong><br>
+                  Under Prof. <a href="https://shiyingxiong.github.io/">Shiying Xiong</a><br>
+                  Oct 2024 – Jun 2025<br>
+                  Quantum algorithms, variational quantum solvers, and quantum simulation of fluid dynamics.
+                </td>
+              </tr>
+
+              <tr class="project-row">
+                <td class="project-image-cell">
+                  <img src="images/experience-laser.jpg?v=20260911b" class="project-image" alt="Quantum states and devices research setup" loading="lazy">
+                </td>
+                <td class="project-text-cell">
+                  <strong>Quantum States &amp; Devices Research</strong><br>
+                  Under Prof. <a href="https://person.zju.edu.cn/wangdawei">Dawei Wang</a> and Prof. <a href="https://person.zju.edu.cn/xxq">Xingqi Xu</a><br>
+                  Oct 2023 – Dec 2024<br>
+                  Rydberg atoms, Raman effect, EIT, Fock states, superlattices and related quantum topics.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          -->
+
+          <!-- ================== OTHER EXPERIENCE ==================
+          <table class="inner-table section-anchor" id="other-experience">
+            <tbody>
+              <tr>
+                <td class="section-cell">
+                  <h2 style="text-align:left;">Other Experience</h2>
+                  <ul style="text-align:left; padding-left:18px; margin-top:10px;">
+                    <li>Conference Organizing Staff, 2024 International Symposium on Quantum Optics and Quantum Computing, Nov 2024</li>
+                    <li>Teaching Assistant, Chinese Physics Olympiad (CPhO) Finals Training Camp, 2023–2024</li>
+                    <li>“Five-Star Volunteer”, Highest Volunteer Honor at Zhejiang University, 2024</li>
+                    <li>Member of the Technical Department, Zhejiang University Student Engineering Innovation Practice Platform, 2023–2025</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          -->
+
+          <!-- ================== FOOTER ================== -->
+          <table class="inner-table">
+            <tbody>
+              <tr>
+                <td style="padding:0px">
+                  <br>
+                  <p class="footer-text">
+                    Last updated: 2026.11.2 | Thanks to <a href="https://jonbarron.info">Jon Barron</a> for the website template.
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var navLinks = Array.from(document.querySelectorAll('.side-nav a')).filter(function (link) { return link.getAttribute('href').startsWith('#'); });
+      var navScroller = document.querySelector('.side-nav-links');
+      var sections = navLinks
+        .map(function (link) { return document.querySelector(link.getAttribute('href')); })
+        .filter(Boolean);
+
+      function setActiveSection(id) {
+        var activeLink = null;
+        navLinks.forEach(function (link) {
+          var isActive = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('active', isActive);
+          if (isActive) {
+            activeLink = link;
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        if (activeLink && window.innerWidth <= 1100) {
+          var targetLeft = activeLink.offsetLeft - (navScroller.clientWidth - activeLink.offsetWidth) / 2;
+          navScroller.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
+
+      var ticking = false;
+
+      function updateActiveSection() {
+        var readingLine = window.innerHeight * (window.innerWidth <= 1100 ? 0.22 : 0.34);
+        var current = sections[0];
+
+        sections.forEach(function (section) {
+          if (section.getBoundingClientRect().top <= readingLine) {
+            current = section;
+          }
+        });
+
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          current = sections[sections.length - 1];
+        }
+
+        if (current) {
+          setActiveSection(current.id);
+        }
+        ticking = false;
+      }
+
+      function requestActiveSectionUpdate() {
+        if (!ticking) {
+          window.requestAnimationFrame(updateActiveSection);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', requestActiveSectionUpdate, { passive: true });
+      window.addEventListener('resize', requestActiveSectionUpdate);
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setActiveSection(link.getAttribute('href').slice(1));
+        });
+      });
+      updateActiveSection();
+    });
+  </script>
+</body>
+</html>
+
