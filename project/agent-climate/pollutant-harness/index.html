@@ -941,38 +941,38 @@
     </div>
   </section>
 
-  <!-- Blender 3D Volumetric Plume Renders -->
+  <!-- Blender 3D Studio Diorama Renders -->
   <section id="renders3d" class="section">
     <div class="section-header">
-      <h2>Blender 4.5 Cycles 物理场景真实感 3D 体积光渲染</h2>
-      <span class="section-kicker">OptiX 物理天空 · 真实地形/站点坐标 · Ray-Marched 体积烟羽（点击放大）</span>
+      <h2>Blender 4.5 Cycles 建筑级剖面沙盘与 3D 体积光渲染</h2>
+      <span class="section-kicker">OptiX RTX 5090 · 建筑级剖面沙盘 · 局部微观放大镜 + 3D 体积烟羽（由 GPT-6.3-Astra 精细化重构 · 点击放大）</span>
     </div>
     <p>
-      基于 <strong>Blender 4.5.17 LTS (Cycles OptiX GPU + AgX 电影级色彩管理 + Nishita 物理太阳天空)</strong>，按 <code>1:1</code> 真实物理比例与基准实测几何数据渲染 4 类大气污染物扩散物理场景，直观呈现地形随动平流、高架点源地面反射、爱达荷野外示踪阵列与电厂浮力烟囱抬升过程：
+      参考 <a href="https://zju3dv.github.io/AgentDiffSim" target="_blank" rel="noopener">AgentDiffSim</a> 的影棚微缩物理沙盘美学，并交由 <strong>GPT-6.3-Astra High</strong> 基于 <strong>Blender 4.5.17 LTS (Cycles OptiX GPU + AgX 色彩管理 + 三点洁净影棚无缝背景)</strong> 全量重构 4 类 <code>1:1</code> 真实尺度大气扩散剖面沙盘：自带地质分层剖面底座与比例刻度导轨、多部件机械/工业微缩建筑、3D 气流流线、Cycles 体积烟羽以及圆形光学局部放大镜细节。
     </p>
     <div class="render-grid">
       <div class="render-card">
-        <img src="plots/blender_01_analytic_hill.jpg" alt="Blender 3D 渲染：analytic_hill 1000m 高斯山丘地形随动烟团" onclick="openModal(this)" />
+        <img src="plots/blender_01_analytic_hill.jpg" alt="Blender 3D 沙盘渲染：analytic_hill 1000m 高斯山丘地形随动烟团" onclick="openModal(this)" />
         <div class="figure-caption">
-          <strong>场景 01 · analytic_hill（山丘地形随动烟团）：</strong>严格 1:1 比例 1000 m 高斯山丘与 200 m 等高线；三帧体积云烟团受 Nishita 斜阳照明并在山坡投下真实体积阴影；<strong>青色轨线</strong>展示 <code>Astra 6.3 / Opus 5.5</code> 遵循地形切向平滑过境，<strong>珊瑚红线</strong>演示忽略地形映射导致的撞山误差。
+          <strong>场景 01 · analytic_hill（1000 m 山丘随动沙盘）：</strong>带分层岩石剖面与 2 km 刻度底座；精细建模高山草甸/碎石材质、等高嵌线、云杉林簇与桁架测风塔（左上放大镜）；<strong>青色 3D 气流流线</strong>与三帧体积烟团切向平滑掠过山脊，<strong>珊瑚红平流路径</strong>直观对比 <code>z=500 m</code> 撞山失效机制。
         </div>
       </div>
       <div class="render-card">
-        <img src="plots/blender_02_analytic_point3d.jpg" alt="Blender 3D 渲染：analytic_point3d 500m 高架点源连续扩散与地面反射" onclick="openModal(this)" />
+        <img src="plots/blender_02_analytic_point3d.jpg" alt="Blender 3D 沙盘渲染：analytic_point3d 500m 高架点源与地面反射热映射" onclick="openModal(this)" />
         <div class="figure-caption">
-          <strong>场景 02 · analytic_point3d（500 m 高架点源扩散）：</strong>1:1 尺度 500 m 航空警示涂装烟囱与厂房；Cycles 体积雾按精准解析扩散-镜像反射项计算烟羽下触地面 <code>z=0</code> 后的反卷过程；青色微光球体对应 <code>sampling_voxels.csv</code> 中 320 个三维采样体素真网格。
+          <strong>场景 02 · analytic_point3d（500 m 高架点源与地面反射）：</strong>精确位于 <code>(10000, 6000, 500) m</code> 工业园区沙盘，放大镜完整呈现双曲线冷却塔、肋板汽机房、球罐储罐区与航空涂装高架烟囱；下方校准蓝格垫直接投影 <code>z=0</code> 镜像反射对数浓度热力图，上方悬浮全部 320 个三维采样体素玻璃微节点。
         </div>
       </div>
       <div class="render-card">
-        <img src="plots/blender_03_sagebrush_iop5.jpg" alt="Blender 3D 渲染：sagebrush_iop5 爱达荷 SF6 野外试验与留出传感环" onclick="openModal(this)" />
+        <img src="plots/blender_03_sagebrush_iop5.jpg" alt="Blender 3D 沙盘渲染：sagebrush_iop5 爱达荷 SF6 野外沙盘与传感阵" onclick="openModal(this)" />
         <div class="figure-caption">
-          <strong>场景 03 · sagebrush_iop5（爱达荷 SF₆ 野外同心环试验）：</strong>完整还原 <code>200 / 400 / 800 / 1600 m</code> 同心采样环、<code>(0,0)</code> 橙光释放源与实测东北风场 <code>(u=+2.28, v=+2.62 m/s)</code> 示踪体积烟羽；金琥珀柱为 92 个训练站，亮青色高塔为 20 个留出站预测浓度（<code>GPT-6.3-Astra</code> 达 <code>92.80</code> 分）。
+          <strong>场景 03 · sagebrush_iop5（爱达荷 SF₆ 野外沙盘）：</strong>砂岩分层剖面、车辙土路、灌木簇及右上角放大镜中细化的移动观测车+钢瓶汇流排+测风塔；精确嵌入 <code>200 / 400 / 800 / 1600 m</code> 同心采样环、92 座琥珀色训练三脚架与 20 根真实预测驱动的青色留出浓度柱（<code>Astra 6.3</code> 获 <code>92.80</code> 分）。
         </div>
       </div>
       <div class="render-card">
-        <img src="plots/blender_04_kincaid_so2.jpg" alt="Blender 3D 渲染：kincaid_so2 187m 电厂浮力烟囱与 28 监测站网络" onclick="openModal(this)" />
+        <img src="plots/blender_04_kincaid_so2.jpg" alt="Blender 3D 沙盘渲染：kincaid_so2 187m 电厂与 28 监测站建筑沙盘" onclick="openModal(this)" />
         <div class="figure-caption">
-          <strong>场景 04 · kincaid_so2（Kincaid 187 m 浮力 SO₂ 烟囱）：</strong>1:1 还原 187 m 高电厂排烟塔、工业区建筑及伊利诺伊农田斑块；浮力热烟羽按 Briggs 抬升中心线从 187 m 翻卷升至 470 m 并在草原农田投下长阴影，金色信标为 <code>KINSO2.INP</code> 真实下风向 28 座 SO₂ 监测站。
+          <strong>场景 04 · kincaid_so2（Kincaid 187 m 浮力电厂与农田沙盘）：</strong>伊利诺伊格状农田与防风林带剖面沙盘，右上放大镜呈现完整主厂房、输煤斜廊桥、双冷却塔微弱水汽、变电站开关场与冷却水池；187 m 烟囱排放伴随 3D 浮力流线抬升至 470 m 高度，并照亮真实下风向 28 座 <code>KINSO2.INP</code> 监测柱。
         </div>
       </div>
     </div>
