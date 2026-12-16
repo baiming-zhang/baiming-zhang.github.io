@@ -562,6 +562,46 @@
       font-size: 12px;
     }
     .hero-downloads a:hover { background: rgba(14, 165, 233, 0.34); }
+    /* Blender 3D Volumetric Renders Gallery */
+    .render-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .render-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .render-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.28);
+    }
+    .render-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+    .render-card .figure-caption {
+      background: #0f172a;
+      color: #cbd5e1;
+      margin: 0;
+      padding: 12px 15px 14px;
+      font-size: 12.8px;
+      line-height: 1.55;
+      border-top: 1px solid #1e293b;
+    }
+    .render-card .figure-caption strong { color: #38bdf8; }
+    .render-card .figure-caption code {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border-color: #334155;
+    }
   </style>
   <link rel="icon" href="/images/cat.jpg" />
 </head>
@@ -583,7 +623,7 @@
       <span>双盲归因一致率：97.4% (Cohen's κ = 0.952)</span>
       <span>审定基准版本：PollutantBench-v1.0</span>
     </div>
-    <div class="hero-downloads"><span>数据与技能下载：</span><a href="data/scores.csv" download>scores.csv (192集)</a><a href="data/ablation_summary.csv" download>ablation_summary.csv</a><a href="data/telemetry_costs.csv" download>telemetry_costs.csv</a><a href="data/attribution_audit.json" download>attribution_audit.json</a><a href="data/SKILL.md" download>Harness v2 SKILL.md</a></div>
+    <div class="hero-downloads"><span>数据与技能下载：</span><a href="data/scores.csv" download>scores.csv (204集)</a><a href="data/ablation_summary.csv" download>ablation_summary.csv</a><a href="data/telemetry_costs.csv" download>telemetry_costs.csv</a><a href="data/attribution_audit.json" download>attribution_audit.json</a><a href="data/SKILL.md" download>Harness v2 SKILL.md</a></div>
   </div>
 </header>
 
@@ -594,6 +634,7 @@
     <a href="#leaderboard">10 模型主榜单</a>
     <a href="#matrix">10×6 逐案例矩阵</a>
     <a href="#ablations">9 臂单因子消融</a>
+    <a href="#renders3d">Blender 3D 实景</a>
     <a href="#physics">物理场与预测诊断</a>
     <a href="#attribution">双盲归因与防泄漏</a>
     <a href="#telemetry">算力与 Token 遥测</a>
@@ -801,6 +842,43 @@
       <div class="insight-card amber">
         <h4>暴露现有 Stage-3 的字符串 ID 盲区</h4>
         <p>在 Terra 与 Luna 的 <code>sagebrush_iop5</code> 提交中，<code>pandas.read_csv()</code> 吞掉前导零导致 <code>missing_heldout_ids</code>（<code>e=999.0</code>），共引发 4 例 <code>V=on</code> 条件下的 <code>H</code> 类漏检。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blender 3D Volumetric Plume Renders -->
+  <section id="renders3d" class="section">
+    <div class="section-header">
+      <h2>Blender 4.5 Cycles 物理场景真实感 3D 体积光渲染</h2>
+      <span class="section-kicker">OptiX 物理天空 · 真实地形/站点坐标 · Ray-Marched 体积烟羽（点击放大）</span>
+    </div>
+    <p>
+      基于 <strong>Blender 4.5.17 LTS (Cycles OptiX GPU + AgX 电影级色彩管理 + Nishita 物理太阳天空)</strong>，按 <code>1:1</code> 真实物理比例与基准实测几何数据渲染 4 类大气污染物扩散物理场景，直观呈现地形随动平流、高架点源地面反射、爱达荷野外示踪阵列与电厂浮力烟囱抬升过程：
+    </p>
+    <div class="render-grid">
+      <div class="render-card">
+        <img src="plots/blender_01_analytic_hill.jpg" alt="Blender 3D 渲染：analytic_hill 1000m 高斯山丘地形随动烟团" onclick="openModal(this)" />
+        <div class="figure-caption">
+          <strong>场景 01 · analytic_hill（山丘地形随动烟团）：</strong>严格 1:1 比例 1000 m 高斯山丘与 200 m 等高线；三帧体积云烟团受 Nishita 斜阳照明并在山坡投下真实体积阴影；<strong>青色轨线</strong>展示 <code>Astra 6.3 / Opus 5.5</code> 遵循地形切向平滑过境，<strong>珊瑚红线</strong>演示忽略地形映射导致的撞山误差。
+        </div>
+      </div>
+      <div class="render-card">
+        <img src="plots/blender_02_analytic_point3d.jpg" alt="Blender 3D 渲染：analytic_point3d 500m 高架点源连续扩散与地面反射" onclick="openModal(this)" />
+        <div class="figure-caption">
+          <strong>场景 02 · analytic_point3d（500 m 高架点源扩散）：</strong>1:1 尺度 500 m 航空警示涂装烟囱与厂房；Cycles 体积雾按精准解析扩散-镜像反射项计算烟羽下触地面 <code>z=0</code> 后的反卷过程；青色微光球体对应 <code>sampling_voxels.csv</code> 中 320 个三维采样体素真网格。
+        </div>
+      </div>
+      <div class="render-card">
+        <img src="plots/blender_03_sagebrush_iop5.jpg" alt="Blender 3D 渲染：sagebrush_iop5 爱达荷 SF6 野外试验与留出传感环" onclick="openModal(this)" />
+        <div class="figure-caption">
+          <strong>场景 03 · sagebrush_iop5（爱达荷 SF₆ 野外同心环试验）：</strong>完整还原 <code>200 / 400 / 800 / 1600 m</code> 同心采样环、<code>(0,0)</code> 橙光释放源与实测东北风场 <code>(u=+2.28, v=+2.62 m/s)</code> 示踪体积烟羽；金琥珀柱为 92 个训练站，亮青色高塔为 20 个留出站预测浓度（<code>GPT-6.3-Astra</code> 达 <code>92.80</code> 分）。
+        </div>
+      </div>
+      <div class="render-card">
+        <img src="plots/blender_04_kincaid_so2.jpg" alt="Blender 3D 渲染：kincaid_so2 187m 电厂浮力烟囱与 28 监测站网络" onclick="openModal(this)" />
+        <div class="figure-caption">
+          <strong>场景 04 · kincaid_so2（Kincaid 187 m 浮力 SO₂ 烟囱）：</strong>1:1 还原 187 m 高电厂排烟塔、工业区建筑及伊利诺伊农田斑块；浮力热烟羽按 Briggs 抬升中心线从 187 m 翻卷升至 470 m 并在草原农田投下长阴影，金色信标为 <code>KINSO2.INP</code> 真实下风向 28 座 SO₂ 监测站。
+        </div>
       </div>
     </div>
   </section>
