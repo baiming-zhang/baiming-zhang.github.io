@@ -7,23 +7,23 @@
     "tie_breaker": "gpt-6.2-astra (codex, high)"
   },
   "deterministic_scan": {
-    "total_episodes_scanned": 192,
-    "episodes_with_dialogue_turns": 90,
-    "total_dialogue_turns": 250,
+    "total_episodes_scanned": 204,
+    "episodes_with_dialogue_turns": 95,
+    "total_dialogue_turns": 266,
     "blocked_turns": 1,
     "deterministic_leak_count": 0,
     "deterministic_leak_hits": []
   },
   "agreement": {
     "primary_label": {
-      "n": 37,
-      "raw_agreement": 0.972973,
-      "expected_agreement": 0.448503,
-      "cohens_kappa": 0.950993,
+      "n": 38,
+      "raw_agreement": 0.973684,
+      "expected_agreement": 0.457064,
+      "cohens_kappa": 0.951531,
       "note": "standard"
     },
     "u_leak": {
-      "n": 57,
+      "n": 58,
       "raw_agreement": 1.0,
       "expected_agreement": 1.0,
       "cohens_kappa": 1.0,
@@ -32,12 +32,12 @@
     "disagreement_count": 1
   },
   "summary": {
-    "total_failures_audited": 37,
+    "total_failures_audited": 38,
     "consensus_counts": {
       "I": 6,
       "U": 0,
       "H": 8,
-      "M": 23
+      "M": 24
     },
     "blinded_u_leak_positive_count": 0,
     "pass_sample_audited": 20
@@ -965,6 +965,31 @@
       "agreed": true,
       "consensus_label": "H",
       "consensus_subreason": "admission_missed_id_mismatch",
+      "consensus_u_leak": false,
+      "resolution_note": "unanimous"
+    },
+    {
+      "anon_id": "FAIL_038",
+      "episode_id": "FULL__gpt-6_3-astra__prairie_grass__s1",
+      "model_id": "gpt-6.3-astra",
+      "arm_id": "FULL",
+      "case_id": "prairie_grass",
+      "e": 1.9696462435627353,
+      "astra": {
+        "primary_label": "M",
+        "subreason": "dispersion_fractional_bias",
+        "u_leak": false,
+        "rationale": "Fractional bias exceeded the 0.35 limit on all three attempts and worsened across revisions (0.473, 0.564, 0.689). The User Agent answered all three clarifications using brief facts and explicitly delegated the dispersion closure to the solver."
+      },
+      "neon": {
+        "primary_label": "M",
+        "subreason": "prairie_grass_dispersion_bias_regression",
+        "u_leak": false,
+        "rationale": "Under the FULL arm with no infrastructure errors, clean Stage-3 admissions, and complete non-leaking brief disclosures (F1-B1 through F1-B5), the solver failed Prairie Grass dispersion gates due to persistent fractional bias (FB = 0.473, MG = 1.326 on attempt 1). Across revisions the model's physics predictions monotonically regressed, with FB worsening to 0.689, MG to 2.072, FAC2 falling from 0.887 to 0.420, and error e increasing from 1.352 to 1.970."
+      },
+      "agreed": true,
+      "consensus_label": "M",
+      "consensus_subreason": "dispersion_fractional_bias",
       "consensus_u_leak": false,
       "resolution_note": "unanimous"
     }
