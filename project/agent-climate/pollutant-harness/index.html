@@ -594,6 +594,7 @@
     <a href="#leaderboard">9 模型主榜单</a>
     <a href="#matrix">9×6 逐案例矩阵</a>
     <a href="#ablations">9 臂单因子消融</a>
+    <a href="#physics">物理场与预测诊断</a>
     <a href="#attribution">双盲归因与防泄漏</a>
     <a href="#telemetry">算力与 Token 遥测</a>
     <a href="#distilled">凝练 v2 Harness</a>
@@ -668,6 +669,12 @@
         <div class="stage-title">Diagnose &amp; Revise</div>
         <p class="stage-desc">基于纯 <code>pass/fail</code> 信号回溯物理参数或离散稳定性，最多 3 轮系统修正。</p>
       </div>
+    </div>
+
+    <h3>总体系统架构与消融位点分布（迁移自 <code>Combustion(Zituo)/transfer</code>）</h3>
+    <div class="figure-card">
+      <img src="plots/fig0_architecture_ablation.png" alt="PollutantBench-v1.0 五阶段 Harness 与 9 臂消融架构图" onclick="openModal(this)" />
+      <div class="figure-caption">图 0：PollutantBench-v1.0 系统架构图——有界 User Agent（<code>I</code>，6 轮上限 / 0 泄漏）、五阶段 Harness（<code>F</code> / <code>K</code> / <code>V</code> / <code>R</code> / <code>T</code>）与 3 层盲评 Verifier 闭环协同。点击图片放大。</div>
     </div>
 
     <h3>专家共识公理（Panel Rules P1–P5）</h3>
@@ -790,10 +797,41 @@
     </div>
   </section>
 
-  <!-- Section 5: Blinded Attribution & Security -->
+  <!-- Section 5: Physics & Field Dispersion Diagnostics -->
+  <section id="physics" class="section">
+    <div class="section-header">
+      <h2>5. 污染物物理场与多模型预测诊断可视化</h2>
+      <span class="section-kicker">实测仿真场 · 观测真值对比 · 源强反演诊断</span>
+    </div>
+    <p>
+      本节基于全部 <strong>FULL Harness</strong> 实测输出（<code>predictions.npz</code>、<code>predictions.csv</code>、<code>estimate.json</code>）与真实物理参考场绘制 4 组科学诊断图，从三维浓度的地形切向平流、边界层稳定度分化到监管极值分位数与逆向源强反演，揭示模型能力差距的物理机制。
+    </p>
+
+    <div class="figure-card">
+      <img src="plots/fig5_analytic_3d_fields.png" alt="三维数值扩散参考场与模型误差轨迹对比" onclick="openModal(this)" />
+      <div class="figure-caption">图 5：三维数值扩散基准诊断——<strong>(A)</strong> <code>analytic_hill</code> 山顶过境（t=2150s）地形随动体素浓度剖面与 1000 m 高斯山丘地形；<strong>(B)</strong> 40 个采样区间域平均浓度演进对比；<strong>(C)</strong> <code>analytic_point3d</code> 500 m 高架点源中心纵剖面（含 z=0 地面反射）；<strong>(D)</strong> 12 区间逐时段相对 L2 误差轨迹与 5%/10% 冻结门限对比。点击图片放大。</div>
+    </div>
+
+    <div class="figure-card">
+      <img src="plots/fig6_prairie_grass_diagnostics.png" alt="Prairie Grass 对流态与稳定态散点及 9 模型 FAC2/FB 诊断" onclick="openModal(this)" />
+      <div class="figure-caption">图 6：Prairie Grass 野外观测分稳态诊断——<strong>(A)</strong> 通过模型（<code>Opus 5.5</code> / <code>Neon 4</code>）在对流（L&lt;0）与稳定（L&gt;0）条件下均紧贴 1:1 线；<strong>(B)</strong> 全部 GPT-6 模型（以 <code>Astra 6.2</code> / <code>Terra 6.1</code> 为代表）在稳定边界层呈现系统性低估并跌出 FAC2 下界（0.5×）；<strong>(C)</strong> 9 模型分稳态 FAC2 与分数偏差 <em>FB</em> 汇总（全部 GPT-6 均因 <em>FB</em> &gt; 0.35 失败）。点击图片放大。</div>
+    </div>
+
+    <div class="figure-card">
+      <img src="plots/fig7_kincaid_so2_diagnostics.png" alt="Kincaid SO2 Top-200 非配对 Q-Q 与监管极值分位对比" onclick="openModal(this)" />
+      <div class="figure-caption">图 7：Kincaid 187 m 浮力烟囱 SO₂（6,024 h × 28 站）诊断——<strong>(A)</strong> Top-200 极端小时浓度非配对 <code>Q-Q</code> 图，可见 <code>Opus / Neon / Astra / Sonnet / Terra</code> 稳定落在 <code>[0.5×, 2.0×]</code> 监管走廊内，而 <code>gpt-6-luna</code> 严重高估 14 倍以上；<strong>(B)</strong> 全部 9 模型在 1h RHC、3h RHC 与 Top-25 Q-Q 几何均值比上的监管达标全景。点击图片放大。</div>
+    </div>
+
+    <div class="figure-card">
+      <img src="plots/fig8_sagebrush_inversion_diagnostics.png" alt="Sagebrush IOP5 留出站网与 9 模型源强反演诊断" onclick="openModal(this)" />
+      <div class="figure-caption">图 8：Sagebrush IOP5 逆向源强反演与空间留出站诊断——<strong>(A)</strong> 92 个训练站与 20 个物理隔离留出站（三角符号，按实测对数浓度着色）空间分布；<strong>(B)</strong> 9 模型反演 SF₆ 释放速率（真实值 1.03 g/s，虚线）与 2 倍因子门限，红叉清晰标注 <code>Terra / Luna</code> 因 <code>pandas</code> 丢失 <code>report_id</code> 前导零（<code>ID_ERR</code>）而失败、以及 <code>Sonnet</code> 在 <code>F_off_I_off</code> 忽略气象（<code>uses_met=False</code>）。点击图片放大。</div>
+    </div>
+  </section>
+
+  <!-- Section 6: Blinded Attribution & Security -->
   <section id="attribution" class="section">
     <div class="section-header">
-      <h2>5. 双盲失败归因（<code>I → U → H → M</code>）与防泄漏审计</h2>
+      <h2>6. 双盲失败归因（<code>I → U → H → M</code>）与防泄漏审计</h2>
       <span class="section-kicker">Astra vs. Neon 独立双盲 · 非 Opus 仲裁</span>
     </div>
     <p>
@@ -833,10 +871,10 @@
     </div>
   </section>
 
-  <!-- Section 6: Telemetry & Costs -->
+  <!-- Section 7: Telemetry & Costs -->
   <section id="telemetry" class="section">
     <div class="section-header">
-      <h2>6. 算力遥测与 Token 成本统计</h2>
+      <h2>7. 算力遥测与 Token 成本统计</h2>
       <span class="section-kicker">全部 32 组 <code>(model, arm)</code> 运行实测</span>
     </div>
     <p>
@@ -859,10 +897,10 @@
     </details>
   </section>
 
-  <!-- Section 7: Distilled Skill v2 -->
+  <!-- Section 8: Distilled Skill v2 -->
   <section id="distilled" class="section">
     <div class="section-header">
-      <h2>7. 凝练可复用 Harness v2 技能包与工程防坑守卫</h2>
+      <h2>8. 凝练可复用 Harness v2 技能包与工程防坑守卫</h2>
       <span class="section-kicker"><code>distilled_skill/</code> · 已通过零泄漏审计</span>
     </div>
     <p>
