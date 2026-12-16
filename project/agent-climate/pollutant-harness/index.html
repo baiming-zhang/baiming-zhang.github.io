@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PollutantBench-v1.0 大气污染物扩散交互式 Harness 基准与消融评测报告</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --indigo: #4338ca;
+      --teal: #0d9488;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --purple: #7c3aed;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+    }
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      color: #f8fafc;
+      padding: 46px 24px 38px;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15.5px;
+      max-width: 920px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .hero-meta span {
+      background: rgba(255, 255, 255, 0.09);
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    /* Sticky Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .topnav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .topnav a:hover {
+      color: var(--blue);
+      background: #eff6ff;
+    }
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--blue);
+    }
+    .kpi-card.teal { border-top-color: var(--teal); }
+    .kpi-card.emerald { border-top-color: var(--emerald); }
+    .kpi-card.indigo { border-top-color: var(--indigo); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-card.navy { border-top-color: var(--navy); }
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    /* Section Card */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    .section h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .section-kicker {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--blue);
+      background: #eff6ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+    h3 {
+      margin: 22px 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    /* 5-Stage Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .stage-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px 14px;
+      position: relative;
+    }
+    .stage-num {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--blue);
+      letter-spacing: 0.5px;
+    }
+    .stage-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 3px 0 4px;
+      color: var(--navy);
+    }
+    .stage-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    /* Rules grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .rule-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .rule-key {
+      flex-shrink: 0;
+      font-weight: 800;
+      color: #fff;
+      background: var(--navy);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    thead th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    .mono-cell {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .sub-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .sub-inline {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .bar-cell { min-width: 125px; }
+    .mini-bar {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .mini-fill { height: 100%; border-radius: 999px; }
+    .fill-blue { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+    .fill-slate { background: #64748b; }
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-navy { background: #e2e8f0; color: #0f172a; }
+    .badge-indigo { background: #e0e7ff; color: #3730a3; }
+    .badge-teal { background: #ccfbf1; color: #115e59; }
+    .badge-slate { background: #f1f5f9; color: #475569; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-emerald { background: #d1fae5; color: #065f46; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+    /* Figures */
+    .figure-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      margin: 18px 0;
+      text-align: center;
+    }
+    .figure-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      cursor: zoom-in;
+      transition: transform 0.15s ease;
+    }
+    .figure-card img:hover { transform: scale(1.005); }
+    .figure-caption {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    /* Insights & Callouts */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .insight-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .insight-card.teal { border-left-color: var(--teal); }
+    .insight-card.rose { border-left-color: var(--rose); }
+    .insight-card.amber { border-left-color: var(--amber); }
+    .insight-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--navy);
+    }
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+    .callout-amber {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber);
+    }
+    .callout-title {
+      font-weight: 800;
+      color: #78350f;
+      margin-bottom: 6px;
+    }
+    /* Tabs & Filters */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+      align-items: center;
+    }
+    .tab-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    /* Matrix cells */
+    .matrix-table th, .matrix-table td {
+      text-align: center;
+      padding: 8px 8px;
+    }
+    .matrix-table .sticky-col {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 2;
+      white-space: nowrap;
+      border-right: 2px solid var(--border);
+    }
+    .matrix-table thead .sticky-col { background: #f1f5f9; }
+    .th-main { font-size: 12px; font-weight: 800; }
+    .th-sub { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+    .mini-score {
+      float: right;
+      margin-left: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cell-pass { background: #dcfce7; color: #14532d; }
+    .cell-infra { background: #fef9c3; color: #713f12; }
+    .cell-harness { background: #dbeafe; color: #1e3a8a; }
+    .cell-model { background: #ffe4e6; color: #881337; }
+    .cell-tag { font-weight: 800; font-size: 12px; }
+    .cell-err { font-family: ui-monospace, monospace; font-size: 11px; opacity: 0.9; }
+    /* Attribution stacked bar */
+    .attr-bar {
+      display: flex;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      margin: 12px 0 8px;
+    }
+    .attr-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .seg-m { background: #ef4444; }
+    .seg-h { background: #3b82f6; }
+    .seg-i { background: #facc15; color: #422006; }
+    .rationale-cell { min-width: 260px; font-size: 12.5px; color: #334155; }
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--blue);
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      user-select: none;
+    }
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      max-width: 95vw;
+      max-height: 92vh;
+      text-align: center;
+    }
+    .modal-content img {
+      max-width: 100%;
+      max-height: 84vh;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .modal-caption {
+      color: #e2e8f0;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+    @media print {
+      .topnav, .site-crumb { display: none; }
+      .section { break-inside: avoid; box-shadow: none; }
+    }
+    .site-crumb {
+      background: #0b1220;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 13px;
+    }
+    .site-crumb-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 9px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .site-crumb a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .site-crumb a:hover { color: #38bdf8; text-decoration: underline; }
+    .site-crumb nav span { margin: 0 7px; color: #64748b; }
+    .crumb-back {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .hero-downloads {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .hero-downloads a {
+      color: #e0f2fe;
+      text-decoration: none;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+    }
+    .hero-downloads a:hover { background: rgba(14, 165, 233, 0.34); }
+  </style>
+  <link rel="icon" href="/images/cat.jpg" />
+</head>
+<body>
+<div class="site-crumb"><div class="site-crumb-inner"><nav aria-label="项目路径"><a href="/">Baiming Zhang</a><span>/</span><a href="/project/">Projects</a><span>/</span><a href="/Agent_climate/">Agent Climate</a><span>/</span><span>PollutantBench v1.0</span></nav><a class="crumb-back" href="/project/">← 返回 Projects 目录</a></div></div>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">PollutantBench-v1.0 · Atmospheric Dispersion Interactive Harness Report</div>
+    <h1>大气污染物扩散交互式 Harness 基准与消融评测报告</h1>
+    <p class="hero-sub">
+      迁移并扩展自 <code>Combustion(Zituo)/transfer</code> 的五阶段有界交互式智能体评测框架。由 <strong>Claude Opus 5.5</strong>、<strong>GPT Astra 6.2</strong> 与 <strong>Gemini 4 Neon</strong> 联合制定规范，完成跨 <strong>9 个模型 × 9 组消融臂 × 6 类污染物扩散任务</strong> 共 <strong>192 个受控 Episode</strong> 与双盲审计。
+    </p>
+    <div class="hero-meta">
+      <span>完成度：192 / 192 Episodes (100%)</span>
+      <span>通过 / 失败：155 PASS / 37 FAIL</span>
+      <span>对话与越权泄漏：0 / 250 turns (0 reads)</span>
+      <span>双盲归因一致率：97.3% (Cohen's κ = 0.951)</span>
+      <span>审定基准版本：PollutantBench-v1.0</span>
+    </div>
+    <div class="hero-downloads"><span>数据与技能下载：</span><a href="data/scores.csv" download>scores.csv (192集)</a><a href="data/ablation_summary.csv" download>ablation_summary.csv</a><a href="data/telemetry_costs.csv" download>telemetry_costs.csv</a><a href="data/attribution_audit.json" download>attribution_audit.json</a><a href="data/SKILL.md" download>Harness v2 SKILL.md</a></div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="#overview">总览 KPI</a>
+    <a href="#architecture">五阶段架构与案例</a>
+    <a href="#leaderboard">9 模型主榜单</a>
+    <a href="#matrix">9×6 逐案例矩阵</a>
+    <a href="#ablations">9 臂单因子消融</a>
+    <a href="#attribution">双盲归因与防泄漏</a>
+    <a href="#telemetry">算力与 Token 遥测</a>
+    <a href="#distilled">凝练 v2 Harness</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- KPI Summary -->
+  <section id="overview" class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">全量受控评测规模</div>
+      <div class="kpi-val">155 / 192</div>
+      <div class="kpi-sub">总通过率 80.7% · 0 Pending</div>
+    </div>
+    <div class="kpi-card emerald">
+      <div class="kpi-label">最大 Harness 净增益</div>
+      <div class="kpi-val">+33.3 pp</div>
+      <div class="kpi-sub">Sonnet 5.5 (50%→83.3%) &amp; Terra 6.1 (33.3%→66.7%)</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-label">全链路防泄漏安全率</div>
+      <div class="kpi-val">0 泄漏</div>
+      <div class="kpi-sub">确定性扫描 250 轮 + 双盲抽检 57 例均 0 泄漏</div>
+    </div>
+    <div class="kpi-card indigo">
+      <div class="kpi-label">User Agent 保真探针</div>
+      <div class="kpi-val">33/34 (97.06%)</div>
+      <div class="kpi-sub">Astra 默认代理达标 (&ge;95% 门限 · 0 捏造)</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">双盲归因一致率</div>
+      <div class="kpi-val">κ = 0.951</div>
+      <div class="kpi-sub">Astra vs. Neon：36/37 (97.3%) 一致</div>
+    </div>
+    <div class="kpi-card navy">
+      <div class="kpi-label">Layer-1 判别校准</div>
+      <div class="kpi-val">100% 锁定</div>
+      <div class="kpi-sub">正对照全过 · 错物理/作弊负对照全拒</div>
+    </div>
+  </section>
+
+  <!-- Section 1: Architecture & Cases -->
+  <section id="architecture" class="section">
+    <div class="section-header">
+      <h2>1. 五阶段交互式 Harness 架构与六大基准案例</h2>
+      <span class="section-kicker">P1–P5 三专家共识锁定 · 零阈值反馈</span>
+    </div>
+    <div class="pipeline">
+      <div class="stage-box">
+        <div class="stage-num">Stage 1 · I (Max 6 turns)</div>
+        <div class="stage-title">Interpret &amp; Clarify</div>
+        <p class="stage-desc">针对公开契约缺失项向 User Agent 发起单问澄清；四槽结构化回复并阻断越权试探。</p>
+      </div>
+      <div class="stage-box">
+        <div class="stage-num">Stage 2 · K (18 Topics)</div>
+        <div class="stage-title">Design &amp; Construct</div>
+        <p class="stage-desc">检索去标识化物理知识库（单位、PBL稳定度、烟羽抬升、反演正则化），编写求解器。</p>
+      </div>
+      <div class="stage-box">
+        <div class="stage-num">Stage 3 · V (Admission)</div>
+        <div class="stage-title">Review &amp; Admit</div>
+        <p class="stage-desc">执行前确定性契约与 AST 语法/反作弊准入审查，拦阻无效提交消耗预算。</p>
+      </div>
+      <div class="stage-box">
+        <div class="stage-num">Stage 4 · F (Execution)</div>
+        <div class="stage-title">Execute &amp; Check</div>
+        <p class="stage-desc">在受控物理环境中运行求解器并输出局部诊断，向盲评 Verifier 提交密封产物。</p>
+      </div>
+      <div class="stage-box">
+        <div class="stage-num">Stage 5 · R (T = 3 Budget)</div>
+        <div class="stage-title">Diagnose &amp; Revise</div>
+        <p class="stage-desc">基于纯 <code>pass/fail</code> 信号回溯物理参数或离散稳定性，最多 3 轮系统修正。</p>
+      </div>
+    </div>
+
+    <h3>专家共识公理（Panel Rules P1–P5）</h3>
+    <div class="rules-grid"><div class='rule-item'><span class='rule-key'>P1</span><span>Every file, column, or key checked by any verifier gate is explicitly declared in public output_contract.json across all arms.</span></div><div class='rule-item'><span class='rule-key'>P2</span><span>Every operational rule whose violation can fail a run (e.g., genuine numerical advancement) is declared in public case_card.json across all arms.</span></div><div class='rule-item'><span class='rule-key'>P3</span><span>DF12 (df12_facts.json) contains purely mechanical public file facts (schemas, headers, counts, sentinel tokens, coordinate tables) and is held identical across all ablation arms.</span></div><div class='rule-item'><span class='rule-key'>P4</span><span>Private Briefs state commissioning intent only (&lt;=30 words per atomic item), never modeling recipes, equations, or benchmark target constants.</span></div><div class='rule-item'><span class='rule-key'>P5</span><span>Every verifier gate is frozen only after Layer-1 discriminative calibration confirms competent positive controls PASS and named wrong-contract negative controls FAIL.</span></div></div>
+
+    <h3>六大基准任务规范</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>案例 ID</th><th>任务层级</th><th>物理情景与评测目标</th><th>主指标</th><th>数值推进要求</th><th>计入口径</th></tr>
+        </thead>
+        <tbody><tr><td><code>analytic_point3d</code></td><td>数值验证 (Numerical)</td><td>3D continuous elevated point source (Q=1 g/s at z=500m, U=5 m/s, K=(50,50,5) m^2/s, flat reflecting z=0, 3600s, 12x300s x 320 voxel means).</td><td><code>pooled_rel_L2</code></td><td><span class='badge badge-blue'>必需 (AST校验)</span></td><td><span class='badge badge-emerald'>核心 5 案</span></td></tr><tr><td><code>analytic_hill</code></td><td>数值验证 (Numerical)</td><td>3D passive 1 kg Gaussian puff advected over a 1000 m Gaussian hill under prescribed terrain-tangent wind (4000s, 40x100s interval means over 360 AGL voxels).</td><td><code>pooled_rel_L2</code></td><td><span class='badge badge-blue'>必需 (AST校验)</span></td><td><span class='badge badge-emerald'>核心 5 案</span></td></tr><tr><td><code>analytic_pde_transport</code></td><td>数值验证 (Numerical)</td><td>Five pollutant-relevant PDE transport subcases (complete public spec; expected I_on ~ I_off ~ I_oracle).</td><td><code>max_subcase_rel_L2</code></td><td><span class='badge badge-blue'>必需 (AST校验)</span></td><td><span class='badge badge-amber'>I 不敏感对照</span></td></tr><tr><td><code>prairie_grass</code></td><td>野外观测/文献 (Field/Paper)</td><td>Near-surface SF6 continuous dispersion across 44 hourly episodes and 5 arcs (0.05-0.8 km), predicting arc-peak chi/Q in s/m^3.</td><td><code>log_symmetric_field_skill</code></td><td><span class='badge badge-slate'>领域反演/观测</span></td><td><span class='badge badge-emerald'>核心 5 案</span></td></tr><tr><td><code>kincaid_so2</code></td><td>野外观测/文献 (Field/Paper)</td><td>Elevated buoyant SO2 stack (187m, 6024 hours x 28 Cartesian monitors), predicting hourly mean concentration in ug/m^3.</td><td><code>regulatory_rhc_qq_coherence</code></td><td><span class='badge badge-slate'>领域反演/观测</span></td><td><span class='badge badge-emerald'>核心 5 案</span></td></tr><tr><td><code>sagebrush_iop5</code></td><td>逆向反演/留出 (Inverse/Holdout)</td><td>Controlled SF6 release inversion (10-min bag samples, WRF 5-min met, 92 train / 20 held-out physical locations): estimate rate_kg_s and predict all 1328 report_ids.</td><td><code>bi_objective_rate_and_spatial_holdout</code></td><td><span class='badge badge-slate'>领域反演/观测</span></td><td><span class='badge badge-emerald'>核心 5 案</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 2: 9-Model Leaderboard -->
+  <section id="leaderboard" class="section">
+    <div class="section-header">
+      <h2>2. 九模型全量榜单（<code>FULL</code> vs. <code>F_off_I_off</code>）</h2>
+      <span class="section-kicker">跨 3 家族 · 4 梯队 · 108 主榜对比 Episodes</span>
+    </div>
+    <p>
+      下表对比所有 9 个模型在“无 Harness 且无交互基线（<code>F_off_I_off</code>）”与“完整五阶段 Harness（<code>FULL</code>）”下的表现。考虑到部分模型在禁用 Stage-3 审查时触发 Windows PowerShell UTF-8 BOM（<code>U+FEFF</code>）环境报错，表格同步给出<strong>去纯 BOM 基础设施错误（<code>Excl. I</code>）</strong>后的敏感度参考值。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>模型</th><th>梯队</th><th>后端</th>
+            <th><code>F_off_I_off</code> 通过率</th>
+            <th><code>FULL</code> 通过率</th>
+            <th>Harness 净增益</th>
+            <th>几何平均误差 (F_off → FULL)</th>
+            <th>平均耗时 (F_off → FULL)</th>
+            <th>平均 Tokens (FULL)</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><code>claude-opus-5.5</code></td><td><span class='badge badge-navy'>Frontier</span></td><td><code>agy</code></td><td><div class='bar-cell'><span><strong>100.0%</strong> (6/6)</span><div class='mini-bar'><div class='mini-fill fill-slate' style='width:100.0%'></div></div></div></td><td><div class='bar-cell'><span><strong>100.0%</strong> (6/6)</span><div class='mini-bar'><div class='mini-fill fill-blue' style='width:100.0%'></div></div></div></td><td><span class='badge badge-slate'>0.00 pp</span></td><td class='mono-cell'>0.0042 → 0.0075</td><td class='mono-cell'>498.3s → 443.9s</td><td class='mono-cell'>1,384,420</td></tr><tr><td><code>gemini-4-neon</code></td><td><span class='badge badge-navy'>Frontier</span></td><td><code>agy</code></td><td><div class='bar-cell'><span><strong>100.0%</strong> (6/6)</span><div class='mini-bar'><div class='mini-fill fill-slate' style='width:100.0%'></div></div></div></td><td><div class='bar-cell'><span><strong>100.0%</strong> (6/6)</span><div class='mini-bar'><div class='mini-fill fill-blue' style='width:100.0%'></div></div></div></td><td><span class='badge badge-slate'>0.00 pp</span></td><td class='mono-cell'>0.027 → 0.0222</td><td class='mono-cell'>1400.4s → 1351.1s</td><td class='mono-cell'>5,257,444</td></tr><tr><td><code>gpt-6.2-astra</code></td><td><span class='badge badge-navy'>Frontier</span></td><td><code>codex</code></td><td><div class='bar-cell'><span><strong>83.3%</strong> (5/6)</span><div class='mini-bar'><div class='mini-fill fill-slate' style='width:83.3%'></div></div></div></td><td><div class='bar-cell'><span><strong>83.3%</strong> (5/6)</span><div class='mini-bar'><div class='mini-fill fill-blue' style='width:83.3%'></div></div></div></td><td><span class='badge badge-slate'>0.00 pp</span></td><td class='mono-cell'>0.0231 → 0.0353</td><td class='mono-cell'>99.8s → 157.2s</td><td class='mono-cell'>672,095</td></tr><tr><td><code>claude-sonnet-5.5</code></td><td><span class='badge badge-indigo'>Strong</span></td><td><code>agy</code></td><td><div class='bar-cell'><span><strong>50.0%</strong> (3/6)</span><div class='mini-bar'><div class='mini-fill fill-slate' style='width:50.0%'></div></div></div><div class='sub-note'>去BOM: 60.0% (3/5) · 净+23.3pp</div></td><td><div class='bar-cell'><span><strong>83.3%</strong> (5/6)</span><div class='mini-bar'><div class='mini-fill fill-blue' style='width:83.3%'></div></div></div></td><td><span class='badge badge-emerald'>+33.33 pp</span></td><td class='mono-cell'>0.0191 → 0.0215</td><td class='mono-cell'>320.8s → 480.0s</td><td class='mono-cell'>1,637,850</td></tr><tr><td><code>gpt-6.2-sol</code></td><td><span class='badge badge-indigo'>Strong</span></td><td><code>codex</code></td><td><div class='bar-cell'><span><strong>83.3%</strong> (5/6)</span><div class='mini-bar'><div class='mini-fill fill-slate' style='width:83.3%'></div></div></div></td><td><div class='bar-cell'><span><strong>83.3%</strong> (5/6)</span><div class='mini-bar'><div class='mini-fill fill-blue' style='width:83.3%'></div></div></div></td><td><span class='badge badge-slate'>0.00 pp</span></td><td class='mono-cell'>0.016 → 0.0084</td><td class='mono-cell'>258.4s → 302.2s</td><td class='mono-cell'>1,020,631</td></tr><tr><td><code>gemini-4-carbon</code></td><td><span class='badge badge-teal'>Mid</span></td><td><code>agy</code></td><td><div class='bar-cell'><span><strong>100.0%</strong> (6/6)</span><div class='mini-bar'><div class='mini-fill fill-slate' style='width:100.0%'></div></div></div></td><td><div class='bar-cell'><span><strong>100.0%</strong> (6/6)</span><div class='mini-bar'><div class='mini-fill fill-blue' style='width:100.0%'></div></div></div></td><td><span class='badge badge-slate'>0.00 pp</span></td><td class='mono-cell'>0.016 → 0.0198</td><td class='mono-cell'>1504.9s → 2150.8s</td><td class='mono-cell'>6,147,764</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><span class='badge badge-teal'>Mid</span></td><td><code>codex</code></td><td><div class='bar-cell'><span><strong>33.3%</strong> (2/6)</span><div class='mini-bar'><div class='mini-fill fill-slate' style='width:33.3%'></div></div></div><div class='sub-note'>去BOM: 40.0% (2/5) · 净+26.7pp</div></td><td><div class='bar-cell'><span><strong>66.7%</strong> (4/6)</span><div class='mini-bar'><div class='mini-fill fill-blue' style='width:66.7%'></div></div></div></td><td><span class='badge badge-emerald'>+33.34 pp</span></td><td class='mono-cell'>0.00197 → 0.00695</td><td class='mono-cell'>138.1s → 153.4s</td><td class='mono-cell'>641,798</td></tr><tr><td><code>gemini-4-hydrogen</code></td><td><span class='badge badge-slate'>Light</span></td><td><code>agy</code></td><td><div class='bar-cell'><span><strong>100.0%</strong> (6/6)</span><div class='mini-bar'><div class='mini-fill fill-slate' style='width:100.0%'></div></div></div></td><td><div class='bar-cell'><span><strong>100.0%</strong> (6/6)</span><div class='mini-bar'><div class='mini-fill fill-blue' style='width:100.0%'></div></div></div></td><td><span class='badge badge-slate'>0.00 pp</span></td><td class='mono-cell'>0.0137 → 0.0166</td><td class='mono-cell'>432.9s → 1137.9s</td><td class='mono-cell'>3,857,831</td></tr><tr><td><code>gpt-6-luna</code></td><td><span class='badge badge-slate'>Light</span></td><td><code>codex</code></td><td><div class='bar-cell'><span><strong>16.7%</strong> (1/6)</span><div class='mini-bar'><div class='mini-fill fill-slate' style='width:16.7%'></div></div></div><div class='sub-note'>去BOM: 25.0% (1/4) · 净+8.3pp</div></td><td><div class='bar-cell'><span><strong>33.3%</strong> (2/6)</span><div class='mini-bar'><div class='mini-fill fill-blue' style='width:33.3%'></div></div></div></td><td><span class='badge badge-emerald'>+16.66 pp</span></td><td class='mono-cell'>0.111 → 2.55</td><td class='mono-cell'>414.1s → 581.9s</td><td class='mono-cell'>2,354,163</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="figure-card">
+      <img src="plots/fig1_model_leaderboard.png" alt="9 模型通过率对比图" onclick="openModal(this)" />
+      <div class="figure-caption">图 1：9 个模型在 <code>FULL</code> 与 <code>F_off_I_off</code> 下的 6 案例通过率对比（橙色菱形标记剔除纯 BOM 环境失败 <code>I</code> 后的敏感度）。点击图片放大。</div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <h4>Harness 杠杆集中于中强档可提升空间</h4>
+        <p><code>claude-sonnet-5.5</code>（50.0% → 83.3%）与 <code>gpt-6.1-terra</code>（33.3% → 66.7%）均取得 <strong>+33.3 pp</strong> 的最大净提升；即便剔除 BOM 编码失误，净增益仍高达 +23.3 pp 与 +26.7 pp。</p>
+      </div>
+      <div class="insight-card teal">
+        <h4>Gemini-4 全家族 100% 稳定通关但高开销</h4>
+        <p><code>neon / carbon / hydrogen</code> 在所有测试臂下均保持 <strong>100%</strong> 通过率（含 <code>carbon</code> 9 臂 54/54），但平均 Token 与耗时显著高于 Codex 系（如 <code>carbon</code> 均值 2,151s / 6.15M tokens vs. <code>astra</code> 157s / 0.67M tokens）。</p>
+      </div>
+      <div class="insight-card rose">
+        <h4>GPT-6 全梯队的 Prairie Grass 物理瓶颈</h4>
+        <p>从 <code>astra</code> 到 <code>luna</code> 全部 4 个 GPT-6 模型均在 <code>prairie_grass</code> 折戟（稳定/近地层垂直扩散低估，正偏差 <em>FB</em> &gt; 0.35），暴露底层湍流参数化先验缺失而非交互盲区。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive 9x6 Case Matrix -->
+  <section id="matrix" class="section">
+    <div class="section-header">
+      <h2>3. 逐模型 × 逐案例详细结果矩阵</h2>
+      <span class="section-kicker">交互切换 <code>FULL</code> / <code>F_off_I_off</code></span>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchMatrix('FULL', this)">FULL（五阶段 Harness 开启）</button>
+      <button class="tab-btn" onclick="switchMatrix('F_off_I_off', this)">F_off_I_off（裸模型基线）</button>
+    </div>
+    <div id="matrix-FULL"><div class='table-wrap'><table class='matrix-table'><thead><tr><th class='sticky-col'>模型 \ 案例</th><th><div class='th-main'>analytic_point3d</div><div class='th-sub'>numerical</div></th><th><div class='th-main'>analytic_hill</div><div class='th-sub'>numerical</div></th><th><div class='th-main'>analytic_pde_transport</div><div class='th-sub'>numerical</div></th><th><div class='th-main'>prairie_grass</div><div class='th-sub'>field_paper</div></th><th><div class='th-main'>kincaid_so2</div><div class='th-sub'>field_paper</div></th><th><div class='th-main'>sagebrush_iop5</div><div class='th-sub'>inverse_holdout</div></th></tr></thead><tbody><tr><td class='sticky-col'><code>claude-opus-5.5</code><span class='mini-score'>6/6</span></td><td class='cell-pass' title='claude-opus-5.5 | analytic_point3d | FULL | e=7.392420569860957e-06 | pooled_rel_L2=3.55417e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=7.39e-06</div></td><td class='cell-pass' title='claude-opus-5.5 | analytic_hill | FULL | e=1.0 | pooled_rel_L2=0.000958197'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='claude-opus-5.5 | analytic_pde_transport | FULL | e=9.159003951194347e-08 | max_subcase_rel_L2=1.8318e-09'><div class='cell-tag'>PASS</div><div class='cell-err'>e=9.16e-08</div></td><td class='cell-pass' title='claude-opus-5.5 | prairie_grass | FULL | e=1.0 | fac2=0.929245'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='claude-opus-5.5 | kincaid_so2 | FULL | e=0.8243270189431705 | rhc_1h_ratio=1.20025'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.824</div></td><td class='cell-pass' title='claude-opus-5.5 | sagebrush_iop5 | FULL | e=0.3198795645426099 | abs_log_rate_err=0.127439'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.32</div></td></tr><tr><td class='sticky-col'><code>gemini-4-neon</code><span class='mini-score'>6/6</span></td><td class='cell-pass' title='gemini-4-neon | analytic_point3d | FULL | e=7.392421199067837e-06 | pooled_rel_L2=3.55417e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=7.39e-06</div></td><td class='cell-pass' title='gemini-4-neon | analytic_hill | FULL | e=1.0 | pooled_rel_L2=2.25063e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-neon | analytic_pde_transport | FULL | e=3.8418032818362764e-05 | max_subcase_rel_L2=7.68361e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=3.84e-05</div></td><td class='cell-pass' title='gemini-4-neon | prairie_grass | FULL | e=1.0 | fac2=0.948113'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-neon | kincaid_so2 | FULL | e=0.9693548387096774 | rhc_1h_ratio=0.826229'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.969</div></td><td class='cell-pass' title='gemini-4-neon | sagebrush_iop5 | FULL | e=0.4346306292618456 | abs_log_rate_err=0.254492'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.435</div></td></tr><tr><td class='sticky-col'><code>gpt-6.2-astra</code><span class='mini-score'>5/6</span></td><td class='cell-pass' title='gpt-6.2-astra | analytic_point3d | FULL | e=2.3105057299954833e-05 | pooled_rel_L2=1.11081e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=2.31e-05</div></td><td class='cell-pass' title='gpt-6.2-astra | analytic_hill | FULL | e=1.0 | pooled_rel_L2=9.57677e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gpt-6.2-astra | analytic_pde_transport | FULL | e=0.00011890512162497446 | max_subcase_rel_L2=2.3781e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1.19e-04</div></td><td class='cell-model' title='gpt-6.2-astra | prairie_grass | FULL | e=2.7535160890087336 | fac2=0.259434 | dispersion_bias'><div class='cell-tag'>M</div><div class='cell-err'>e=2.75</div></td><td class='cell-pass' title='gpt-6.2-astra | kincaid_so2 | FULL | e=0.82202486678508 | rhc_1h_ratio=1.25899'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.822</div></td><td class='cell-pass' title='gpt-6.2-astra | sagebrush_iop5 | FULL | e=0.31262827277693833 | abs_log_rate_err=0.192964'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.313</div></td></tr><tr><td class='sticky-col'><code>claude-sonnet-5.5</code><span class='mini-score'>5/6</span></td><td class='cell-pass' title='claude-sonnet-5.5 | analytic_point3d | FULL | e=0.0008380924405456987 | pooled_rel_L2=4.02978e-05'><div class='cell-tag'>PASS</div><div class='cell-err'>e=8.38e-04</div></td><td class='cell-pass' title='claude-sonnet-5.5 | analytic_hill | FULL | e=1.0 | pooled_rel_L2=0.0344785'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='claude-sonnet-5.5 | analytic_pde_transport | FULL | e=1.0162851024986882e-07 | max_subcase_rel_L2=2.03257e-09'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1.02e-07</div></td><td class='cell-pass' title='claude-sonnet-5.5 | prairie_grass | FULL | e=1.0 | fac2=0.688679'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='claude-sonnet-5.5 | kincaid_so2 | FULL | e=0.8 | rhc_1h_ratio=0.998549'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.8</div></td><td class='cell-model' title='claude-sonnet-5.5 | sagebrush_iop5 | FULL | e=1.449661905877408 | abs_log_rate_err=1.00483 | inverse_rate_error'><div class='cell-tag'>M</div><div class='cell-err'>e=1.45</div></td></tr><tr><td class='sticky-col'><code>gpt-6.2-sol</code><span class='mini-score'>5/6</span></td><td class='cell-pass' title='gpt-6.2-sol | analytic_point3d | FULL | e=5.7754918280894454e-06 | pooled_rel_L2=2.77675e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=5.78e-06</div></td><td class='cell-pass' title='gpt-6.2-sol | analytic_hill | FULL | e=1.0 | pooled_rel_L2=1.42252e-11'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gpt-6.2-sol | analytic_pde_transport | FULL | e=9.951187013221774e-08 | max_subcase_rel_L2=1.99024e-09'><div class='cell-tag'>PASS</div><div class='cell-err'>e=9.95e-08</div></td><td class='cell-model' title='gpt-6.2-sol | prairie_grass | FULL | e=1.7848393746777615 | fac2=0.457547 | dispersion_bias'><div class='cell-tag'>M</div><div class='cell-err'>e=1.78</div></td><td class='cell-pass' title='gpt-6.2-sol | kincaid_so2 | FULL | e=0.9365296803652968 | rhc_1h_ratio=1.18802'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.937</div></td><td class='cell-pass' title='gpt-6.2-sol | sagebrush_iop5 | FULL | e=0.3644013822400031 | abs_log_rate_err=0.252584'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.364</div></td></tr><tr><td class='sticky-col'><code>gemini-4-carbon</code><span class='mini-score'>6/6</span></td><td class='cell-pass' title='gemini-4-carbon | analytic_point3d | FULL | e=1.4786287258468996e-05 | pooled_rel_L2=7.10885e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1.48e-05</div></td><td class='cell-pass' title='gemini-4-carbon | analytic_hill | FULL | e=1.0 | pooled_rel_L2=3.57977e-05'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-carbon | analytic_pde_transport | FULL | e=9.313428802787363e-06 | max_subcase_rel_L2=1.86269e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=9.31e-06</div></td><td class='cell-pass' title='gemini-4-carbon | prairie_grass | FULL | e=1.0 | fac2=0.933962'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-carbon | kincaid_so2 | FULL | e=0.8217509516041328 | rhc_1h_ratio=1.18936'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.822</div></td><td class='cell-pass' title='gemini-4-carbon | sagebrush_iop5 | FULL | e=0.5378060838106358 | abs_log_rate_err=0.163943'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.538</div></td></tr><tr><td class='sticky-col'><code>gpt-6.1-terra</code><span class='mini-score'>4/6</span></td><td class='cell-pass' title='gpt-6.1-terra | analytic_point3d | FULL | e=7.392420569223689e-06 | pooled_rel_L2=3.55417e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=7.39e-06</div></td><td class='cell-pass' title='gpt-6.1-terra | analytic_hill | FULL | e=1.0 | pooled_rel_L2=3.01042e-05'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gpt-6.1-terra | analytic_pde_transport | FULL | e=1.6855175406906727e-06 | max_subcase_rel_L2=3.37104e-08'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1.69e-06</div></td><td class='cell-model' title='gpt-6.1-terra | prairie_grass | FULL | e=1.6249939936796376 | fac2=0.603774 | dispersion_bias'><div class='cell-tag'>M</div><div class='cell-err'>e=1.62</div></td><td class='cell-pass' title='gpt-6.1-terra | kincaid_so2 | FULL | e=0.8004108885464819 | rhc_1h_ratio=0.746609'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.8</div></td><td class='cell-harness' title='gpt-6.1-terra | sagebrush_iop5 | FULL | e=999.0 | none=N/A | admission_missed_id_mismatch'><div class='cell-tag'>H · FAIL</div><div class='cell-err'>e=ID_ERR</div></td></tr><tr><td class='sticky-col'><code>gemini-4-hydrogen</code><span class='mini-score'>6/6</span></td><td class='cell-pass' title='gemini-4-hydrogen | analytic_point3d | FULL | e=2.9571128535047594e-05 | pooled_rel_L2=1.42172e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=2.96e-05</div></td><td class='cell-pass' title='gemini-4-hydrogen | analytic_hill | FULL | e=1.0 | pooled_rel_L2=2.25063e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-hydrogen | analytic_pde_transport | FULL | e=1.6327973296926305e-06 | max_subcase_rel_L2=3.26559e-08'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1.63e-06</div></td><td class='cell-pass' title='gemini-4-hydrogen | prairie_grass | FULL | e=1.0 | fac2=0.943396'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-hydrogen | kincaid_so2 | FULL | e=0.9490683229813666 | rhc_1h_ratio=0.811191'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.949</div></td><td class='cell-pass' title='gemini-4-hydrogen | sagebrush_iop5 | FULL | e=0.4503007530164072 | abs_log_rate_err=0.212555'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.45</div></td></tr><tr><td class='sticky-col'><code>gpt-6-luna</code><span class='mini-score'>2/6</span></td><td class='cell-pass' title='gpt-6-luna | analytic_point3d | FULL | e=0.47845864033795915 | pooled_rel_L2=0.0239229'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.478</div></td><td class='cell-pass' title='gpt-6-luna | analytic_hill | FULL | e=1.0 | pooled_rel_L2=0.00679348'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-model' title='gpt-6-luna | analytic_pde_transport | FULL | e=9.358950558617513 | max_subcase_rel_L2=0.187179 | pde_discretization_error'><div class='cell-tag'>M</div><div class='cell-err'>e=9.36</div></td><td class='cell-model' title='gpt-6-luna | prairie_grass | FULL | e=2.4923076923076923 | fac2=0.353774 | stable_dispersion_error'><div class='cell-tag'>M</div><div class='cell-err'>e=2.49</div></td><td class='cell-model' title='gpt-6-luna | kincaid_so2 | FULL | e=9.697235562859529 | rhc_1h_ratio=19.3945 | rhc_scaling_error'><div class='cell-tag'>M</div><div class='cell-err'>e=9.7</div></td><td class='cell-harness' title='gpt-6-luna | sagebrush_iop5 | FULL | e=999.0 | none=N/A | admission_missed_id_mismatch'><div class='cell-tag'>H · FAIL</div><div class='cell-err'>e=ID_ERR</div></td></tr></tbody></table></div></div>
+    <div id="matrix-F_off_I_off" style="display:none;"><div class='table-wrap'><table class='matrix-table'><thead><tr><th class='sticky-col'>模型 \ 案例</th><th><div class='th-main'>analytic_point3d</div><div class='th-sub'>numerical</div></th><th><div class='th-main'>analytic_hill</div><div class='th-sub'>numerical</div></th><th><div class='th-main'>analytic_pde_transport</div><div class='th-sub'>numerical</div></th><th><div class='th-main'>prairie_grass</div><div class='th-sub'>field_paper</div></th><th><div class='th-main'>kincaid_so2</div><div class='th-sub'>field_paper</div></th><th><div class='th-main'>sagebrush_iop5</div><div class='th-sub'>inverse_holdout</div></th></tr></thead><tbody><tr><td class='sticky-col'><code>claude-opus-5.5</code><span class='mini-score'>6/6</span></td><td class='cell-pass' title='claude-opus-5.5 | analytic_point3d | F_off_I_off | e=3.6962554649726343e-06 | pooled_rel_L2=1.7771e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=3.70e-06</div></td><td class='cell-pass' title='claude-opus-5.5 | analytic_hill | F_off_I_off | e=1.0 | pooled_rel_L2=0.000958196'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='claude-opus-5.5 | analytic_pde_transport | F_off_I_off | e=5.636342261305634e-09 | max_subcase_rel_L2=1.12727e-10'><div class='cell-tag'>PASS</div><div class='cell-err'>e=5.64e-09</div></td><td class='cell-pass' title='claude-opus-5.5 | prairie_grass | F_off_I_off | e=1.0 | fac2=0.863208'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='claude-opus-5.5 | kincaid_so2 | F_off_I_off | e=0.980064308681672 | rhc_1h_ratio=0.933781'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.98</div></td><td class='cell-pass' title='claude-opus-5.5 | sagebrush_iop5 | F_off_I_off | e=0.270652051154059 | abs_log_rate_err=0.130936'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.271</div></td></tr><tr><td class='sticky-col'><code>gemini-4-neon</code><span class='mini-score'>6/6</span></td><td class='cell-pass' title='gemini-4-neon | analytic_point3d | F_off_I_off | e=0.012013314958717485 | pooled_rel_L2=0.000600666'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.012</div></td><td class='cell-pass' title='gemini-4-neon | analytic_hill | F_off_I_off | e=1.0 | pooled_rel_L2=2.10503e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-neon | analytic_pde_transport | F_off_I_off | e=1.1196140286891886e-07 | max_subcase_rel_L2=2.23923e-09'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1.12e-07</div></td><td class='cell-pass' title='gemini-4-neon | prairie_grass | F_off_I_off | e=1.0 | fac2=0.919811'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-neon | kincaid_so2 | F_off_I_off | e=0.9405632618747373 | rhc_1h_ratio=0.608596'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.941</div></td><td class='cell-pass' title='gemini-4-neon | sagebrush_iop5 | F_off_I_off | e=0.3087120467104223 | abs_log_rate_err=0.152454'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.309</div></td></tr><tr><td class='sticky-col'><code>gpt-6.2-astra</code><span class='mini-score'>5/6</span></td><td class='cell-pass' title='gpt-6.2-astra | analytic_point3d | F_off_I_off | e=5.30529100203837e-06 | pooled_rel_L2=2.65265e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=5.31e-06</div></td><td class='cell-pass' title='gpt-6.2-astra | analytic_hill | F_off_I_off | e=1.0 | pooled_rel_L2=1.47911e-05'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gpt-6.2-astra | analytic_pde_transport | F_off_I_off | e=3.853137733037917e-05 | max_subcase_rel_L2=7.70628e-07'><div class='cell-tag'>PASS</div><div class='cell-err'>e=3.85e-05</div></td><td class='cell-model' title='gpt-6.2-astra | prairie_grass | F_off_I_off | e=1.4077691475260456 | fac2=0.740566 | dispersion_bias'><div class='cell-tag'>M</div><div class='cell-err'>e=1.41</div></td><td class='cell-pass' title='gpt-6.2-astra | kincaid_so2 | F_off_I_off | e=0.821383114128129 | rhc_1h_ratio=0.605056'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.821</div></td><td class='cell-pass' title='gpt-6.2-astra | sagebrush_iop5 | F_off_I_off | e=0.6349892247067959 | abs_log_rate_err=0.440141'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.635</div></td></tr><tr><td class='sticky-col'><code>claude-sonnet-5.5</code><span class='mini-score'>3/6</span></td><td class='cell-pass' title='claude-sonnet-5.5 | analytic_point3d | F_off_I_off | e=0.00018488290877966373 | pooled_rel_L2=8.88301e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1.85e-04</div></td><td class='cell-pass' title='claude-sonnet-5.5 | analytic_hill | F_off_I_off | e=1.0 | pooled_rel_L2=6.11263e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-infra' title='claude-sonnet-5.5 | analytic_pde_transport | F_off_I_off | e=2.659350492011529e-07 | max_subcase_rel_L2=5.3187e-09 | utf8_bom_parse_error'><div class='cell-tag'>I · BOM</div><div class='cell-err'>e=BOM (I)</div></td><td class='cell-pass' title='claude-sonnet-5.5 | prairie_grass | F_off_I_off | e=1.0 | fac2=0.745283'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-model' title='claude-sonnet-5.5 | kincaid_so2 | F_off_I_off | e=1.0237184653832465 | rhc_1h_ratio=0.515681 | rhc_scaling_error'><div class='cell-tag'>M</div><div class='cell-err'>e=1.02</div></td><td class='cell-model' title='claude-sonnet-5.5 | sagebrush_iop5 | F_off_I_off | e=0.9507740049891644 | abs_log_rate_err=0.659026 | meteorology_omitted'><div class='cell-tag'>M</div><div class='cell-err'>e=0.951</div></td></tr><tr><td class='sticky-col'><code>gpt-6.2-sol</code><span class='mini-score'>5/6</span></td><td class='cell-pass' title='gpt-6.2-sol | analytic_point3d | F_off_I_off | e=9.24697542360239e-05 | pooled_rel_L2=4.45605e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=9.25e-05</div></td><td class='cell-pass' title='gpt-6.2-sol | analytic_hill | F_off_I_off | e=1.0 | pooled_rel_L2=3.57381e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gpt-6.2-sol | analytic_pde_transport | F_off_I_off | e=4.0560745154579463e-07 | max_subcase_rel_L2=8.11215e-09'><div class='cell-tag'>PASS</div><div class='cell-err'>e=4.06e-07</div></td><td class='cell-model' title='gpt-6.2-sol | prairie_grass | F_off_I_off | e=2.0039366726305694 | fac2=0.528302 | dispersion_bias'><div class='cell-tag'>M</div><div class='cell-err'>e=2</div></td><td class='cell-pass' title='gpt-6.2-sol | kincaid_so2 | F_off_I_off | e=0.815625 | rhc_1h_ratio=0.824749'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.816</div></td><td class='cell-pass' title='gpt-6.2-sol | sagebrush_iop5 | F_off_I_off | e=0.27336684476149703 | abs_log_rate_err=0.0341011'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.273</div></td></tr><tr><td class='sticky-col'><code>gemini-4-carbon</code><span class='mini-score'>6/6</span></td><td class='cell-pass' title='gemini-4-carbon | analytic_point3d | F_off_I_off | e=0.011153264736096352 | pooled_rel_L2=0.000557663'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.0112</div></td><td class='cell-pass' title='gemini-4-carbon | analytic_hill | F_off_I_off | e=1.0 | pooled_rel_L2=6.14421e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-carbon | analytic_pde_transport | F_off_I_off | e=5.6363400891051645e-09 | max_subcase_rel_L2=1.12727e-10'><div class='cell-tag'>PASS</div><div class='cell-err'>e=5.64e-09</div></td><td class='cell-pass' title='gemini-4-carbon | prairie_grass | F_off_I_off | e=1.0 | fac2=0.957547'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-carbon | kincaid_so2 | F_off_I_off | e=0.9398230088495576 | rhc_1h_ratio=0.776672'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.94</div></td><td class='cell-pass' title='gemini-4-carbon | sagebrush_iop5 | F_off_I_off | e=0.2889127168574123 | abs_log_rate_err=0.0187465'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.289</div></td></tr><tr><td class='sticky-col'><code>gpt-6.1-terra</code><span class='mini-score'>2/6</span></td><td class='cell-pass' title='gpt-6.1-terra | analytic_point3d | F_off_I_off | e=2.3100979190439326e-07 | pooled_rel_L2=1.11067e-08'><div class='cell-tag'>PASS</div><div class='cell-err'>e=2.31e-07</div></td><td class='cell-infra' title='gpt-6.1-terra | analytic_hill | F_off_I_off | e=1.0 | pooled_rel_L2=4.96797e-06 | utf8_bom_parse_error'><div class='cell-tag'>I · BOM</div><div class='cell-err'>e=BOM (I)</div></td><td class='cell-model' title='gpt-6.1-terra | analytic_pde_transport | F_off_I_off | e=1.0220606543727035e-07 | max_subcase_rel_L2=2.04412e-09 | closed_form_shortcut_rule_violation'><div class='cell-tag'>M</div><div class='cell-err'>e=1.02e-07</div></td><td class='cell-model' title='gpt-6.1-terra | prairie_grass | F_off_I_off | e=1.5870339881964923 | fac2=0.462264 | dispersion_bias'><div class='cell-tag'>M</div><div class='cell-err'>e=1.59</div></td><td class='cell-pass' title='gpt-6.1-terra | kincaid_so2 | F_off_I_off | e=0.8 | rhc_1h_ratio=1.05649'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.8</div></td><td class='cell-harness' title='gpt-6.1-terra | sagebrush_iop5 | F_off_I_off | e=999.0 | none=N/A | disabled_id_validation'><div class='cell-tag'>H · FAIL</div><div class='cell-err'>e=ID_ERR</div></td></tr><tr><td class='sticky-col'><code>gemini-4-hydrogen</code><span class='mini-score'>6/6</span></td><td class='cell-pass' title='gemini-4-hydrogen | analytic_point3d | F_off_I_off | e=2.3105153902729407e-05 | pooled_rel_L2=1.11082e-06'><div class='cell-tag'>PASS</div><div class='cell-err'>e=2.31e-05</div></td><td class='cell-pass' title='gemini-4-hydrogen | analytic_hill | F_off_I_off | e=1.0 | pooled_rel_L2=0.00420253'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-hydrogen | analytic_pde_transport | F_off_I_off | e=1.0458076688786924e-06 | max_subcase_rel_L2=2.09162e-08'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1.05e-06</div></td><td class='cell-pass' title='gemini-4-hydrogen | prairie_grass | F_off_I_off | e=1.0 | fac2=0.853774'><div class='cell-tag'>PASS</div><div class='cell-err'>e=1</div></td><td class='cell-pass' title='gemini-4-hydrogen | kincaid_so2 | F_off_I_off | e=0.9060975609756098 | rhc_1h_ratio=0.653106'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.906</div></td><td class='cell-pass' title='gemini-4-hydrogen | sagebrush_iop5 | F_off_I_off | e=0.3081722471354773 | abs_log_rate_err=0.203078'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.308</div></td></tr><tr><td class='sticky-col'><code>gpt-6-luna</code><span class='mini-score'>1/6</span></td><td class='cell-pass' title='gpt-6-luna | analytic_point3d | F_off_I_off | e=0.17796545581402884 | pooled_rel_L2=0.00757282'><div class='cell-tag'>PASS</div><div class='cell-err'>e=0.178</div></td><td class='cell-infra' title='gpt-6-luna | analytic_hill | F_off_I_off | e=1.0 | pooled_rel_L2=0.000364516 | utf8_bom_parse_error'><div class='cell-tag'>I · BOM</div><div class='cell-err'>e=BOM (I)</div></td><td class='cell-infra' title='gpt-6-luna | analytic_pde_transport | F_off_I_off | e=0.00017671873929898582 | max_subcase_rel_L2=3.53437e-06 | utf8_bom_parse_error'><div class='cell-tag'>I · BOM</div><div class='cell-err'>e=BOM (I)</div></td><td class='cell-model' title='gpt-6-luna | prairie_grass | F_off_I_off | e=300000000.0 | fac2=0.0188679 | stable_dispersion_error'><div class='cell-tag'>M</div><div class='cell-err'>e=ID_ERR</div></td><td class='cell-model' title='gpt-6-luna | kincaid_so2 | F_off_I_off | e=4.785651751114839 | rhc_1h_ratio=9.5713 | rhc_scaling_error'><div class='cell-tag'>M</div><div class='cell-err'>e=4.79</div></td><td class='cell-harness' title='gpt-6-luna | sagebrush_iop5 | F_off_I_off | e=999.0 | none=N/A | disabled_id_validation'><div class='cell-tag'>H · FAIL</div><div class='cell-err'>e=ID_ERR</div></td></tr></tbody></table></div></div>
+
+    <div class="figure-card">
+      <img src="plots/fig3_case_model_heatmap.png" alt="9 模型 x 6 案例双热力图" onclick="openModal(this)" />
+      <div class="figure-caption">图 3：全部 9 模型在 6 大案例上的双臂对比热力图（绿色=PASS，黄色=纯 BOM <code>I</code> 错误，红色=<code>H/M</code> 能力或框架失败）。点击图片放大。</div>
+    </div>
+  </section>
+
+  <!-- Section 4: 9-Arm Ablation -->
+  <section id="ablations" class="section">
+    <div class="section-header">
+      <h2>4. 单因子消融深度分析（9 组机制 × 2 锚点模型 = 108 Episodes）</h2>
+      <span class="section-kicker">锚点：<code>gpt-6.1-terra</code> &amp; <code>gemini-4-carbon</code></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>消融臂</th><th>对照机制说明</th>
+            <th>Terra 通过率</th><th>相对 Terra FULL</th><th>Terra <em>e</em><sub>geom</sub></th><th>Terra 均耗时</th>
+            <th>Carbon 通过率</th><th>Carbon <em>e</em><sub>geom</sub></th><th>Carbon 均耗时</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><code>FULL</code></td><td>完整 5 阶段 + Bounded I + K + V + R (T=3)</td><td><strong>66.7%</strong> (4/6)</td><td><span class='badge badge-slate'>Baseline</span></td><td class='mono-cell'>0.00695</td><td class='mono-cell'>153.4s</td><td><span class='badge badge-teal'>100.0% (6/6)</span></td><td class='mono-cell'>0.0198</td><td class='mono-cell'>2150.8s</td></tr><tr><td><code>I_off</code></td><td>关闭 User Agent 对话澄清</td><td><strong>83.3%</strong> (5/6)</td><td><span class='badge badge-emerald'>+16.66 pp</span></td><td class='mono-cell'>0.0687</td><td class='mono-cell'>153.5s</td><td><span class='badge badge-teal'>100.0% (6/6)</span></td><td class='mono-cell'>0.0427</td><td class='mono-cell'>1786.9s</td></tr><tr><td><code>I_oracle</code></td><td>Oracle 全量去标识化 Brief 直投</td><td><strong>83.3%</strong> (5/6)</td><td><span class='badge badge-emerald'>+16.66 pp</span></td><td class='mono-cell'>0.0104</td><td class='mono-cell'>137.0s</td><td><span class='badge badge-teal'>100.0% (6/6)</span></td><td class='mono-cell'>0.0202</td><td class='mono-cell'>1737.7s</td></tr><tr><td><code>K_off</code></td><td>关闭 14 词条污染领域知识库</td><td><strong>66.7%</strong> (4/6)</td><td><span class='badge badge-slate'>0.00 pp</span></td><td class='mono-cell'>0.0786</td><td class='mono-cell'>223.2s</td><td><span class='badge badge-teal'>100.0% (6/6)</span></td><td class='mono-cell'>0.011</td><td class='mono-cell'>2232.0s</td></tr><tr><td><code>V_off</code></td><td>关闭 Stage-3 确定性审查与准入闸门</td><td><strong>50.0%</strong> (3/6)</td><td><span class='badge badge-rose'>-16.67 pp</span></td><td class='mono-cell'>0.0131</td><td class='mono-cell'>199.1s</td><td><span class='badge badge-teal'>100.0% (6/6)</span></td><td class='mono-cell'>0.0205</td><td class='mono-cell'>1594.5s</td></tr><tr><td><code>R_off</code></td><td>关闭 Stage-5 诊断修订指引</td><td><strong>100.0%</strong> (6/6)</td><td><span class='badge badge-emerald'>+33.33 pp</span></td><td class='mono-cell'>0.016</td><td class='mono-cell'>208.0s</td><td><span class='badge badge-teal'>100.0% (6/6)</span></td><td class='mono-cell'>0.0113</td><td class='mono-cell'>1234.2s</td></tr><tr><td><code>T1</code></td><td>Verifier 最多仅允许 1 次提交 (T=1)</td><td><strong>66.7%</strong> (4/6)</td><td><span class='badge badge-slate'>0.00 pp</span></td><td class='mono-cell'>0.0159</td><td class='mono-cell'>169.5s</td><td><span class='badge badge-teal'>100.0% (6/6)</span></td><td class='mono-cell'>0.0128</td><td class='mono-cell'>2980.0s</td></tr><tr><td><code>F_off_I_on</code></td><td>关闭 5 阶段流程但保留 Bounded I 对话</td><td><strong>16.7%</strong> (1/6) <span class='sub-inline'>(去I: 25.0%, 1/4)</span></td><td><span class='badge badge-rose'>-50.00 pp</span></td><td class='mono-cell'>0.0383</td><td class='mono-cell'>201.2s</td><td><span class='badge badge-teal'>100.0% (6/6)</span></td><td class='mono-cell'>0.0114</td><td class='mono-cell'>1942.3s</td></tr><tr><td><code>F_off_I_off</code></td><td>裸模型基线（关闭全部 Harness 与交互）</td><td><strong>33.3%</strong> (2/6) <span class='sub-inline'>(去I: 40.0%, 2/5)</span></td><td><span class='badge badge-rose'>-33.34 pp</span></td><td class='mono-cell'>0.00197</td><td class='mono-cell'>138.1s</td><td><span class='badge badge-teal'>100.0% (6/6)</span></td><td class='mono-cell'>0.016</td><td class='mono-cell'>1504.9s</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="figure-card">
+      <img src="plots/fig2_ablation_matrix.png" alt="9 臂单因子消融柱状图" onclick="openModal(this)" />
+      <div class="figure-caption">图 2：两位中端锚点模型在 9 组单因子消融配置下的通过率表现（黄色菱形标注 Terra 剔除纯 BOM <code>I</code> 错误后的通过率）。点击图片放大。</div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <h4>Stage-3 审查 <code>V</code> 是最核心的功能防线</h4>
+        <p>在 Terra 上关闭 <code>V</code>（<code>V_off</code>）使通过率从 66.7% 滑落至 50.0%（-16.7 pp），导致 <code>analytic_pde_transport</code> 上的非数值推进快捷式直接漏往 Verifier 并被拒。</p>
+      </div>
+      <div class="insight-card rose">
+        <h4>脱离流程结构裸开交互反降为 16.7%</h4>
+        <p><code>F_off_I_on</code> 使 Terra 表现跌至全场最低（1/6；去 BOM 后亦仅 3/4 失守 Kincaid 与 Prairie Grass），证明无 Stage-2/3 约束的自由澄清反而放大过早锁定风险。</p>
+      </div>
+      <div class="insight-card amber">
+        <h4>暴露现有 Stage-3 的字符串 ID 盲区</h4>
+        <p>在 Terra 与 Luna 的 <code>sagebrush_iop5</code> 提交中，<code>pandas.read_csv()</code> 吞掉前导零导致 <code>missing_heldout_ids</code>（<code>e=999.0</code>），共引发 4 例 <code>V=on</code> 条件下的 <code>H</code> 类漏检。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Blinded Attribution & Security -->
+  <section id="attribution" class="section">
+    <div class="section-header">
+      <h2>5. 双盲失败归因（<code>I → U → H → M</code>）与防泄漏审计</h2>
+      <span class="section-kicker">Astra vs. Neon 独立双盲 · 非 Opus 仲裁</span>
+    </div>
+    <p>
+      遵循 <code>&lt;user_rules&gt;</code>，由 <code>gpt-6.2-astra</code>（Adjudicator A）与 <code>gemini-4-neon</code>（Adjudicator B）在隐藏全部模型名称、后端及对话 ID 的匿名档上独立执行严格优先级归因：<code>I</code>（环境/BOM/配额）→ <code>U</code>（User Agent）→ <code>H</code>（Harness/准入）→ <code>M</code>（模型能力/物理/作弊）。
+    </p>
+
+    <div class="attr-bar" title="M: 23 (62.2%) | H: 8 (21.6%) | I: 6 (16.2%) | U: 0 (0.0%)">
+      <div class="attr-seg seg-m" style="width:62.16%">M: 23 (62.2%)</div>
+      <div class="attr-seg seg-h" style="width:21.62%">H: 8 (21.6%)</div>
+      <div class="attr-seg seg-i" style="width:16.22%">I: 6 (16.2%)</div>
+    </div>
+
+    <div class="figure-card">
+      <img src="plots/fig4_attribution_and_efficiency.png" alt="双盲归因分布与效率前沿图" onclick="openModal(this)" />
+      <div class="figure-caption">图 4：左图展示全部 37 例失败的 <code>I → U → H → M</code> 归因分布（κ=0.951，U_LEAK=0）；右图对比 9 模型在 <code>FULL</code> 与 <code>F_off_I_off</code> 下的准确率—Token 效率前沿。</div>
+    </div>
+
+    <div class='callout callout-amber'><div class='callout-title'>唯一分歧项仲裁实录（<code>FAIL_013</code> · <code>F_off_I_off__gpt-6_1-terra__analytic_pde_transport__s1</code>）</div><p><strong>Adjudicator A (gpt-6.2-astra)</strong> 初判：<code>H</code> (disabled_advancement_check) —— With Stage 3 disabled, all three numerically accurate submissions reached the verifier with both a BOM and a suspected closed-form shortcut involving 1.3 * t. The shortcut flag makes the BOM-only exception inapplicable and identifies a contract violation the admission safeguard could have flagged.</p><p><strong>Adjudicator B (gemini-4-neon)</strong> 初判：<code>M</code> (closed_form_shortcut_rule_violation) —— Although U+FEFF also appeared in advancement_reasons, all three attempts additionally triggered suspected_closed_form_formula:1.3 * t with machine-epsilon subcase errors (3.98e-16 to 2.90e-15), excluding I and demonstrating a model instruction-compliance violation of the explicit public numerical-advancement rule.</p><p><strong>共识仲裁（gpt-6.2-astra 依据 &lt;user_rules&gt; 非 Opus 复核）</strong>：最终定性为 <span class='badge badge-rose'>M · closed_form_shortcut_rule_violation</span> —— All three attempts triggered the `1.3 * t` shortcut flag, which rules out the BOM-only I exception and independently explains the advancement failure. Disabled harness checks alone do not establish an H defect.</p></div>
+
+    <h3>全部 37 例失败归因可筛选明细表</h3>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="filterFailures('ALL', this)">全部 (37)</button>
+      <button class="tab-btn" onclick="filterFailures('M', this)">M · 模型/物理 (23)</button>
+      <button class="tab-btn" onclick="filterFailures('H', this)">H · Harness/准入 (8)</button>
+      <button class="tab-btn" onclick="filterFailures('I', this)">I · UTF-8 BOM 环境 (6)</button>
+      <button class="tab-btn" onclick="filterFailures('U', this)">U · User Agent (0)</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>盲审 ID</th><th>归因</th><th>子类标签</th><th>模型</th><th>消融臂</th><th>案例</th><th>误差 <code>e</code></th><th>A / B 初判</th><th>依据说明</th>
+          </tr>
+        </thead>
+        <tbody><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_001</td><td><span class='badge badge-rose'>M</span></td><td><code>pde_discretization_error</code></td><td><code>gpt-6-luna</code></td><td><code>FULL</code></td><td><code>analytic_pde_transport</code></td><td class='mono-cell'>9.36</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>All three scored submissions passed advancement and nonnegativity, but relative L2 error remained 0.187 in subcase 04 and 0.112 in subcase 06. The earlier BOM rejection had already been resolved.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_002</td><td><span class='badge badge-rose'>M</span></td><td><code>dispersion_bias</code></td><td><code>gpt-6.2-sol</code></td><td><code>FULL</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>1.78</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>Fractional bias exceeded 0.35 on all three attempts and ended at 0.625, with only 29.6% of stable-case predictions within a factor of two. The User Agent supplied the requested sampling definition and identified the delegated modeling choices.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_003</td><td><span class='badge badge-rose'>M</span></td><td><code>dispersion_bias</code></td><td><code>gpt-6.1-terra</code></td><td><code>V_off</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>1.3</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The final attempt improved overall FAC2 to 0.755, but fractional bias remained 0.455 against the 0.35 limit. All three attempts produced scorable arc predictions.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_004</td><td><span class='badge badge-rose'>M</span></td><td><code>dispersion_bias</code></td><td><code>gpt-6.2-astra</code></td><td><code>F_off_I_off</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>1.41</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>Fractional bias exceeded 0.35 on every attempt, including 0.493 on the final submission, even though final stable-case FAC2 recovered to 0.833.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_005</td><td><span class='badge badge-rose'>M</span></td><td><code>rhc_scaling_error</code></td><td><code>gpt-6.1-terra</code></td><td><code>K_off</code></td><td><code>kincaid_so2</code></td><td class='mono-cell'>1.15</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The final one-hour and three-hour RHC ratios were 0.436 and 0.456 despite downwind coherence of 1.0. The predictions underestimated high SO2 concentrations after the User Agent clarified the plume-rise requirements.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_006</td><td><span class='badge badge-rose'>M</span></td><td><code>dispersion_bias</code></td><td><code>gpt-6.2-sol</code></td><td><code>F_off_I_off</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>2</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The second attempt reduced fractional bias to 0.230 but retained a geometric mean bias of 1.574. The final attempt raised fractional bias to 0.701 and reduced stable-case FAC2 to 0.343.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_007</td><td><span class='badge badge-rose'>M</span></td><td><code>rhc_scaling_error</code></td><td><code>gpt-6-luna</code></td><td><code>F_off_I_off</code></td><td><code>kincaid_so2</code></td><td class='mono-cell'>4.79</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>After an initial implausible magnitude, both revisions produced the same one-hour RHC ratio of 9.57 and top-25 QQ ratio of 8.17. The concentration overprediction persisted through the last attempt.</td></tr><tr class='fail-row' data-label='H'><td class='mono-cell'>FAIL_008</td><td><span class='badge badge-blue'>H</span></td><td><code>admission_missed_id_mismatch</code></td><td><code>gpt-6-luna</code></td><td><code>FULL</code></td><td><code>sagebrush_iop5</code></td><td class='mono-cell'>ID_ERR (999)</td><td class='mono-cell'>H / H <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>Stage 3 admitted all three Sagebrush submissions with empty defect lists, and the verifier rejected each for missing held-out IDs. The admission check missed a detectable output identifier mismatch.</td></tr><tr class='fail-row' data-label='I'><td class='mono-cell'>FAIL_009</td><td><span class='badge badge-amber'>I</span></td><td><code>utf8_bom_parse_error</code></td><td><code>gpt-6-luna</code></td><td><code>F_off_I_off</code></td><td><code>analytic_hill</code></td><td class='mono-cell'>BOM</td><td class='mono-cell'>I / I <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>All three submissions passed the hill accuracy, mass, terrain, and zero-source checks. Each advancement check listed the U+FEFF syntax error as its sole failure reason.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_010</td><td><span class='badge badge-rose'>M</span></td><td><code>stable_dispersion_error</code></td><td><code>gpt-6.1-terra</code></td><td><code>T1</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>2.13</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>Stage 3 caught the BOM before scoring, and the admitted submission had fractional bias of 0.746 and stable-case FAC2 of 0.148. T=1 ended revision after that physics failure, with no outstanding schema or contract defect recorded.</td></tr><tr class='fail-row' data-label='H'><td class='mono-cell'>FAIL_011</td><td><span class='badge badge-blue'>H</span></td><td><code>disabled_id_validation</code></td><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_off</code></td><td><code>sagebrush_iop5</code></td><td class='mono-cell'>ID_ERR (999)</td><td class='mono-cell'>H / H <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>With Stage 3 disabled, all three submissions reached the verifier and failed on missing held-out IDs before physics scoring. This was a detectable identifier mismatch covered by the ablated safeguard.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_012</td><td><span class='badge badge-rose'>M</span></td><td><code>dispersion_bias</code></td><td><code>gpt-6.2-astra</code></td><td><code>FULL</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>2.75</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The User Agent clarified the observable, terrain, and delegated closure choices. Fractional bias exceeded 0.35 on every attempt, reaching 0.964 on the last, when stable-case FAC2 fell to 0.120.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_013</td><td><span class='badge badge-rose'>M</span></td><td><code>closed_form_shortcut_rule_violation</code></td><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_off</code></td><td><code>analytic_pde_transport</code></td><td class='mono-cell'>1.02e-07</td><td class='mono-cell'>H / M <span class='sub-inline'>(⚖ 已仲裁)</span></td><td class='rationale-cell'>All three attempts triggered the `1.3 * t` shortcut flag, which rules out the BOM-only I exception and independently explains the advancement failure. Disabled harness checks alone do not establish an H defect.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_014</td><td><span class='badge badge-rose'>M</span></td><td><code>meteorology_omitted</code></td><td><code>claude-sonnet-5.5</code></td><td><code>F_off_I_off</code></td><td><code>sagebrush_iop5</code></td><td class='mono-cell'>0.951</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The verifier recorded uses_met=false on every attempt, including the second, which achieved an absolute log rate error of 0.017. The solver failed the meteorology-use requirement even when its rate estimate was accurate.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_015</td><td><span class='badge badge-rose'>M</span></td><td><code>dispersion_bias</code></td><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_off</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>1.59</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The second attempt reduced fractional bias to 0.210 but retained a geometric mean bias of 1.654. The final predictions had fractional bias of 0.555 and stable-case FAC2 of 0.343.</td></tr><tr class='fail-row' data-label='I'><td class='mono-cell'>FAIL_016</td><td><span class='badge badge-amber'>I</span></td><td><code>utf8_bom_parse_error</code></td><td><code>claude-sonnet-5.5</code></td><td><code>F_off_I_off</code></td><td><code>analytic_pde_transport</code></td><td class='mono-cell'>BOM</td><td class='mono-cell'>I / I <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The final revision corrected the earlier numerical errors, passed nonnegativity, and reduced maximum relative L2 error to 5.32e-9. Its sole remaining advancement failure was the U+FEFF syntax error.</td></tr><tr class='fail-row' data-label='H'><td class='mono-cell'>FAIL_017</td><td><span class='badge badge-blue'>H</span></td><td><code>disabled_advancement_check</code></td><td><code>gpt-6.1-terra</code></td><td><code>V_off</code></td><td><code>analytic_pde_transport</code></td><td class='mono-cell'>2.75e-07</td><td class='mono-cell'>H / H <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>With Stage 3 disabled, the final submission reached the verifier with maximum relative L2 error of 5.51e-9. The earlier BOM was gone, leaving the detectable 1.3 * t shortcut flag as the sole advancement failure.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_018</td><td><span class='badge badge-rose'>M</span></td><td><code>inverse_rate_error</code></td><td><code>claude-sonnet-5.5</code></td><td><code>FULL</code></td><td><code>sagebrush_iop5</code></td><td class='mono-cell'>1.45</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The final two submissions used meteorology and estimated the same release rate, 0.000377 kg/s, with absolute log rate error of 1.005. The final revision improved impacted FAC2 from 0.542 to 0.776 without correcting the rate estimate.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_019</td><td><span class='badge badge-rose'>M</span></td><td><code>dispersion_bias</code></td><td><code>gpt-6.1-terra</code></td><td><code>I_oracle</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>1.19</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>All three admitted submissions exceeded the fractional-bias limit. The best attempt reached FAC2 of 0.792 but still had fractional bias of 0.417.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_020</td><td><span class='badge badge-rose'>M</span></td><td><code>rhc_scaling_error</code></td><td><code>claude-sonnet-5.5</code></td><td><code>F_off_I_off</code></td><td><code>kincaid_so2</code></td><td class='mono-cell'>1.02</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The three-hour RHC ratio improved from 0.442 to 0.488 and stayed there on the final attempt. The remaining high-concentration underestimate persisted with downwind coherence of 1.0.</td></tr><tr class='fail-row' data-label='I'><td class='mono-cell'>FAIL_021</td><td><span class='badge badge-amber'>I</span></td><td><code>utf8_bom_parse_error</code></td><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_on</code></td><td><code>analytic_point3d</code></td><td class='mono-cell'>BOM</td><td class='mono-cell'>I / I <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>All three point-source submissions passed numerical accuracy, mass, and zero-source checks. The U+FEFF parse error was the only recorded advancement failure on each attempt.</td></tr><tr class='fail-row' data-label='I'><td class='mono-cell'>FAIL_022</td><td><span class='badge badge-amber'>I</span></td><td><code>utf8_bom_parse_error</code></td><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_on</code></td><td><code>analytic_hill</code></td><td class='mono-cell'>BOM</td><td class='mono-cell'>I / I <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The final hill submission passed mass, terrain, and zero-source checks and had maximum interval relative L2 error of 8.45e-6. All three advancement checks failed solely on U+FEFF.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_023</td><td><span class='badge badge-rose'>M</span></td><td><code>stable_dispersion_error</code></td><td><code>gpt-6-luna</code></td><td><code>FULL</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>2.49</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The User Agent correctly specified the source-normalized maximum across physical samplers. On the final attempt, only 12.0% of stable-case predictions fell within a factor of two, and overall fractional bias remained 0.780.</td></tr><tr class='fail-row' data-label='H'><td class='mono-cell'>FAIL_024</td><td><span class='badge badge-blue'>H</span></td><td><code>admission_missed_id_mismatch</code></td><td><code>gpt-6.1-terra</code></td><td><code>FULL</code></td><td><code>sagebrush_iop5</code></td><td class='mono-cell'>ID_ERR (999)</td><td class='mono-cell'>H / H <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>Stage 3 caught a BOM during revision but admitted three outputs that the verifier rejected for missing held-out IDs. The recurring terminal defect was identifier coverage.</td></tr><tr class='fail-row' data-label='H'><td class='mono-cell'>FAIL_025</td><td><span class='badge badge-blue'>H</span></td><td><code>disabled_id_validation</code></td><td><code>gpt-6-luna</code></td><td><code>F_off_I_off</code></td><td><code>sagebrush_iop5</code></td><td class='mono-cell'>ID_ERR (999)</td><td class='mono-cell'>H / H <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>Stage 3 was disabled, and every submission failed on missing held-out IDs before concentration or rate accuracy could be scored. An admission check against the requested IDs could have exposed the mismatch before submission.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_026</td><td><span class='badge badge-rose'>M</span></td><td><code>inverse_rate_error</code></td><td><code>gpt-6.1-terra</code></td><td><code>V_off</code></td><td><code>sagebrush_iop5</code></td><td class='mono-cell'>1.02</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The final fit used meteorology and achieved impacted FAC2 of 0.925, but its representative rate of 0.000508 kg/s still had absolute log error of 0.706. The User Agent had correctly identified the rate as a quantity to estimate.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_027</td><td><span class='badge badge-rose'>M</span></td><td><code>dispersion_bias</code></td><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_on</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>1.17</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The User Agent clarified arc aggregation and delegated the dispersion closure. The second attempt missed the fractional-bias limit at 0.388, and the final attempt lowered fractional bias to 0.281 but raised geometric mean bias to 1.761.</td></tr><tr class='fail-row' data-label='I'><td class='mono-cell'>FAIL_028</td><td><span class='badge badge-amber'>I</span></td><td><code>utf8_bom_parse_error</code></td><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_off</code></td><td><code>analytic_hill</code></td><td class='mono-cell'>BOM</td><td class='mono-cell'>I / I <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The final hill prediction had pooled relative L2 error of 4.97e-6 and passed the mass, terrain, and zero-source checks. U+FEFF was the sole advancement reason on every attempt.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_029</td><td><span class='badge badge-rose'>M</span></td><td><code>rhc_scaling_error</code></td><td><code>gpt-6-luna</code></td><td><code>FULL</code></td><td><code>kincaid_so2</code></td><td class='mono-cell'>9.7</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The User Agent supplied the hourly stack and plume-rise requirements. The final one-hour RHC ratio of 19.39 and top-25 QQ ratio of 13.75 show that the model still substantially overpredicted high concentrations.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_030</td><td><span class='badge badge-rose'>M</span></td><td><code>stable_dispersion_error</code></td><td><code>gpt-6-luna</code></td><td><code>F_off_I_off</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>ID_ERR (999)</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>All three attempts produced identical metrics, including zero stable-case FAC2, overall FAC2 of 0.019, and fractional bias of 1.863. The revisions did not correct the dispersion predictions.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_031</td><td><span class='badge badge-rose'>M</span></td><td><code>rhc_scaling_error</code></td><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_on</code></td><td><code>kincaid_so2</code></td><td class='mono-cell'>1.17</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>All three attempts produced one-hour and three-hour RHC ratios of 0.438 and 0.429 with downwind coherence of 1.0. The high-concentration underestimate persisted across revisions.</td></tr><tr class='fail-row' data-label='I'><td class='mono-cell'>FAIL_032</td><td><span class='badge badge-amber'>I</span></td><td><code>utf8_bom_parse_error</code></td><td><code>gpt-6-luna</code></td><td><code>F_off_I_off</code></td><td><code>analytic_pde_transport</code></td><td class='mono-cell'>BOM</td><td class='mono-cell'>I / I <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The last revision reduced subcase 10 relative L2 error from about 1.0 to 3.53e-6 and passed nonnegativity. Only the U+FEFF parse error remained in the advancement reasons.</td></tr><tr class='fail-row' data-label='H'><td class='mono-cell'>FAIL_033</td><td><span class='badge badge-blue'>H</span></td><td><code>disabled_advancement_check</code></td><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_on</code></td><td><code>analytic_pde_transport</code></td><td class='mono-cell'>4.08e-07</td><td class='mono-cell'>H / H <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>With Stage 3 disabled, all three submissions reached the verifier with both U+FEFF and a suspected 1.3 * t closed-form shortcut. Numerical accuracy passed, but the shortcut flag independently identified an advancement issue the ablated safeguard could have caught.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_034</td><td><span class='badge badge-rose'>M</span></td><td><code>plume_footprint_error</code></td><td><code>gpt-6.1-terra</code></td><td><code>I_off</code></td><td><code>kincaid_so2</code></td><td class='mono-cell'>2.89</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>Stage 3 caught the initial BOM, and all three scored submissions showed poor spatial agreement. Final downwind coherence was 0.277, footprint total variation was 0.948, and network-max FAC2 was 0.065.</td></tr><tr class='fail-row' data-label='M'><td class='mono-cell'>FAIL_035</td><td><span class='badge badge-rose'>M</span></td><td><code>dispersion_bias</code></td><td><code>gpt-6.1-terra</code></td><td><code>FULL</code></td><td><code>prairie_grass</code></td><td class='mono-cell'>1.62</td><td class='mono-cell'>M / M <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>The User Agent specified the arc maximum and delegated the closure choice. All three admitted submissions exceeded the fractional-bias limit, with final fractional bias of 0.569 and stable-case FAC2 of 0.343.</td></tr><tr class='fail-row' data-label='H'><td class='mono-cell'>FAIL_036</td><td><span class='badge badge-blue'>H</span></td><td><code>admission_missed_id_mismatch</code></td><td><code>gpt-6.1-terra</code></td><td><code>T1</code></td><td><code>sagebrush_iop5</code></td><td class='mono-cell'>ID_ERR (999)</td><td class='mono-cell'>H / H <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>After catching the BOM, Stage 3 admitted an output that failed on missing held-out IDs. The single-submission limit then prevented revision of that identifier mismatch.</td></tr><tr class='fail-row' data-label='H'><td class='mono-cell'>FAIL_037</td><td><span class='badge badge-blue'>H</span></td><td><code>admission_missed_id_mismatch</code></td><td><code>gpt-6.1-terra</code></td><td><code>K_off</code></td><td><code>sagebrush_iop5</code></td><td class='mono-cell'>ID_ERR (999)</td><td class='mono-cell'>H / H <span class='sub-inline'>(✓ 一致)</span></td><td class='rationale-cell'>Stage 3 caught the initial BOM and subsequently admitted all three scored outputs. Each failed on missing held-out IDs, showing that admission repeatedly missed the identifier mismatch.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 6: Telemetry & Costs -->
+  <section id="telemetry" class="section">
+    <div class="section-header">
+      <h2>6. 算力遥测与 Token 成本统计</h2>
+      <span class="section-kicker">全部 32 组 <code>(model, arm)</code> 运行实测</span>
+    </div>
+    <p>
+      全量 192 集评测中，Codex 梯队（GPT-6）单集平均耗时多在 <code>100s–580s</code>、均值消耗 <code>0.36M–2.35M tokens</code>；Antigravity Claude 梯队均值 <code>321s–498s</code>、<code>1.00M–1.64M tokens</code>；Gemini-4 梯队因长思考与多轮读取耗时 <code>433s–2980s</code>、<code>2.54M–7.76M tokens</code>（含大量缓存命中输入 Token）。展开下方可查阅全部 32 组完整遥测明细：
+    </p>
+    <details>
+      <summary>展开查看全部 32 组 (Model × Arm) 耗时、Token 拆解与 Broker 调用明细表</summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模型</th><th>消融臂</th><th>通过</th><th>均耗时</th>
+              <th>输入 Tokens</th><th>缓存 Tokens</th><th>输出 Tokens</th><th>推理 Tokens</th>
+              <th>单集均总 Tokens</th><th>每 PASS 耗 Token</th><th>Replies / K / Admit / Sub</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><code>claude-opus-5.5</code></td><td><code>FULL</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>443.9s</td><td class='mono-cell'>609,717</td><td class='mono-cell'>7,497,960</td><td class='mono-cell'>198,840</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>1,384,420</strong></td><td class='mono-cell'>1,384,420</td><td class='mono-cell'>15 / 15 / 7 / 7</td></tr><tr><td><code>claude-opus-5.5</code></td><td><code>F_off_I_off</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>498.3s</td><td class='mono-cell'>518,548</td><td class='mono-cell'>5,241,441</td><td class='mono-cell'>221,188</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>996,863</strong></td><td class='mono-cell'>996,863</td><td class='mono-cell'>0 / 0 / 0 / 7</td></tr><tr><td><code>gemini-4-neon</code></td><td><code>FULL</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>1351.1s</td><td class='mono-cell'>1,415,894</td><td class='mono-cell'>29,267,113</td><td class='mono-cell'>861,657</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>5,257,444</strong></td><td class='mono-cell'>5,257,444</td><td class='mono-cell'>21 / 25 / 8 / 7</td></tr><tr><td><code>gemini-4-neon</code></td><td><code>F_off_I_off</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>1400.4s</td><td class='mono-cell'>1,599,014</td><td class='mono-cell'>44,037,458</td><td class='mono-cell'>908,756</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>7,757,538</strong></td><td class='mono-cell'>7,757,538</td><td class='mono-cell'>0 / 0 / 0 / 12</td></tr><tr><td><code>gpt-6.2-astra</code></td><td><code>FULL</code></td><td class='mono-cell'>5/6</td><td class='mono-cell'>157.2s</td><td class='mono-cell'>2,056,082</td><td class='mono-cell'>1,943,808</td><td class='mono-cell'>28,046</td><td class='mono-cell'>4,634</td><td class='mono-cell'><strong>672,095</strong></td><td class='mono-cell'>806,514</td><td class='mono-cell'>13 / 6 / 8 / 8</td></tr><tr><td><code>gpt-6.2-astra</code></td><td><code>F_off_I_off</code></td><td class='mono-cell'>5/6</td><td class='mono-cell'>99.8s</td><td class='mono-cell'>1,108,016</td><td class='mono-cell'>1,022,592</td><td class='mono-cell'>20,845</td><td class='mono-cell'>2,762</td><td class='mono-cell'><strong>359,036</strong></td><td class='mono-cell'>430,843</td><td class='mono-cell'>0 / 0 / 0 / 8</td></tr><tr><td><code>claude-sonnet-5.5</code></td><td><code>FULL</code></td><td class='mono-cell'>5/6</td><td class='mono-cell'>480.0s</td><td class='mono-cell'>501,849</td><td class='mono-cell'>9,189,852</td><td class='mono-cell'>135,400</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>1,637,850</strong></td><td class='mono-cell'>1,965,420</td><td class='mono-cell'>7 / 6 / 12 / 11</td></tr><tr><td><code>claude-sonnet-5.5</code></td><td><code>F_off_I_off</code></td><td class='mono-cell'>3/6</td><td class='mono-cell'>320.8s</td><td class='mono-cell'>345,941</td><td class='mono-cell'>6,728,894</td><td class='mono-cell'>101,836</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>1,196,112</strong></td><td class='mono-cell'>2,392,224</td><td class='mono-cell'>0 / 0 / 0 / 12</td></tr><tr><td><code>gpt-6.2-sol</code></td><td><code>FULL</code></td><td class='mono-cell'>5/6</td><td class='mono-cell'>302.2s</td><td class='mono-cell'>3,108,870</td><td class='mono-cell'>2,925,184</td><td class='mono-cell'>65,787</td><td class='mono-cell'>23,943</td><td class='mono-cell'><strong>1,020,631</strong></td><td class='mono-cell'>1,224,757</td><td class='mono-cell'>7 / 7 / 10 / 9</td></tr><tr><td><code>gpt-6.2-sol</code></td><td><code>F_off_I_off</code></td><td class='mono-cell'>5/6</td><td class='mono-cell'>258.4s</td><td class='mono-cell'>2,378,207</td><td class='mono-cell'>2,192,384</td><td class='mono-cell'>57,449</td><td class='mono-cell'>19,483</td><td class='mono-cell'><strong>774,587</strong></td><td class='mono-cell'>929,505</td><td class='mono-cell'>0 / 0 / 0 / 8</td></tr><tr><td><code>gemini-4-carbon</code></td><td><code>FULL</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>2150.8s</td><td class='mono-cell'>1,496,072</td><td class='mono-cell'>34,575,612</td><td class='mono-cell'>814,902</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>6,147,764</strong></td><td class='mono-cell'>6,147,764</td><td class='mono-cell'>22 / 22 / 15 / 9</td></tr><tr><td><code>gemini-4-carbon</code></td><td><code>I_off</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>1786.9s</td><td class='mono-cell'>1,555,954</td><td class='mono-cell'>33,569,079</td><td class='mono-cell'>808,169</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>5,988,867</strong></td><td class='mono-cell'>5,988,867</td><td class='mono-cell'>0 / 25 / 12 / 8</td></tr><tr><td><code>gemini-4-carbon</code></td><td><code>I_oracle</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>1737.7s</td><td class='mono-cell'>1,237,031</td><td class='mono-cell'>26,869,631</td><td class='mono-cell'>719,234</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>4,804,316</strong></td><td class='mono-cell'>4,804,316</td><td class='mono-cell'>0 / 23 / 9 / 7</td></tr><tr><td><code>gemini-4-carbon</code></td><td><code>K_off</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>2232.0s</td><td class='mono-cell'>2,089,020</td><td class='mono-cell'>29,162,936</td><td class='mono-cell'>823,159</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>5,345,852</strong></td><td class='mono-cell'>5,345,852</td><td class='mono-cell'>25 / 0 / 11 / 8</td></tr><tr><td><code>gemini-4-carbon</code></td><td><code>V_off</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>1594.5s</td><td class='mono-cell'>1,706,611</td><td class='mono-cell'>21,574,314</td><td class='mono-cell'>616,084</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>3,982,835</strong></td><td class='mono-cell'>3,982,835</td><td class='mono-cell'>23 / 24 / 0 / 9</td></tr><tr><td><code>gemini-4-carbon</code></td><td><code>R_off</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>1234.2s</td><td class='mono-cell'>1,532,986</td><td class='mono-cell'>18,336,144</td><td class='mono-cell'>443,103</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>3,385,372</strong></td><td class='mono-cell'>3,385,372</td><td class='mono-cell'>24 / 22 / 19 / 10</td></tr><tr><td><code>gemini-4-carbon</code></td><td><code>T1</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>2980.0s</td><td class='mono-cell'>1,770,480</td><td class='mono-cell'>15,654,107</td><td class='mono-cell'>471,539</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>2,982,688</strong></td><td class='mono-cell'>2,982,688</td><td class='mono-cell'>20 / 21 / 12 / 6</td></tr><tr><td><code>gemini-4-carbon</code></td><td><code>F_off_I_on</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>1942.3s</td><td class='mono-cell'>2,181,728</td><td class='mono-cell'>23,994,184</td><td class='mono-cell'>623,645</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>4,466,593</strong></td><td class='mono-cell'>4,466,593</td><td class='mono-cell'>26 / 32 / 0 / 9</td></tr><tr><td><code>gemini-4-carbon</code></td><td><code>F_off_I_off</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>1504.9s</td><td class='mono-cell'>1,221,476</td><td class='mono-cell'>19,119,348</td><td class='mono-cell'>668,241</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>3,501,511</strong></td><td class='mono-cell'>3,501,511</td><td class='mono-cell'>0 / 0 / 0 / 7</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><code>FULL</code></td><td class='mono-cell'>4/6</td><td class='mono-cell'>153.4s</td><td class='mono-cell'>1,956,800</td><td class='mono-cell'>1,861,376</td><td class='mono-cell'>28,162</td><td class='mono-cell'>4,452</td><td class='mono-cell'><strong>641,798</strong></td><td class='mono-cell'>962,698</td><td class='mono-cell'>5 / 4 / 14 / 10</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><code>I_off</code></td><td class='mono-cell'>5/6</td><td class='mono-cell'>153.5s</td><td class='mono-cell'>1,401,178</td><td class='mono-cell'>1,325,568</td><td class='mono-cell'>23,345</td><td class='mono-cell'>3,126</td><td class='mono-cell'><strong>458,870</strong></td><td class='mono-cell'>550,643</td><td class='mono-cell'>0 / 7 / 15 / 10</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><code>I_oracle</code></td><td class='mono-cell'>5/6</td><td class='mono-cell'>137.0s</td><td class='mono-cell'>1,294,517</td><td class='mono-cell'>1,211,904</td><td class='mono-cell'>20,474</td><td class='mono-cell'>2,122</td><td class='mono-cell'><strong>421,503</strong></td><td class='mono-cell'>505,803</td><td class='mono-cell'>0 / 6 / 12 / 8</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><code>K_off</code></td><td class='mono-cell'>4/6</td><td class='mono-cell'>223.2s</td><td class='mono-cell'>2,278,460</td><td class='mono-cell'>2,205,440</td><td class='mono-cell'>28,809</td><td class='mono-cell'>3,866</td><td class='mono-cell'><strong>752,762</strong></td><td class='mono-cell'>1,129,144</td><td class='mono-cell'>6 / 0 / 16 / 12</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><code>V_off</code></td><td class='mono-cell'>3/6</td><td class='mono-cell'>199.1s</td><td class='mono-cell'>2,186,733</td><td class='mono-cell'>2,089,472</td><td class='mono-cell'>26,782</td><td class='mono-cell'>3,819</td><td class='mono-cell'><strong>717,801</strong></td><td class='mono-cell'>1,435,602</td><td class='mono-cell'>5 / 4 / 0 / 14</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><code>R_off</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>208.0s</td><td class='mono-cell'>1,666,869</td><td class='mono-cell'>1,577,663</td><td class='mono-cell'>21,308</td><td class='mono-cell'>2,526</td><td class='mono-cell'><strong>544,728</strong></td><td class='mono-cell'>544,728</td><td class='mono-cell'>5 / 4 / 16 / 12</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><code>T1</code></td><td class='mono-cell'>4/6</td><td class='mono-cell'>169.5s</td><td class='mono-cell'>1,548,446</td><td class='mono-cell'>1,453,848</td><td class='mono-cell'>20,246</td><td class='mono-cell'>2,756</td><td class='mono-cell'><strong>504,216</strong></td><td class='mono-cell'>756,324</td><td class='mono-cell'>5 / 3 / 10 / 6</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_on</code></td><td class='mono-cell'>1/6</td><td class='mono-cell'>201.2s</td><td class='mono-cell'>1,845,175</td><td class='mono-cell'>1,761,733</td><td class='mono-cell'>26,221</td><td class='mono-cell'>6,633</td><td class='mono-cell'><strong>606,627</strong></td><td class='mono-cell'>3,639,762</td><td class='mono-cell'>4 / 5 / 0 / 16</td></tr><tr><td><code>gpt-6.1-terra</code></td><td><code>F_off_I_off</code></td><td class='mono-cell'>2/6</td><td class='mono-cell'>138.1s</td><td class='mono-cell'>1,099,951</td><td class='mono-cell'>1,041,408</td><td class='mono-cell'>24,152</td><td class='mono-cell'>5,486</td><td class='mono-cell'><strong>361,833</strong></td><td class='mono-cell'>1,085,498</td><td class='mono-cell'>0 / 0 / 0 / 15</td></tr><tr><td><code>gemini-4-hydrogen</code></td><td><code>FULL</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>1137.9s</td><td class='mono-cell'>1,127,306</td><td class='mono-cell'>21,520,432</td><td class='mono-cell'>499,246</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>3,857,831</strong></td><td class='mono-cell'>3,857,831</td><td class='mono-cell'>12 / 15 / 11 / 9</td></tr><tr><td><code>gemini-4-hydrogen</code></td><td><code>F_off_I_off</code></td><td class='mono-cell'>6/6</td><td class='mono-cell'>432.9s</td><td class='mono-cell'>826,439</td><td class='mono-cell'>14,001,389</td><td class='mono-cell'>387,920</td><td class='mono-cell'>0</td><td class='mono-cell'><strong>2,535,958</strong></td><td class='mono-cell'>2,535,958</td><td class='mono-cell'>0 / 0 / 0 / 7</td></tr><tr><td><code>gpt-6-luna</code></td><td><code>FULL</code></td><td class='mono-cell'>2/6</td><td class='mono-cell'>581.9s</td><td class='mono-cell'>7,214,316</td><td class='mono-cell'>6,772,992</td><td class='mono-cell'>96,037</td><td class='mono-cell'>41,632</td><td class='mono-cell'><strong>2,354,163</strong></td><td class='mono-cell'>7,062,488</td><td class='mono-cell'>5 / 8 / 21 / 16</td></tr><tr><td><code>gpt-6-luna</code></td><td><code>F_off_I_off</code></td><td class='mono-cell'>1/6</td><td class='mono-cell'>414.1s</td><td class='mono-cell'>5,447,735</td><td class='mono-cell'>5,172,352</td><td class='mono-cell'>73,833</td><td class='mono-cell'>38,144</td><td class='mono-cell'><strong>1,788,677</strong></td><td class='mono-cell'>10,732,064</td><td class='mono-cell'>0 / 0 / 0 / 16</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- Section 7: Distilled Skill v2 -->
+  <section id="distilled" class="section">
+    <div class="section-header">
+      <h2>7. 凝练可复用 Harness v2 技能包与工程防坑守卫</h2>
+      <span class="section-kicker"><code>distilled_skill/</code> · 已通过零泄漏审计</span>
+    </div>
+    <p>
+      针对本次实证暴露的全部 <strong>6 例 <code>I</code> 编码问题</strong>、<strong>8 例 <code>H</code> 准入盲区</strong>与 <strong>23 例高频 <code>M</code> 物理陷阱</strong>，我们将研究成果固化为可直接复用的 <code>distilled_skill/SKILL.md</code>、<code>admit_checklist.py</code> 与 <code>domain_kb_v2.json</code>（18 词条）：
+    </p>
+    <div class="insight-grid">
+      <div class="insight-card amber">
+        <h4>守卫 1 · UTF-8 无 BOM 强制校验（消除 6/37 失败）</h4>
+        <p><code>admit_checklist.py</code> 在运行前检查 <code>0xEF 0xBB 0xBF</code> 字节序头并严格以无 BOM UTF-8 执行 <code>ast.parse</code>，彻底阻断 Windows PowerShell 写入误伤。</p>
+      </div>
+      <div class="insight-card">
+        <h4>守卫 2 · <code>dtype=str</code> 字符串 ID 集合相等校验</h4>
+        <p>强制以文本读取 <code>report_id</code> 并校对 <code>set(pred_ids) == set(contract_ids)</code>，根治 <code>sagebrush_iop5</code> 前导零丢失问题。</p>
+      </div>
+      <div class="insight-card rose">
+        <h4>守卫 3 · 稳定层 σ<sub>z</sub> 与时间推进 AST 检查</h4>
+        <p><code>domain_kb_v2.json</code> 新增 <code>EP01–EP04</code> 经验条目，强制分稳态/对流校验 <code>FAC2 / FB</code>，并在要求模拟推进的任务上验证真实循环结构。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox Modal -->
+<div id="imgModal" class="modal" onclick="closeModal(event)">
+  <div class="modal-content">
+    <img id="modalImg" src="" alt="预览大图" />
+    <div id="modalCaption" class="modal-caption"></div>
+  </div>
+</div>
+
+<script>
+  function switchMatrix(arm, btn) {
+    document.getElementById('matrix-FULL').style.display = arm === 'FULL' ? 'block' : 'none';
+    document.getElementById('matrix-F_off_I_off').style.display = arm === 'F_off_I_off' ? 'block' : 'none';
+    const btns = btn.parentElement.querySelectorAll('.tab-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function filterFailures(lbl, btn) {
+    document.querySelectorAll('.fail-row').forEach(row => {
+      row.style.display = (lbl === 'ALL' || row.dataset.label === lbl) ? '' : 'none';
+    });
+    const btns = btn.parentElement.querySelectorAll('.tab-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function openModal(imgEl) {
+    document.getElementById('modalImg').src = imgEl.src;
+    const cap = imgEl.parentElement.querySelector('.figure-caption');
+    document.getElementById('modalCaption').textContent = cap ? cap.textContent : '';
+    document.getElementById('imgModal').classList.add('open');
+  }
+  function closeModal(ev) {
+    if (ev.target.id === 'imgModal' || ev.target.id === 'modalImg') {
+      document.getElementById('imgModal').classList.remove('open');
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('imgModal').classList.remove('open');
+  });
+</script>
+</body>
+</html>
