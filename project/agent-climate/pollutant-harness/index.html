@@ -615,10 +615,14 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.28);
     }
-    .render-card img {
+    .render-card img,
+    .render-card video {
       display: block;
       width: 100%;
       height: auto;
+      background: #000;
+    }
+    .render-card img {
       cursor: zoom-in;
     }
     .render-card .figure-caption {
@@ -1090,11 +1094,11 @@
   <!-- Interactive Three.js 3D Explorer & Blender 4.5 Cycles Photorealistic Renders -->
   <section id="renders3d" class="section">
     <div class="section-header">
-      <h2>Blender 4.5 Cycles 实景级 3D 扩散场景渲染与实时 WebGL 交互</h2>
-      <span class="section-kicker">无缝自然地平线 · 低空近景航拍 · 零人工示意线 · 支持浏览器 360° 3D 交互</span>
+      <h2>Blender 4.5 Cycles 实景级 3D 扩散动态视频与实时 WebGL 交互</h2>
+      <span class="section-kicker">物理喉道零断口排烟 · 电影级航拍运镜 · 480 帧 Cycles 动态成片 + 3D 交互浏览</span>
     </div>
     <p>
-      由 <strong>GPT-6.3-Astra High</strong> 基于 <strong>Blender 4.5.17 LTS (Cycles OptiX RTX 5090 + AgX + Nishita 物理天空)</strong> 彻底重构为无缝自然远景与近距离无人机实景视角——取消人为边界、放大镜与非物理示意线，保留真实电厂/厂房、冷却塔、气象铁塔、观测车与采样装置；下方不仅提供<strong>浏览器实时 Three.js 3D 交互浏览（鼠标拖拽旋转/缩放/切换机位与昼夜太阳高度角）</strong>，还同步展示 4 张原生 <code>1920×1080</code> Cycles 实景航拍成片：
+      由 <strong>Blender 4.5.17 LTS (Cycles OptiX RTX 5090 + 4D 湍流体积演进)</strong> 渲染全部 4 组 <strong>1280×720 / 24 fps 电影级航拍运镜动态短片</strong>，并将体积烟羽与水汽严格锚定在物理排放源内部（迎风山坡 59 m 释放烟囱、500 m / 187 m 烟囱膛口、双冷却塔喉道及观测车尾管，确保排放全程连贯不断口）；上方 Three.js 视窗亦支持点击 <strong>🎬 电影运镜</strong> 自动巡航或鼠标自由交互：
     </p>
     <div id="viewer3d-shell" class="v3d-shell">
   <div class="v3d-topbar">
@@ -1122,6 +1126,7 @@
       <label class="v3d-slider-lbl">烟羽浓度 <input id="v3d-opacity" type="range" min="20" max="150" value="100" /> <span id="v3d-opacity-val">100%</span></label>
     </div>
     <div class="v3d-group">
+      <button type="button" id="v3d-tour" class="v3d-btn">🎬 电影运镜</button>
       <button type="button" id="v3d-reset" class="v3d-btn">重置视角</button>
       <button type="button" id="v3d-fullscreen" class="v3d-btn">全屏浏览</button>
     </div>
@@ -1130,27 +1135,27 @@
 
     <div class="render-grid">
       <div class="render-card">
-        <img src="plots/blender_01_analytic_hill.jpg" alt="Blender 3D 实景航拍：analytic_hill 1000m 高山地形与实测示踪烟云" onclick="openModal(this)" />
+        <video autoplay loop muted playsinline controls preload="metadata" poster="plots/blender_01_analytic_hill.jpg"><source src="videos/anim_01_analytic_hill.mp4" type="video/mp4" /></video>
         <div class="figure-caption">
-          <strong>场景 01 · analytic_hill（1000 m 高山实景航拍）：</strong>低空贴近山脊展示风化花岗岩露头、高山草甸、未铺装测风站土路、云杉林坡与远处渐变山地雾霭；纯净白色示踪烟云顺山脊起伏贴壁掠过并投下真实地面体积阴影。
+          <strong>场景 01 · 山脊滑翔跟踪（<code>analytic_hill</code>）：</strong>镜头由西坡低空横移滑翔过山脊，迎风面新建 59 m 实测释放烟囱喷出连贯翻卷的白色体积烟云，贴着花岗岩露头与高山草甸掠过山顶气象塔。
         </div>
       </div>
       <div class="render-card">
-        <img src="plots/blender_02_analytic_point3d.jpg" alt="Blender 3D 实景航拍：analytic_point3d 500m 高架工业烟囱与羽流扩散" onclick="openModal(this)" />
+        <video autoplay loop muted playsinline controls preload="metadata" poster="plots/blender_02_analytic_point3d.jpg"><source src="videos/anim_02_analytic_point3d.mp4" type="video/mp4" /></video>
         <div class="figure-caption">
-          <strong>场景 02 · analytic_point3d（500 m 高架工业点源实景）：</strong>无人机近景平视真实工业热电厂区（肋板汽机/锅炉厂房、双曲线冷却塔、球形/圆柱储罐区、外部管廊及 500 m 航空警示涂装高架烟囱），受光排气烟羽伴随冷却塔微弱水汽向下风向广阔草地自然扩散。
+          <strong>场景 02 · 工业巨塔升摇环绕（<code>analytic_point3d</code>）：</strong>无人机贴近罐区与厂房起飞升摇，环绕 500 m 红白涂装烟囱与双曲线冷却塔；烟囱浓烟与冷却塔水汽从膛口连续滚涌并向下风向草地弥散。
         </div>
       </div>
       <div class="render-card">
-        <img src="plots/blender_03_sagebrush_iop5.jpg" alt="Blender 3D 实景航拍：sagebrush_iop5 爱达荷高漠 SF6 野外释放实景" onclick="openModal(this)" />
+        <video autoplay loop muted playsinline controls preload="metadata" poster="plots/blender_03_sagebrush_iop5.jpg"><source src="videos/anim_03_sagebrush_iop5.mp4" type="video/mp4" /></video>
         <div class="figure-caption">
-          <strong>场景 03 · sagebrush_iop5（爱达荷高漠 SF₆ 野外试验）：</strong>无缝延展至蓝色远山的斯内克河平原高漠实景；近景清晰呈现耐候白色观测车、外部 SF₆ 气瓶汇流排、拉线铝合金测风桁架塔、车载车辙土路、高漠灌木丛与下风向铝合金采样三脚架阵列，淡白示踪烟羽低空平稳输运。
+          <strong>场景 03 · 高漠低空推进越境（<code>sagebrush_iop5</code>）：</strong>低空贴地掠过测风塔与白色移动观测车，清晰可见 SF₆ 示踪烟雾直连钢瓶汇流排立管口喷出并顺灌木高漠与采样三脚架平稳推进。
         </div>
       </div>
       <div class="render-card">
-        <img src="plots/blender_04_kincaid_so2.jpg" alt="Blender 3D 实景航拍：kincaid_so2 Kincaid 电厂 187m 烟囱与伊利诺伊农田" onclick="openModal(this)" />
+        <video autoplay loop muted playsinline controls preload="metadata" poster="plots/blender_04_kincaid_so2.jpg"><source src="videos/anim_04_kincaid_so2.mp4" type="video/mp4" /></video>
         <div class="figure-caption">
-          <strong>场景 04 · kincaid_so2（Kincaid 187 m 电厂与伊利诺伊农田）：</strong>金暮低角阳光下的美国中西部燃煤电厂低空实拍：砖钢结构主厂房、输煤斜廊桥、煤堆场、变电站门型架、冷静水池与双曲线冷却塔水汽，背后延展成片耕地、农舍林带与微雾远景；187 m 烟囱抬升浮力热烟羽投下大片地面阴影。
+          <strong>场景 04 · 金暮电厂横移拉升（<code>kincaid_so2</code>）：</strong>金色低角斜阳下从变电站与主厂房前横移拉升至伊利诺伊农田高空，完整呈现双冷却塔水汽、输煤栈桥、煤堆场、冷却水池与 187 m 烟囱抬升热烟羽。
         </div>
       </div>
     </div>
@@ -1450,13 +1455,13 @@
       "cameras": {
         "hero": {
           "pos": [
-            -5.95,
-            12.3,
-            16.1
+            -7.6,
+            12.15,
+            15.6
           ],
           "target": [
-            0.0,
-            9.17,
+            -1.4,
+            9.22,
             0.0
           ]
         },
@@ -1467,8 +1472,8 @@
             16.4
           ],
           "target": [
-            0.0,
-            9.17,
+            -1.4,
+            9.22,
             0.0
           ]
         },
@@ -1479,12 +1484,48 @@
             58.0
           ],
           "target": [
-            0.0,
-            9.17,
+            -1.4,
+            9.22,
             0.0
           ]
         },
-        "fov": 27.74344
+        "fov": 29.83937
+      },
+      "cinematicPath": {
+        "pos": [
+          [
+            -10.6,
+            11.7,
+            14.2
+          ],
+          [
+            -6.1,
+            12.3,
+            15.9
+          ],
+          [
+            -1.4,
+            12.65,
+            14.8
+          ]
+        ],
+        "target": [
+          [
+            -3.8,
+            9.2,
+            -0.05
+          ],
+          [
+            -0.2,
+            9.35,
+            -0.05
+          ],
+          [
+            2.1,
+            9.4,
+            -0.05
+          ]
+        ]
       },
       "sky": {
         "elevationDeg": 18,
@@ -1505,10 +1546,10 @@
             -0.0
           ],
           "length": 18.900000000000002,
-          "spreadStart": 0.19,
+          "spreadStart": 0.032,
           "spreadEnd": 0.6900000000000001,
           "riseHeight": 0.0,
-          "opacity": 0.64,
+          "opacity": 0.66,
           "color": "#e4e6e6",
           "puffCount": 95,
           "hillCenter": [
@@ -1914,6 +1955,42 @@
           ]
         },
         "fov": 32.2688
+      },
+      "cinematicPath": {
+        "pos": [
+          [
+            -8.4,
+            2.65,
+            9.6
+          ],
+          [
+            -6.2,
+            4.3,
+            10.85
+          ],
+          [
+            -2.8,
+            5.45,
+            11.8
+          ]
+        ],
+        "target": [
+          [
+            0.95,
+            2.25,
+            -0.25
+          ],
+          [
+            2.15,
+            2.85,
+            -0.35
+          ],
+          [
+            3.4,
+            3.35,
+            -0.4
+          ]
+        ]
       },
       "sky": {
         "elevationDeg": 20,
@@ -3034,6 +3111,42 @@
         },
         "fov": 22.89519
       },
+      "cinematicPath": {
+        "pos": [
+          [
+            -0.34,
+            0.076,
+            0.74
+          ],
+          [
+            -0.23,
+            0.106,
+            0.59
+          ],
+          [
+            -0.11,
+            0.152,
+            0.46
+          ]
+        ],
+        "target": [
+          [
+            -0.02,
+            0.03,
+            -0.005
+          ],
+          [
+            0.04,
+            0.042,
+            -0.06
+          ],
+          [
+            0.16,
+            0.052,
+            -0.18
+          ]
+        ]
+      },
       "sky": {
         "elevationDeg": 19,
         "azimuthDeg": 112,
@@ -3053,10 +3166,10 @@
             -0.7543575262312311
           ],
           "length": 2.35,
-          "spreadStart": 0.0023,
+          "spreadStart": 0.00075,
           "spreadEnd": 0.076,
           "riseHeight": 0.0188,
-          "opacity": 0.27,
+          "opacity": 0.34,
           "color": "#e4e6e6",
           "puffCount": 95,
           "windSpeed": 3.473154186038967,
@@ -3457,6 +3570,42 @@
           ]
         },
         "fov": 31.41728
+      },
+      "cinematicPath": {
+        "pos": [
+          [
+            6.35,
+            2.55,
+            7.0
+          ],
+          [
+            4.95,
+            3.44,
+            8.85
+          ],
+          [
+            2.55,
+            4.35,
+            10.4
+          ]
+        ],
+        "target": [
+          [
+            -0.35,
+            1.78,
+            -0.55
+          ],
+          [
+            0.85,
+            2.12,
+            -1.05
+          ],
+          [
+            1.8,
+            2.48,
+            -1.55
+          ]
+        ]
       },
       "sky": {
         "elevationDeg": 16,

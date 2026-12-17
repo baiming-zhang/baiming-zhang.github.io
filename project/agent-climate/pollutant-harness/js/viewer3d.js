@@ -117,6 +117,7 @@ async function initViewer3D() {
   const opacitySlider = document.getElementById('v3d-opacity');
   const opacityValEl = document.getElementById('v3d-opacity-val');
   const resetBtn = document.getElementById('v3d-reset');
+  const tourBtn = document.getElementById('v3d-tour');
   const fullscreenBtn = document.getElementById('v3d-fullscreen');
   const subtitleEl = document.getElementById('v3d-subtitle');
 
@@ -175,7 +176,18 @@ async function initViewer3D() {
   let plumeOpacityMul = 1.0;
   let activePlumeSystems = [];
   let camAnim = null;
+  let tourActive = false;
+  let tourPhase = 0;
+  let tourCurves = null;
   let sunAzimuthDeg = 141;
+
+  function stopTour() {
+    tourActive = false;
+    if (tourBtn) {
+      tourBtn.classList.remove('active');
+      tourBtn.textContent = '🎬 电影运镜';
+    }
+  }
 
   function applySun(elevDeg, azimDeg, targetVec, distScale) {
     sunAzimuthDeg = azimDeg;
@@ -239,6 +251,7 @@ async function initViewer3D() {
         particles.push({
           sprite,
           phase: i / count,
+          anchoredIdx: i < 4 ? i : -1,
           rA,
           rB,
           rotSpeed: (rA * 0.14) + (isSteam ? 0.08 : 0.03),
@@ -273,30 +286,34 @@ async function initViewer3D() {
           p.phase = (p.phase + dt * sys.speed) % 1.0;
           p.sprite.material.rotation += dt * p.rotSpeed;
         }
-        const u = p.phase;
+        const u = p.anchoredIdx >= 0
+          ? 0.002 + 0.008 * p.anchoredIdx + 0.004 * Math.sin(elapsed * 2.1 + p.jitterPhase)
+          : p.phase;
         const pos = samplePolyline(cl, u);
         const spread = THREE.MathUtils.lerp(sys.minScaleRef, sys.endScaleRef, Math.pow(u, 0.78));
         const turb = 0.24 * Math.sin(elapsed * 0.8 + p.jitterPhase + u * 5.0);
-        pos.x += px * spread * (p.rA * 0.42 + turb * 0.18);
-        pos.z += pz * spread * (p.rA * 0.42 + turb * 0.18);
-        pos.y += spread * (p.rB * 0.34 + 0.08 * Math.cos(elapsed * 0.6 + p.jitterPhase));
+        const throatTight = THREE.MathUtils.smoothstep(u, 0.0, 0.05);
+        pos.x += px * spread * throatTight * (p.rA * 0.42 + turb * 0.18);
+        pos.z += pz * spread * throatTight * (p.rA * 0.42 + turb * 0.18);
+        pos.y += spread * (p.rB * 0.34 * throatTight + 0.08 * Math.cos(elapsed * 0.6 + p.jitterPhase));
 
-        const puffDia = Math.max(spread * 2.15, sys.minScaleRef * 2.4);
+        const puffDia = Math.max(spread * 2.15, sys.minScaleRef * 2.2);
         if (sys.isReflect && pos.y < puffDia * 0.32) {
           pos.y = puffDia * 0.32;
         }
         p.sprite.position.copy(pos);
         p.sprite.scale.set(puffDia, puffDia * (sys.isSteam ? 1.05 : 0.78), 1);
 
-        const fadeIn = THREE.MathUtils.smoothstep(u, 0.0, 0.07);
+        const fadeIn = u < 0.03 ? 0.88 + 0.12 * (u / 0.03) : 1.0;
         const fadeOut = 1.0 - THREE.MathUtils.smoothstep(u, 0.72, 1.0);
-        const coreBoost = 1.0 - 0.35 * Math.abs(p.rA);
-        p.sprite.material.opacity = THREE.MathUtils.clamp(baseOp * fadeIn * fadeOut * coreBoost, 0, 0.85);
+        const coreBoost = 1.0 - 0.32 * Math.abs(p.rA);
+        p.sprite.material.opacity = THREE.MathUtils.clamp(baseOp * fadeIn * fadeOut * coreBoost, 0, 0.88);
       }
     }
   }
 
   function moveToPreset(presetName, animate = true) {
+    stopTour();
     currentPreset = presetName;
     camBtns.forEach(b => b.classList.toggle('active', b.dataset.v3dCam === presetName));
     const camDef = currentSceneCfg.cameras[presetName] || currentSceneCfg.cameras.hero;
@@ -383,6 +400,15 @@ async function initViewer3D() {
     const heroDist = targetPos.distanceTo(new THREE.Vector3(...cfg.cameras.overview.pos));
     applySun(elev, azim, targetPos, Math.max(4, heroDist * 0.55));
 
+    if (cfg.cinematicPath && Array.isArray(cfg.cinematicPath.pos) && cfg.cinematicPath.pos.length >= 2) {
+      tourCurves = {
+        posCurve: new THREE.CatmullRomCurve3(cfg.cinematicPath.pos.map(p => new THREE.Vector3(...p))),
+        tgtCurve: new THREE.CatmullRomCurve3(cfg.cinematicPath.target.map(p => new THREE.Vector3(...p))),
+      };
+    } else {
+      tourCurves = null;
+    }
+
     buildPlumes(cfg);
     updatePlumes(0.016, 0);
     moveToPreset('hero', false);
@@ -438,6 +464,25 @@ async function initViewer3D() {
     resetBtn.addEventListener('click', () => moveToPreset(currentPreset, true));
   }
 
+  if (tourBtn) {
+    tourBtn.addEventListener('click', () => {
+      if (!tourCurves) return;
+      if (tourActive) {
+        stopTour();
+        return;
+      }
+      camAnim = null;
+      tourActive = true;
+      tourPhase = 0;
+      tourBtn.classList.add('active');
+      tourBtn.textContent = '⏹ 退出运镜';
+    });
+  }
+
+  controls.addEventListener('start', () => {
+    if (tourActive) stopTour();
+  });
+
   if (fullscreenBtn) {
     const shell = document.getElementById('viewer3d-shell');
     fullscreenBtn.addEventListener('click', () => {
@@ -468,7 +513,12 @@ async function initViewer3D() {
     lastT = now;
     elapsed += isPlaying ? dt : 0;
 
-    if (camAnim) {
+    if (tourActive && tourCurves) {
+      tourPhase += dt / 11.0;
+      const u = 0.5 - 0.5 * Math.cos(Math.PI * tourPhase);
+      camera.position.copy(tourCurves.posCurve.getPoint(u));
+      controls.target.copy(tourCurves.tgtCurve.getPoint(u));
+    } else if (camAnim) {
       camAnim.t += dt / camAnim.duration;
       const k = camAnim.t >= 1 ? 1 : 1 - Math.pow(1 - camAnim.t, 3);
       camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, k);
