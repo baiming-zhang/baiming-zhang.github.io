@@ -640,6 +640,75 @@
       color: #e2e8f0;
       border-color: #334155;
     }
+    .reel-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: 16px 0 20px;
+    }
+    .reel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 13px 18px;
+      background: linear-gradient(90deg, #0f172a, #172554);
+      border-bottom: 1px solid #1e293b;
+      color: #f8fafc;
+    }
+    .reel-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #e0f2fe;
+    }
+    .reel-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+      font-family: ui-monospace, monospace;
+    }
+    .reel-card video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+    .dl-video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #60a5fa;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .dl-video-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .dl-clip-btn {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+    }
+    .dl-clip-btn:hover {
+      background: rgba(37, 99, 235, 0.45);
+      color: #fff;
+    }
     /* Interactive Three.js 3D Viewer */
     .v3d-shell {
       background: #0b1220;
@@ -807,7 +876,7 @@
       <span>双盲归因一致率：97.4% (Cohen's κ = 0.952)</span>
       <span>审定基准版本：PollutantBench-v1.0</span>
     </div>
-    <div class="hero-downloads"><span>数据与技能下载：</span><a href="data/scores.csv" download>scores.csv (204集)</a><a href="data/scores_60x.csv" download>scores_60x.csv (1200评)</a><a href="data/summary_60x.csv" download>summary_60x.csv (60算例)</a><a href="data/ablation_summary.csv" download>ablation_summary.csv</a><a href="data/telemetry_costs.csv" download>telemetry_costs.csv</a><a href="data/attribution_audit.json" download>attribution_audit.json</a><a href="data/SKILL.md" download>Harness v2 SKILL.md</a></div>
+    <div class="hero-downloads"><span>数据与视频下载：</span><a href="videos/PollutantBench_v1_Showcase_Reel.mp4" download="PollutantBench_v1_Showcase_Reel.mp4">🎬 完整四合一动画.mp4 (33.6s)</a><a href="data/scores.csv" download>scores.csv (204集)</a><a href="data/scores_60x.csv" download>scores_60x.csv (1200评)</a><a href="data/summary_60x.csv" download>summary_60x.csv (60算例)</a><a href="data/ablation_summary.csv" download>ablation_summary.csv</a><a href="data/telemetry_costs.csv" download>telemetry_costs.csv</a><a href="data/attribution_audit.json" download>attribution_audit.json</a><a href="data/SKILL.md" download>Harness v2 SKILL.md</a></div>
   </div>
 </header>
 
@@ -1095,10 +1164,10 @@
   <section id="renders3d" class="section">
     <div class="section-header">
       <h2>Blender 4.5 Cycles 实景级 3D 扩散动态视频与实时 WebGL 交互</h2>
-      <span class="section-kicker">物理喉道零断口排烟 · 电影级航拍运镜 · 480 帧 Cycles 动态成片 + 3D 交互浏览</span>
+      <span class="section-kicker">4 × 9.0 秒电影运镜 (共 33.6 秒合辑 MP4) · 物理喉道零断口 · 支持在线播放与一键下载</span>
     </div>
     <p>
-      由 <strong>Blender 4.5.17 LTS (Cycles OptiX RTX 5090 + 4D 湍流体积演进)</strong> 渲染全部 4 组 <strong>1280×720 / 24 fps 电影级航拍运镜动态短片</strong>，并将体积烟羽与水汽严格锚定在物理排放源内部（迎风山坡 59 m 释放烟囱、500 m / 187 m 烟囱膛口、双冷却塔喉道及观测车尾管，确保排放全程连贯不断口）；上方 Three.js 视窗亦支持点击 <strong>🎬 电影运镜</strong> 自动巡航或鼠标自由交互：
+      由 <strong>Blender 4.5.17 LTS (Cycles OptiX RTX 5090 + 4D 湍流体积演进)</strong> 渲染全部 4 组 <strong>1280×720 / 24 fps × 216 帧（单段 9.0 秒，总计 864 帧）</strong> 电影级航拍动态短片，并以 0.8 s 交叉淡入无损合成为完整 <strong>33.6 秒四合一混剪 MP4</strong>（可点击下方按钮直接下载完整成片或各单段动画）；上方 Three.js 视窗亦支持点击 <strong>🎬 电影运镜</strong> 自动巡航：
     </p>
     <div id="viewer3d-shell" class="v3d-shell">
   <div class="v3d-topbar">
@@ -1133,29 +1202,42 @@
   </div>
 </div>
 
+    <div class="reel-card">
+  <div class="reel-header">
+    <div>
+      <div class="reel-title">🎬 完整四场景无缝航拍混剪成片（33.6 秒 · 4 × 9.0s 电影运镜）</div>
+      <div class="reel-sub">1280×720 / 24 fps · H.264 High Profile · 0.8s 交叉淡入转场 · 零断口物理排放</div>
+    </div>
+    <a class="dl-video-btn" href="videos/PollutantBench_v1_Showcase_Reel.mp4" download="PollutantBench_v1_Showcase_Reel.mp4">⬇ 下载完整合成视频 (MP4)</a>
+  </div>
+  <video autoplay loop muted playsinline controls preload="metadata" poster="plots/blender_04_kincaid_so2.jpg">
+    <source src="videos/PollutantBench_v1_Showcase_Reel.mp4" type="video/mp4" />
+  </video>
+</div>
+
     <div class="render-grid">
       <div class="render-card">
         <video autoplay loop muted playsinline controls preload="metadata" poster="plots/blender_01_analytic_hill.jpg"><source src="videos/anim_01_analytic_hill.mp4" type="video/mp4" /></video>
         <div class="figure-caption">
-          <strong>场景 01 · 山脊滑翔跟踪（<code>analytic_hill</code>）：</strong>镜头由西坡低空横移滑翔过山脊，迎风面新建 59 m 实测释放烟囱喷出连贯翻卷的白色体积烟云，贴着花岗岩露头与高山草甸掠过山顶气象塔。
+          <strong>场景 01 · 山脊滑翔跟踪（<code>analytic_hill</code> · 9.0s）：</strong>镜头由西坡低空横移滑翔过山脊，迎风面新建 59 m 实测释放烟囱喷出连贯翻卷的白色体积烟云，贴着花岗岩露头与高山草甸掠过山顶气象塔。<div style='margin-top:8px;'><a class='dl-clip-btn' href='videos/anim_01_analytic_hill.mp4' download='anim_01_analytic_hill.mp4'>⬇ 下载本段 9.0s MP4</a></div>
         </div>
       </div>
       <div class="render-card">
         <video autoplay loop muted playsinline controls preload="metadata" poster="plots/blender_02_analytic_point3d.jpg"><source src="videos/anim_02_analytic_point3d.mp4" type="video/mp4" /></video>
         <div class="figure-caption">
-          <strong>场景 02 · 工业巨塔升摇环绕（<code>analytic_point3d</code>）：</strong>无人机贴近罐区与厂房起飞升摇，环绕 500 m 红白涂装烟囱与双曲线冷却塔；烟囱浓烟与冷却塔水汽从膛口连续滚涌并向下风向草地弥散。
+          <strong>场景 02 · 工业巨塔升摇环绕（<code>analytic_point3d</code> · 9.0s）：</strong>无人机贴近罐区与厂房起飞升摇，环绕 500 m 红白涂装烟囱与双曲线冷却塔；烟囱浓烟与冷却塔水汽从膛口连续滚涌并向下风向草地弥散。<div style='margin-top:8px;'><a class='dl-clip-btn' href='videos/anim_02_analytic_point3d.mp4' download='anim_02_analytic_point3d.mp4'>⬇ 下载本段 9.0s MP4</a></div>
         </div>
       </div>
       <div class="render-card">
         <video autoplay loop muted playsinline controls preload="metadata" poster="plots/blender_03_sagebrush_iop5.jpg"><source src="videos/anim_03_sagebrush_iop5.mp4" type="video/mp4" /></video>
         <div class="figure-caption">
-          <strong>场景 03 · 高漠低空推进越境（<code>sagebrush_iop5</code>）：</strong>低空贴地掠过测风塔与白色移动观测车，清晰可见 SF₆ 示踪烟雾直连钢瓶汇流排立管口喷出并顺灌木高漠与采样三脚架平稳推进。
+          <strong>场景 03 · 高漠低空推进越境（<code>sagebrush_iop5</code> · 9.0s）：</strong>低空贴地掠过测风塔与白色移动观测车，清晰可见 SF₆ 示踪烟雾直连钢瓶汇流排立管口喷出并顺灌木高漠与采样三脚架平稳推进。<div style='margin-top:8px;'><a class='dl-clip-btn' href='videos/anim_03_sagebrush_iop5.mp4' download='anim_03_sagebrush_iop5.mp4'>⬇ 下载本段 9.0s MP4</a></div>
         </div>
       </div>
       <div class="render-card">
         <video autoplay loop muted playsinline controls preload="metadata" poster="plots/blender_04_kincaid_so2.jpg"><source src="videos/anim_04_kincaid_so2.mp4" type="video/mp4" /></video>
         <div class="figure-caption">
-          <strong>场景 04 · 金暮电厂横移拉升（<code>kincaid_so2</code>）：</strong>金色低角斜阳下从变电站与主厂房前横移拉升至伊利诺伊农田高空，完整呈现双冷却塔水汽、输煤栈桥、煤堆场、冷却水池与 187 m 烟囱抬升热烟羽。
+          <strong>场景 04 · 金暮电厂横移拉升（<code>kincaid_so2</code> · 9.0s）：</strong>金色低角斜阳下从变电站与主厂房前横移拉升至伊利诺伊农田高空，完整呈现双冷却塔水汽、输煤栈桥、煤堆场、冷却水池与 187 m 烟囱抬升热烟羽。<div style='margin-top:8px;'><a class='dl-clip-btn' href='videos/anim_04_kincaid_so2.mp4' download='anim_04_kincaid_so2.mp4'>⬇ 下载本段 9.0s MP4</a></div>
         </div>
       </div>
     </div>
