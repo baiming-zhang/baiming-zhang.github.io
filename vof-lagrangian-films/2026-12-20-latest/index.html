@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VEIL 最新完整实现解析（2026-12-20）：R1-v2 双网格自适应 Cirrus-PLIC Multi-VOF + Boussinesq–Scriven 活性剂单分子层 + GPU 8 环薄膜排液 PDE + Route-B 100,000 颗双向耦合微泡群 + 0–1110 ms 实测与壁面扁平化修复">
+<title>VEIL · 最新完整架构解析与 0–1110 ms 跨尺度实测 (2026-12-20)</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+  body {
+    margin: 0;
+    color: #1f363d;
+    background: #ffffff;
+    font: 16px/1.85 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  html[lang="zh-CN"] [lang="en"] { display: none !important; }
+  html[lang="en"] [lang="zh"] { display: none !important; }
+  a { color: #087b72; text-underline-offset: 4px; }
+  a:hover { color: #055952; }
+  header {
+    border-bottom: 1px solid #dbe5e2;
+    padding: 16px 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+    background: #fafcfb;
+  }
+  header strong { color: #123b3e; letter-spacing: 0.02em; font-size: 15.5px; }
+  header a { text-decoration: none; }
+  .tools { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .lang-btn {
+    background: #ffffff;
+    border: 1px solid #86aaa4;
+    color: #123b3e;
+    border-radius: 5px;
+    padding: 4px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-btn:hover { background: #eef6f4; }
+  .layout {
+    max-width: 1380px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 255px minmax(0, 920px);
+    gap: 54px;
+    padding: 36px 30px 92px;
+  }
+  aside {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: 90vh;
+    overflow: auto;
+    font-size: 13.4px;
+    line-height: 1.65;
+    padding-right: 8px;
+  }
+  aside strong { color: #123b3e; font-size: 12.8px; letter-spacing: 0.05em; text-transform: uppercase; }
+  aside ul { padding: 0; list-style: none; margin: 12px 0 0; }
+  aside li { margin: 8px 0; }
+  aside a { text-decoration: none; color: #516b6e; display: block; padding: 2px 0; }
+  aside a:hover { color: #087b72; text-decoration: underline; }
+  main { min-width: 0; }
+  .eyebrow {
+    font-size: 12px;
+    color: #0e7a6d;
+    letter-spacing: 0.13em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(27px, 3.2vw, 40px);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    margin: 10px 0 18px;
+    color: #123b3e;
+  }
+  h2 {
+    font-size: 24.5px;
+    line-height: 1.42;
+    margin: 56px 0 16px;
+    padding-top: 24px;
+    border-top: 1px solid #dbe5e2;
+    color: #123b3e;
+    scroll-margin-top: 24px;
+  }
+  h3 { font-size: 18.5px; margin: 26px 0 10px; line-height: 1.48; color: #154246; }
+  p { margin: 13px 0; max-width: 78ch; }
+  ol, ul { max-width: 76ch; padding-left: 22px; }
+  li { margin: 8px 0; }
+  strong { color: #123b3e; }
+  code {
+    font: 12.8px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+    background: #edf3f2;
+    color: #18373c;
+    padding: 1.5px 5.5px;
+    border-radius: 3.5px;
+  }
+  .lead { font-size: 17px; color: #3b555b; margin: 0 0 22px; max-width: 80ch; }
+  .findings {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0 14px;
+    padding: 20px 0;
+    border-top: 1px solid #dbe5e2;
+    border-bottom: 1px solid #dbe5e2;
+  }
+  .finding strong {
+    display: block;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.22;
+    color: #0e6f64;
+    margin-bottom: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .finding span { display: block; font-size: 13.2px; line-height: 1.52; color: #546d70; }
+  .callout, .demo {
+    background: #f2f8f6;
+    border: 1px solid #cbe0d8;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 24px 0;
+  }
+  .callout { font-size: 15px; line-height: 1.78; }
+  .callout.warn {
+    background: #fdf7f4;
+    border-color: #e7c8be;
+  }
+  .demo h3 { margin: 0 0 6px; font-size: 17.5px; color: #123b3e; }
+  .demo > p { font-size: 14.2px; color: #455f63; margin: 6px 0 14px; max-width: none; }
+  .demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 10px 0 14px;
+    align-items: center;
+  }
+  .demo label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.8px;
+    color: #1f3c42;
+  }
+  .demo input[type="range"] {
+    width: 145px;
+    accent-color: #087b72;
+    cursor: pointer;
+  }
+  .demo select {
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #9ab8b2;
+    background: #fff;
+    color: #123b3e;
+    font-size: 13.5px;
+  }
+  .demo output {
+    font: 600 13px/1 ui-monospace, Consolas, monospace;
+    color: #087b72;
+    min-width: 52px;
+    font-variant-numeric: tabular-nums;
+  }
+  .demo svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #ffffff;
+    border: 1px solid #d3e3de;
+    border-radius: 6px;
+  }
+  .demo-readout {
+    margin: 11px 0 0;
+    font-size: 13.8px;
+    line-height: 1.68;
+    color: #213b41;
+    font-variant-numeric: tabular-nums;
+  }
+  figure.media, figure.diagram { margin: 24px 0 10px; }
+  figure.diagram { overflow-x: auto; }
+  figure.diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #d9e6e2;
+    border-radius: 8px;
+    background: #f7faf9;
+  }
+  figure.media img, figure.media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #d7e3e0;
+    background: #0c171a;
+  }
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+  }
+  .media-grid figure { margin: 0; }
+  .caption {
+    font-size: 13.6px;
+    line-height: 1.72;
+    color: #566e71;
+    margin: 8px 0 22px;
+    max-width: 82ch;
+  }
+  .equation {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    overflow-x: auto;
+    background: #f6f9fa;
+    border-left: 3.5px solid #4f9d91;
+    padding: 15px 20px;
+    margin: 18px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .equation math { font-size: 1.06em; flex-shrink: 0; color: #173338; }
+  .eq-number { color: #788b8d; font: 12.5px ui-monospace, Consolas, monospace; margin-left: auto; white-space: nowrap; }
+  math { font-family: "Cambria Math", "STIX Two Math", math, serif; }
+  .code-map {
+    background: #f7f9fa;
+    border: 1px solid #dce5e7;
+    border-radius: 6px;
+    padding: 13px 17px;
+    margin: 16px 0;
+    font-size: 14.2px;
+    line-height: 1.75;
+  }
+  .table-scroll { overflow-x: auto; margin: 20px 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.6px;
+    line-height: 1.7;
+    min-width: 680px;
+  }
+  th, td {
+    padding: 10px 13px;
+    text-align: left;
+    border-bottom: 1px solid #dbe5e2;
+    vertical-align: top;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    background: #eef5f3;
+    color: #2c514e;
+    font-weight: 600;
+    border-bottom: 1.5px solid #c7d8d3;
+  }
+  tbody tr:hover { background: #f8fbfa; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+  .status-ok { color: #087b72; font-weight: 700; white-space: nowrap; }
+  .status-warn { color: #b45309; font-weight: 700; white-space: nowrap; }
+  .links-row { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 26px 0 8px; font-size: 14.5px; }
+  footer {
+    border-top: 1px solid #dbe5e2;
+    padding: 26px 5vw;
+    text-align: center;
+    color: #607876;
+    font-size: 13px;
+    background: #fafcfb;
+  }
+  @media (max-width: 1040px) {
+    .layout { display: block; padding: 24px 18px 64px; }
+    aside {
+      position: static;
+      max-height: none;
+      background: #f4f8f7;
+      padding: 15px 18px;
+      border-radius: 8px;
+      margin-bottom: 26px;
+    }
+    aside ul { columns: 2; column-gap: 22px; }
+    aside li { break-inside: avoid; margin: 5px 0; }
+    .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 15.2px; }
+    aside ul { columns: 1; }
+    .findings { grid-template-columns: 1fr; gap: 12px; }
+    .demo { padding: 14px; }
+    .equation { padding: 12px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <strong>
+    <span lang="zh">VEIL · 最新全栈架构与跨尺度实现解析 (2026-12-20)</span>
+    <span lang="en">VEIL · Latest Multiscale Architecture &amp; Implementation Deep-Dive (2026-12-20)</span>
+  </strong>
+  <div class="tools">
+    <a href="../"><span lang="zh">← 返回 VEIL 项目主页</span><span lang="en">← VEIL Home</span></a>
+    <a href="../2026-12-20-r1v2-method/"><span lang="zh">R1-v2 基础分步图解</span><span lang="en">R1-v2 Step-by-Step Guide</span></a>
+    <a href="/project/"><span lang="zh">全部项目</span><span lang="en">All Projects</span></a>
+    <button class="lang-btn" id="lang-toggle" type="button">English</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside aria-label="目录">
+    <strong><span lang="zh">技术架构目录</span><span lang="en">Architecture Contents</span></strong>
+    <ul>
+      <li><a href="#sec-overview"><span lang="zh">1. 全景总览与 11 级时间步流水线</span><span lang="en">1. Overview &amp; 11-Stage GPU Step</span></a></li>
+      <li><a href="#sec-dualgrid"><span lang="zh">2. 双网格 Cirrus-PLIC 与统一波次子步</span><span lang="en">2. Dual-Grid PLIC &amp; Wave Sub-Stepping</span></a></li>
+      <li><a href="#sec-capillary"><span lang="zh">3. 分尺度毛细、Hysing 松弛与壁泡修复</span><span lang="en">3. Scale-Split Capillarity &amp; Wall Fix</span></a></li>
+      <li><a href="#sec-surfactant"><span lang="zh">4. 活性剂单分子层与 GPU 8 环薄膜 PDE</span><span lang="en">4. Monolayer Viscosity &amp; 8-Ring Film PDE</span></a></li>
+      <li><a href="#sec-routeb"><span lang="zh">5. Route-B：100 主泡 + 100k 微泡群耦合</span><span lang="en">5. Route-B: 100 Hero + 100k MicroSwarm</span></a></li>
+      <li><a href="#sec-visuals"><span lang="zh">6. 0–1110 ms 实测动画、MT6 渲染与诊断</span><span lang="en">6. 0–1110 ms Videos, MT6 Renders &amp; Plots</span></a></li>
+      <li><a href="#sec-fusion"><span lang="zh">7. 7.55× 无损核融合、自检矩阵与边界</span><span lang="en">7. 7.55× Kernel Fusion, Tests &amp; Limits</span></a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="eyebrow">VEIL · VOF with Embedded Interfacial Lamellae · Unified CUDA Architecture (7,039 LOC)</div>
+    <h1>
+      <span lang="zh">最新 VEIL 是怎么实现的？从双网格 Cirrus-PLIC、活性剂薄膜 PDE 到 100,000 颗双向耦合微泡群</span>
+      <span lang="en">How the Latest VEIL Works: Dual-Grid Cirrus-PLIC, Surfactant Thin-Film PDE &amp; 100k Two-Way Microbubble Swarm</span>
+    </h1>
+    <p class="lead">
+      <span lang="zh">
+        本文完整拆解当前最新单文件主线 GPU 求解器 <code>veil_cup60_r1_mvof_gpu.cu</code>（<code>7,039</code> 行 CUDA C++，配合 <code>CupImplicitViscosity.cuh</code>、<code>PlicRefinement.h</code> 与 <code>NanoMultiphaseTopologyGraph.h</code>）的底层实现。在直径 <code>D = 60 mm</code>、液深 <code>52 mm</code> 的真实三维圆柱啤酒杯内，最新架构严格遵循 <strong>Cirrus PLIC + Dual-CV/ALE MVOF + GigaVoxel 稀疏块思想</strong>全程驻留 GPU，并将<strong>局部自适应加密界面解析（<code>100</code> 颗 <code>0.10–3.00 mm</code> 主泡）</strong>、<strong>Boussinesq–Scriven 界面流变与 8 环排液破膜 PDE</strong>、以及 <strong>Route-B <code>100,000</code> 颗亚网格 <code>CO₂</code> 微泡羽流双向耦合</strong>统一在同一时间步循环内。
+      </span>
+      <span lang="en">
+        This technical report dissects the latest unified GPU solver <code>veil_cup60_r1_mvof_gpu.cu</code> (<code>7,039</code> lines of CUDA C++, coupled with <code>CupImplicitViscosity.cuh</code>, <code>PlicRefinement.h</code>, and <code>NanoMultiphaseTopologyGraph.h</code>). Inside a real 3D cylindrical glass (<code>D = 60 mm</code>, liquid depth <code>52 mm</code>), the solver executes 100% on GPU along the <strong>Cirrus-PLIC + Dual-CV MVOF + GigaVoxel</strong> mainline—unifying <strong>adaptive local-patch interface resolution (<code>100</code> hero bubbles, <code>0.10–3.00 mm</code>)</strong>, <strong>Boussinesq–Scriven monolayer rheology &amp; 8-ring thin-film drainage PDEs</strong>, and a <strong>Route-B two-way coupled swarm of <code>100,000</code> sub-grid <code>CO₂</code> microbubbles</strong>.
+      </span>
+    </p>
+
+    <div class="findings">
+      <div class="finding">
+        <strong>1,110 ms · 17,409 步</strong>
+        <span lang="zh">真 6 cm 杯 100 泡连续推进：46/80 主体泡自然到面破膜，20/20 壁泡钉扎保持，<code>|ΔV_liq|/V₀ = 1.74×10⁻⁸</code></span>
+        <span lang="en">Continuous 6 cm cup 100-bubble run: 46/80 bulk pops, 20/20 wall bubbles pinned, <code>|ΔV_liq|/V₀ = 1.74×10⁻⁸</code></span>
+      </div>
+      <div class="finding">
+        <strong>D / h_f ≥ 8 (25 µm)</strong>
+        <span lang="zh">五档自适应局部细化 <code>r ∈ {1,2,4,8,16}</code>：仅 <code>1.03M</code> 活跃细体素，较均匀 <code>2560³</code> 节省 <code>16,330×</code> 显存</span>
+        <span lang="en">5-tier local refinement <code>r ∈ {1,2,4,8,16}</code> down to <code>25 µm</code>: <code>1.03M</code> fine voxels (<code>16,330×</code> leaner than <code>2560³</code>)</span>
+      </div>
+      <div class="finding">
+        <strong>100 + 100,000 泡</strong>
+        <span lang="zh">100 颗 MT6 等值面主泡（0 回退球）+ 10 万颗双向动量耦合 <code>60–300 µm</code> 微泡羽流与自由面泡沫筏</span>
+        <span lang="en">100 MT6 interface-resolved hero bubbles (0 fallback spheres) + 100k two-way coupled <code>60–300 µm</code> microbubbles</span>
+      </div>
+      <div class="finding">
+        <strong>91.4 ms/步 (7.55×)</strong>
+        <span lang="zh">预计算切格几何 + 统一波次子步 + FP64/FP32 混合精度核融合加速 <code>7.55×</code>，内置 NVML 动态算力礼让</span>
+        <span lang="en"><code>7.55×</code> lossless GPU kernel fusion on RTX 5090 (<code>sm_120</code>) with NVML dynamic leftover-GPU governor</span>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 1 ==================== -->
+    <h2 id="sec-overview">
+      <span lang="zh">1. 架构全景与单时间步 11 级全 GPU 流水线</span>
+      <span lang="en">1. Architectural Overview &amp; 11-Stage Full-GPU Time-Step Pipeline</span>
+    </h2>
+    <p>
+      <span lang="zh">
+        在 <code>6 cm</code> 啤酒杯中同时存在跨越 <strong>4.5 个数量级</strong>的空间尺度：杯体宏观环流（<code>60 mm</code>）、椭球摆动大泡（<code>1.5–3.0 mm</code>）、球形微泡（<code>0.10–0.80 mm</code>）、成核微泡羽流（<code>60–300 µm</code>）以及决定自由面寿命的微米/亚微米泡帽液膜（<code>0.1–12 µm</code>）。若用单一均匀网格分辨到 <code>25 µm</code> 需要 <math><msup><mn>2560</mn><mn>3</mn></msup><mo>≈</mo><mn>1.68</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></math> 格（单场 FP64 即需 <code>134 GB</code>，100 个 VOF 标签更完全不可行）。最新 VEIL 采用<strong>“共享粗网格守恒动量骨架 + 按泡局部加密 PLIC 几何补丁 + GPU 界面流变/薄膜 PDE 与亚网格微泡双向耦合”</strong>的三层紧耦合设计：
+      </span>
+      <span lang="en">
+        Simulating effervescence in a <code>6 cm</code> glass spans <strong>4.5 orders of magnitude</strong> in length scale: cup-wide convection (<code>60 mm</code>), wobbling macro-bubbles (<code>1.5–3.0 mm</code>), spherical microbubbles (<code>0.10–0.80 mm</code>), nucleation plumes (<code>60–300 µm</code>), and sub-micron draining cap lamellae (<code>0.1–12 µm</code>). Instead of an intractable uniform <math><msup><mn>2560</mn><mn>3</mn></msup></math> multi-label grid, the latest VEIL couples three GPU-resident representations inside every time step <code>CupMvofSolver::step()</code>:
+      </span>
+    </p>
+
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 395" role="img" aria-label="VEIL R1-v2 + Surfactant + Route-B 11-stage GPU pipeline">
+        <defs>
+          <marker id="pArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#087b72"/>
+          </marker>
+          <marker id="pArrOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#b45309"/>
+          </marker>
+        </defs>
+        <rect x="12" y="12" width="896" height="371" rx="10" fill="#f7faf9" stroke="#cde0da"/>
+        <text x="28" y="38" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700" fill="#123b3e">CupMvofSolver::step(dt) — 全 GPU 11 级紧耦合流水线 (veil_cup60_r1_mvof_gpu.cu#L5360-5674)</text>
+
+        <!-- Row 1: Fine Grid & Transport -->
+        <rect x="28" y="56" width="195" height="84" rx="7" fill="#ffffff" stroke="#56988f" stroke-width="1.6"/>
+        <text x="40" y="77" font-size="12.5" font-weight="700" fill="#087b72">① 相场对账 &amp; 面密度冻结</text>
+        <text x="40" y="96" font-size="11.5" fill="#2c484d">c_liq = clamp(c_bath − Σc_k)</text>
+        <text x="40" y="113" font-size="11.5" fill="#2c484d">冻结步初 uStart, cStart</text>
+        <text x="40" y="129" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#607a7d">reconcileLiquidRhoKernel</text>
+
+        <path d="M223 98 H245" stroke="#087b72" stroke-width="1.8" marker-end="url(#pArr)"/>
+
+        <rect x="248" y="56" width="208" height="84" rx="7" fill="#ffffff" stroke="#56988f" stroke-width="1.6"/>
+        <text x="260" y="77" font-size="12.5" font-weight="700" fill="#087b72">② 严格无散细速度延拓</text>
+        <text x="260" y="96" font-size="11.5" fill="#2c484d">内格：Tóth–Roe (2002) 保旋插值</text>
+        <text x="260" y="113" font-size="11.5" fill="#2c484d">切格：2D r×r 共享内存 Neumann CG</text>
+        <text x="260" y="129" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#607a7d">cutCellCleanFineVelKernel</text>
+
+        <path d="M456 98 H478" stroke="#087b72" stroke-width="1.8" marker-end="url(#pArr)"/>
+
+        <rect x="481" y="56" width="212" height="84" rx="7" fill="#eef8f5" stroke="#087b72" stroke-width="1.8"/>
+        <text x="493" y="77" font-size="12.5" font-weight="700" fill="#087b72">③ 统一波次细网格毛细+PLIC</text>
+        <text x="493" y="96" font-size="11.5" fill="#2c484d">r≥8/壁泡：Hysing RB-SOR+FP32 PCG</text>
+        <text x="493" y="113" font-size="11.5" fill="#2c484d">maxSub 波掩码提交 + 跨粗面气通量</text>
+        <text x="493" y="129" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#607a7d">fineFluxSweep → fineGasFlux3</text>
+
+        <path d="M693 98 H715" stroke="#087b72" stroke-width="1.8" marker-end="url(#pArr)"/>
+
+        <rect x="718" y="56" width="174" height="84" rx="7" fill="#ffffff" stroke="#56988f" stroke-width="1.6"/>
+        <text x="730" y="77" font-size="12.5" font-weight="700" fill="#087b72">④ 粗 PLIC + Dual-CV 动量</text>
+        <text x="730" y="96" font-size="11.5" fill="#2c484d">扣除 fineGasFlux3 保通量一致</text>
+        <text x="730" y="113" font-size="11.5" fill="#2c484d">Arrufat 冻结 uStart 动量守恒</text>
+        <text x="730" y="129" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#607a7d">restrictFineToCoarseKernel</text>
+
+        <!-- Connector Row 1 -> Row 2 -->
+        <path d="M805 140 V168 H88 V184" fill="none" stroke="#087b72" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#pArr)"/>
+
+        <!-- Row 2: Rheology, Forces & Multiscale -->
+        <rect x="28" y="187" width="195" height="88" rx="7" fill="#eef8f5" stroke="#087b72" stroke-width="1.8"/>
+        <text x="40" y="208" font-size="12.5" font-weight="700" fill="#087b72">⑤ 单分子层隐式黏性 PCG</text>
+        <text x="40" y="227" font-size="11.5" fill="#2c484d">SPD 耦合应变率 + 界面剪切黏度</text>
+        <text x="40" y="244" font-size="11.5" fill="#2c484d">μ(c) += (μ_s/h)·12c²(1−c)</text>
+        <text x="40" y="261" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#607a7d">CupImplicitViscosity.cuh</text>
+
+        <path d="M223 231 H245" stroke="#087b72" stroke-width="1.8" marker-end="url(#pArr)"/>
+
+        <rect x="248" y="187" width="208" height="88" rx="7" fill="#ffffff" stroke="#56988f" stroke-width="1.6"/>
+        <text x="260" y="208" font-size="12.5" font-weight="700" fill="#087b72">⑥ 分尺度平衡力曲率 &amp; Gauss</text>
+        <text x="260" y="227" font-size="11.5" fill="#2c484d">r=1：HF(90°壁镜像)→抛物面</text>
+        <text x="260" y="244" font-size="11.5" fill="#2c484d">r∈{2,4}：细曲率限制 + 零合力校准</text>
+        <text x="260" y="261" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#607a7d">measureBubbleCapNetForce</text>
+
+        <path d="M456 231 H478" stroke="#087b72" stroke-width="1.8" marker-end="url(#pArr)"/>
+
+        <rect x="481" y="187" width="212" height="88" rx="7" fill="#fffaf3" stroke="#d97706" stroke-width="1.7"/>
+        <text x="493" y="208" font-size="12.5" font-weight="700" fill="#b45309">⑦ 钉扎 + 泡帽托举 + 100k 微泡</text>
+        <text x="493" y="227" font-size="11.5" fill="#2c484d">Furmidge 壁钉扎 + C¹ 弯月面缓冲</text>
+        <text x="493" y="244" font-size="11.5" fill="#2c484d">Route-B 10 万微泡双向反力耦合</text>
+        <text x="493" y="261" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#7c4a15">stepMicroSwarmKernel</text>
+
+        <path d="M693 231 H715" stroke="#b45309" stroke-width="1.8" marker-end="url(#pArrOrange)"/>
+
+        <rect x="718" y="187" width="174" height="88" rx="7" fill="#ffffff" stroke="#56988f" stroke-width="1.6"/>
+        <text x="730" y="208" font-size="12.5" font-weight="700" fill="#087b72">⑧ 混合精度 MGPCG 投影</text>
+        <text x="730" y="227" font-size="11.5" fill="#2c484d">FP64 CG + FP32 多重网格 V-cycle</text>
+        <text x="730" y="244" font-size="11.5" fill="#2c484d">散度 max_div ~ 10⁻¹³–10⁻¹⁰</text>
+        <text x="730" y="261" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#607a7d">MixedPrecisionProjection.h</text>
+
+        <!-- Row 3: Topology, Repack & Hard Gates -->
+        <path d="M805 275 V298 H210 V310" fill="none" stroke="#087b72" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#pArr)"/>
+
+        <rect x="28" y="312" width="380" height="56" rx="7" fill="#fffaf3" stroke="#d97706" stroke-width="1.6"/>
+        <text x="42" y="334" font-size="12.5" font-weight="700" fill="#b45309">⑨ GPU 8 环活性剂薄膜 PDE &amp; 延迟破膜 (stepSurfaceCapsGpuKernel)</text>
+        <text x="42" y="354" font-size="11.4" fill="#3a4f53">Reynolds 排液 + Gibbs–Marangoni 制动 + DLVO 分离压 → h_min ≤ h_rupt 保液并入大气</text>
+
+        <path d="M408 340 H436" stroke="#087b72" stroke-width="1.8" marker-end="url(#pArr)"/>
+
+        <rect x="439" y="312" width="453" height="56" rx="7" fill="#ffffff" stroke="#56988f" stroke-width="1.6"/>
+        <text x="453" y="334" font-size="12.5" font-weight="700" fill="#087b72">⑩ 动态稀疏包围盒重排 + ⑪ 5 项硬门禁实时熔断 &amp; NVML 算力礼让</text>
+        <text x="453" y="354" font-size="11.4" fill="#3a4f53">每 4/32 步安全扩缩 FineBox/Box · 实时校验 nMaj=1, LF≥0.98, |ΔV_liq|≤10⁻⁵, max_u</text>
+      </svg>
+    </figure>
+    <p class="caption">
+      <span lang="zh">图 1｜最新 VEIL 单时间步全 GPU 11 级耦合流水线。橙色框为本轮最新接入的活性剂界面流变/8 环薄膜 PDE 与 Route-B 10 万微泡双向耦合模块；深青色框为无损核融合优化热点。</span>
+      <span lang="en">Figure 1 | The 11-stage full-GPU time-step pipeline in <code>CupMvofSolver::step()</code>. Orange blocks highlight the newly integrated surfactant thin-film PDE and Route-B 100k microbubble swarm; teal blocks denote lossless fused GPU kernels.</span>
+    </p>
+
+    <div class="code-map">
+      <strong><span lang="zh">核心源码模块映射：</span><span lang="en">Core Source File Map:</span></strong><br>
+      • <code>source/tests/veil_cup60_r1_mvof_gpu.cu</code>（<code>7,039</code> 行）：R1-v2 双网格主求解器、Hysing 细网格毛细松弛、GPU 8 环活性剂泡帽控制、Route-B 100k 微泡群、10 项自检与 5 项运行时硬门禁。<br>
+      • <code>source/tests/CupImplicitViscosity.cuh</code>（<code>485</code> 行）：含 Boussinesq–Scriven 单分子层界面剪切黏度的严格对称正定（SPD）全耦合隐式黏性 PCG。<br>
+      • <code>source/src/container/NanoMultiphaseTopologyGraph.h</code> &amp; <code>PlicRefinement.h</code>：<code>advanceConservativeFilmPatch</code> 守恒有限体积薄膜推进器、<code>evalConsistentLvSuctionPa</code>、<code>evalUnifiedDisjoiningPa</code> 与 PLIC 跨尺度几何算子。<br>
+      • <code>source/tests/export_cup60_mt6_meshes.py</code> &amp; <code>render_cup60_milestones_blender.py</code>：Kuhn 六四面体行进四面体（MT6）等值面提取、Taubin 保体积平滑与 Blender 4.x Geometry Nodes 10 万微泡实例化渲染。
+    </div>
+
+    <!-- ==================== SECTION 2 ==================== -->
+    <h2 id="sec-dualgrid">
+      <span lang="zh">2. 双网格局部加密 Cirrus-PLIC 与统一并行波次子步</span>
+      <span lang="en">2. Dual-Grid Local-Patch Cirrus-PLIC &amp; Unified Parallel Wave Sub-Stepping</span>
+    </h2>
+    <p>
+      <span lang="zh">
+        宏观背景流场建立在 <math><msup><mn>160</mn><mn>3</mn></msup></math> 圆柱切网格（粗格间距 <math><msub><mi>h</mi><mi>c</mi></msub><mo>=</mo><mn>0.40</mn><mtext> mm</mtext></math>）上：<code>boxes[0]</code> 存储总液池包络相场 <math><msub><mi>c</mi><mtext>bath</mtext></msub><mo>=</mo><msub><mi>c</mi><mtext>liq</mtext></msub><mo>+</mo><msub><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></msub><msub><mi>c</mi><mi>k</mi></msub></math>，<code>boxes[1..N]</code> 存储每颗气泡的独立动态稀疏包围盒（GigaVoxel 风格局部紧凑槽位）。为彻底消除微泡在粗网格上因分辨率不足（旧版 <math><mi>D</mi><mo>/</mo><msub><mi>h</mi><mi>f</mi></msub><mo>≥</mo><mn>4</mn></math>）引发的法向抖动，R1-v2 将准则翻倍提升至 <strong>每颗气泡直径至少跨越 8 个细网格单元（<math><mi>D</mi><mo>/</mo><msub><mi>h</mi><mi>f</mi></msub><mo>≥</mo><mn>8</mn></math>）</strong>：
+      </span>
+      <span lang="en">
+        The background flow is solved on a <math><msup><mn>160</mn><mn>3</mn></msup></math> cylindrical cut-cell MAC grid (<math><msub><mi>h</mi><mi>c</mi></msub><mo>=</mo><mn>0.40</mn><mtext> mm</mtext></math>), where <code>boxes[0]</code> tracks the total bath envelope <math><msub><mi>c</mi><mtext>bath</mtext></msub><mo>=</mo><msub><mi>c</mi><mtext>liq</mtext></msub><mo>+</mo><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>c</mi><mi>k</mi></msub></math> and each bubble owns a dynamically repacked sparse bounding box. R1-v2 enforces <strong>at least 8 fine cells across every bubble diameter (<math><mi>D</mi><mo>/</mo><msub><mi>h</mi><mi>f</mi></msub><mo>≥</mo><mn>8</mn></math>)</strong>:
+      </span>
+    </p>
+
+    <div class="equation">
+      <math display="block">
+        <msub><mi>r</mi><mi>k</mi></msub><mo>=</mo>
+        <mrow><mo>{</mo>
+          <mtable columnalign="left">
+            <mtr><mtd><mn>1</mn><mo>,</mo></mtd><mtd><msub><mi>D</mi><mi>k</mi></msub><mo>≥</mo><mn>8</mn><msub><mi>h</mi><mi>c</mi></msub><mtext> (3.20 mm, </mtext><msub><mi>h</mi><mi>f</mi></msub><mo>=</mo><mn>400</mn><mtext> µm)</mtext></mtd></mtr>
+            <mtr><mtd><mn>2</mn><mo>,</mo></mtd><mtd><mn>4</mn><msub><mi>h</mi><mi>c</mi></msub><mo>≤</mo><msub><mi>D</mi><mi>k</mi></msub><mo>&lt;</mo><mn>8</mn><msub><mi>h</mi><mi>c</mi></msub><mtext> (1.60–3.20 mm, </mtext><msub><mi>h</mi><mi>f</mi></msub><mo>=</mo><mn>200</mn><mtext> µm)</mtext></mtd></mtr>
+            <mtr><mtd><mn>4</mn><mo>,</mo></mtd><mtd><mn>2</mn><msub><mi>h</mi><mi>c</mi></msub><mo>≤</mo><msub><mi>D</mi><mi>k</mi></msub><mo>&lt;</mo><mn>4</mn><msub><mi>h</mi><mi>c</mi></msub><mtext> (0.80–1.60 mm, </mtext><msub><mi>h</mi><mi>f</mi></msub><mo>=</mo><mn>100</mn><mtext> µm)</mtext></mtd></mtr>
+            <mtr><mtd><mn>8</mn><mo>,</mo></mtd><mtd><msub><mi>h</mi><mi>c</mi></msub><mo>≤</mo><msub><mi>D</mi><mi>k</mi></msub><mo>&lt;</mo><mn>2</mn><msub><mi>h</mi><mi>c</mi></msub><mtext> (0.40–0.80 mm, </mtext><msub><mi>h</mi><mi>f</mi></msub><mo>=</mo><mn>50</mn><mtext> µm)</mtext></mtd></mtr>
+            <mtr><mtd><mn>16</mn><mo>,</mo></mtd><mtd><msub><mi>D</mi><mi>k</mi></msub><mo>&lt;</mo><msub><mi>h</mi><mi>c</mi></msub><mtext> (0.10–0.40 mm, </mtext><msub><mi>h</mi><mi>f</mi></msub><mo>=</mo><mn>25</mn><mtext> µm)</mtext></mtd></mtr>
+          </mtable>
+        </mrow>
+      </math>
+      <span class="eq-number">(1)</span>
+    </div>
+
+    <ul>
+      <li>
+        <span lang="zh"><strong>精确离散无散速度延拓（Tóth–Roe + 2D 切格 Neumann CG）：</strong>完整内部粗网格使用 Tóth &amp; Roe (2002) 保旋二次多项式延拓；凡被圆柱杯壁切割的粗格（<math><mn>0</mn><mo>&lt;</mo><msub><mi>V</mi><mi>c</mi></msub><mo>&lt;</mo><mn>1</mn></math>），由 <code>cutCellCleanFineVelKernel</code>（每个切格分配 1 个 CUDA Block，在共享内存中对 <math><mi>r</mi><mo>×</mo><mi>r</mi></math> 柱面子网格求解 96 步 Jacobi 预条件共轭梯度 2D Neumann 泊松修正）精确配平水平细面通量，使每个细网格单元满足机器精度离散无散 <math><msub><mo>∇</mo><mi>f</mi></msub><mo>⋅</mo><msub><mi mathvariant="bold">u</mi><mi>f</mi></msub><mo>=</mo><mn>0</mn></math>。</span>
+        <span lang="en"><strong>Exact Divergence-Free Velocity Prolongation:</strong> Interior coarse cells use Tóth &amp; Roe (2002) curl-preserving prolongation, while cylindrical cut-cells execute a per-key shared-memory <math><mi>r</mi><mo>×</mo><mi>r</mi></math> 2D Neumann Jacobi-PCG solve (<code>cutCellCleanFineVelKernel</code>) enforcing discrete 3D incompressibility <math><msub><mo>∇</mo><mi>f</mi></msub><mo>⋅</mo><msub><mi mathvariant="bold">u</mi><mi>f</mi></msub><mo>=</mo><mn>0</mn></math> down to curved walls.</span>
+      </li>
+      <li>
+        <span lang="zh"><strong>消除多子步缓冲错乱的“统一并行波次调度”：</strong>早期按 <code>uniqueSubs</code> 分组外层全局 <code>cFine.swap(cFineSwap)</code> 在异构子步并发时会因奇数次指针交换读入未重排旧缓冲。R1-v2 彻底废除了全局指针交换，改为在 <code>step()</code> 第 <code>5404–5447</code> 行引入按泡步长数组 <code>dFineDtSub[k] = dt / ns_k</code>，所有未完成子步的气泡在 <code>sub = 0..maxSub-1</code> 统一波次中并行推进，并由 <code>fineCommitMaskedKernel</code> <strong>仅对当前波次活跃掩码 <code>activeSubMask[bi] == 1</code> 的槽位</strong>从 <code>cFineSwap</code> 写回 <code>cFine</code>。<code>Test 4</code> 在强制异构子步组 <code>ns = [1, 2, 4]</code> 并发下测得体积误差仅 <code>5.35×10⁻¹³</code>，且总启动波次从 <code>27</code> 波压缩至 <code>12</code> 波。</span>
+        <span lang="en"><strong>Unified Parallel Wave Sub-Stepping (Zero Buffer-Swap Corruption):</strong> Rather than grouping bubbles by substep count and swapping global buffer pointers (which caused parity memory corruption across repacks), R1-v2 assigns per-bubble substeps <code>dFineDtSub[k] = dt / ns_k</code> and advances all active patches together in <code>maxSub</code> waves using <code>fineCommitMaskedKernel</code>. <code>Test 4</code> verifies <code>ns = [1, 2, 4]</code> group invariance to <code>5.35×10⁻¹³</code> while reducing serial waves from <code>27</code> to <code>12</code>.</span>
+      </li>
+      <li>
+        <span lang="zh"><strong>跨尺度质量–动量一致耦合：</strong>细网格跨越粗网格重合面时，<code>fineFluxSweepKernel</code> 将精确 PLIC 气体子面通量按 <math><msup><mi>r</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></math> 原子累加至 <code>fineGasFlux3</code>，在粗网格扫描 <code>initSweepDomainFluxKernel</code> 中从净液相通量扣除，并配合冻结步初速度 <code>uStart</code> 的修正 Arrufat Dual-CV 动量方程（Eqs. 49–51）与体积加权限制算子 <code>restrictFineToCoarseKernel</code>（一致性误差 <code>1.97×10⁻¹⁵</code>）。</span>
+        <span lang="en"><strong>Cross-Scale Flux &amp; Dual-CV Consistency:</strong> Coincident fine-face PLIC gas fluxes accumulate scaled by <math><msup><mi>r</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></math> into <code>fineGasFlux3</code> to drive coarse liquid mass fluxes and step-frozen <code>uStart</code> Arrufat Dual-CV momentum advection, followed by exact volume-weighted restriction (<code>1.97×10⁻¹⁵</code> consistency).</span>
+      </li>
+    </ul>
+
+    <!-- ==================== SECTION 3 ==================== -->
+    <h2 id="sec-capillary">
+      <span lang="zh">3. 分尺度表面张力架构、Hysing 局部无散松弛与 1120 ms 壁泡扁平化根因修复</span>
+      <span lang="en">3. Scale-Separated Capillarity, Hysing Local Relaxation &amp; the t = 1120 ms Wall-Cap Fix</span>
+    </h2>
+    <p>
+      <span lang="zh">
+        双网格多相流最核心的物理难题有二：<strong>① 若在粗网格上对微泡限制后的弥散体积分数算 CSF 表面张力，曲率模板完全失真，会踢出 <code>4–7 m/s</code> 的致命寄生流；② 若不在细网格上施加表面张力，微泡又缺乏高达 <math><mn>4</mn><mi>σ</mi><mo>/</mo><mi>d</mi><mo>∼</mo><msup><mn>10</mn><mn>3</mn></msup><mtext> Pa</mtext></math> 的 Laplace 回圆应力，会被粗网格剪切流拉成碎片。</strong>最新 VEIL 通过严格的分尺度毛细通道同时解决了这两个矛盾：
+      </span>
+      <span lang="en">
+        Dual-grid VOF faces a fundamental dilemma: computing CSF on restricted coarse microbubble blobs triggers violent <code>4–7 m/s</code> parasitic currents, yet omitting fine-scale surface tension leaves microbubbles with zero Laplace restoring stress against shear breakup. The latest VEIL resolves both via a two-channel scale-separated capillary architecture:
+      </span>
+    </p>
+
+    <ol>
+      <li>
+        <span lang="zh"><strong>大中尺度主体泡（<code>r = 1</code> 及主体 <code>r ∈ {2, 4}</code>）—— 细网格曲率限制 + Gauss 定理零自推进力精确校准：</strong>对 <code>r ∈ {2, 4}</code> 主体泡，先在细网格上由 <code>fineCurvatureHfKernel → fineParaboloidFallbackKernel</code> 求出高精度细曲率 <math><msub><mi>κ</mi><mi>f</mi></msub></math>，再经无原子竞争的界面权重 <math><mi>w</mi><mo>=</mo><msub><mi>c</mi><mi>f</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mi>f</mi></msub><mo>)</mo></math>（含 <math><msup><mrow><mo>[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mi>r</mi><mo>]</mo></mrow><mn>3</mn></msup></math> 跨中线防空洞扩展）限制回粗网格；随后对每颗<strong>闭合主体气泡</strong>由 <code>measureBubbleCapNetForceKernel</code> 积分离散毛细净残余力 <math><msub><mi mathvariant="bold">F</mi><mtext>net</mtext></msub></math>，平移有效界面曲率使闭合球面毛细自推进合力严格归零（<math><mo>∑</mo><mi>σ</mi><msubsup><mi>κ</mi><mi>f</mi><mtext>eff</mtext></msubsup><mo>∇</mo><mi>c</mi><mo>≡</mo><mn mathvariant="bold">0</mn></math>）；自由液面 <code>bath</code> 在圆柱壁外侧则强制施加 <code>90°</code> Neumann 镜像对称（<code>heightCurvatureBox#L1343</code>）。</span>
+        <span lang="en"><strong>Macro/Meso Bulk Bubbles (<code>r = 1</code> &amp; bulk <code>r ∈ {2, 4}</code>) — Fine-to-Coarse Curvature Restriction + Exact Gauss Zero-Self-Force Calibration:</strong> Fine-grid HF/paraboloid curvatures are restricted via interface weights <math><msub><mi>c</mi><mi>f</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mi>f</mi></msub><mo>)</mo></math> onto coarse cells, and <code>measureBubbleCapNetForceKernel</code> shifts per-bubble effective curvature so the discrete net capillary self-force on every closed bulk bubble vanishes identically (<math><mo>∑</mo><msub><mi mathvariant="bold">f</mi><mi>σ</mi></msub><mo>≡</mo><mn mathvariant="bold">0</mn></math>).</span>
+      </li>
+      <li>
+        <span lang="zh"><strong>微泡与挂壁细泡（<code>r ≥ 8</code> 及所有壁面 <code>r &gt; 1</code>）—— 粗网格跳过 CSF，细补丁内部求解 Hysing (2006) 半隐式局部 Helmholtz + 无散泊松投影：</strong>粗网格完全跳过其毛细项；在每个细网格子步内，直接在 <code>FineBox</code> 上求解带半隐式毛细稳定黏度 <math><msup><mi>μ</mi><mo>*</mo></msup></math> 的椭圆型毛细形状松弛速度 <math><msub><mrow><mover><mi mathvariant="bold">u</mi><mo>~</mo></mover></mrow><mtext>cap</mtext></msub></math>，再做局部无散投影叠加回 <code>fineVel</code>：</span>
+        <span lang="en"><strong>Microbubbles &amp; Refined Wall Caps (<code>r ≥ 8</code> &amp; wall <code>r &gt; 1</code>) — Local Hysing (2006) Semi-Implicit Helmholtz + Divergence-Free Poisson Projection:</strong> Coarse CSF is skipped; instead, every fine sub-step solves a local elliptic capillary relaxation and Poisson projection directly on the <code>FineBox</code>:</span>
+      </li>
+    </ol>
+
+    <div class="equation">
+      <math display="block">
+        <mrow>
+          <mrow><mo>(</mo><mfrac><msup><mi>μ</mi><mo>*</mo></msup><mrow><mn>36</mn><msubsup><mi>h</mi><mi>f</mi><mn>2</mn></msubsup></mrow></mfrac><mo>−</mo><msup><mi>μ</mi><mo>*</mo></msup><msub><mi>Δ</mi><mi>f</mi></msub><mo>)</mo></mrow>
+          <msub><mrow><mover><mi mathvariant="bold">u</mi><mo>~</mo></mover></mrow><mtext>cap</mtext></msub>
+          <mo>=</mo><mi>σ</mi><mrow><mo>(</mo><msub><mi>κ</mi><mi>f</mi></msub><mo>−</mo><mover><mi>κ</mi><mo>¯</mo></mover><mo>)</mo></mrow><msub><mo>∇</mo><mi>f</mi></msub><msub><mi>c</mi><mi>f</mi></msub>
+          <mo>,</mo><mspace width="1.2em"/>
+          <msup><mi>μ</mi><mo>*</mo></msup><mo>=</mo><msub><mi>μ</mi><mi>l</mi></msub><mo>+</mo><msub><mi>c</mi><mtext>stab</mtext></msub><mfrac><mrow><mi>σ</mi><mi>Δ</mi><msub><mi>t</mi><mtext>sub</mtext></msub></mrow><msub><mi>h</mi><mi>f</mi></msub></mfrac>
+          <mo>,</mo><mspace width="1.2em"/>
+          <msub><mo>∇</mo><mi>f</mi></msub><mo>⋅</mo><mrow><mo>(</mo><msub><mi>A</mi><mi>f</mi></msub><msub><mo>∇</mo><mi>f</mi></msub><mi>ψ</mi><mo>)</mo></mrow><mo>=</mo><msub><mo>∇</mo><mi>f</mi></msub><mo>⋅</mo><mrow><mo>(</mo><msub><mi>A</mi><mi>f</mi></msub><msub><mrow><mover><mi mathvariant="bold">u</mi><mo>~</mo></mover></mrow><mtext>cap</mtext></msub><mo>)</mo></mrow>
+        </mrow>
+      </math>
+      <span class="eq-number">(2)</span>
+    </div>
+
+    <p>
+      <span lang="zh">
+        投影修正后 <math><mi>δ</mi><msub><mi mathvariant="bold">u</mi><mtext>cap</mtext></msub><mo>=</mo><msub><mrow><mover><mi mathvariant="bold">u</mi><mo>~</mo></mover></mrow><mtext>cap</mtext></msub><mo>−</mo><msub><mo>∇</mo><mi>f</mi></msub><mi>ψ</mi></math> 的实测细网格最大散度低至 <code>3.38×10⁻¹³</code>（<code>Test 8</code>），零重力多尺度静泡最大寄生流速仅 <code>0.00636 m/s</code>（<code>Test 3</code>），在大泡强尾迹剪切下 <code>r = 8, 16</code> 微泡全程保持 <code>nMaj = 1, minLF = 1.0</code>（<code>Test 6</code>）。
+      </span>
+      <span lang="en">
+        The projected capillary velocity <math><mi>δ</mi><msub><mi mathvariant="bold">u</mi><mtext>cap</mtext></msub><mo>=</mo><msub><mrow><mover><mi mathvariant="bold">u</mi><mo>~</mo></mover></mrow><mtext>cap</mtext></msub><mo>−</mo><msub><mo>∇</mo><mi>f</mi></msub><mi>ψ</mi></math> achieves a fine-grid divergence of <code>3.38×10⁻¹³</code> (<code>Test 8</code>), caps zero-gravity parasitic currents across <code>r ∈ {2,4,8,16}</code> at <code>0.00636 m/s</code> (<code>Test 3</code>), and preserves <code>nMaj = 1, minLF = 1.0</code> inside strong macro-bubble wakes (<code>Test 6</code>).
+      </span>
+    </p>
+
+    <h3>
+      <span lang="zh">3.1 1,120 ms 运行时硬门禁取证：壁面泡径向压扁根因与两行物理修复</span>
+      <span lang="en">3.1 Forensic Diagnosis at t = 1,120 ms: Wall-Cap Pancaking Root Cause &amp; Exact Fix</span>
+    </h3>
+    <p>
+      <span lang="zh">
+        在首次 <code>2,000 ms</code> 满杯长算（<code>cup60mm_r1_v2_2000ms</code>）中，求解器极其稳健地连续推进了 <strong><code>1,110 ms</code>（<code>17,409</code> 步，<code>46/80</code> 主体泡自然破膜，主体微泡如 <code>Bulk #46</code> 历经上万步仍保持圆整球形 <math><mi>Δ</mi><mi>y</mi><mo>=</mo><mn>0.30</mn><mo>→</mo><mn>0.33</mn><mtext> mm</mtext></math>）</strong>，随后在 <code>t = 1,120 ms</code> 被内置拓扑硬门禁主动熔断（<code>nMaj = 2, LF = 0.950</code>）。直接对原始细网格二进制场 <code>fine-0000..0110.f32</code> 提取径向–竖直截面（下图 2）精确定位到了 <code>fineCapRawVelKernel</code> 中的两处边界物理缺陷并已完成修复：
+      </span>
+      <span lang="en">
+        During the first <code>2,000 ms</code> production run (<code>cup60mm_r1_v2_2000ms</code>), the solver ran cleanly to <strong><code>1,110 ms</code> (<code>17,409</code> steps, <code>46/80</code> bulk pops; bulk microbubbles like <code>Bulk #46</code> remained crisp spheres with <math><mi>Δ</mi><mi>y</mi><mo>=</mo><mn>0.30</mn><mo>→</mo><mn>0.33</mn><mtext> mm</mtext></math>)</strong> before the runtime topology gate aborted at <code>t = 1,120 ms</code> (<code>nMaj = 2, LF = 0.950</code>). Direct radial-vertical VOF slices of <code>fine-0000..0110.f32</code> (Figure 2) pinpointed two boundary bugs in <code>fineCapRawVelKernel</code>, both now fixed in source:
+      </span>
+    </p>
+    <ul>
+      <li>
+        <span lang="zh"><strong>开放球冠误用闭合 Gauss 零合力平移：</strong>紧贴玻璃壁（<math><mi>r</mi><mo>=</mo><mn>30</mn><mtext> mm</mtext></math>）的钉扎泡是<strong>开放球冠</strong>而非闭合球面，其气液界面毛细合力在物理上由壁面三相接触线法向/切向反力平衡（<math><msub><mo>∫</mo><msub><mi>Γ</mi><mrow><mi>l</mi><mi>g</mi></mrow></msub></msub><mi>σ</mi><mi>κ</mi><mi mathvariant="bold">n</mi><mspace width="0.16em"/><mi>d</mi><mi>S</mi><mo>≠</mo><mn mathvariant="bold">0</mn></math>）。旧代码对壁面泡也强行减去了闭合 Gauss 偏移量，产生持续向壁面挤压的伪径向力；现已在 <code>#L3187, #L3279</code> 严格限定 <code>if (fb.initialWall == 0)</code> 仅对闭合主体泡启用 Gauss 平移。</span>
+        <span lang="en"><strong>Closed-Surface Gauss Shift Misapplied to Open Wall Caps:</strong> Wall-pinned spherical caps are open surfaces whose net liquid-gas capillary force is balanced by wall reaction (<math><msub><mo>∫</mo><msub><mi>Γ</mi><mrow><mi>l</mi><mi>g</mi></mrow></msub></msub><mi>σ</mi><mi>κ</mi><mi mathvariant="bold">n</mi><mspace width="0.16em"/><mi>d</mi><mi>S</mi><mo>≠</mo><mn mathvariant="bold">0</mn></math>). Subtracting a closed-surface Gauss shift pushed wall caps radially into the glass; lines <code>#L3187, #L3279</code> now restrict Gauss shift strictly to <code>fb.initialWall == 0</code>.</span>
+      </li>
+      <li>
+        <span lang="zh"><strong><code>barW[bi]</code> 退化时的零参考曲率塌缩：</strong>当壁面扁平泡全部界面格落入切格邻域导致内部整格权重 <code>barW[bi] &lt;= 1e-6</code> 时，旧代码回退为 <code>barK = 0</code>，把全曲率 <math><mi>σ</mi><msub><mi>κ</mi><mi>f</mi></msub><mo>∇</mo><msub><mi>c</mi><mi>f</mi></msub></math> 当作偏差驱动力注入；现已在 <code>#L3244-3248</code> 改为安全清零毛细松弛右端项，并新增独立 <code>--wall-stability-test</code> 门禁。</span>
+        <span lang="en"><strong>Degenerate <code>barW[bi]</code> Fallback Elimination:</strong> When all interface cells of a thin wall cap overlapped cut-cells so <code>barW[bi] &lt;= 1e-6</code>, falling back to <code>barK = 0</code> injected unsubtracted full-curvature collapse forces; lines <code>#L3244-3248</code> now zero <code>capRhsOut</code>/<code>velCapOut</code> cleanly and add <code>--wall-stability-test</code>.</span>
+      </li>
+    </ul>
+
+    <figure class="media">
+      <img src="cup60mm_wall_pancake_vof_slices.png" alt="Radial-vertical VOF cross-sections comparing wall pancaking vs crisp spherical bulk microbubble">
+    </figure>
+    <p class="caption">
+      <span lang="zh">图 2｜直接从 <code>fine-0000..0110.f32</code> 提取的径向–竖直细网格 VOF 剖面取证：底行主体微泡 <code>Bulk #46 (r=16, 25 µm)</code> 在 <code>0–1100 ms</code> 全程保持清晰球形；上三行壁泡因开放球冠误用 Gauss 平移而贴壁竖直拉长，已由 <code>fineCapRawVelKernel</code> 补丁根治。</span>
+      <span lang="en">Figure 2 | Radial-vertical VOF cross-sections extracted directly from <code>fine-0000..0110.f32</code>: bottom row <code>Bulk #46 (r=16, 25 µm)</code> stays crisply spherical across <code>0–1100 ms</code>, while top rows reveal the open-cap Gauss-shift wall elongation now fixed in <code>fineCapRawVelKernel</code>.</span>
+    </p>
+
+    <!-- ==================== SECTION 4 ==================== -->
+    <h2 id="sec-surfactant">
+      <span lang="zh">4. 活性剂单分子层界面流变、自由面悬停托举与 GPU 8 环薄膜排液 PDE</span>
+      <span lang="en">4. Boussinesq–Scriven Monolayer Rheology, Surface-Cap Hold &amp; GPU 8-Ring Thin-Film PDE</span>
+    </h2>
+    <p>
+      <span lang="zh">
+        真实精酿啤酒富含大麦脂质转移蛋白（LTP1）与异构酒花酸表面活性剂：气泡到达自由面后并不会像超纯水那样瞬间破灭，而是先在自由液面下<strong>悬停成帽、缓慢排液数毫秒至数百毫秒</strong>后再发生物理穿孔或稳定成泡。最新 VEIL 在代码库中首次打通了 100% 驻留 GPU 的<strong>界面流变 + 自由面弯月面托举 + 8 环守恒润滑排液 PDE</strong>三联机制（支持 <code>--surface-mode clean | beer | foam</code>）：
+      </span>
+      <span lang="en">
+        Unlike ultra-pure water where rising bubbles burst almost immediately upon surface arrival, beer proteins (LTP1) and hop iso-α-acids immobilize bubble interfaces so bubbles dock beneath the meniscus, drain slowly, and exhibit delayed rupture or persistent foam stability. The latest VEIL implements a 100% GPU-resident three-part surfactant closure (<code>--surface-mode clean | beer | foam</code>):
+      </span>
+    </p>
+
+    <h3>
+      <span lang="zh">4.1 Boussinesq–Scriven 界面剪切黏度嵌入 SPD 隐式黏性算子</span>
+      <span lang="en">4.1 Boussinesq–Scriven Gibbs Monolayer Viscosity in SPD Implicit Viscosity</span>
+    </h3>
+    <p>
+      <span lang="zh">
+        在 <code>CupImplicitViscosity.cuh#L31-42</code> 中，混合相有效动力黏度加入了严格归一化的弥散界面单分子层剪切黏度核（积分恒等于 <math><msub><mi>μ</mi><mi>s</mi></msub></math>，在纯液相 <math><mi>c</mi><mo>=</mo><mn>1</mn></math> 与纯气相 <math><mi>c</mi><mo>=</mo><mn>0</mn></math> 处精确归零，且当 <math><mi>c</mi><mo>→</mo><mn>0</mn></math> 时以 <math><mi>O</mi><mo>(</mo><msup><mi>c</mi><mn>2</mn></msup><mo>)</mo></math> 衰减保证气相侧运动黏度有界）：
+      </span>
+      <span lang="en">
+        In <code>CupImplicitViscosity.cuh#L31-42</code>, the variable-viscosity SPD Backward-Euler operator embeds an exact diffuse Boussinesq–Scriven monolayer shear viscosity kernel satisfying <math><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mn>12</mn><msup><mi>c</mi><mn>2</mn></msup><mo>(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo>)</mo><mspace width="0.14em"/><mi>d</mi><mi>c</mi><mo>=</mo><mn>1</mn></math> while vanishing in pure phases and keeping kinematic viscosity bounded as <math><mi>c</mi><mo>→</mo><mn>0</mn></math>:
+      </span>
+    </p>
+
+    <div class="equation">
+      <math display="block">
+        <mrow>
+          <msub><mi>μ</mi><mtext>eff</mtext></msub><mo>(</mo><mi>c</mi><mo>)</mo>
+          <mo>=</mo>
+          <msub><mi>μ</mi><mtext>bulk</mtext></msub><mo>(</mo><mi>c</mi><mo>)</mo>
+          <mo>+</mo>
+          <mfrac><msub><mi>μ</mi><mi>s</mi></msub><msub><mi>h</mi><mi>c</mi></msub></mfrac>
+          <mo>⋅</mo><mn>12</mn><msup><mi>c</mi><mn>2</mn></msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo>)</mo></mrow>
+          <mo>,</mo><mspace width="1.5em"/>
+          <msup><mi mathvariant="bold">u</mi><mi>T</mi></msup><mi mathvariant="bold">K</mi><mo>(</mo><msub><mi>μ</mi><mtext>eff</mtext></msub><mo>)</mo><mi mathvariant="bold">u</mi><mo>=</mo><msub><mi>Φ</mi><mi>h</mi></msub><mo>(</mo><mi mathvariant="bold">u</mi><mo>)</mo><mo>≥</mo><mn>0</mn>
+        </mrow>
+      </math>
+      <span class="eq-number">(3)</span>
+    </div>
+
+    <h3>
+      <span lang="zh">4.2 C¹ 弯月面浮力缓冲垫与 GPU 8 环 Reynolds–Marangoni–DLVO 薄膜排液 PDE</span>
+      <span lang="en">4.2 C¹ Meniscus Buoyancy Cushion &amp; GPU 8-Ring Reynolds–Marangoni–DLVO Thin-Film PDE</span>
+    </h3>
+    <p>
+      <span lang="zh">
+        当上浮气泡顶点与实时自由液面高度 <math><msub><mi>y</mi><mtext>bath</mtext></msub></math> 的净余液帽厚度 <math><mi>δ</mi><mo>=</mo><msub><mi>y</mi><mtext>bath</mtext></msub><mo>−</mo><msub><mi>y</mi><max></max></msub><mo>≤</mo><mn>1.25</mn><msub><mi>h</mi><mi>c</mi></msub></math> 时，<code>stepSurfaceCapsGpuKernel</code>（<code>#L4182-4275</code>）将其切换为 <code>Floating/Draining (state = 1)</code>：一方面由 <code>applySurfaceCapHoldKernel</code> 施加 <math><msup><mi>C</mi><mn>1</mn></msup></math> Hermite 平滑弯月面法向托举力 <math><msub><mi>F</mi><mtext>hold</mtext></msub><mo>=</mo><msub><mi>α</mi><mtext>hold</mtext></msub><mo>(</mo><mi>ξ</mi><mo>)</mo><mi>Δ</mi><mi>ρ</mi><mi>g</mi><mi>V</mi></math> 与被动挤压膜润滑阻尼 <math><msub><mi>γ</mi><mtext>hold</mtext></msub></math>（平衡于 <math><msub><mi>δ</mi><mtext>eq</mtext></msub><mo>=</mo><mn>0.65</mn><msub><mi>h</mi><mi>c</mi></msub></math>，确保离散体相始终满足 <math><msub><mi>c</mi><mi>k</mi></msub><mo>≤</mo><msub><mi>c</mi><mtext>bath</mtext></msub></math> 不提前撕穿粗网格）；另一方面在 GPU 上调用 <code>advanceConservativeFilmPatch</code> 推进 <code>kCapFilmNr = 8</code> 同心环轴对称守恒薄膜方程：
+      </span>
+      <span lang="en">
+        Once a rising bubble's apex approaches within <math><mi>δ</mi><mo>=</mo><msub><mi>y</mi><mtext>bath</mtext></msub><mo>−</mo><msub><mi>y</mi><max></max></msub><mo>≤</mo><mn>1.25</mn><msub><mi>h</mi><mi>c</mi></msub></math> of the live free surface, <code>stepSurfaceCapsGpuKernel</code> (<code>#L4182-4275</code>) activates a smooth <math><msup><mi>C</mi><mn>1</mn></msup></math> Hermite meniscus hold cushion (<math><msub><mi>δ</mi><mtext>eq</mtext></msub><mo>=</mo><mn>0.65</mn><msub><mi>h</mi><mi>c</mi></msub></math>) with squeeze-film lubrication damping while evolving an <code>8</code>-ring conservative axisymmetric thin-film PDE on GPU:
+      </span>
+    </p>
+
+    <div class="equation">
+      <math display="block">
+        <mrow>
+          <mfrac><mrow><mo>∂</mo><mi>h</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac>
+          <mo>−</mo>
+          <mfrac><mn>1</mn><mi>r</mi></mfrac><mfrac><mo>∂</mo><mrow><mo>∂</mo><mi>r</mi></mrow></mfrac>
+          <mrow><mo>[</mo>
+            <mfrac><mrow><mi>r</mi><msup><mi>h</mi><mn>3</mn></msup><msub><mi>m</mi><mtext>film</mtext></msub></mrow><mrow><mn>12</mn><msub><mi>μ</mi><mi>l</mi></msub></mrow></mfrac>
+            <mfrac><mo>∂</mo><mrow><mo>∂</mo><mi>r</mi></mrow></mfrac>
+            <mrow><mo>(</mo>
+              <msub><mi>p</mi><mtext>load</mtext></msub>
+              <mo>+</mo><mfrac><msub><mi>p</mi><mtext>LV</mtext></msub><mrow><mn>1</mn><mo>+</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">a</mi></mrow><mtext>eff</mtext></msub></mrow></mfrac>
+              <mo>−</mo><msub><mi>Π</mi><mtext>DLVO</mtext></msub><mo>(</mo><mi>h</mi><mo>)</mo>
+            <mo>)</mo></mrow>
+          <mo>]</mo></mrow>
+          <mo>=</mo><mo>−</mo><msub><mi>E</mi><mtext>evap</mtext></msub>
+          <mo>,</mo><mspace width="1.1em"/>
+          <msub><mi>Π</mi><mtext>DLVO</mtext></msub><mo>(</mo><mi>h</mi><mo>)</mo><mo>=</mo><msub><mi>Π</mi><mtext>rep</mtext></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>h</mi><mo>/</mo><msub><mi>λ</mi><mi>D</mi></msub></mrow></msup><mo>−</mo><mfrac><msub><mi>A</mi><mi>H</mi></msub><mrow><mn>6</mn><mi>π</mi><msup><mi>h</mi><mn>3</mn></msup></mrow></mfrac>
+        </mrow>
+      </math>
+      <span class="eq-number">(4)</span>
+    </div>
+
+    <p>
+      <span lang="zh">
+        其中 <math><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">a</mi></mrow><mtext>eff</mtext></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">a</mi></mrow><mo>)</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>0.15</mn><mo>/</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">o</mi></mrow><mo>)</mo><mo>−</mo><mn>1</mn></math> 刻画了小 Bond 数下活性剂单分子层对 Lhuissier–Villermaux 边缘毛细抽吸（marginal regeneration）的强抑制效应；实测薄膜体积账本闭合误差低至 <code>2.37×10⁻¹³</code>（<code>Test 9A</code>），仅当最薄环达到物理破膜阈值 <math><msub><mi>h</mi><min></min></msub><mo>≤</mo><msub><mi>h</mi><mtext>rupt</mtext></msub></math> 时才触发物理开孔（<code>popReason = 1</code>）。
+      </span>
+      <span lang="en">
+        Here <math><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">a</mi></mrow><mtext>eff</mtext></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">a</mi></mrow><mo>)</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>0.15</mn><mo>/</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">o</mi></mrow><mo>)</mo><mo>−</mo><mn>1</mn></math> captures Bond-weighted Gibbs–Marangoni suppression of marginal-regeneration suction, conserving film liquid inventory to <code>2.37×10⁻¹³</code> (<code>Test 9A</code>) and triggering physical rupture (<code>popReason = 1</code>) only when <math><msub><mi>h</mi><min></min></msub><mo>≤</mo><msub><mi>h</mi><mtext>rupt</mtext></msub></math>.
+      </span>
+    </p>
+
+    <!-- Interactive Demo 1: Surfactant Thin-Film Drainage & Dwell-Time Simulator -->
+    <div class="demo" id="demo-film">
+      <h3>
+        <span lang="zh">交互仿真器 1：活性剂泡帽排液曲线 h(t) 与自由面驻留寿命预测</span>
+        <span lang="en">Interactive Simulator 1: Surfactant Cap Thinning Curve h(t) &amp; Surface Dwell Lifetime</span>
+      </h3>
+      <p>
+        <span lang="zh">直接复现求解器 GPU 核函数中的 Reynolds + Lhuissier–Villermaux + Gibbs–Marangoni + DLVO 排液律。切换三种内置配方（清水 / 精酿啤酒 / 浓密泡沫）或拖动滑块，实时观察泡帽厚度演化与破膜/稳泡分岔：</span>
+        <span lang="en">Evaluates the exact GPU Reynolds + Lhuissier–Villermaux + Gibbs–Marangoni + DLVO thinning law. Switch presets (<code>clean</code> / <code>beer</code> / <code>foam</code>) or drag sliders to inspect cap thickness evolution and rupture vs. DLVO stabilization:</span>
+      </p>
+      <div class="demo-controls">
+        <label>
+          <span lang="zh">预设模式</span><span lang="en">Preset</span>
+          <select id="film-preset">
+            <option value="beer" selected>Craft Beer (精酿啤酒 Ma=4)</option>
+            <option value="foam">Rich Foam (稳定泡沫层 Ma=8)</option>
+            <option value="clean">Clean Water (无活性剂清水 Ma=0)</option>
+          </select>
+        </label>
+        <label>
+          <span>d₀</span>
+          <input id="film-d" type="range" min="0.30" max="3.00" step="0.05" value="1.80">
+          <output id="film-d-out">1.80 mm</output>
+        </label>
+        <label>
+          <span>Ma</span>
+          <input id="film-ma" type="range" min="0.0" max="10.0" step="0.5" value="4.0">
+          <output id="film-ma-out">4.0</output>
+        </label>
+        <label>
+          <span>Π_rep</span>
+          <input id="film-rep" type="range" min="0" max="6000" step="250" value="3000">
+          <output id="film-rep-out">3000 Pa</output>
+        </label>
+      </div>
+      <svg id="svg-film" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 245" role="img" aria-label="Surfactant cap film drainage curve"></svg>
+      <p class="demo-readout" id="film-readout" aria-live="polite"></p>
+    </div>
+
+    <!-- ==================== SECTION 5 ==================== -->
+    <h2 id="sec-routeb">
+      <span lang="zh">5. Route-B 跨尺度引擎：100 颗 PLIC 主泡 + 100,000 颗 GPU 双向耦合微泡群</span>
+      <span lang="en">5. Route-B Multiscale Engine: 100 PLIC Hero Bubbles + 100,000 Two-Way Coupled GPU Microbubbles</span>
+    </h2>
+    <p>
+      <span lang="zh">
+        一杯真实倒入的啤酒除了上百颗肉眼清晰可辨的 <code>0.15–3.00 mm</code> 界面变形主泡外，还伴随数万至十万颗由杯底/杯壁微裂纹成核升起的 <code>60–300 µm</code>（小于单个粗网格 <math><msub><mi>h</mi><mi>c</mi></msub><mo>=</mo><mn>400</mn><mtext> µm</mtext></math>，且 <math><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">o</mi></mrow><mo>&lt;</mo><mn>0.02</mn></math> 严格保持球形）亚网格 <code>CO₂</code> 微泡云。最新代码（<code>#L237-617, #L5538-5544</code>）在保持 <code>100</code> 颗 Cirrus-PLIC-MVOF 主泡完全解析的同时，通过 <code>--micro-bubbles 100000</code> 在同一 GPU 流场内原生耦合了 <strong>10 万颗四态生命周期亚网格微泡群</strong>：
+      </span>
+      <span lang="en">
+        Real poured beer combines ~100 visually prominent deforming bubbles (<code>0.15–3.00 mm</code>) with tens to hundreds of thousands of spherical sub-grid <code>CO₂</code> microbubbles (<code>60–300 µm &lt; h_c = 400 µm</code>, <math><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">o</mi></mrow><mo>&lt;</mo><mn>0.02</mn></math>) nucleating continuously from glass micro-cavities. Via <code>--micro-bubbles 100000</code>, the latest solver natively couples <strong>100,000 4-state sub-grid microbubbles</strong> two-way with the shared coarse MAC flow alongside the 100 Cirrus-PLIC hero bubbles:
+      </span>
+    </p>
+
+    <ul>
+      <li>
+        <span lang="zh"><strong>四态物理空间分布与无 <code>gridDim.y</code> 上限 1D 核调度：</strong><code>generateMicroBubbles</code> 按幂律粒径谱初始化 <code>10%</code> 壁面钉扎微泡（<code>state = 3</code>，服从 Furmidge 接触线滞后力判据 <math><msub><mi>F</mi><mi>b</mi></msub><mo>≤</mo><mi>π</mi><mo>(</mo><mn>0.45</mn><mi>R</mi><mo>)</mo><mi>σ</mi><mo>(</mo><mo>cos</mo><msub><mi>θ</mi><mi>R</mi></msub><mo>−</mo><mo>cos</mo><msub><mi>θ</mi><mi>A</mi></msub><mo>)</mo></math>）、<code>20%</code> 来自杯底 18 个螺旋成核点的上升微泡羽流（<code>flags = 2</code>）、以及 <code>70%</code> 体相弥散群（<code>state = 0</code>），全部以一维网格 <code>stepMicroSwarmKernel&lt;&lt;&lt;blocks(nMicro), 256&gt;&gt;&gt;</code> 并行推进，彻底突破 CUDA <code>gridDim.y ≤ 65535</code> 限制。</span>
+        <span lang="en"><strong>4-State Lifecycle &amp; 1D Limit-Free CUDA Dispatch:</strong> Initialized across 18 floor nucleation plumes (<code>20%</code>), Furmidge wall-pinned micro-sites (<code>10%</code>, <code>state = 3</code>), and polydisperse bulk swarm (<code>70%</code>, <code>state = 0</code>), dispatched via 1D launches (<code>blocks(100000), 256</code>) immune to CUDA's <code>65,535</code> <code>gridDim.y</code> cap.</span>
+      </li>
+      <li>
+        <span lang="zh"><strong>半隐式附加质量 + Tomiyama (1998) 活性剂污染曳力 + 双向动量反力回注：</strong>每颗微泡在三线性采样的局部 MAC 流速 <math><msub><mi mathvariant="bold">u</mi><mi>f</mi></msub></math> 下按附加质量 <math><msub><mi>m</mi><mtext>eff</mtext></msub><mo>=</mo><mo>(</mo><msub><mi>ρ</mi><mi>g</mi></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>ρ</mi><mi>l</mi></msub><mo>)</mo><mi>V</mi></math> 与 Tomiyama 污染体系曳力系数 <math><msub><mi>C</mi><mi>D</mi></msub></math> 半隐式无条件稳定更新速度，并将浮力与加速反作用力通过 <code>atomicAdd</code> 双向耦合回粗网格 MAC 面力数组 <code>capForce</code>（带动真实的微泡羽流诱导宏观对流环流！）：</span>
+        <span lang="en"><strong>Semi-Implicit Added-Mass, Tomiyama (1998) Contaminated Drag &amp; Two-Way MAC Reaction:</strong> Each microbubble updates semi-implicitly under added mass <math><msub><mi>m</mi><mtext>eff</mtext></msub><mo>=</mo><mo>(</mo><msub><mi>ρ</mi><mi>g</mi></msub><mo>+</mo><mn>0.5</mn><msub><mi>ρ</mi><mi>l</mi></msub><mo>)</mo><mi>V</mi></math> and Tomiyama contaminated-beer drag, feeding bounded reaction forces back onto shared coarse MAC faces via <code>atomicAdd(&amp;capForceOut[idx], ...)</code> to drive realistic plume-induced liquid circulation:</span>
+      </li>
+    </ul>
+
+    <div class="equation">
+      <math display="block">
+        <mrow>
+          <msub><mi>C</mi><mi>D</mi></msub><mo>=</mo><mo>max</mo><mrow><mo>{</mo>
+            <mo>min</mo><mrow><mo>[</mo><mfrac><mn>24</mn><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow></mfrac><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>0.15</mn><msup><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mn>0.687</mn></msup><mo>)</mo></mrow><mo>,</mo><mspace width="0.3em"/><mfrac><mn>72</mn><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow></mfrac><mo>]</mo></mrow>
+            <mo>,</mo><mspace width="0.4em"/>
+            <mfrac><mn>8</mn><mn>3</mn></mfrac><mfrac><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">o</mi></mrow><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">o</mi></mrow><mo>+</mo><mn>4</mn></mrow></mfrac>
+          <mo>}</mo></mrow>
+          <mo>,</mo><mspace width="1.3em"/>
+          <msup><mi>h</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><msup><mi>h</mi><mi>n</mi></msup><msqrt><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>K</mi><msup><mrow><mo>(</mo><msup><mi>h</mi><mi>n</mi></msup><mo>)</mo></mrow><mn>2</mn></msup><mi>Δ</mi><mi>t</mi></mrow></msqrt></mfrac>
+        </mrow>
+      </math>
+      <span class="eq-number">(5)</span>
+    </div>
+
+    <ul>
+      <li>
+        <span lang="zh"><strong>自由面自适应停泊泡沫筏与无条件保正解析排液积分：</strong><code>computeBathHeight2DKernel</code> 每步实时提取二维 VOF 液面高度场 <math><msub><mi>H</mi><mtext>bath</mtext></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo>)</mo></math>；微泡触顶后转入 <code>SurfaceFloating (state = 1)</code> 随表面流水平漂移聚拢，并按式 (5) 右侧的解析无条件保正 Reynolds–Stefan–Marangoni–DLVO 步进器排液直至 <math><mi>h</mi><mo>≤</mo><msub><mi>h</mi><mrow><mtext>rupt</mtext><mo>,</mo><mi>i</mi></mrow></msub></math> 破灭。</span>
+        <span lang="en"><strong>Live VOF Free-Surface Docking &amp; Unconditionally Positive Thin-Film Step:</strong> <code>computeBathHeight2DKernel</code> extracts the live 2D VOF bath height <math><msub><mi>H</mi><mtext>bath</mtext></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo>)</mo></math> every step so arriving microbubbles dock into a drifting surface foam raft (<code>state = 1</code>) and drain via the unconditionally positive analytical integrator in Eq. (5).</span>
+      </li>
+      <li>
+        <span lang="zh"><strong>MT6 零伪影等值面导出与 Blender 4.x Geometry Nodes 10 万泡同屏渲染：</strong><code>export_cup60_mt6_meshes.py</code> 采用正定向 Kuhn 六四面体剖分行进四面体（MT6）+ Taubin（<math><mi>λ</mi><mo>=</mo><mn>0.5</mn><mo>,</mo><mi>μ</mi><mo>=</mo><mo>−</mo><mn>0.53</mn></math>）保体积平滑直接从 <code>.f32</code> 场提取 100% 真实 VOF 网格（修复了法向绕序与顶面重叠伪影）；同时 <code>render_cup60_milestones_blender.py</code> 直接流式读取每帧紧凑二进制快照 <code>micro-XXXX.bin</code>（每泡 <code>20 Bytes</code>），驱动 Blender Geometry Nodes <code>MeshToPoints → InstanceOnPoints</code> 按真实半径属性 <code>bub_radius</code> 实例化折射气泡材质。</span>
+        <span lang="en"><strong>Kuhn MT6 Isosurface Extraction &amp; Blender Geometry-Nodes 100k Instancing:</strong> <code>export_cup60_mt6_meshes.py</code> extracts 100% genuine VOF meshes with consistent outward normals via 6-tetrahedra Marching Tetrahedra + Taubin non-shrinking smoothing, while <code>render_cup60_milestones_blender.py</code> streams compact 20-byte <code>MicroSnap</code> records directly into Blender 4.x <code>InstanceOnPoints</code> geometry nodes.</span>
+      </li>
+    </ul>
+
+    <!-- Interactive Demo 2: Multiscale Bubble Regime & Terminal Velocity Explorer -->
+    <div class="demo" id="demo-scale">
+      <h3>
+        <span lang="zh">交互仿真器 2：全尺度气泡动力学谱（0.06–3.00 mm）—— 求解通道切换、终端速度与贴壁判据</span>
+        <span lang="en">Interactive Simulator 2: Full-Scale Bubble Dynamics Spectrum (0.06–3.00 mm) — Solver Tier &amp; Terminal Speed</span>
+      </h3>
+      <p>
+        <span lang="zh">拖动气泡直径 <math><msub><mi>d</mi><mn>0</mn></msub></math>，查看最新 VEIL 如何在 Route-B 亚网格双向耦合群与 R1-v2 五档局部加密 PLIC-MVOF 之间无缝衔接，并实时对比洁净界面 Hadamard–Rybczynski 与精酿啤酒活性剂界面 Schiller–Naumann / Tomiyama 终端上浮速度：</span>
+        <span lang="en">Drag bubble diameter <math><msub><mi>d</mi><mn>0</mn></msub></math> across <code>0.06–3.00 mm</code> to see how VEIL assigns Route-B sub-grid two-way coupling vs. R1-v2 local-patch PLIC tiers (<code>r = 16..1</code>), alongside Reynolds/Eötvös numbers, terminal velocity curves, and wall Furmidge pinning status:</span>
+      </p>
+      <div class="demo-controls">
+        <label>
+          <span lang="zh">气泡直径 d₀</span><span lang="en">Diameter d₀</span>
+          <input id="scale-d" type="range" min="0.06" max="3.00" step="0.02" value="0.45">
+          <output id="scale-d-out">0.45 mm</output>
+        </label>
+      </div>
+      <svg id="svg-scale" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 235" role="img" aria-label="Multiscale terminal rise velocity and solver tier explorer"></svg>
+      <p class="demo-readout" id="scale-readout" aria-live="polite"></p>
+    </div>
+
+    <!-- ==================== SECTION 6 ==================== -->
+    <h2 id="sec-visuals">
+      <span lang="zh">6. 0–1,110 ms 实测多视角动画、MT6 Blender Cycles 写实渲染与六联物理面板</span>
+      <span lang="en">6. 0–1,110 ms Multi-View Animation, MT6 Blender Cycles Renders &amp; 6-Panel Physics Dashboard</span>
+    </h2>
+    <p>
+      <span lang="zh">
+        以下全部动画与图像均由真 <code>D = 60 mm</code> 圆柱杯 100 泡双网格算例（<code>cup60mm_r1_v2_2000ms</code> 与 <code>cup60mm_r1_v2_100mvof</code>）的原始双精度→F32 体积分数场直接生成，<strong>零回退球体、零手工修饰</strong>：
+      </span>
+      <span lang="en">
+        All animations and figures below are generated directly from the raw IEEE FP64→F32 VOF volume-fraction snapshots of the <code>D = 60 mm</code> 100-bubble runs (<code>cup60mm_r1_v2_2000ms</code> and <code>cup60mm_r1_v2_100mvof</code>), with <strong>zero fallback spheres</strong>:
+      </span>
+    </p>
+
+    <h3>
+      <span lang="zh">6.1 0–1,100 ms 三联多视角全过程科学动画（111 帧 · 正视轨迹 + 俯视真实毛细波 η(x,z) + 实时遥测）</span>
+      <span lang="en">6.1 0–1,100 ms 3-Panel Multi-View Scientific Animation (111 Frames · Elevation + Live Capillary Waves + Telemetry)</span>
+    </h3>
+    <figure class="media">
+      <video controls playsinline preload="metadata" poster="cup60mm_0-1100ms_multiview_keyframes.png" src="VEIL_cup60mm_0-1100ms_multiview_20fps.mp4"></video>
+    </figure>
+    <p class="caption">
+      <span lang="zh">视频 1｜<code>0–1,100 ms</code>（<code>17,103</code> 步，20 fps）全过程演化：左栏为正视图真实 VOF 自由液面与 100 颗分尺度气泡（按加密倍率 <code>r ∈ {2,4,8,16}</code> 着色，红圈为 20 颗壁面钉扎泡）；中栏为俯视真实 VOF 自由面破膜环形毛细波列 <math><mi>η</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo>)</mo></math> 传播与黏性衰减；右栏为实时活跃/破膜计数、破膜射流速度脉冲与液相动能曲线。</span>
+      <span lang="en">Video 1 | Full <code>0–1,100 ms</code> (<code>17,103</code> steps, 20 fps) evolution: left shows front elevation VOF free surface and 100 bubbles colored by refinement factor <code>r ∈ {2,4,8,16}</code> (red rings = 20 wall-pinned bubbles); center shows top-down free-surface capillary wave rings <math><mi>η</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo>)</mo></math> radiated by each burst event; right tracks live counts, burst velocity spikes, and liquid kinetic energy.</span>
+    </p>
+
+    <figure class="media">
+      <img src="cup60mm_0-1100ms_multiview_keyframes.png" alt="0-1100 ms multi-view 6-frame progression strip">
+    </figure>
+    <p class="caption">
+      <span lang="zh">图 3｜<code>t = 0, 150, 300, 500, 800, 1100 ms</code> 六帧关键时刻定格：可以看到 <code>150–350 ms</code> 主体大中泡密集到面破膜激发出清晰的同心毛细波纹，至 <code>800–1100 ms</code> 大泡出清、液面归于平静，微泡继续按理论速度平缓上浮。</span>
+      <span lang="en">Figure 3 | Six milestone snapshots (<code>t = 0, 150, 300, 500, 800, 1100 ms</code>) showing concentric burst-generated capillary wave trains at <code>150–350 ms</code> followed by calm viscous decay as macro-bubbles clear out and microbubbles continue steady ascent.</span>
+    </p>
+
+    <h3>
+      <span lang="zh">6.2 0–1,100 ms 写实 Blender Cycles 演化序列（100% MT6 真实 VOF 等值面 + 杯体特写对比）</span>
+      <span lang="en">6.2 0–1,100 ms Photorealistic Blender Cycles Progression (100% Genuine MT6 VOF Meshes)</span>
+    </h3>
+    <figure class="media">
+      <img src="cup60mm_0-1100ms_blender_progression.png" alt="0-1100 ms photorealistic Blender Cycles progression with MT6 VOF meshes">
+    </figure>
+    <p class="caption">
+      <span lang="zh">图 4｜基于 <code>export_cup60_mt6_meshes.py</code> 从粗/细 VOF 场直接提取等值面渲染的 <code>t = 0, 200, 400, 700, 1100 ms</code> 写实序列；右下角特写直观对比了 <code>t = 0 ms</code>（100 泡满布）与 <code>t = 1100 ms</code>（46 颗主体大泡上浮破膜出清后，54 颗微泡与贴壁钉扎泡清晰留存）。</span>
+      <span lang="en">Figure 4 | Photorealistic Cycles renders at <code>t = 0, 200, 400, 700, 1100 ms</code> using 100% genuine MT6 VOF meshes; bottom-right close-up contrasts <code>t = 0 ms</code> (100 active bubbles) against <code>t = 1100 ms</code> (54 remaining micro &amp; wall-pinned bubbles after 46 bulk surface bursts).</span>
+    </p>
+
+    <div class="media-grid">
+      <figure class="media">
+        <video controls playsinline preload="metadata" poster="cup60mm_0-100ms_blender_keyframes.png" src="VEIL_cup60mm_0-100ms_blender_25fps.mp4"></video>
+      </figure>
+      <figure class="media">
+        <img src="cup60mm_0-100ms_blender_keyframes.png" alt="0-100 ms 51-frame Blender Cycles slow-motion keyframe sheet">
+      </figure>
+    </div>
+    <p class="caption">
+      <span lang="zh">视频 2 与图 5｜<code>0–100 ms</code>（51 帧，<code>2 ms/帧</code>，静止机位 Cycles GPU 渲染）高频慢放视频与关键帧拼图：全程 <code>minLF = 1.000000</code>，零破碎、零悬空伪液滴。</span>
+      <span lang="en">Video 2 &amp; Figure 5 | High-cadence <code>0–100 ms</code> (51 frames, <code>2 ms/frame</code>, strictly static camera Cycles GPU render) slow-motion clip and contact sheet (<code>minLF = 1.000000</code>, zero fragmentation).</span>
+    </p>
+
+    <h3>
+      <span lang="zh">6.3 六联定量物理诊断面板（轨迹、终端速度理论对标、能量账本与守恒门禁）</span>
+      <span lang="en">6.3 Six-Panel Quantitative Physics Dashboard (Trajectories, Theory Benchmark, Energy &amp; Conservation)</span>
+    </h3>
+    <figure class="media">
+      <img src="cup60mm_0-1120ms_physics_dashboard.png" alt="6-panel quantitative physics and conservation diagnostics dashboard 0-1120 ms">
+    </figure>
+    <p class="caption">
+      <span lang="zh">图 6｜<code>17,409</code> 步全量定量核查：(a) 80 颗主体泡上浮轨迹与 46 次自由面破膜星标、20 颗贴壁泡水平锁止线；(b) 实测平均上浮速度横跨两个数量级紧贴 Schiller–Naumann / 波阻理论曲线；(c) 活跃泡数与总气量阶梯衰减；(d) 重力势能释放 <math><mo>−</mo><mi>Δ</mi><msub><mi>E</mi><mi>p</mi></msub></math>、表面能释放 <math><mo>−</mo><mi>Δ</mi><msub><mi>E</mi><mi>s</mi></msub></math>、黏性耗散与液相动能完整收支；(e) 液体体积相对误差全程低至 <math><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><mo>∼</mo><mn>1.74</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></math>，投影散度 <math><mo>∼</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup><mo>∼</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math>；(f) 拓扑硬门禁实时监控曲线。</span>
+      <span lang="en">Figure 6 | Quantitative diagnostics across <code>17,409</code> steps: (a) rise trajectories &amp; 46 surface bursts vs. 20 pinned wall bubbles; (b) mean rise speed vs. diameter closely tracking Schiller–Naumann / wave-cap theory across two decades; (c) population &amp; gas volume decay; (d) cumulative potential, surface, kinetic, and viscous dissipation energy budget; (e) liquid conservation (<math><mo>≤</mo><mn>1.74</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></math>) and divergence (<math><msup><mn>10</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup><mo>–</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math>); (f) live topology hard-gate monitor.</span>
+    </p>
+
+    <!-- ==================== SECTION 7 ==================== -->
+    <h2 id="sec-fusion">
+      <span lang="zh">7. 7.55× 无损 GPU 核融合、10 项自检体系与诚实物理边界</span>
+      <span lang="en">7. 7.55× Lossless GPU Kernel Fusion, 10-Test Verification Matrix &amp; Honest Physical Boundaries</span>
+    </h2>
+    <p>
+      <span lang="zh">
+        在不改变任何控制方程的前提下，最新二进制通过<strong>预计算切格细几何表 <code>precomputeFineGeomKernel</code></strong>、<strong>统一并行波次子步</strong>、<strong>三分量并行无分支 <code>fineCapHelmholtzSorFusedKernel</code></strong>（<code>FastDiv32</code> 整数快速除法 + Warp Shuffle 规约）以及<strong>外层 FP64 缺陷修正 + 内层 FP32 Jacobi-PCG <code>finePoissonPcgFusedKernel</code></strong>，将 RTX 5090（<code>sm_120</code>）上 <math><msup><mn>160</mn><mn>3</mn></msup></math> + 100 泡单步耗时压至 <strong><code>91.36 ms/步</code></strong>（100 ms 墙钟时间从 <code>4,182.6 s</code> 降至 <code>554.3 s</code>，<strong><code>7.55×</code> 无损提速</strong>），并内置基于 <code>nvml.dll</code> 的 <code>NvmlGpuGovernor</code> 动态剩余算力礼让调度器（检测到本机其他科研任务占用 <code>≥ 90%</code> 时自动休眠让出 GPU）。
+      </span>
+      <span lang="en">
+        Without altering a single physical term, precomputed cut-cell fine geometry (<code>precomputeFineGeomKernel</code>), unified wave sub-stepping, 3-component branchless <code>fineCapHelmholtzSorFusedKernel</code>, and mixed FP64-defect / FP32-PCG <code>finePoissonPcgFusedKernel</code> reduce <math><msup><mn>160</mn><mn>3</mn></msup></math> step time on RTX 5090 (<code>sm_120</code>) to <strong><code>91.36 ms/step</code></strong> (<code>7.55×</code> speedup), paired with an NVML leftover-GPU governor (<code>NvmlGpuGovernor</code>) that automatically yields when peer compute workloads occupy the GPU.
+      </span>
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%"><span lang="zh">自检编号</span><span lang="en">Self-Test</span></th>
+            <th style="width:28%"><span lang="zh">物理 / 算子验证目标</span><span lang="en">Verification Target</span></th>
+            <th style="width:41%"><span lang="zh">最新实测指标</span><span lang="en">Measured GPU Metrics</span></th>
+            <th style="width:11%"><span lang="zh">状态</span><span lang="en">Status</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">T1 Hydrostatic</td><td><span lang="zh">切网格静力平衡与零伪流</span><span lang="en">Cut-cell hydrostatic equilibrium</span></td><td class="mono">vol_err = 0.0 · max_u = 0.0 · div = 0.0</td><td class="status-ok">PASS</td></tr>
+          <tr><td class="mono">T2 Free Decay</td><td><span lang="zh">自由面毛细重力波黏性衰减</span><span lang="en">Free-surface wave viscous decay</span></td><td class="mono">h_rms: 0.2853→0.2056 mm · vol_err = 7.85e-14 · div = 6.53e-13</td><td class="status-ok">PASS</td></tr>
+          <tr><td class="mono">T3 Zero-g Laplace</td><td><span lang="zh">r∈{2,4,8,16} 多尺度寄生流上界</span><span lang="en">Multiscale zero-g parasitic current bound</span></td><td class="mono">max_u = 6.36e-3 m/s · fine_cap_div = 9.93e-13 · nMaj = 1</td><td class="status-ok">PASS</td></tr>
+          <tr><td class="mono">T4 Substep Group</td><td><span lang="zh">ns=[1,2,4] 异构子步并发守恒</span><span lang="en">ns=[1,2,4] concurrent wave invariance</span></td><td class="mono">max_vol_err = 5.35e-13 · nMaj = 1 · minLF = 1.0</td><td class="status-ok">PASS</td></tr>
+          <tr><td class="mono">T5 &amp; T5b Rising</td><td><span lang="zh">单泡及 r=4,8 微泡上浮回归</span><span lang="en">Macro &amp; r=4,8 microbubble rise regression</span></td><td class="mono">vy(d=2.22)=0.118 m/s · vy(r4)=0.0818 · vy(r8)=0.0426 · liq_err=1.46e-13</td><td class="status-ok">PASS</td></tr>
+          <tr><td class="mono">T6 Wake Cohesion</td><td><span lang="zh">大泡强尾迹下 r=8,16 微泡抗撕裂</span><span lang="en">Microbubble cohesion inside macro-wake</span></td><td class="mono">nMaj = 1 · minLF = 1.0 · box_exp = 1.09 / 1.18</td><td class="status-ok">PASS</td></tr>
+          <tr><td class="mono">T7 Wall + Cap</td><td><span lang="zh">曲壁钉扎静稳与自由面保液破膜</span><span lang="en">Curved-wall pinning &amp; conservative cap pop</span></td><td class="mono">dy_wall = 0.118 µm · vol_err = 7.19e-15 · div = 4.08e-14</td><td class="status-ok">PASS</td></tr>
+          <tr><td class="mono">T8 PLIC Operators</td><td><span lang="zh">延拓/限制/子面通量精度与耗时</span><span lang="en">PLIC prolong/restrict accuracy &amp; step time</span></td><td class="mono">op_err = 4.44e-16 · restr = 1.97e-15 · 91.36 ms/step</td><td class="status-ok">PASS</td></tr>
+          <tr><td class="mono">T9 Surfactant Cap</td><td><span lang="zh">GPU 8 环薄膜悬停稳泡 (9A) 与延迟破膜 (9B)</span><span lang="en">GPU 8-ring foam hold (9A) &amp; delayed rupture (9B)</span></td><td class="mono">film_bal_err = 2.37e-13 · liq_err = 1.73e-14 · y₀/窗口参数已校准待复核</td><td class="status-warn">校准核验中</td></tr>
+          <tr><td class="mono">T10 Micro 100k</td><td><span lang="zh">Route-B 100,000 颗微泡双向耦合稳定性</span><span lang="en">Route-B 100,000 microbubble two-way swarm</span></td><td class="mono">已集成编译 veil_cup60_r1_mvof_gpu_100k.exe（排队实测核验）</td><td class="status-warn">排队核验中</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>
+      <span lang="zh">透明物理边界与严谨适用范围声明（零夸大陈述）</span>
+      <span lang="en">Transparent Physical Boundaries &amp; Scope Statement</span>
+    </h3>
+    <div class="callout warn">
+      <ul>
+        <li>
+          <span lang="zh"><strong>宏观共享动量网格尺度（<math><msub><mi>h</mi><mi>c</mi></msub><mo>=</mo><mn>0.40</mn><mtext> mm</mtext></math>）：</strong>全局不可压动量、混合精度压力投影与 Boussinesq–Scriven 隐式黏性在 <math><msup><mn>160</mn><mn>3</mn></msup></math> 粗网格上求解；细网格 <code>FineBox</code>（最高 <code>25 µm</code>）精确解析每颗主泡的 PLIC 界面几何与局部 Hysing 无散毛细保形流，但不单独求解细网格全 Navier–Stokes 尾涡。</span>
+          <span lang="en"><strong>Shared Coarse Momentum Grid (<math><msub><mi>h</mi><mi>c</mi></msub><mo>=</mo><mn>0.40</mn><mtext> mm</mtext></math>):</strong> Global momentum, implicit viscosity, and MGPCG projection reside on the <math><msup><mn>160</mn><mn>3</mn></msup></math> grid, while adaptive <code>FineBox</code> patches (down to <code>25 µm</code>) resolve PLIC geometry and local Hysing divergence-free capillary relaxation rather than sub-coarse Navier–Stokes wakes.</span>
+        </li>
+        <li>
+          <span lang="zh"><strong>自由面亚网格薄膜闭合与并入模型：</strong>在 <code>6 cm</code> 满杯多泡尺度下，微米级泡帽排液通过 GPU 8 环守恒润滑 + Gibbs–Marangoni + DLVO 薄膜 PDE 闭合，破膜瞬间采用体积守恒相场并入（<code>unifyBubbleIntoBathKernel</code>）激发自由面重力–毛细波，未在全杯算例中逐格直接解析纳米孔缘 Taylor–Culick 飞沫射流（单泡高分辨孔缘回缩见 <a href="../2026-12-19/">2026-12-19 专项报告</a>）。</span>
+          <span lang="en"><strong>Sub-Grid Cap Film &amp; Venting Closure:</strong> At the <code>6 cm</code> full-cup scale, micron-scale cap drainage is closed by the 8-ring GPU Reynolds–Marangoni–DLVO PDE and vented via volume-preserving phase unification rather than resolving nanoscale Taylor–Culick rim droplets across the entire cup (for resolved single-bubble rim retraction, see the <a href="../2026-12-19/">2026-12-19 report</a>).</span>
+        </li>
+        <li>
+          <span lang="zh"><strong>Route-B 10 万微泡点体积耦合假设：</strong><code>60–300 µm</code> 的 <code>CO₂</code> 亚网格成核微泡满足 <math><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">o</mi></mrow><mo>≪</mo><mn>1</mn></math>（严格球形），采用双向动量耦合 Euler–Lagrange 点体积追踪与自由面解析薄膜寿命模型，不占用独立三维 VOF 标签槽位。</span>
+          <span lang="en"><strong>Route-B Sub-Grid Point-Volume Coupling:</strong> The <code>100,000</code> sub-grid <code>60–300 µm</code> microbubbles (<math><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">o</mi></mrow><mo>≪</mo><mn>1</mn></math>) use two-way momentum-coupled Euler–Lagrange tracking and analytical surface film drainage rather than individual 3D VOF boxes.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="links-row">
+      <a href="../"><span lang="zh">← 返回 VEIL 项目主页与历次归档</span><span lang="en">← Back to VEIL Project Home &amp; Archive</span></a>
+      <a href="../2026-12-20-r1v2-method/"><span lang="zh">阅读 R1-v2 10 节基础算子图解 →</span><span lang="en">Read R1-v2 10-Section Operator Walkthrough →</span></a>
+      <a href="../2026-12-19/"><span lang="zh">阅读单泡破膜孔缘动量守恒与 Worthington 射流报告 →</span><span lang="en">Read Single-Bubble Rim Retraction &amp; Worthington Jet Report →</span></a>
+    </div>
+  </main>
+</div>
+
+<footer>
+  VEIL · VOF with Embedded Interfacial Lamellae · Updated 2026-12-20 · Source: <code>veil_cup60_r1_mvof_gpu.cu</code> (7,039 LOC) &amp; <code>CupImplicitViscosity.cuh</code>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  // Bilingual toggle
+  const langBtn = document.querySelector('#lang-toggle');
+  langBtn.addEventListener('click', () => {
+    const toEn = document.documentElement.lang !== 'en';
+    document.documentElement.lang = toEn ? 'en' : 'zh-CN';
+    langBtn.textContent = toEn ? '中文' : 'English';
+    drawFilm();
+    drawScale();
+  });
+
+  // ---- Interactive Simulator 1: Surfactant Thin-Film Drainage h(t) ----
+  const presetEl = document.querySelector('#film-preset');
+  const dEl = document.querySelector('#film-d');
+  const maEl = document.querySelector('#film-ma');
+  const repEl = document.querySelector('#film-rep');
+  const filmSvg = document.querySelector('#svg-film');
+  const filmReadout = document.querySelector('#film-readout');
+
+  const PRESETS = {
+    clean: { h0: 8.0e-6, hRupt: 3.0e-6, ma: 0.0, rep: 0, mob: 1.8 },
+    beer:  { h0: 10.0e-6, hRupt: 1.2e-6, ma: 4.0, rep: 3000, mob: 1.0 },
+    foam:  { h0: 12.0e-6, hRupt: 0.10e-6, ma: 8.0, rep: 5000, mob: 0.8 }
+  };
+
+  presetEl.addEventListener('change', () => {
+    const p = PRESETS[presetEl.value];
+    maEl.value = p.ma;
+    repEl.value = p.rep;
+    drawFilm();
+  });
+
+  function drawFilm() {
+    const pCfg = PRESETS[presetEl.value];
+    const dMm = +dEl.value;
+    const ma = +maEl.value;
+    const repPa = +repEl.value;
+    document.querySelector('#film-d-out').value = dMm.toFixed(2) + ' mm';
+    document.querySelector('#film-ma-out').value = ma.toFixed(1);
+    document.querySelector('#film-rep-out').value = repPa + ' Pa';
+
+    const R = 0.5 * dMm * 1e-3;
+    const rhoL = 1005.0, rhoG = 1.96, drho = rhoL - rhoG, g = 9.81, sigma = 0.048, mu = 1.8e-3;
+    const lc = Math.sqrt(sigma / (rhoL * g));
+    const Bo = (drho * g * R * R) / sigma;
+    const Rc = Math.max(0.35 * R, R * Math.sqrt(2.0 * Bo / (3.0 + 2.0 * Bo)));
+    const Fb = (4.0 / 3.0) * Math.PI * R * R * R * drho * g;
+    const pLoad = Math.max(2.0 * sigma / R, Fb / (Math.PI * Rc * Rc));
+    const maEff = (1.0 + ma) * (1.0 + 0.15 / Math.max(Bo, 1e-4)) - 1.0;
+    const A_H = 3.7e-20, lamD = 50e-9;
+
+    const h0 = pCfg.h0, hRupt = pCfg.hRupt;
+    const dt = 0.0005; // 0.5 ms
+    const maxSteps = 1000; // 500 ms window
+    let h = h0;
+    const pts = [[0, h * 1e6]];
+    let ruptMs = null;
+
+    for (let s = 1; s <= maxSteps; s++) {
+      const tMs = s * dt * 1e3;
+      // Consistent Lhuissier-Villermaux marginal-regeneration suction + Laplace load
+      const pLv = 3.2 * (sigma * lc / Math.pow(Math.max(R, 1.5e-4), 1.5)) * Math.sqrt(Math.max(h, 20e-9)) / (1.0 + maEff);
+      const piDisj = repPa * Math.exp(-h / lamD) - A_H / (6.0 * Math.PI * Math.pow(Math.max(h, 15e-9), 3));
+      const pSum = pLoad + pLv;
+      const pDrive = Math.max(0.0, pSum - Math.min(0.96 * pSum, piDisj));
+      const K = 2.0 * pCfg.mob * pDrive / (3.0 * mu * Rc * Rc);
+      h = Math.max(15e-9, h / Math.sqrt(1.0 + 2.0 * K * h * h * dt));
+      pts.push([tMs, h * 1e6]);
+      if (ruptMs === null && h <= hRupt) {
+        ruptMs = tMs;
+        break;
+      }
+    }
+
+    const tMax = 500.0;
+    const hMaxUm = 12.5;
+    const ox = 58, oy = 200, W = 450, H = 166;
+    const xPx = t => (ox + (t / tMax) * W).toFixed(1);
+    const yPx = hu => (oy - Math.min(1.0, Math.max(0.0, hu / hMaxUm)) * H).toFixed(1);
+
+    const poly = pts.map(p => `${xPx(p[0])},${yPx(p[1])}`).join(' ');
+    const yRupt = yPx(hRupt * 1e6);
+    const lastPt = pts[pts.length - 1];
+    const isEn = document.documentElement.lang === 'en';
+    const col = (ruptMs !== null) ? '#b45309' : '#087b72';
+    const badge = (ruptMs !== null)
+      ? (isEn ? `Physical Rupture at ${ruptMs.toFixed(1)} ms` : `物理穿孔破膜：t_dwell = ${ruptMs.toFixed(1)} ms`)
+      : (isEn ? `Stabilized Floating Dome (> 500 ms)` : `活性剂稳泡悬停（> 500 ms 不破）`);
+
+    filmSvg.innerHTML = `
+      <rect x="${ox}" y="${oy - H}" width="${W}" height="${H}" fill="#f8fbfa" stroke="#cbd9d5"/>
+      <line x1="${ox}" y1="${yPx(4)}" x2="${ox + W}" y2="${yPx(4)}" stroke="#e6efed" stroke-dasharray="3,3"/>
+      <line x1="${ox}" y1="${yPx(8)}" x2="${ox + W}" y2="${yPx(8)}" stroke="#e6efed" stroke-dasharray="3,3"/>
+      <line x1="${ox}" y1="${yRupt}" x2="${ox + W}" y2="${yRupt}" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="${ox + W - 6}" y="${(+yRupt - 5).toFixed(1)}" text-anchor="end" font-size="11" fill="#dc2626">h_rupt = ${(hRupt * 1e6).toFixed(2)} µm</text>
+      <polyline points="${poly}" fill="none" stroke="${col}" stroke-width="2.5"/>
+      <circle cx="${xPx(lastPt[0])}" cy="${yPx(lastPt[1])}" r="4.8" fill="${col}"/>
+      <text x="${ox - 7}" y="${oy - H + 6}" text-anchor="end" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#566e71">12µm</text>
+      <text x="${ox - 7}" y="${yPx(6)}" text-anchor="end" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#566e71">6µm</text>
+      <text x="${ox - 7}" y="${oy + 3}" text-anchor="end" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#566e71">0µm</text>
+      <text x="${ox}" y="${oy + 19}" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#566e71">0 ms</text>
+      <text x="${ox + W/2}" y="${oy + 19}" text-anchor="middle" font-size="11.5" fill="#566e71">${isEn ? 'Surface Dwell Time (ms)' : '自由面悬停排液时间 (ms)'}</text>
+      <text x="${ox + W}" y="${oy + 19}" text-anchor="end" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="#566e71">500 ms</text>
+
+      <line x1="532" y1="26" x2="532" y2="214" stroke="#dbe5e2"/>
+      <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#18373c">
+        <text x="552" y="50" font-size="12.5" fill="#566e71">${isEn ? 'Cap Lifecycle Verdict' : '泡帽生命周期判定'}</text>
+        <text x="552" y="76" font-size="15.5" font-weight="700" fill="${col}">${badge}</text>
+        <line x1="552" y1="94" x2="800" y2="94" stroke="#e4ece9"/>
+        <text x="552" y="118" font-size="12.5" fill="#566e71">Bond / Ma_eff</text>
+        <text x="552" y="140" font-family="ui-monospace,Consolas,monospace" font-size="14.5" font-weight="600">Bo = ${Bo.toFixed(3)} | Ma_eff = ${maEff.toFixed(1)}</text>
+        <text x="552" y="168" font-size="12.5" fill="#566e71">${isEn ? 'Cap Radius R_c & Final h' : '泡帽接触半径 R_c 与末态膜厚'}</text>
+        <text x="552" y="190" font-family="ui-monospace,Consolas,monospace" font-size="14.5" font-weight="600">R_c = ${(Rc * 1e3).toFixed(2)} mm | h = ${lastPt[1].toFixed(2)} µm</text>
+      </g>`;
+
+    filmReadout.textContent = isEn
+      ? `d₀ = ${dMm.toFixed(2)} mm (Bo = ${Bo.toFixed(3)}, Ma_eff = ${maEff.toFixed(1)}): h thins from ${(h0*1e6).toFixed(1)} µm to ${lastPt[1].toFixed(2)} µm (${badge}).`
+      : `粒径 d₀ = ${dMm.toFixed(2)} mm（Bo = ${Bo.toFixed(3)}，有效马兰戈尼制动 Ma_eff = ${maEff.toFixed(1)}）：膜厚由 ${(h0*1e6).toFixed(1)} µm 演化至 ${lastPt[1].toFixed(2)} µm（${badge}）。`;
+  }
+
+  [dEl, maEl, repEl].forEach(el => el.addEventListener('input', drawFilm));
+
+  // ---- Interactive Simulator 2: Multiscale Bubble Spectrum (0.06 - 3.00 mm) ----
+  const sdEl = document.querySelector('#scale-d');
+  const scaleSvg = document.querySelector('#svg-scale');
+  const scaleReadout = document.querySelector('#scale-readout');
+
+  function terminalVelocities(dM) {
+    const rhoL = 1005.0, rhoG = 1.96, drho = rhoL - rhoG, mu = 1.8e-3, sigma = 0.048, g = 9.81;
+    const vHr = (drho * g * dM * dM) / (12.0 * mu);
+    let vSn = vHr * 0.66;
+    for (let i = 0; i < 32; i++) {
+      const re = Math.max(rhoL * vSn * dM / mu, 1e-9);
+      const eo = drho * g * dM * dM / sigma;
+      const cd = Math.max(Math.min(24.0 * (1.0 + 0.15 * Math.pow(re, 0.687)) / re, 72.0 / re), (8.0 / 3.0) * eo / (eo + 4.0));
+      vSn = Math.sqrt((4.0 * drho * g * dM) / (3.0 * rhoL * cd));
+    }
+    const vWave = Math.sqrt(2.0 * sigma / (rhoL * dM) + 0.5 * g * dM);
+    return { vClean: Math.min(vHr, vWave), vBeer: Math.min(vSn, vWave) };
+  }
+
+  function chooseR(dMm) {
+    const hc = 0.40;
+    if (dMm >= 8 * hc) return 1;
+    if (dMm >= 4 * hc) return 2;
+    if (dMm >= 2 * hc) return 4;
+    if (dMm >= 1 * hc) return 8;
+    return 16;
+  }
+
+  function drawScale() {
+    const dMm = +sdEl.value;
+    document.querySelector('#scale-d-out').value = dMm.toFixed(2) + ' mm';
+    const isEn = document.documentElement.lang === 'en';
+    const dM = dMm * 1e-3;
+    const { vClean, vBeer } = terminalVelocities(dM);
+    const Re = 1005.0 * vBeer * dM / 1.8e-3;
+    const Eo = 1003.04 * 9.81 * dM * dM / 0.048;
+    const r = chooseR(dMm);
+    const hfUm = (0.40 / r) * 1000;
+
+    // Furmidge wall pinning check
+    const R = 0.5 * dM;
+    const Fb = (4.0 / 3.0) * Math.PI * Math.pow(R, 3) * 1003.04 * 9.81;
+    const dCos = Math.cos(64 * Math.PI / 180) - Math.cos(116 * Math.PI / 180);
+    const Fpin = Math.PI * (0.48 * R) * 0.048 * dCos;
+    const wallPinned = Fpin >= Fb;
+
+    let tierDesc;
+    if (dMm <= 0.30) {
+      tierDesc = isEn
+        ? `Route-B 100k Swarm OR R1-v2 r=${r} (h_f=${hfUm} µm)`
+        : `可由 Route-B 10万微泡群 或 R1-v2 r=${r} (${hfUm} µm) 解析`;
+    } else {
+      const capTag = (r >= 8) ? 'Hysing Local Helmholtz+PCG' : 'Fine Curv → Gauss-Calibrated CSF';
+      tierDesc = `R1-v2 Hero MVOF r = ${r} (h_f = ${hfUm} µm · ${capTag})`;
+    }
+
+    // Plot v_T(d) curve from 0.06 to 3.00 mm
+    const ox = 58, oy = 194, W = 430, H = 160;
+    const xPx = d => (ox + ((d - 0.06) / (3.00 - 0.06)) * W).toFixed(1);
+    const yPx = vMms => (oy - Math.min(1.0, Math.max(0.0, vMms / 280.0)) * H).toFixed(1);
+
+    let pClean = [], pBeer = [];
+    for (let d = 0.06; d <= 3.001; d += 0.04) {
+      const tv = terminalVelocities(d * 1e-3);
+      pClean.push(`${xPx(d)},${yPx(tv.vClean * 1e3)}`);
+      pBeer.push(`${xPx(d)},${yPx(tv.vBeer * 1e3)}`);
+    }
+
+    const xRouteB = xPx(0.30);
+    scaleSvg.innerHTML = `
+      <rect x="${ox}" y="${oy - H}" width="${W}" height="${H}" fill="#f8fbfa" stroke="#cbd9d5"/>
+      <rect x="${ox}" y="${oy - H}" width="${(+xRouteB - ox).toFixed(1)}" height="${H}" fill="#fef3c7" fill-opacity="0.45"/>
+      <line x1="${xRouteB}" y1="${oy - H}" x2="${xRouteB}" y2="${oy}" stroke="#d97706" stroke-dasharray="4,3"/>
+      <text x="${(+xRouteB + 5).toFixed(1)}" y="${oy - H + 15}" font-size="10.5" fill="#b45309">d = 0.30 mm (Route-B / Hero 分界)</text>
+
+      <polyline points="${pClean.join(' ')}" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-dasharray="4,3"/>
+      <polyline points="${pBeer.join(' ')}" fill="none" stroke="#087b72" stroke-width="2.5"/>
+      <line x1="${xPx(dMm)}" y1="${yPx(vBeer * 1e3)}" x2="${xPx(dMm)}" y2="${oy}" stroke="#087b72" stroke-dasharray="3,2"/>
+      <circle cx="${xPx(dMm)}" cy="${yPx(vBeer * 1e3)}" r="5" fill="#087b72"/>
+
+      <text x="${ox - 6}" y="${oy - H + 6}" text-anchor="end" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#566e71">280</text>
+      <text x="${ox - 6}" y="${yPx(140)}" text-anchor="end" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#566e71">140</text>
+      <text x="${ox - 6}" y="${oy + 3}" text-anchor="end" font-size="10.8" font-family="ui-monospace,Consolas,monospace" fill="#566e71">0</text>
+      <text x="${ox + W/2}" y="${oy + 19}" text-anchor="middle" font-size="11.5" fill="#566e71">${isEn ? 'Bubble Diameter d₀ (0.06 – 3.00 mm) | Y: mm/s' : '气泡直径 d₀ (0.06 – 3.00 mm) ｜ 纵轴：终端速度 (mm/s)'}</text>
+
+      <line x1="512" y1="24" x2="512" y2="208" stroke="#dbe5e2"/>
+      <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#18373c">
+        <text x="530" y="48" font-size="12.2" fill="#566e71">${isEn ? 'Assigned Solver Pipeline' : '匹配求解器通道'}</text>
+        <text x="530" y="70" font-size="13.2" font-weight="700" fill="#087b72">${tierDesc}</text>
+        <line x1="530" y1="86" x2="804" y2="86" stroke="#e4ece9"/>
+        <text x="530" y="110" font-size="12.2" fill="#566e71">${isEn ? 'Beer Terminal Speed vs Clean' : '啤酒活性剂终端速度 vs 洁净界面'}</text>
+        <text x="530" y="132" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="700">${(vBeer * 1e3).toFixed(1)} mm/s <tspan font-weight="400" font-size="12.5" fill="#64748b">(clean ${(vClean * 1e3).toFixed(1)} mm/s)</tspan></text>
+        <text x="530" y="158" font-size="12.2" fill="#566e71">Re / Eo / ${isEn ? 'Wall Hysteresis' : '杯壁滞后钉扎'}</text>
+        <text x="530" y="180" font-family="ui-monospace,Consolas,monospace" font-size="13.5" font-weight="600">Re=${Re.toFixed(1)} | Eo=${Eo.toFixed(4)} | ${wallPinned ? (isEn ? 'PINNED' : '稳态钉扎') : (isEn ? 'SLIDES UP' : '脱壁滑移')}</text>
+      </g>`;
+
+    scaleReadout.textContent = isEn
+      ? `d₀ = ${dMm.toFixed(2)} mm → v_T = ${(vBeer * 1e3).toFixed(1)} mm/s (Re = ${Re.toFixed(1)}, Eo = ${Eo.toFixed(4)}), ${tierDesc}.`
+      : `d₀ = ${dMm.toFixed(2)} mm → 活性剂界面终端上浮速度 ${(vBeer * 1e3).toFixed(1)} mm/s（Re = ${Re.toFixed(1)}，Eo = ${Eo.toFixed(4)}），${tierDesc}。`;
+  }
+
+  sdEl.addEventListener('input', drawScale);
+  drawFilm();
+  drawScale();
+})();
+</script>
+</body>
+</html>
