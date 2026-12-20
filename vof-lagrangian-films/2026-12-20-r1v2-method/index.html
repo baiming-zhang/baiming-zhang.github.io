@@ -3,996 +3,785 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VEIL R1-v2 双网格自适应局部加密 Cirrus-PLIC Multi-VOF 完整方法、公式与示意图">
 <title>VEIL R1-v2 · 完整方法与示意图</title>
 <style>
-  :root {
-    --bg: #faf9f5;
-    --card: #ffffff;
-    --ink: #152e3b;
-    --ink-strong: #0f2530;
-    --muted: #465d66;
-    --line: #d5dfe2;
-    --line-soft: #e6ecef;
-    --teal: #0f4c5c;
-    --teal-soft: #eaf4f6;
-    --sky: #0369a1;
-    --sky-soft: #ebf5fb;
-    --amber: #b45309;
-    --amber-soft: #fef6e7;
-    --green: #15803d;
-    --green-soft: #edf8f1;
-    --coral: #963f39;
-    --coral-soft: #fbf0ef;
-    --shadow: 0 2px 12px rgba(15, 37, 48, 0.045);
-  }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 28px; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 15.5px/1.72 "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    -webkit-font-smoothing: antialiased;
+    color: #263f45;
+    background: #ffffff;
+    font: 16.5px/1.9 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
   }
-  main {
-    max-width: 1060px;
-    padding: 26px clamp(16px, 4vw, 48px) 84px;
-    margin: 0 auto;
-  }
-  nav {
+  a { color: #087b72; text-underline-offset: 4px; }
+  a:hover { color: #065c56; }
+  header {
+    border-bottom: 1px solid #dbe5e2;
+    padding: 18px 5vw;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 10px 18px;
-    border-bottom: 1px solid #a8b7bc;
-    padding-bottom: 12px;
-    font-size: 14px;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
   }
-  .nav-group { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
-  nav a {
-    color: var(--teal);
-    text-decoration: none;
+  header strong { color: #143f42; letter-spacing: 0.03em; }
+  header a { text-decoration: none; }
+  .tools { display: flex; gap: 20px; flex-wrap: wrap; }
+  .layout {
+    max-width: 1320px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 860px);
+    gap: 56px;
+    padding: 38px 32px 84px;
+  }
+  aside {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: 90vh;
+    overflow: auto;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  aside strong { color: #143f42; font-size: 13px; letter-spacing: 0.04em; }
+  aside ul { padding: 0; list-style: none; margin: 12px 0 0; }
+  aside li { margin: 9px 0; }
+  aside a { text-decoration: none; color: #536d70; }
+  aside a:hover { color: #087b72; text-decoration: underline; }
+  main { min-width: 0; }
+  .eyebrow {
+    font-size: 12px;
+    color: #12796a;
+    letter-spacing: 0.14em;
     font-weight: 600;
   }
-  nav a:hover { text-decoration: underline; }
-  .nav-toc a {
-    font-weight: 500;
-    color: var(--muted);
-    font-size: 13.5px;
-  }
-  .nav-toc a:hover { color: var(--teal); }
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 26px 0 10px;
-  }
-  .tag {
-    font: 12px/1.25 ui-monospace, SFMono-Regular, Consolas, monospace;
-    color: var(--teal);
-    background: var(--teal-soft);
-    border: 1px solid #b8d8e0;
-    padding: 4px 10px;
-    border-radius: 4px;
-    letter-spacing: 0.01em;
-  }
-  .tag.amber { color: var(--amber); background: var(--amber-soft); border-color: #f3d299; }
-  .tag.green { color: var(--green); background: var(--green-soft); border-color: #b7e1c4; }
-  .tag.coral { color: var(--coral); background: var(--coral-soft); border-color: #e9c2be; }
   h1 {
-    font: clamp(27px, 4.3vw, 41px)/1.2 Georgia, "Noto Serif SC", "Microsoft YaHei", serif;
-    margin: 12px 0 10px;
-    color: var(--ink-strong);
-    letter-spacing: -0.01em;
-  }
-  .subtitle {
-    color: var(--muted);
-    font-size: 16px;
-    max-width: 74ch;
-    margin: 0 0 22px;
+    font-size: clamp(28px, 3.3vw, 42px);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    margin: 10px 0 20px;
+    color: #143f42;
   }
   h2 {
-    font: 700 clamp(20px, 2.7vw, 24px)/1.3 Georgia, "Noto Serif SC", "Microsoft YaHei", serif;
-    margin: 46px 0 10px;
-    padding-bottom: 8px;
-    border-bottom: 1.5px solid #cbd7db;
-    color: var(--ink-strong);
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
+    font-size: 26px;
+    line-height: 1.45;
+    margin: 56px 0 18px;
+    padding-top: 24px;
+    border-top: 1px solid #dbe5e2;
+    color: #143f42;
+    scroll-margin-top: 24px;
   }
-  h2 .sec-num {
-    font: 700 13px/1 ui-monospace, Consolas, monospace;
-    color: var(--teal);
-    background: var(--teal-soft);
-    border: 1px solid #b8d8e0;
-    padding: 4px 7px;
-    border-radius: 4px;
-    transform: translateY(-2px);
-  }
-  .lead {
-    color: var(--muted);
-    margin: 6px 0 16px;
-    max-width: 78ch;
-  }
+  h3 { font-size: 19px; margin: 28px 0 10px; line-height: 1.5; color: #143f42; }
+  p { margin: 14px 0; max-width: 72ch; }
+  li { margin: 9px 0; }
+  strong { color: #143f42; }
   code {
-    font: 12.8px/1.38 ui-monospace, SFMono-Regular, Consolas, monospace;
-    background: #eef3f5;
-    color: #0f3a47;
+    font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+    background: #eef3f3;
+    color: #1c3a3f;
     padding: 1.5px 5px;
     border-radius: 3px;
   }
-  .kpi-grid {
+  .lead {
+    font-size: 17.5px;
+    color: #3f585e;
+    margin: 0 0 22px;
+  }
+  .callout {
+    background: #f2f8f5;
+    border: 1px solid #cee3da;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+  .findings {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-    gap: 14px;
-    margin: 18px 0 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin: 28px 0 8px;
+    padding: 22px 0;
+    border-top: 1px solid #dbe5e2;
+    border-bottom: 1px solid #dbe5e2;
   }
-  .kpi {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--sky);
-    border-radius: 10px;
-    padding: 15px 17px;
-    box-shadow: var(--shadow);
+  .finding strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 650;
+    line-height: 1.25;
+    color: #143f42;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
   }
-  .kpi.green { border-top-color: var(--green); }
-  .kpi.amber { border-top-color: var(--amber); }
-  .kpi.coral { border-top-color: var(--coral); }
-  .kpi .num {
-    font: 700 22px/1.22 Georgia, "Noto Serif SC", serif;
-    color: var(--ink-strong);
+  .finding span {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #5c7274;
   }
-  .kpi .sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 5px;
-    line-height: 1.5;
+  figure.diagram {
+    margin: 26px 0 8px;
+    overflow-x: auto;
   }
-  .fig-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 16px 16px 12px;
-    margin: 16px 0 18px;
-    box-shadow: var(--shadow);
-  }
-  .fig-card svg {
+  figure.diagram svg {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
-  }
-  .fig-cap {
-    margin: 10px 4px 2px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--line);
-    font-size: 13.2px;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-  .fig-cap b { color: var(--ink); }
-  .eq-box {
-    background: #f4f8f9;
-    border: 1px solid #d5e4e8;
-    border-left: 4px solid var(--teal);
-    border-radius: 6px;
-    padding: 11px 16px;
-    margin: 14px 0;
-    font-size: 14.3px;
-    line-height: 1.65;
-  }
-  .eq-box.amber {
-    background: #fdf9f1;
-    border-color: #f0dfc0;
-    border-left-color: var(--amber);
-  }
-  .eq-line {
-    font: 600 13.8px/1.6 ui-monospace, SFMono-Regular, Consolas, "Cambria Math", monospace;
-    color: var(--ink-strong);
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-  .eq-note {
-    font-size: 13.4px;
-    color: var(--muted);
-    margin-top: 3px;
-  }
-  .mini-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-    margin: 14px 0 6px;
-  }
-  .mini {
-    background: var(--card);
-    border: 1px solid var(--line);
+    border: 1px solid #dce7e3;
     border-radius: 8px;
-    padding: 13px 15px;
+    background: #f6f9f8;
+  }
+  .caption {
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.75;
+    color: #5c7274;
+    margin: 8px 0 26px;
+    max-width: 78ch;
   }
-  .mini strong { color: var(--ink-strong); }
-  .mini .k {
-    display: inline-block;
-    font: 700 11.5px/1 ui-monospace, Consolas, monospace;
-    padding: 3px 6px;
-    border-radius: 3px;
-    margin-bottom: 6px;
-    background: var(--teal-soft);
-    color: var(--teal);
-  }
-  .mini .k.amber { background: var(--amber-soft); color: var(--amber); }
-  .mini .k.coral { background: var(--coral-soft); color: var(--coral); }
-  .mini .k.green { background: var(--green-soft); color: var(--green); }
-  .table-wrap {
+  .equation {
+    display: flex;
+    align-items: center;
+    gap: 20px;
     overflow-x: auto;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    margin: 16px 0;
-    box-shadow: var(--shadow);
+    background: #f7f9fb;
+    border-left: 3px solid #63a69a;
+    padding: 18px 22px;
+    margin: 22px 0;
+    max-width: 100%;
   }
+  .equation math { font-size: 1.08em; flex-shrink: 0; margin: 0; color: #1a353a; }
+  .eq-number { color: #7e8f91; font: 13px system-ui, sans-serif; margin-left: auto; }
+  math { font-family: "Cambria Math", "STIX Two Math", math, serif; line-height: 1.5; }
+  p math, li math, td math { font-size: 1.03em; }
+  .table-scroll { overflow-x: auto; margin: 22px 0; }
   table {
-    width: 100%;
     border-collapse: collapse;
-    font-size: 13.8px;
-    min-width: 720px;
+    width: 100%;
+    font-size: 14px;
+    line-height: 1.78;
+    min-width: 660px;
   }
   th, td {
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--line-soft);
+    padding: 12px 14px;
     text-align: left;
+    border-bottom: 1px solid #dbe5e2;
     vertical-align: top;
-    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
   }
-  thead th {
-    background: #f0f5f7;
-    color: var(--ink-strong);
-    font-weight: 700;
-    border-bottom: 1.5px solid #cbd7db;
-    font-size: 13px;
-  }
-  tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover { background: #fbfcfa; }
-  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.8px; }
-  .pass {
-    display: inline-block;
-    font: 700 11.5px/1 ui-monospace, Consolas, monospace;
-    color: var(--green);
-    background: var(--green-soft);
-    border: 1px solid #b7e1c4;
-    padding: 3px 6px;
-    border-radius: 3px;
-  }
-  .live-box {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 24px;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(180deg, #ffffff 0%, #f5f9fa 100%);
-    border: 1px solid #b8d3db;
-    border-left: 5px solid var(--green);
-    border-radius: 10px;
-    padding: 16px 20px;
-    margin: 18px 0;
-    box-shadow: var(--shadow);
-  }
-  .live-title { font-weight: 700; color: var(--ink-strong); font-size: 15px; margin-bottom: 4px; }
-  .live-meta { font-size: 13.5px; color: var(--muted); }
-  .cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 15px;
-    border-radius: 6px;
-    background: var(--teal);
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 13.8px;
+  th {
+    background: #eff5f3;
+    color: #325653;
     font-weight: 600;
-    white-space: nowrap;
+    border-bottom: 1.5px solid #cbd9d5;
   }
-  .cta:hover { background: #0b3b47; }
-  .cta.ghost {
-    background: transparent;
-    color: var(--teal);
-    border: 1px solid #96bac4;
-  }
-  .cta.ghost:hover { background: var(--teal-soft); }
-  .two-col {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 14px;
-    margin: 14px 0;
-  }
-  .footer-note {
-    margin-top: 48px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 13px;
+  tbody tr:hover { background: #f8fbfa; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.8px; }
+  .status-ok { color: #087b72; font-weight: 600; white-space: nowrap; }
+  .links-row {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 18px;
+    gap: 12px 24px;
+    margin: 20px 0 6px;
+    font-size: 14.5px;
   }
-  .footer-note a { color: var(--teal); text-decoration: none; font-weight: 600; }
-  .footer-note a:hover { text-decoration: underline; }
+  footer {
+    border-top: 1px solid #dbe5e2;
+    padding: 26px 5vw;
+    text-align: center;
+    color: #637c7a;
+    font-size: 13px;
+  }
+  @media (max-width: 980px) {
+    .layout { display: block; padding: 24px 20px 64px; }
+    aside {
+      position: static;
+      max-height: none;
+      background: #f5f8f7;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 28px;
+    }
+    aside ul { columns: 2; column-gap: 24px; }
+    aside li { break-inside: avoid; margin: 6px 0; }
+    .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 580px) {
+    body { font-size: 15.5px; }
+    aside ul { columns: 1; }
+    .findings { grid-template-columns: 1fr; gap: 16px; }
+    .equation { padding: 14px 12px; }
+  }
 </style>
 </head>
 <body>
-<main>
 
-  <nav>
-    <div class="nav-group">
-      <a href="../">← 返回 VEIL 项目主页</a>
-      <a href="../2026-12-19-method/">100 ms 视频与详细评分</a>
-      <a href="../#archive">进展目录</a>
-    </div>
-    <div class="nav-group nav-toc">
-      <a href="#sec-arch">双网格架构</a>
-      <a href="#sec-ms">多尺度毛细</a>
-      <a href="#sec-wall">钉扎与破膜</a>
-      <a href="#sec-gpu">GPU 加速</a>
-      <a href="#sec-eq">控制方程</a>
-      <a href="#sec-val">实测验证</a>
-    </div>
-  </nav>
-
-  <div class="badges">
-    <span class="tag">R1-v2 · 2026-12-20</span>
-    <span class="tag">160³ MAC + r ∈ {2,4,8,16}</span>
-    <span class="tag green">IEEE FP64 Multi-VOF</span>
-    <span class="tag amber">RTX 5090 · 7.55× Lossless Fusion</span>
-    <span class="tag coral">D = 60 mm · 0.10–3.00 mm</span>
+<header>
+  <strong>VEIL / R1-v2 方法</strong>
+  <div class="tools">
+    <a href="../">项目主页</a>
+    <a href="../2026-12-19-method/">100 ms 视频与评分</a>
+    <a href="../#archive">进展目录</a>
   </div>
+</header>
 
-  <h1>VEIL R1-v2：双网格自适应局部加密<br>Cirrus-PLIC Multi-VOF 完整方法</h1>
-  <p class="subtitle">
-    面向真实 6 cm 圆柱啤酒杯（100 个多尺度气泡，0.10–3.00 mm，含 20 个壁面泡）的全 GPU 求解架构。
-    所有气泡均由真实三维 VOF 几何解析（零质点近似、零渲染兜底球），并在物理方程零改动前提下实现 7.55× GPU 加速与动态算力礼让。
-  </p>
+<div class="layout">
+  <aside aria-label="方法目录">
+    <strong>阅读目录 · 6 节</strong>
+    <ul>
+      <li><a href="#sec-1">1. 整体路线与双网格流程</a></li>
+      <li><a href="#sec-2">2. 多尺度加密与毛细稳定</a></li>
+      <li><a href="#sec-3">3. 切壁钉扎与自由面破膜</a></li>
+      <li><a href="#sec-4">4. 无损 GPU 融合与算力礼让</a></li>
+      <li><a href="#sec-5">5. 离散算子与物理边界</a></li>
+      <li><a href="#sec-6">6. 9 项自检与实测对照</a></li>
+    </ul>
+  </aside>
 
-  <section class="kpi-grid" aria-label="核心指标">
-    <div class="kpi">
-      <div class="num">160³ + 25 µm</div>
-      <div class="sub"><code>1,027,372</code> 个自适应细体素（r=2:18, r=4:21, r=8:21, r=16:40），较等效 2560³ 省 <strong>16,330×</strong> 体素</div>
+  <main>
+    <div class="eyebrow">METHODS · R1-v2 · 2026-12-20</div>
+    <h1>双网格自适应局部加密 Cirrus-PLIC Multi-VOF</h1>
+    <p class="lead">
+      面向真实 6 cm 圆柱啤酒杯（100 个多尺度气泡，直径 0.10–3.00 mm，含 20 个壁面泡）的全 GPU 求解架构。
+      每个气泡均由三维 VOF 界面几何解析，不以质点公式替代，也不在渲染阶段添加兜底球。
+    </p>
+
+    <div class="callout">
+      <strong>先抓住四个角色。</strong>粗网格负责全局速度、压力与隐式黏性；局部细补丁只包裹单个气泡并负责高分辨界面输运；
+      分尺度毛细路径抑制微泡寄生流；无损核融合与混合精度 PCG 在不改动物理方程的前提下压缩 GPU 耗时。
     </div>
-    <div class="kpi green">
-      <div class="num">9 / 9 自检 PASS</div>
-      <div class="sub"><code>SELFTEST_ALL_PASSED=true</code> · 散度 <code>≤ 10⁻¹⁰</code> · 壁面静力漂移降至 <strong>0.118 µm</strong>（提升 56×）</div>
+
+    <div class="findings" aria-label="核心实测指标">
+      <div class="finding">
+        <strong>160³ + 25 µm</strong>
+        <span><code>1.03M</code> 细体素，较均匀 2560³ 省 16,330×</span>
+      </div>
+      <div class="finding">
+        <strong>9 / 9 通过</strong>
+        <span>静水、毛细波、Laplace、上浮、钉扎与算子全检</span>
+      </div>
+      <div class="finding">
+        <strong>7.55× 提速</strong>
+        <span>100 ms 由 4,182.6 s 降至 554.3 s（同 1,574 步）</span>
+      </div>
+      <div class="finding">
+        <strong>0.10–3.00 mm</strong>
+        <span>100 个气泡全部由三维 PLIC-VOF 解析</span>
+      </div>
     </div>
-    <div class="kpi amber">
-      <div class="num">7.55× GPU 加速</div>
-      <div class="sub">100 ms 由 <code>69.7 min</code> 压至 <strong>9.2 min</strong>（<code>554.3 s</code>），同 1,574 步，<code>|ΔEk/Ek| = 0.299%</code></div>
+
+    <!-- Section 1 -->
+    <h2 id="sec-1">1. 整体路线：粗背景与按泡细补丁如何分工？</h2>
+    <p>
+      杯内直径 <math><mi>D</mi><mo>=</mo><mn>60</mn><mspace width="0.2em"/><mi>mm</mi></math>，液深 <math><msub><mi>H</mi><mi>liq</mi></msub><mo>=</mo><mn>52</mn><mspace width="0.2em"/><mi>mm</mi></math>，采用 <math><msup><mn>160</mn><mn>3</mn></msup></math> 圆柱切格 MAC 粗网格（<math><msub><mi>h</mi><mi>c</mi></msub><mo>=</mo><mn>0.40</mn><mspace width="0.2em"/><mi>mm</mi></math>）。
+      CO₂–啤酒物性取 <math><msub><mi>ρ</mi><mi>l</mi></msub><mo>=</mo><mn>1005</mn></math>、<math><msub><mi>ρ</mi><mi>g</mi></msub><mo>=</mo><mn>1.96</mn><mspace width="0.2em"/><mi>kg</mi><mo>/</mo><msup><mi>m</mi><mn>3</mn></msup></math>，<math><msub><mi>μ</mi><mi>l</mi></msub><mo>=</mo><mn>1.80</mn><mspace width="0.2em"/><mi>mPa</mi><mo>·</mo><mi>s</mi></math>，<math><mi>σ</mi><mo>=</mo><mn>48</mn><mspace width="0.2em"/><mi>mN</mi><mo>/</mo><mi>m</mi></math>。
+      每个气泡在独立的紧包围 <code>FineBox</code> 内开启局部细化（<code>PlicRefinement.h</code>），通过无散速度延拓与体积加权限制和粗网格双向同步。
+    </p>
+
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" role="img" aria-label="双网格耦合与单步六阶段流程">
+        <title>图 1：双网格耦合与单步时间分裂流程</title>
+        <defs>
+          <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="#337c77"/>
+          </marker>
+        </defs>
+        <rect width="920" height="350" fill="#f6f9f8"/>
+
+        <!-- Top coupling pair -->
+        <rect x="30" y="28" width="320" height="82" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="52" y="61" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="18" font-weight="600" fill="#203d43">粗网格 160³ 圆柱 MAC</text>
+        <text x="52" y="89" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#52696e">全局速度 u、压力 p、黏性与自由面</text>
+
+        <rect x="570" y="28" width="320" height="82" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="592" y="61" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="18" font-weight="600" fill="#203d43">按泡局部细补丁 FineBox</text>
+        <text x="592" y="89" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#52696e">r ∈ {2, 4, 8, 16} · FP64 VOF · 1.03M 格</text>
+
+        <path d="M354 55 H563" stroke="#337c77" stroke-width="2" fill="none" marker-end="url(#arr1)"/>
+        <text x="460" y="47" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#203d43">无散速度延拓</text>
+        <path d="M566 84 H357" stroke="#337c77" stroke-width="2" fill="none" marker-end="url(#arr1)"/>
+        <text x="460" y="103" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#52696e">体积限制与细→粗通量</text>
+
+        <!-- Divider -->
+        <line x1="30" y1="134" x2="890" y2="134" stroke="#d8e3e0" stroke-width="1" stroke-dasharray="5,5"/>
+        <text x="30" y="156" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" fill="#5c7274">单时间步推进顺序</text>
+
+        <!-- Row 1 of 6-stage pipeline -->
+        <rect x="30" y="168" width="260" height="70" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="48" y="198" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16.5" fill="#203d43">① 延拓与细步并行输运</text>
+        <text x="48" y="222" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#52696e">Toth–Roe · 12 波次细 PLIC</text>
+
+        <rect x="330" y="168" width="260" height="70" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="348" y="198" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16.5" fill="#203d43">② 粗 PLIC 与双 CV 动量</text>
+        <text x="348" y="222" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#52696e">三向扫描冻结 uStart</text>
+
+        <rect x="630" y="168" width="260" height="70" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="648" y="198" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16.5" fill="#203d43">③ SPD 隐式黏性求解</text>
+        <text x="648" y="222" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#52696e">后向欧拉 · 零同步 PCG</text>
+
+        <!-- Row 2 -->
+        <rect x="630" y="262" width="260" height="70" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="648" y="292" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16.5" fill="#203d43">④ 曲率、零自力与钉扎</text>
+        <text x="648" y="316" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#52696e">Popinet · Gauss · Furmidge</text>
+
+        <rect x="330" y="262" width="260" height="70" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="348" y="292" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16.5" fill="#203d43">⑤ 混合精度压力投影</text>
+        <text x="348" y="316" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#52696e">FP64 / FP32 MGPCG · div ≤ 10⁻⁹</text>
+
+        <rect x="30" y="262" width="260" height="70" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="48" y="292" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16.5" fill="#203d43">⑥ 排液破膜与残屑回并</text>
+        <text x="48" y="316" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#52696e">气相并入大气 · 保液记账</text>
+
+        <path d="M292 203 H325 M592 203 H625 M760 238 V257 M628 297 H595 M328 297 H295" stroke="#337c77" stroke-width="2" fill="none" marker-end="url(#arr1)"/>
+      </svg>
+    </figure>
+    <p class="caption">图 1｜双网格通过无散速度延拓（切格采用 2D <code>r×r</code> 共享内存 Neumann CG）与体积加权限制耦合，保证每一步细补丁与粗网格气相通量一致。</p>
+
+    <p>液相体积分数由所有气泡标签与大气自由面闭合得到，不做人为重归一化；三向分裂动量输运参照修正后的 Arrufat 等（2021）双控制体格式：</p>
+
+    <div class="equation" aria-label="公式 1">
+      <math display="block">
+        <mrow>
+          <msub><mi>c</mi><mi>l</mi></msub>
+          <mo>=</mo>
+          <mn>1</mn><mo>−</mo>
+          <munderover>
+            <mo>∑</mo>
+            <mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow>
+            <mi>N</mi>
+          </munderover>
+          <msub><mi>c</mi><mi>k</mi></msub>
+          <mo>,</mo>
+          <mspace width="2.2em"/>
+          <msubsup><mi>V</mi><mi>Q</mi><mi>l</mi></msubsup>
+          <msubsup><mi>c</mi><mi>Q</mi><mi>l</mi></msubsup>
+          <mo>=</mo>
+          <mfrac><mn>1</mn><msup><mi>r</mi><mn>3</mn></msup></mfrac>
+          <munder>
+            <mo>∑</mo>
+            <mrow><mi>q</mi><mo>⊂</mo><mi>Q</mi></mrow>
+          </munder>
+          <msub><mi>V</mi><mi>q</mi></msub>
+          <msub><mi>c</mi><mi>q</mi></msub>
+          <mo>.</mo>
+        </mrow>
+      </math>
+      <span class="eq-number">(1)</span>
     </div>
-    <div class="kpi coral">
-      <div class="num">t = 980 ms / 2.0 s</div>
-      <div class="sub">长算稳定推进中 · <strong>44 泡自然破膜</strong> · <code>nMaj = 1</code> · <code>liqErr = -1.23e-10</code></div>
+
+    <div class="equation" aria-label="公式 2">
+      <math display="block">
+        <mrow>
+          <msubsup><mi>ρ</mi><mi>f</mi><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msubsup>
+          <msubsup><mi>u</mi><mi>f</mi><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msubsup>
+          <mo>=</mo>
+          <msubsup><mi>ρ</mi><mi>f</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></msubsup>
+          <msubsup><mi>u</mi><mi>f</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></msubsup>
+          <mo>−</mo>
+          <mi>Δ</mi><mi>t</mi><mspace width="0.15em"/>
+          <mo>∇</mo><mo>·</mo>
+          <mrow><mo>[</mo><mrow><mo>(</mo><msub><mi>m</mi><mi>l</mi></msub><mo>+</mo><msub><mi>m</mi><mi>g</mi></msub><mo>)</mo><msup><mi>u</mi><mo>*</mo></msup></mrow><mo>]</mo></mrow>
+          <mo>+</mo>
+          <mi>Δ</mi><msub><mi>m</mi><mi>dil</mi></msub>
+          <mspace width="0.15em"/>
+          <msubsup><mi>u</mi><mi>f</mi><mi>start</mi></msubsup>
+          <mo>.</mo>
+        </mrow>
+      </math>
+      <span class="eq-number">(2)</span>
     </div>
-  </section>
+    <p>在 x / y / z 三个扫描方向之间始终冻结 <math><msubsup><mi>u</mi><mi>f</mi><mi>start</mi></msubsup></math>，可消除此前因方向间更新补偿速度引起的伪动量增长（周期液滴误差由 +0.536% 降至舍入量级）。</p>
 
-  <!-- Section 1 -->
-  <h2 id="sec-arch"><span class="sec-num">01</span>双网格架构与单步时间分裂流程</h2>
-  <p class="lead">
-    系统采用“粗背景圆柱切格 MAC + 按泡紧包围自适应细补丁（<code>FineBox</code>）”双网格耦合。粗网格统一承载全局速度、压力与黏性；细补丁只在每个气泡的局部包围盒内开启 <code>r ∈ {2,4,8,16}</code> 倍加密，完成高分辨界面输运、曲率估计与小尺度毛细松弛，再以机器精度同步回粗网格。
-  </p>
+    <!-- Section 2 -->
+    <h2 id="sec-2">2. 多尺度加密与分尺度毛细稳定化</h2>
+    <p>
+      杯内气泡直径跨度达 30 倍。按 <code>chooseRefinement(D, h_c)</code> 为不同尺度气泡自动分配倍率 <code>r ∈ {2, 4, 8, 16}</code>，
+      保证所有气泡至少覆盖 4–8 个细网格单元；总细体素约 <code>1.03M</code>，相比均匀 <code>2560³</code>（168 亿格）压缩了 16,330 倍。
+    </p>
 
-  <figure class="fig-card">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" role="img" aria-label="双网格架构与单步6阶段时间分裂流程图">
-      <title>VEIL R1-v2 双网格架构与单步 6 阶段流程</title>
-      <defs>
-        <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f4c5c"/>
-        </marker>
-        <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309"/>
-        </marker>
-        <marker id="arrSky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0369a1"/>
-        </marker>
-      </defs>
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-label="多尺度加密倍率与分尺度毛细稳定路径">
+        <title>图 2：多尺度局部加密与分尺度毛细稳定化</title>
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="#337c77"/>
+          </marker>
+        </defs>
+        <rect width="920" height="300" fill="#f6f9f8"/>
 
-      <!-- Subtle section frames -->
-      <rect x="16" y="14" width="948" height="202" rx="10" fill="#f7fafb" stroke="#d5e1e5" stroke-width="1"/>
-      <text x="32" y="36" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#465d66">A. DUAL-GRID COUPLING ARCHITECTURE (PlicRefinement.h)</text>
+        <!-- Left half: 4 nested grid squares -->
+        <text x="34" y="38" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">局部细化倍率（单粗格 h_c = 0.40 mm 内）</text>
 
-      <!-- Coarse grid box -->
-      <rect x="34" y="48" width="445" height="148" rx="9" fill="#ebf5fb" stroke="#0369a1" stroke-width="1.6"/>
-      <text x="54" y="72" font-family="Georgia, 'Noto Serif SC', serif" font-size="15.5" font-weight="700" fill="#0f2530">粗网格 160³ 圆柱切格 MAC</text>
-      <text x="54" y="92" font-family="ui-monospace, Consolas, monospace" font-size="11.8" fill="#0369a1">D = 60 mm · H_liq = 52 mm · H_top = 64 mm · h_c = 0.40 mm</text>
-      <line x1="54" y1="103" x2="458" y2="103" stroke="#bfd9e8" stroke-width="1"/>
-      <text x="54" y="123" font-size="12.5" fill="#152e3b">• 存储字段：全局速度 u、压力 p、气液密度 ρ、隐式黏性</text>
-      <text x="54" y="142" font-size="12.5" fill="#152e3b">• 相标签：label 0 = 大气自由面 · labels 1..100 = 独立气泡</text>
-      <text x="54" y="161" font-size="12.5" fill="#152e3b">• CO₂-啤酒物性：ρ_l=1005, ρ_g=1.96 kg/m³, μ_l=1.80 mPa·s</text>
-      <text x="54" y="180" font-size="12.5" fill="#152e3b">• 表面张力 σ = 48 mN/m · 接触角滞后 θ_r/θ_a = 64° / 116°</text>
+        <g transform="translate(34,64)">
+          <rect width="84" height="84" fill="#ffffff" stroke="#85ada7" stroke-width="1.6"/>
+          <path d="M42 0V84 M0 42H84" stroke="#cfe0dc" stroke-width="1"/>
+          <circle cx="42" cy="42" r="24" fill="#eaf3f1" stroke="#337c77" stroke-width="1.6"/>
+          <text x="42" y="110" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="600" fill="#203d43">r = 2</text>
+          <text x="42" y="131" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" fill="#52696e">0.20 mm · 18泡</text>
+        </g>
 
-      <!-- Fine patch box -->
-      <rect x="615" y="48" width="330" height="148" rx="9" fill="#fef6e7" stroke="#b45309" stroke-width="1.6"/>
-      <text x="635" y="72" font-family="Georgia, 'Noto Serif SC', serif" font-size="15.5" font-weight="700" fill="#0f2530">局部自适应细补丁 FineBox</text>
-      <text x="635" y="92" font-family="ui-monospace, Consolas, monospace" font-size="11.8" fill="#b45309">r ∈ {2,4,8,16} · h_f → 25 µm · 1.03M 槽位</text>
-      <line x1="635" y1="103" x2="925" y2="103" stroke="#f0d9ab" stroke-width="1"/>
-      <text x="635" y="123" font-size="12.5" fill="#152e3b">• 按泡动态重排紧包围盒（每 4 步）</text>
-      <text x="635" y="142" font-size="12.5" fill="#152e3b">• FP64 VOF 体积分数 + 精确切格几何缓存</text>
-      <text x="635" y="161" font-size="12.5" fill="#152e3b">• r=2,4：Popinet 曲率限幅回传粗网格</text>
-      <text x="635" y="180" font-size="12.5" fill="#152e3b">• r=8,16/壁：Hysing 隐式毛细波次松弛</text>
+        <g transform="translate(142,64)">
+          <rect width="84" height="84" fill="#ffffff" stroke="#85ada7" stroke-width="1.6"/>
+          <path d="M21 0V84 M42 0V84 M63 0V84 M0 21H84 M0 42H84 M0 63H84" stroke="#cfe0dc" stroke-width="0.9"/>
+          <circle cx="42" cy="42" r="21" fill="#eaf3f1" stroke="#337c77" stroke-width="1.6"/>
+          <text x="42" y="110" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="600" fill="#203d43">r = 4</text>
+          <text x="42" y="131" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" fill="#52696e">0.10 mm · 21泡</text>
+        </g>
 
-      <!-- Bidirectional arrows -->
-      <line x1="483" y1="96" x2="611" y2="96" stroke="#0f4c5c" stroke-width="2" marker-end="url(#arrTeal)"/>
-      <rect x="494" y="62" width="108" height="29" rx="5" fill="#ffffff" stroke="#b8d8e0" stroke-width="1"/>
-      <text x="548" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c5c">无散速度延拓</text>
-      <text x="548" y="87" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">Toth-Roe + 2D CG</text>
+        <g transform="translate(250,64)">
+          <rect width="84" height="84" fill="#ffffff" stroke="#85ada7" stroke-width="1.6"/>
+          <path d="M10.5 0V84 M21 0V84 M31.5 0V84 M42 0V84 M52.5 0V84 M63 0V84 M73.5 0V84 M0 10.5H84 M0 21H84 M0 31.5H84 M0 42H84 M0 52.5H84 M0 63H84 M0 73.5H84" stroke="#d5e4e1" stroke-width="0.65"/>
+          <circle cx="42" cy="42" r="18" fill="#eaf3f1" stroke="#337c77" stroke-width="1.6"/>
+          <text x="42" y="110" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="600" fill="#203d43">r = 8</text>
+          <text x="42" y="131" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" fill="#52696e">0.05 mm · 21泡</text>
+        </g>
 
-      <line x1="611" y1="150" x2="483" y2="150" stroke="#b45309" stroke-width="2" marker-end="url(#arrAmber)"/>
-      <rect x="494" y="156" width="108" height="31" rx="5" fill="#ffffff" stroke="#f0d9ab" stroke-width="1"/>
-      <text x="548" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">限制 + 通量同步</text>
-      <text x="548" y="182" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">误差 1.97e-15</text>
+        <g transform="translate(358,64)">
+          <rect width="84" height="84" fill="#ffffff" stroke="#85ada7" stroke-width="1.6"/>
+          <path d="M5.25 0V84 M10.5 0V84 M15.75 0V84 M21 0V84 M26.25 0V84 M31.5 0V84 M36.75 0V84 M42 0V84 M47.25 0V84 M52.5 0V84 M57.75 0V84 M63 0V84 M68.25 0V84 M73.5 0V84 M78.75 0V84 M0 5.25H84 M0 10.5H84 M0 15.75H84 M0 21H84 M0 26.25H84 M0 31.5H84 M0 36.75H84 M0 42H84 M0 47.25H84 M0 52.5H84 M0 57.75H84 M0 63H84 M0 68.25H84 M0 73.5H84 M0 78.75H84" stroke="#dde9e6" stroke-width="0.45"/>
+          <circle cx="42" cy="42" r="14" fill="#eaf3f1" stroke="#337c77" stroke-width="1.6"/>
+          <text x="42" y="110" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="600" fill="#203d43">r = 16</text>
+          <text x="42" y="131" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" fill="#52696e">0.025 mm · 40泡</text>
+        </g>
 
-      <!-- Bottom pipeline frame -->
-      <rect x="16" y="230" width="948" height="146" rx="10" fill="#ffffff" stroke="#d5e1e5" stroke-width="1"/>
-      <text x="32" y="252" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#465d66">B. SINGLE TIME-STEP SPLITTING PIPELINE (stepIdx · Δt = min(Δt_cap, 0.22 h_c / u_max))</text>
+        <text x="34" y="250" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#52696e">总细体素：1.03M（均匀 2560³ 为 16.8B，压缩 16,330×）</text>
 
-      <!-- 6 Pipeline pills -->
-      <!-- Stage 1 -->
-      <rect x="30" y="268" width="138" height="86" rx="8" fill="#fef6e7" stroke="#d99a3c" stroke-width="1.3"/>
-      <rect x="40" y="276" width="24" height="18" rx="4" fill="#b45309"/>
-      <text x="52" y="289" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#fff">1</text>
-      <text x="70" y="289" font-size="12" font-weight="700" fill="#0f2530">细步并行输运</text>
-      <text x="40" y="309" font-size="11" fill="#465d66">无散延拓 → 统一</text>
-      <text x="40" y="325" font-size="11" fill="#465d66">12 波次细 PLIC +</text>
-      <text x="40" y="341" font-size="11" fill="#465d66">细→粗气相通量</text>
+        <!-- Vertical hairline divider -->
+        <line x1="472" y1="28" x2="472" y2="272" stroke="#d5e2de" stroke-width="1"/>
 
-      <line x1="169" y1="311" x2="183" y2="311" stroke="#0369a1" stroke-width="1.8" marker-end="url(#arrSky)"/>
+        <!-- Right half: two clean capillary branches -->
+        <text x="502" y="38" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">分尺度毛细稳定路径</text>
 
-      <!-- Stage 2 -->
-      <rect x="186" y="268" width="138" height="86" rx="8" fill="#ebf5fb" stroke="#4f9cc9" stroke-width="1.3"/>
-      <rect x="196" y="276" width="24" height="18" rx="4" fill="#0369a1"/>
-      <text x="208" y="289" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#fff">2</text>
-      <text x="226" y="289" font-size="12" font-weight="700" fill="#0f2530">粗 PLIC 与动量</text>
-      <text x="196" y="309" font-size="11" fill="#465d66">x/y/z 三向扫描</text>
-      <text x="196" y="325" font-size="11" fill="#465d66">修正 Arrufat 双 CV</text>
-      <text x="196" y="341" font-size="11" fill="#465d66">冻结 uStart · 限制</text>
+        <!-- Track 1 -->
+        <rect x="502" y="66" width="166" height="72" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="520" y="96" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">r = 2, 4 内部泡</text>
+        <text x="520" y="120" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#52696e">Popinet 细曲率</text>
 
-      <line x1="325" y1="311" x2="339" y2="311" stroke="#0369a1" stroke-width="1.8" marker-end="url(#arrSky)"/>
+        <path d="M670 102 H704" stroke="#337c77" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
 
-      <!-- Stage 3 -->
-      <rect x="342" y="268" width="138" height="86" rx="8" fill="#eaf4f6" stroke="#5393a3" stroke-width="1.3"/>
-      <rect x="352" y="276" width="24" height="18" rx="4" fill="#0f4c5c"/>
-      <text x="364" y="289" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#fff">3</text>
-      <text x="382" y="289" font-size="12" font-weight="700" fill="#0f2530">隐式黏性求解</text>
-      <text x="352" y="309" font-size="11" fill="#465d66">精确 SPD 后向欧拉</text>
-      <text x="352" y="325" font-size="11" fill="#465d66">零同步批量 PCG</text>
-      <text x="352" y="341" font-size="11" fill="#465d66">容差 1e-8 · 记耗散</text>
+        <rect x="708" y="66" width="180" height="72" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="726" y="96" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">粗平衡力 CSF</text>
+        <text x="726" y="120" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#52696e">Gauss 零自力标定</text>
 
-      <line x1="481" y1="311" x2="495" y2="311" stroke="#0369a1" stroke-width="1.8" marker-end="url(#arrSky)"/>
+        <!-- Track 2 -->
+        <rect x="502" y="170" width="166" height="72" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="520" y="200" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">r = 8, 16 与壁面</text>
+        <text x="520" y="224" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#52696e">Hysing 隐式粘性</text>
 
-      <!-- Stage 4 -->
-      <rect x="498" y="268" width="138" height="86" rx="8" fill="#fef6e7" stroke="#d99a3c" stroke-width="1.3"/>
-      <rect x="508" y="276" width="24" height="18" rx="4" fill="#b45309"/>
-      <text x="520" y="289" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#fff">4</text>
-      <text x="538" y="289" font-size="12" font-weight="700" fill="#0f2530">曲率与钉扎力</text>
-      <text x="508" y="309" font-size="11" fill="#465d66">HF→抛物面→Fill</text>
-      <text x="508" y="325" font-size="11" fill="#465d66">Gauss 零自力标定</text>
-      <text x="508" y="341" font-size="11" fill="#465d66">Furmidge 壁面钉扎</text>
+        <path d="M670 206 H704" stroke="#337c77" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
 
-      <line x1="637" y1="311" x2="651" y2="311" stroke="#0369a1" stroke-width="1.8" marker-end="url(#arrSky)"/>
+        <rect x="708" y="170" width="180" height="72" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <text x="726" y="200" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">投影与 CFL 限幅</text>
+        <text x="726" y="224" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#52696e">剪切自适应 ns ≤ 12</text>
+      </svg>
+    </figure>
+    <p class="caption">图 2｜左：不同尺度气泡对应的局部细网格分辨率与数量分布；右：大泡走粗网格平衡力 CSF，微泡及壁面泡走 Δt-一致的 Hysing 隐式毛细松弛并含零自力修正。</p>
 
-      <!-- Stage 5 -->
-      <rect x="654" y="268" width="138" height="86" rx="8" fill="#edf8f1" stroke="#53a873" stroke-width="1.3"/>
-      <rect x="664" y="276" width="24" height="18" rx="4" fill="#15803d"/>
-      <text x="676" y="289" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#fff">5</text>
-      <text x="694" y="289" font-size="12" font-weight="700" fill="#0f2530">混合精度投影</text>
-      <text x="664" y="309" font-size="11" fill="#465d66">平衡力体力叠加</text>
-      <text x="664" y="325" font-size="11" fill="#465d66">FP64/FP32 MGPCG</text>
-      <text x="664" y="341" font-size="11" fill="#465d66">div ≤ 1e-9 · 限幅</text>
-
-      <line x1="793" y1="311" x2="807" y2="311" stroke="#0369a1" stroke-width="1.8" marker-end="url(#arrSky)"/>
-
-      <!-- Stage 6 -->
-      <rect x="810" y="268" width="138" height="86" rx="8" fill="#fbf0ef" stroke="#c87a74" stroke-width="1.3"/>
-      <rect x="820" y="276" width="24" height="18" rx="4" fill="#963f39"/>
-      <text x="832" y="289" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#fff">6</text>
-      <text x="848" y="289" font-size="12" font-weight="700" fill="#0f2530">破膜与回并</text>
-      <text x="820" y="309" font-size="11" fill="#465d66">排液变薄→保液破膜</text>
-      <text x="820" y="325" font-size="11" fill="#465d66">并入大气 label 0</text>
-      <text x="820" y="341" font-size="11" fill="#465d66">残屑守恒重吸收</text>
-    </svg>
-    <figcaption class="fig-cap">
-      <b>图 1：</b>双网格架构与单步时间分裂流水线。细补丁与粗网格之间通过 Toth–Roe 无散速度延拓（切格采用 2D <code>r×r</code> 共享内存 Neumann CG）和体积加权限制耦合，确保细→粗气相通量严格同步。
-    </figcaption>
-  </figure>
-
-  <div class="eq-box">
-    <div class="eq-line">ρ_f^(s+1) u_f^(s+1) = ρ_f^(s) u_f^(s) − Δt ∇·(m_l u* + m_g u*) + Δm_dil · uStart_f</div>
-    <div class="eq-note">
-      <strong>修正 Arrufat 等（2021）双控制体动量输运：</strong>在 x / y / z 三个方向扫描之间<strong>始终冻结 <code>uStart</code></strong>，彻底消除此前因方向间更新补偿速度导致的动量凭空增长（周期液滴动量误差由 +0.536% 降至舍入量级）。
+    <div class="equation" aria-label="公式 3">
+      <math display="block">
+        <mrow>
+          <msub><mi>κ</mi><mi>eff</mi></msub>
+          <mo>=</mo>
+          <mi>κ</mi><mo>−</mo>
+          <mfrac>
+            <msub><mi>F</mi><mrow><mi>net</mi><mo>,</mo><mi>d</mi></mrow></msub>
+            <mrow><mi>σ</mi><mo>∑</mo><mrow><mo>|</mo><mi>Δ</mi><mi>f</mi><mo>|</mo></mrow><mspace width="0.15em"/><msub><mi>A</mi><mi>f</mi></msub></mrow>
+          </mfrac>
+          <mo>,</mo>
+          <mspace width="2.2em"/>
+          <msup><mi>μ</mi><mo>*</mo></msup>
+          <mo>=</mo>
+          <msub><mi>μ</mi><mi>l</mi></msub>
+          <mo>+</mo>
+          <msub><mi>c</mi><mi>stab</mi></msub>
+          <mfrac>
+            <mrow><mi>σ</mi><mspace width="0.12em"/><mi>Δ</mi><msub><mi>t</mi><mi>sub</mi></msub></mrow>
+            <msub><mi>h</mi><mi>f</mi></msub>
+          </mfrac>
+          <mo>.</mo>
+        </mrow>
+      </math>
+      <span class="eq-number">(3)</span>
     </div>
-  </div>
+    <p>其中 <math><msub><mi>c</mi><mi>stab</mi></msub><mo>=</mo><mn>1</mn></math>（内部）或 <math><mn>2</mn></math>（壁面）。Gauss 零自力标定现已同时对壁面泡启用，消除了 20 个壁面泡的径向人工吸壁漂移。</p>
 
-  <!-- Section 2 -->
-  <h2 id="sec-ms"><span class="sec-num">02</span>多尺度自适应加密与分尺度毛细稳定化</h2>
-  <p class="lead">
-    啤酒杯中气泡直径横跨 <strong>30 倍</strong>（0.10–3.00 mm）。若全网格统一加密至 25 µm，需要约 <code>2560³</code>（168 亿）体素；我们按气泡直径自动分配加密倍率 <code>r</code>，并针对大泡与微泡采用分尺度毛细处理策略，避免微泡寄生流炸裂。
-  </p>
+    <!-- Section 3 -->
+    <h2 id="sec-3">3. 圆柱切壁滞后钉扎与自由面守恒破膜</h2>
+    <p>
+      曲壁切格采用统一的开孔面积阈值 <code>kFineCutZero = 0.05</code> 与单写者速度清零，配合施体体积保守通量界 <math><mrow><mo>[</mo><msub><mi>lo</mi><mi>F</mi></msub><mo>,</mo><msub><mi>hi</mi><mi>F</mi></msub><mo>]</mo></mrow></math> 和接触角滞后区间 <math><mrow><mo>[</mo><msup><mn>64</mn><mo>∘</mo></msup><mo>,</mo><msup><mn>116</mn><mo>∘</mo></msup><mo>]</mo></mrow></math>。
+      气泡到达自由面后经排液变薄触发保液开孔，将气相精确并入大气标签 0 并释放陈旧 Laplace 压力。
+    </p>
 
-  <figure class="fig-card">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" role="img" aria-label="多尺度局部加密与分尺度毛细稳定化示意图">
-      <title>多尺度局部加密与分尺度毛细稳定化</title>
-      <defs>
-        <marker id="arrT2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f4c5c"/>
-        </marker>
-        <marker id="arrA2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309"/>
-        </marker>
-      </defs>
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 295" role="img" aria-label="圆柱切壁滞后钉扎与自由面三态排液破膜">
+        <title>图 3：切壁滞后钉扎与自由面守恒破膜</title>
+        <defs>
+          <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="#337c77"/>
+          </marker>
+          <marker id="arr3w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="#a64b42"/>
+          </marker>
+        </defs>
+        <rect width="920" height="295" fill="#f6f9f8"/>
 
-      <!-- Left Panel: Local patch hierarchy -->
-      <rect x="16" y="14" width="468" height="302" rx="10" fill="#ffffff" stroke="#d5e1e5" stroke-width="1"/>
-      <text x="34" y="38" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0369a1">A. ADAPTIVE REFINEMENT · chooseRefinement(D, h_c)</text>
-      <text x="34" y="56" font-size="12" fill="#465d66">单个粗网格单元 h_c = 0.40 mm 内部按泡径自适应划分（保证 D / h_f ≥ 4）</text>
+        <!-- Left: curved wall pinning -->
+        <text x="34" y="38" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">圆柱玻璃杯壁钉扎（R = 30 mm）</text>
 
-      <!-- 4 miniature grids showing r=2, 4, 8, 16 -->
-      <!-- r=2 -->
-      <g transform="translate(38,74)">
-        <rect x="0" y="0" width="84" height="84" fill="#ebf5fb" stroke="#0369a1" stroke-width="1.8"/>
-        <line x1="42" y1="0" x2="42" y2="84" stroke="#7fb3d5" stroke-width="1"/>
-        <line x1="0" y1="42" x2="84" y2="42" stroke="#7fb3d5" stroke-width="1"/>
-        <circle cx="42" cy="42" r="24" fill="#ffffff" fill-opacity="0.72" stroke="#0f4c5c" stroke-width="1.5"/>
-        <text x="42" y="102" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#0369a1">r = 2</text>
-        <text x="42" y="117" text-anchor="middle" font-size="10.8" fill="#465d66">h_f = 0.20 mm</text>
-        <text x="42" y="132" text-anchor="middle" font-size="10.5" fill="#152e3b">1.6–3.0 mm · 18泡</text>
-      </g>
+        <!-- Solid wall region -->
+        <path d="M52 64 Q76 156 52 252 H32 V64 Z" fill="#dfe8e5"/>
+        <path d="M52 64 Q76 156 52 252" fill="none" stroke="#a64b42" stroke-width="2.6"/>
 
-      <!-- r=4 -->
-      <g transform="translate(148,74)">
-        <rect x="0" y="0" width="84" height="84" fill="#eaf4f6" stroke="#0f4c5c" stroke-width="1.8"/>
-        <path d="M21 0V84 M42 0V84 M63 0V84 M0 21H84 M0 42H84 M0 63H84" stroke="#8fb8c2" stroke-width="0.9"/>
-        <circle cx="42" cy="42" r="21" fill="#ffffff" fill-opacity="0.72" stroke="#0f4c5c" stroke-width="1.5"/>
-        <text x="42" y="102" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#0f4c5c">r = 4</text>
-        <text x="42" y="117" text-anchor="middle" font-size="10.8" fill="#465d66">h_f = 0.10 mm</text>
-        <text x="42" y="132" text-anchor="middle" font-size="10.5" fill="#152e3b">0.8–1.6 mm · 21泡</text>
-      </g>
+        <!-- Sessile bubble silhouette (flush with curved wall) -->
+        <path d="M60.9 110 C158 104, 184 132, 184 158 C184 184, 158 212, 60.9 206 Q67.1 158 60.9 110 Z" fill="#ffffff" stroke="#337c77" stroke-width="2"/>
+        <circle cx="60.9" cy="110" r="4.5" fill="#a64b42"/>
+        <circle cx="60.9" cy="206" r="4.5" fill="#a64b42"/>
+        <text x="126" y="164" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="600" fill="#203d43">CO₂</text>
+        <text x="90" y="99" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#a64b42">θr = 64°</text>
+        <text x="90" y="226" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#a64b42">θa = 116°</text>
 
-      <!-- r=8 -->
-      <g transform="translate(258,74)">
-        <rect x="0" y="0" width="84" height="84" fill="#fef6e7" stroke="#c87d1a" stroke-width="1.8"/>
-        <path d="M10.5 0V84 M21 0V84 M31.5 0V84 M42 0V84 M52.5 0V84 M63 0V84 M73.5 0V84 M0 10.5H84 M0 21H84 M0 31.5H84 M0 42H84 M0 52.5H84 M0 63H84 M0 73.5H84" stroke="#ebd1a2" stroke-width="0.65"/>
-        <circle cx="42" cy="42" r="19" fill="#ffffff" fill-opacity="0.78" stroke="#b45309" stroke-width="1.5"/>
-        <text x="42" y="102" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#b45309">r = 8</text>
-        <text x="42" y="117" text-anchor="middle" font-size="10.8" fill="#465d66">h_f = 0.05 mm</text>
-        <text x="42" y="132" text-anchor="middle" font-size="10.5" fill="#152e3b">0.4–0.8 mm · 21泡</text>
-      </g>
+        <!-- Force arrows -->
+        <line x1="212" y1="158" x2="212" y2="96" stroke="#337c77" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="226" y="106" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#203d43">浮力 F_buoy</text>
+        <line x1="212" y1="158" x2="212" y2="220" stroke="#a64b42" stroke-width="2" marker-end="url(#arr3w)"/>
+        <text x="226" y="218" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#a64b42">钉扎力 F_pin</text>
 
-      <!-- r=16 -->
-      <g transform="translate(368,74)">
-        <rect x="0" y="0" width="84" height="84" fill="#fbf0ef" stroke="#963f39" stroke-width="1.8"/>
-        <path d="M5.25 0V84 M10.5 0V84 M15.75 0V84 M21 0V84 M26.25 0V84 M31.5 0V84 M36.75 0V84 M42 0V84 M47.25 0V84 M52.5 0V84 M57.75 0V84 M63 0V84 M68.25 0V84 M73.5 0V84 M78.75 0V84 M0 5.25H84 M0 10.5H84 M0 15.75H84 M0 21H84 M0 26.25H84 M0 31.5H84 M0 36.75H84 M0 42H84 M0 47.25H84 M0 52.5H84 M0 57.75H84 M0 63H84 M0 68.25H84 M0 73.5H84 M0 78.75H84" stroke="#eccac6" stroke-width="0.4"/>
-        <circle cx="42" cy="42" r="14" fill="#ffffff" fill-opacity="0.85" stroke="#963f39" stroke-width="1.5"/>
-        <text x="42" y="102" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#963f39">r = 16</text>
-        <text x="42" y="117" text-anchor="middle" font-size="10.8" fill="#465d66">h_f = 0.025 mm</text>
-        <text x="42" y="132" text-anchor="middle" font-size="10.5" fill="#152e3b">0.1–0.4 mm · 40泡</text>
-      </g>
+        <text x="34" y="272" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#52696e">kFineCutZero = 0.05 · 施体保守通量 · 静稳漂移 0.118 µm</text>
 
-      <!-- Memory comparison bar -->
-      <rect x="34" y="226" width="432" height="72" rx="7" fill="#f4f8f9" stroke="#d5e4e8" stroke-width="1"/>
-      <text x="48" y="247" font-size="12" font-weight="700" fill="#0f2530">体素压缩比对比（等效 25 µm 全局分辨）：</text>
-      <text x="48" y="266" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#465d66">均匀 2560³ 网格</text>
-      <rect x="172" y="256" width="235" height="12" rx="3" fill="#cbd7db"/>
-      <text x="413" y="266" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#465d66">16.8 B</text>
-      <text x="48" y="286" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#0f4c5c">R1-v2 局部细补丁</text>
-      <rect x="172" y="276" width="6" height="12" rx="2" fill="#0f4c5c"/>
-      <text x="184" y="286" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f4c5c">1.03 M 体素（节省 16,330× · 零质点替代）</text>
+        <!-- Divider -->
+        <line x1="416" y1="28" x2="416" y2="272" stroke="#d5e2de" stroke-width="1"/>
 
-      <!-- Right Panel: Scale-separated capillary stabilization -->
-      <rect x="500" y="14" width="464" height="302" rx="10" fill="#ffffff" stroke="#d5e1e5" stroke-width="1"/>
-      <text x="518" y="38" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#b45309">B. SCALE-SEPARATED CAPILLARY STABILIZATION</text>
-      <text x="518" y="56" font-size="12" fill="#465d66">根据气泡尺度与是否触壁，自动分流至两条零寄生流毛细通道</text>
+        <!-- Right: 3-state cap venting -->
+        <text x="448" y="38" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">自由面三态排液破膜</text>
 
-      <!-- Branch A -->
-      <rect x="518" y="72" width="428" height="102" rx="8" fill="#ebf5fb" stroke="#5fa1c9" stroke-width="1.4"/>
-      <rect x="530" y="82" width="128" height="20" rx="4" fill="#0369a1"/>
-      <text x="594" y="96" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">r = 2, 4 内部气泡</text>
-      <text x="668" y="96" font-size="12" font-weight="700" fill="#0f2530">粗网格平衡力 CSF 路径</text>
-      <line x1="530" y1="110" x2="932" y2="110" stroke="#c3dced" stroke-width="1"/>
-      <g font-size="11.5" fill="#152e3b">
-        <rect x="530" y="120" width="118" height="40" rx="5" fill="#fff" stroke="#85b9d6"/>
-        <text x="589" y="137" text-anchor="middle" font-weight="700">细网格曲率估计</text>
-        <text x="589" y="152" text-anchor="middle" font-size="10.2" fill="#465d66">HF → 抛物面 → Fill</text>
-        <line x1="649" y1="140" x2="665" y2="140" stroke="#0f4c5c" stroke-width="1.6" marker-end="url(#arrT2)"/>
-        <rect x="668" y="120" width="122" height="40" rx="5" fill="#fff" stroke="#85b9d6"/>
-        <text x="729" y="137" text-anchor="middle" font-weight="700">限制至粗网格 κ</text>
-        <text x="729" y="152" text-anchor="middle" font-size="10.2" fill="#465d66">面积/体积加权</text>
-        <line x1="791" y1="140" x2="807" y2="140" stroke="#0f4c5c" stroke-width="1.6" marker-end="url(#arrT2)"/>
-        <rect x="810" y="120" width="124" height="40" rx="5" fill="#edf8f1" stroke="#53a873"/>
-        <text x="872" y="137" text-anchor="middle" font-weight="700" fill="#15803d">Gauss 零自力标定</text>
-        <text x="872" y="152" text-anchor="middle" font-size="10.2" fill="#465d66">扣除残余净力 F_net</text>
-      </g>
+        <rect x="448" y="68" width="128" height="148" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <line x1="466" y1="112" x2="558" y2="112" stroke="#85ada7" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <circle cx="512" cy="154" r="20" fill="#eaf3f1" stroke="#337c77" stroke-width="1.8"/>
+        <path d="M512 132 V117" stroke="#337c77" stroke-width="1.8" marker-end="url(#arr3)"/>
+        <text x="512" y="200" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#203d43">上浮</text>
 
-      <!-- Branch B -->
-      <rect x="518" y="188" width="428" height="110" rx="8" fill="#fef6e7" stroke="#d99a3c" stroke-width="1.4"/>
-      <rect x="530" y="198" width="150" height="20" rx="4" fill="#b45309"/>
-      <text x="605" y="212" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">r = 8, 16 及壁面泡</text>
-      <text x="690" y="212" font-size="12" font-weight="700" fill="#0f2530">细网格隐式毛细松弛路径</text>
-      <line x1="530" y1="226" x2="932" y2="226" stroke="#f0d9ab" stroke-width="1"/>
-      <g font-size="11.5" fill="#152e3b">
-        <rect x="530" y="236" width="130" height="48" rx="5" fill="#fff" stroke="#e4b76e"/>
-        <text x="595" y="253" text-anchor="middle" font-weight="700">Hysing 隐式粘性</text>
-        <text x="595" y="267" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.8" fill="#b45309">μ* = μ_l + c·σΔt/h_f</text>
-        <text x="595" y="279" text-anchor="middle" font-size="9.6" fill="#465d66">c=1 内部 · c=2 壁面</text>
-        <line x1="661" y1="260" x2="676" y2="260" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrA2)"/>
-        <rect x="679" y="236" width="122" height="48" rx="5" fill="#fff" stroke="#e4b76e"/>
-        <text x="740" y="253" text-anchor="middle" font-weight="700">Neumann 投影</text>
-        <text x="740" y="267" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.8" fill="#b45309">γ_k ≤ 0.20/CFL</text>
-        <text x="740" y="279" text-anchor="middle" font-size="9.6" fill="#465d66">无散标量切格限幅</text>
-        <line x1="802" y1="260" x2="817" y2="260" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrA2)"/>
-        <rect x="820" y="236" width="114" height="48" rx="5" fill="#fbf0ef" stroke="#c87a74"/>
-        <text x="877" y="253" text-anchor="middle" font-weight="700" fill="#963f39">剪切自适应子步</text>
-        <text x="877" y="267" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.8" fill="#963f39">ns ∈ {1,2,4,8,12}</text>
-        <text x="877" y="279" text-anchor="middle" font-size="9.6" fill="#465d66">含 Gauss 零自力</text>
-      </g>
-    </svg>
-    <figcaption class="fig-cap">
-      <b>图 2：</b>(A) <code>chooseRefinement</code> 将 0.10–3.00 mm 全谱气泡均解析至 <code>D/h_f ≥ 4</code>，体素占用较均匀 <code>2560³</code> 压缩 16,330 倍；(B) 对小尺度与壁面气泡启用 Δt-一致的 Hysing Stokes–Brinkman 隐式毛细松弛（3 分量并行 RB-SOR）与无散标量切格 CFL 限幅。
-    </figcaption>
-  </figure>
+        <path d="M580 142 H604" stroke="#337c77" stroke-width="2" fill="none" marker-end="url(#arr3)"/>
 
-  <div class="eq-box amber">
-    <div class="eq-line">κ_eff = κ − F_net,d / (σ · ∑ |Δf| · A_f) &nbsp;&nbsp;|&nbsp;&nbsp; μ* = μ_l + c_stab · σ Δt_sub / h_f &nbsp;(c_stab = 1 内部, 2 壁面)</div>
-    <div class="eq-note">
-      <strong>零自力与无条件毛细稳态：</strong>Gauss 闭曲面定理要求闭合气泡净毛细力 <code>∮ σ κ n dS ≡ 0</code>；对离散残余净力进行常曲率平移修正（<strong>现已同时对壁面泡启用</strong>，消除全部 20 个壁面泡的径向人工吸壁漂移）。
+        <rect x="608" y="68" width="128" height="148" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <path d="M624 126 Q672 90 720 126" fill="none" stroke="#337c77" stroke-width="1.8"/>
+        <ellipse cx="672" cy="138" rx="28" ry="16" fill="#eaf3f1" stroke="#337c77" stroke-width="1.8"/>
+        <text x="672" y="200" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#203d43">排液变薄</text>
+
+        <path d="M740 142 H764" stroke="#337c77" stroke-width="2" fill="none" marker-end="url(#arr3)"/>
+
+        <rect x="768" y="68" width="124" height="148" rx="8" fill="#ffffff" stroke="#85ada7" stroke-width="1.5"/>
+        <path d="M784 122 Q816 122 820 142 Q830 158 840 142 Q844 122 876 122" fill="none" stroke="#337c77" stroke-width="2"/>
+        <path d="M830 142 V108" stroke="#a64b42" stroke-width="1.8" marker-end="url(#arr3w)"/>
+        <text x="830" y="200" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#203d43">破膜开孔</text>
+
+        <text x="448" y="272" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#52696e">V_liq 相对误差 ~10⁻¹⁰ · 尾迹微屑（&lt;10⁻⁴ 体积）守恒回并</text>
+      </svg>
+    </figure>
+    <p class="caption">图 3｜左：曲壁切格上的 Furmidge–Dussan 接触角滞后钉扎平衡；右：自由面排液变薄与保液开孔过程。对于 <code>boxExp &gt; 2.0</code> 的极端尾迹微屑，仅回收体积占比 &lt;10⁻⁴ 且最大分数 &lt;0.05 的游离碎屑并精确回注主泡界面，不合并真实大尺度分裂。</p>
+
+    <div class="equation" aria-label="公式 4">
+      <math display="block">
+        <mrow>
+          <msub><mi>F</mi><mrow><mi>pin</mi><mo>,</mo><mi>max</mi></mrow></msub>
+          <mo>=</mo>
+          <mi>π</mi><msub><mi>r</mi><mi>c</mi></msub><mi>σ</mi>
+          <mrow><mo>(</mo><mi>cos</mi><msub><mi>θ</mi><mi>r</mi></msub><mo>−</mo><mi>cos</mi><msub><mi>θ</mi><mi>a</mi></msub><mo>)</mo></mrow>
+          <mo>,</mo>
+          <mspace width="2.2em"/>
+          <msub><mi>F</mi><mi>buoy</mi></msub>
+          <mo>=</mo>
+          <mrow><mo>(</mo><msub><mi>ρ</mi><mi>l</mi></msub><mo>−</mo><msub><mi>ρ</mi><mi>g</mi></msub><mo>)</mo></mrow>
+          <mi>g</mi><msub><mi>V</mi><mi>g</mi></msub>
+          <mo>.</mo>
+        </mrow>
+      </math>
+      <span class="eq-number">(4)</span>
     </div>
-  </div>
 
-  <!-- Section 3 -->
-  <h2 id="sec-wall"><span class="sec-num">03</span>圆柱切格三相钉扎、自由面破膜与残屑守恒回并</h2>
-  <p class="lead">
-    R1-v2 针对真实曲壁啤酒杯修复了 4 项底层切格数值缺陷（统一开孔阈值、单写者速度清零、施体体积保守通量界与壁面 Gauss 零自力），并将自由面排液破膜与极端尾迹残屑回并统一纳入严格的液相体积守恒约束。
-  </p>
-
-  <figure class="fig-card">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" role="img" aria-label="圆柱切格三相钉扎与自由面守恒破膜示意图">
-      <title>圆柱切格三相钉扎与自由面守恒破膜</title>
-      <defs>
-        <marker id="arrG3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#15803d"/>
-        </marker>
-        <marker id="arrC3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#963f39"/>
-        </marker>
-      </defs>
-
-      <!-- Left: Curved Cut-Wall Pinning -->
-      <rect x="16" y="14" width="468" height="302" rx="10" fill="#ffffff" stroke="#d5e1e5" stroke-width="1"/>
-      <text x="34" y="38" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#963f39">A. CURVED CUT-WALL PINNING (R = 30 mm)</text>
-
-      <!-- Glass wall + liquid region -->
-      <rect x="34" y="56" width="52" height="240" fill="#dfe8ec" stroke="#8aa0a9" stroke-width="1"/>
-      <text x="60" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#465d66" transform="rotate(-90 60 176)">玻璃杯壁 (solid)</text>
-      <!-- Subtle curved cut-cell grid -->
-      <g stroke="#d7e4ea" stroke-width="0.8" fill="none">
-        <rect x="86" y="70" width="190" height="210"/>
-        <line x1="124" y1="70" x2="124" y2="280"/>
-        <line x1="162" y1="70" x2="162" y2="280"/>
-        <line x1="200" y1="70" x2="200" y2="280"/>
-        <line x1="238" y1="70" x2="238" y2="280"/>
-        <line x1="86" y1="112" x2="276" y2="112"/>
-        <line x1="86" y1="154" x2="276" y2="154"/>
-        <line x1="86" y1="196" x2="276" y2="196"/>
-        <line x1="86" y1="238" x2="276" y2="238"/>
-      </g>
-      <!-- Slight curved wall silhouette -->
-      <path d="M 86 56 Q 100 176 86 296 L 86 296 Z" fill="#dfe8ec" stroke="#5b7682" stroke-width="1.8"/>
-      <!-- Sessile bubble on curved wall -->
-      <path d="M 93 128 C 166 122, 184 150, 184 176 C 184 202, 166 230, 93 224 Z" fill="#ebf5fb" stroke="#0369a1" stroke-width="2.1"/>
-      <text x="139" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f4c5c">CO₂</text>
-      <text x="139" y="190" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">r_c 干斑</text>
-      <!-- Contact line markers -->
-      <circle cx="93" cy="128" r="4.5" fill="#963f39"/>
-      <circle cx="93" cy="224" r="4.5" fill="#963f39"/>
-      <text x="108" y="121" font-family="ui-monospace, Consolas, monospace" font-size="10.2" font-weight="700" fill="#963f39">θ_r = 64°</text>
-      <text x="108" y="238" font-family="ui-monospace, Consolas, monospace" font-size="10.2" font-weight="700" fill="#963f39">θ_a = 116°</text>
-      <!-- Buoyancy vs Pinning force arrows -->
-      <line x1="139" y1="158" x2="139" y2="96" stroke="#15803d" stroke-width="2" marker-end="url(#arrG3)"/>
-      <text x="148" y="106" font-size="10.5" font-weight="700" fill="#15803d">F_buoy</text>
-      <line x1="93" y1="176" x2="93" y2="262" stroke="#963f39" stroke-width="2" marker-end="url(#arrC3)"/>
-      <text x="101" y="264" font-size="10.5" font-weight="700" fill="#963f39">F_pin</text>
-
-      <!-- Callout list of 4 fixes -->
-      <g font-size="11.5" fill="#152e3b">
-        <rect x="288" y="64" width="180" height="50" rx="6" fill="#fbf0ef" stroke="#e4c2be"/>
-        <text x="298" y="81" font-weight="700" fill="#963f39">① 统一开孔判据</text>
-        <text x="298" y="96" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#465d66">kFineCutZero = 0.05</text>
-        <text x="298" y="108" font-size="10" fill="#465d66">单写者消除清零竞态</text>
-
-        <rect x="288" y="122" width="180" height="50" rx="6" fill="#fef6e7" stroke="#ebd3a7"/>
-        <text x="298" y="139" font-weight="700" fill="#b45309">② 施体保守通量界</text>
-        <text x="298" y="154" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#465d66">flux ∈ [loF, hiF]</text>
-        <text x="298" y="166" font-size="10" fill="#465d66">禁止切格过冲/负体积</text>
-
-        <rect x="288" y="180" width="180" height="50" rx="6" fill="#edf8f1" stroke="#b7e1c4"/>
-        <text x="298" y="197" font-weight="700" fill="#15803d">③ 壁面 Gauss 零自力</text>
-        <text x="298" y="212" font-size="10" fill="#465d66">消除 20/20 人工径向吸壁</text>
-        <text x="298" y="224" font-family="ui-monospace, Consolas, monospace" font-size="9.8" fill="#15803d">dyWall: 56× ↓ (0.118 µm)</text>
-
-        <rect x="288" y="238" width="180" height="50" rx="6" fill="#ebf5fb" stroke="#b7d5e8"/>
-        <text x="298" y="255" font-weight="700" fill="#0369a1">④ Furmidge 滞后钉扎</text>
-        <text x="298" y="270" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">π r_c σ (cosθ_r−cosθ_a)</text>
-        <text x="298" y="282" font-size="10" fill="#465d66">无散标量 CFL 限幅</text>
-      </g>
-
-      <!-- Right: Cap Venting & Flotsam Reabsorption -->
-      <rect x="500" y="14" width="464" height="302" rx="10" fill="#ffffff" stroke="#d5e1e5" stroke-width="1"/>
-      <text x="518" y="38" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f4c5c">B. CAP VENTING &amp; CONSERVATIVE FLOTSAM REABSORPTION</text>
-
-      <!-- 3-state machine -->
-      <rect x="518" y="54" width="128" height="106" rx="8" fill="#ebf5fb" stroke="#5fa1c9" stroke-width="1.4"/>
-      <text x="582" y="72" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Submerged</text>
-      <line x1="528" y1="86" x2="636" y2="86" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="3,2"/>
-      <circle cx="582" cy="118" r="17" fill="#ffffff" stroke="#0f4c5c" stroke-width="1.8"/>
-      <path d="M582 104 V91" stroke="#15803d" stroke-width="1.5" marker-end="url(#arrG3)"/>
-      <text x="582" y="149" text-anchor="middle" font-size="10.2" fill="#465d66">浮升接近液面</text>
-
-      <line x1="647" y1="107" x2="665" y2="107" stroke="#0f4c5c" stroke-width="1.8" marker-end="url(#arrG3)"/>
-
-      <rect x="668" y="54" width="128" height="106" rx="8" fill="#fef6e7" stroke="#d99a3c" stroke-width="1.4"/>
-      <text x="732" y="72" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b45309">Draining</text>
-      <path d="M678 96 Q732 68 786 96" fill="none" stroke="#0369a1" stroke-width="2"/>
-      <ellipse cx="732" cy="106" rx="26" ry="15" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
-      <text x="732" y="135" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.3" fill="#b45309">dh/dt ∝ −h^2.5/R^3.5</text>
-      <text x="732" y="149" text-anchor="middle" font-size="10.2" fill="#465d66">Lhuissier 排液减薄</text>
-
-      <line x1="797" y1="107" x2="815" y2="107" stroke="#963f39" stroke-width="1.8" marker-end="url(#arrC3)"/>
-
-      <rect x="818" y="54" width="128" height="106" rx="8" fill="#fbf0ef" stroke="#c87a74" stroke-width="1.4"/>
-      <text x="882" y="72" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#963f39">Popped</text>
-      <path d="M828 92 Q862 92 868 112 Q882 128 896 112 Q902 92 936 92" fill="none" stroke="#0369a1" stroke-width="2"/>
-      <line x1="882" y1="115" x2="882" y2="85" stroke="#963f39" stroke-width="1.7" marker-end="url(#arrC3)"/>
-      <text x="882" y="135" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.3" fill="#963f39">gas → label 0</text>
-      <text x="882" y="149" text-anchor="middle" font-size="10.2" fill="#465d66">V_liq 误差 ~10⁻¹⁰</text>
-
-      <!-- Flotsam reabsorption inset -->
-      <rect x="518" y="178" width="428" height="118" rx="8" fill="#f4f8f9" stroke="#b8d3db" stroke-width="1.2"/>
-      <text x="534" y="199" font-size="12" font-weight="700" fill="#0f2530">亚网格尾迹残屑严格守恒回并（reabsorbFineFlotsamForBubble）</text>
-      <!-- Visual main bubble + tiny speck -->
-      <circle cx="585" cy="246" r="27" fill="#ebf5fb" stroke="#0f4c5c" stroke-width="2"/>
-      <text x="585" y="250" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f4c5c">主泡</text>
-      <circle cx="655" cy="262" r="4" fill="#d99a3c" stroke="#b45309" stroke-width="1"/>
-      <text x="655" y="279" text-anchor="middle" font-size="9.3" fill="#b45309">微屑</text>
-      <path d="M 651 258 Q 634 242 613 245" fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="3,2" marker-end="url(#arrG3)"/>
-      <text x="633" y="238" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">dGas 守恒</text>
-      <!-- Trigger rules -->
-      <g font-size="11.2" fill="#152e3b">
-        <text x="698" y="224">• 仅当 <tspan font-family="ui-monospace, Consolas, monospace" font-weight="700">boxExp &gt; 2.0</tspan> 时触发</text>
-        <text x="698" y="244">• 仅清除 <tspan font-family="ui-monospace, Consolas, monospace" font-weight="700">compVol &lt; 10⁻⁴ V_k</tspan></text>
-        <text x="698" y="262">&#160;&#160;且 <tspan font-family="ui-monospace, Consolas, monospace" font-weight="700">compMaxF &lt; 0.05</tspan> 游离微屑</text>
-        <text x="698" y="282">• 精确回注主泡界面 · 绝不误合并真分裂</text>
-      </g>
-    </svg>
-    <figcaption class="fig-cap">
-      <b>图 3：</b>(A) 弯曲圆柱壁面上的 4 项第一性原理切格修复，根治 <code>lbl=13</code> 在 t=200 ms 的早期拓扑异常与壁面漂移；(B) 自由面三态排液破膜（<code>unifyBubbleIntoBathKernel</code> 并入大气并释放陈旧 Laplace 压力，记账表面能 <code>ΔE_s</code>）与严格守恒的亚网格尾迹残屑回并。
-    </figcaption>
-  </figure>
-
-  <!-- Section 4 -->
-  <h2 id="sec-gpu"><span class="sec-num">04</span>物理零改动的 GPU 核融合加速与动态算力礼让</h2>
-  <p class="lead">
-    未优化版本在 0.1 s 上耗时 <code>69.7 分钟</code>（逾 80% 损耗在细碎 kernel 发射、重复 <code>atan2</code> 切格求积与host同步）。R1-v2 在<strong>完全保持控制方程与步数一致</strong>的前提下，通过 4 项 GPU 优化实现 <strong>7.55×</strong> 实测提速，并内置 NVML 动态剩余算力调度器。
-  </p>
-
-  <figure class="fig-card">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" role="img" aria-label="GPU核融合加速与NVML动态剩余算力礼让图">
-      <title>GPU 核融合加速与动态算力礼让</title>
-
-      <!-- Left: Speedup chart + 4 pillars -->
-      <rect x="16" y="14" width="564" height="302" rx="10" fill="#ffffff" stroke="#d5e1e5" stroke-width="1"/>
-      <text x="34" y="38" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#b45309">A. LOSSLESS GPU FUSION · 100 ms BENCHMARK (1,574 STEPS)</text>
-
-      <!-- Horizontal Bar Comparison -->
-      <text x="34" y="71" font-size="12" font-weight="700" fill="#465d66">未融合基线</text>
-      <text x="34" y="86" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#6b7f87">~39k launches · 324 syncs</text>
-      <rect x="192" y="61" width="300" height="24" rx="5" fill="#cbd7db"/>
-      <text x="498" y="77" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#465d66">4,182.6 s</text>
-
-      <text x="34" y="114" font-size="12" font-weight="700" fill="#0f4c5c">R1-v2 融合优化</text>
-      <text x="34" y="129" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#0f4c5c">|ΔEk/Ek| = 0.299% · 同 2 泡破膜</text>
-      <rect x="192" y="104" width="40" height="24" rx="5" fill="#0f4c5c"/>
-      <text x="240" y="120" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#0f4c5c">554.3 s（9.2 min）</text>
-      <rect x="380" y="103" width="88" height="26" rx="5" fill="#edf8f1" stroke="#53a873" stroke-width="1.2"/>
-      <text x="424" y="120" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#15803d">7.55× 提速</text>
-
-      <line x1="34" y1="146" x2="562" y2="146" stroke="#e3eaed" stroke-width="1"/>
-
-      <!-- 4 Pillars Grid -->
-      <rect x="34" y="160" width="256" height="64" rx="7" fill="#f7fafb" stroke="#cfe0e5"/>
-      <text x="46" y="180" font-size="12" font-weight="700" fill="#0f2530">① 切格几何预计算缓存</text>
-      <text x="46" y="198" font-size="10.8" fill="#465d66">预存 fineCellVol / fineFaceArea</text>
-      <text x="46" y="213" font-size="10.4" fill="#0f4c5c">消除每步 1.65 s 的重复 FP64 atan2/sqrt</text>
-
-      <rect x="306" y="160" width="256" height="64" rx="7" fill="#f7fafb" stroke="#cfe0e5"/>
-      <text x="318" y="180" font-size="12" font-weight="700" fill="#0f2530">② 统一并行波次调度</text>
-      <text x="318" y="198" font-size="10.8" fill="#465d66">dFineDtSub 按泡独立步长并行推进</text>
-      <text x="318" y="213" font-size="10.4" fill="#0f4c5c">串行分组 27 波 → 统一 12 波（位精确）</text>
-
-      <rect x="34" y="236" width="256" height="64" rx="7" fill="#fef6e7" stroke="#f0d7a7"/>
-      <text x="46" y="256" font-size="12" font-weight="700" fill="#0f2530">③ 3 分量并行 FP64 RB-SOR</text>
-      <text x="46" y="274" font-size="10.8" fill="#465d66">dim3(nBub, 3) × 512 线程 · FastDiv32</text>
-      <text x="46" y="289" font-size="10.4" fill="#b45309">HasCut 模板特化 · 保持纯 IEEE FP64</text>
-
-      <rect x="306" y="236" width="256" height="64" rx="7" fill="#edf8f1" stroke="#b7e1c4"/>
-      <text x="318" y="256" font-size="12" font-weight="700" fill="#0f2530">④ FP64 迭代修正 + FP32 PCG</text>
-      <text x="318" y="274" font-size="10.8" fill="#465d66">外层 FP64 残差 ≤1e-20 · 内层 FP32 ≤160步</text>
-      <text x="318" y="289" font-size="10.4" fill="#15803d">榨干 5090 64:1 算力比 · 零额外显存</text>
-
-      <!-- Right: NVML Dynamic GPU Governor curve -->
-      <rect x="596" y="14" width="368" height="302" rx="10" fill="#ffffff" stroke="#d5e1e5" stroke-width="1"/>
-      <text x="614" y="38" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#15803d">B. NvmlGpuGovernor (--gpu-share-auto)</text>
-      <text x="614" y="56" font-size="11.5" fill="#465d66">无人占用则满血跑，他人占用则只吃剩余算力</text>
-
-      <!-- Plot area -->
-      <g transform="translate(646,78)">
-        <!-- Gridlines -->
-        <rect x="0" y="0" width="280" height="170" fill="#f9fbfb" stroke="#cbd7db" stroke-width="1"/>
-        <line x1="0" y1="85" x2="280" y2="85" stroke="#e3eaed" stroke-dasharray="3,3"/>
-        <line x1="28" y1="0" x2="28" y2="170" stroke="#e3eaed" stroke-dasharray="3,3"/>
-        <line x1="140" y1="0" x2="140" y2="170" stroke="#e3eaed" stroke-dasharray="3,3"/>
-        <line x1="252" y1="0" x2="252" y2="170" stroke="#e3eaed" stroke-dasharray="3,3"/>
-
-        <!-- Shaded budget region -->
-        <polygon points="0,0 28,0 28,25.5 252,161.5 252,170 280,170 280,170 0,170" fill="#15803d" fill-opacity="0.12"/>
-        <!-- Piecewise curve: other <10% -> 100%; 10..89% -> (95-other)%; >=90% -> 0% -->
-        <polyline points="0,0 28,0 28,25.5 252,161.5 252,170 280,170" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linejoin="round"/>
-        <!-- Example dot: other=75% -> 20% -->
-        <circle cx="210" cy="136" r="4.5" fill="#b45309" stroke="#fff" stroke-width="1.5"/>
-        <line x1="210" y1="136" x2="210" y2="170" stroke="#b45309" stroke-width="1" stroke-dasharray="2,2"/>
-        <text x="206" y="126" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b45309">75% → 20%</text>
-
-        <!-- Labels -->
-        <text x="14" y="18" text-anchor="middle" font-size="9.2" font-weight="700" fill="#15803d">满血</text>
-        <text x="266" y="158" text-anchor="middle" font-size="9.2" font-weight="700" fill="#963f39">礼让</text>
-
-        <!-- Y ticks -->
-        <text x="-6" y="5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">100%</text>
-        <text x="-6" y="89" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">50%</text>
-        <text x="-6" y="173" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">0%</text>
-        <!-- X ticks -->
-        <text x="0" y="184" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">0%</text>
-        <text x="28" y="184" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">10%</text>
-        <text x="140" y="184" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">50%</text>
-        <text x="252" y="184" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">90%</text>
-        <text x="280" y="184" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#465d66">100%</text>
-        <text x="140" y="200" text-anchor="middle" font-size="10.5" fill="#465d66">其他进程 GPU 占用率 (other_util)</text>
-        <text x="-38" y="85" text-anchor="middle" font-size="10.5" fill="#465d66" transform="rotate(-90 -38 85)">VEIL 占空比预算</text>
-      </g>
-
-      <rect x="614" y="286" width="332" height="19" rx="4" fill="#edf8f1"/>
-      <text x="780" y="299" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.7" fill="#15803d">每 15 s 探测 + 1.1 s NVML 衰减窗等待 → 零误触发</text>
-    </svg>
-    <figcaption class="fig-cap">
-      <b>图 4：</b>(A) 4 项无损 GPU 优化将 100 ms 实测时间压至 554.3 s（7.55×），步数完全一致且不改变物理方程；(B) <code>NvmlGpuGovernor</code> 通过 1.1 s 采样衰减窗避开 NVML 自触发，按 <code>budget = clamp((95 − other)/100, 0.05, 1)</code> 动态分配剩余算力。
-    </figcaption>
-  </figure>
-
-  <!-- Section 5 -->
-  <h2 id="sec-eq"><span class="sec-num">05</span>控制方程与诚实物理边界</h2>
-  <p class="lead">
-    严格区分“全三维第一性原理求解”与“亚网格闭合假设”，避免夸大结论：
-  </p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th style="width:18%">模块</th>
-          <th style="width:44%">控制方程 / 离散形式</th>
-          <th style="width:38%">诚实假设与物理边界</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Multi-VOF 界面</strong><br><span class="mono">Cirrus-PLIC FP64</span></td>
-          <td>对每个气相标签 <code>k=1..100</code> 与自由面 <code>0</code> 独立执行 <code>MYCS</code> 法向 + 解析 PLIC 平面截切与三向方向分裂输运；细补丁经 <code>PlicRefinement.h</code> 体积加权限制回粗网格。</td>
-          <td>液相体积由 <code>1 − Σc_k</code> 反解闭合，零人工重新归一化；小尺度气泡最低仍受 <code>D/h_f ≥ 4</code> 离散分辨率限制。</td>
-        </tr>
-        <tr>
-          <td><strong>质量–动量一致</strong><br><span class="mono">Fixed Arrufat</span></td>
-          <td>双控制体交错动量守恒，三向扫描间严格冻结 <code>uStart</code>（<code>Arrufat et al. 2021 Eqs. 49–51</code>），并计入细补丁同步气相通量 <code>fineGasFlux3</code>。</td>
-          <td>粗网格承担全局速度与压力场（<code>h_c = 0.40 mm</code>）；极细尾迹涡流低于粗网格尺度时由平均场承载。</td>
-        </tr>
-        <tr>
-          <td><strong>黏性与压力投影</strong><br><span class="mono">SPD + MGPCG</span></td>
-          <td>精确 SPD 后向欧拉隐式黏性（<code>tol = 1e-8</code>）；混合精度 FP64/FP32 MGPCG 投影（<code>div ≤ 1e-9</code>）；细补丁内层采用 FP64 迭代修正 + FP32 Jacobi-PCG。</td>
-          <td>啤酒液相按牛顿流体（<code>μ_l = 1.80 mPa·s</code>）建模，暂未耦合非牛顿流变或麦芽蛋白吸附 Marangoni 弹性膜应力。</td>
-        </tr>
-        <tr>
-          <td><strong>分尺度表面张力</strong><br><span class="mono">Popinet + Hysing</span></td>
-          <td><code>HF → 抛物面 → Fill</code> 曲率层次 + Gauss 零自力标定；<code>r=8,16</code> 与壁面泡启用 <code>μ* = μ_l + c·σΔt/h_f</code> 隐式 Helmholtz 松弛与无散切格 CFL 限幅。</td>
-          <td><code>c_stab = 1/2</code> 引入 Δt-一致的局部数值毛细阻尼，用于消除微泡寄生流并维持长时间尺度稳定，不影响稳态 Laplace 平衡。</td>
-        </tr>
-        <tr>
-          <td><strong>圆柱切格钉扎</strong><br><span class="mono">Furmidge–Dussan</span></td>
-          <td><code>cutPlane</code> 强制接触角滞后区间 <code>[64°, 116°]</code>；钉扎力上限 <code>F_pin,max = π r_c σ (cosθ_r − cosθ_a)</code>，统一开孔阈值 <code>kFineCutZero = 0.05</code>。</td>
-          <td>假设玻璃杯壁宏观均一且固定 <code>θ_r/θ_a</code>，未显式刻画微观成核凹坑形貌与动态润湿迟滞速率效应。</td>
-        </tr>
-        <tr>
-          <td><strong>自由面泡帽破膜</strong><br><span class="mono">Cap Venting</span></td>
-          <td>三态状态机（<code>Submerged → Draining → Popped</code>）；亚网格膜厚遵循 Lhuissier–Villermaux 排液律 <code>dh/dt = −3.5 σ ℓ_c h^2.5 / (μ_l R^3.5)</code>；破膜将气相严格并入大气并记录 <code>ΔE_s</code>。</td>
-          <td>属于<strong>亚网格润滑/Taylor–Culick 闭合</strong>：在三维网格无法分辨纳米级泡帽液膜时触发保液开孔，气泡实验寿命需配合实液配方标定。</td>
-        </tr>
-        <tr>
-          <td><strong>尾迹残屑回并</strong><br><span class="mono">Flotsam Guard</span></td>
-          <td>仅在 <code>boxExp &gt; 2.0</code> 时触发，仅回收满足 <code>compVol &lt; 10⁻⁴ V_k</code> 且 <code>compMaxF &lt; 0.05</code> 的游离微屑，并将精确气量 <code>dGas</code> 回注主泡界面格。</td>
-          <td>防止个别 3–4 格极低体积分数（~10⁻⁷ V_k）尾迹碎屑撑爆包围盒；真实大尺度气泡分裂完全不受影响。</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Section 6 -->
-  <h2 id="sec-val"><span class="sec-num">06</span>实测验证总览（9/9 自检 · 100 ms 等价 · 2.0 s 推进）</h2>
-  <p class="lead">
-    当前二进制通过全部 9 项 GPU 物理与算子自检，并在 100 ms 生产基准上验证了 <strong>7.55×</strong> 无损加速与严格守恒精度。
-  </p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th style="width:16%">自检项目</th>
-          <th style="width:28%">验证目标</th>
-          <th style="width:46%">关键实测指标（RTX 5090 · <code>task-9182</code> · 6m21s）</th>
-          <th style="width:10%">结论</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td class="mono"><strong>T1</strong> 静水</td><td>静力平衡与零伪流</td><td class="mono">vol_err=0 · max_u=0 · div=0</td><td><span class="pass">PASS</span></td></tr>
-        <tr><td class="mono"><strong>T2</strong> 毛细波</td><td>表面能–动能耗散衰减</td><td class="mono">hRms 0.2853→0.2056 mm · eM 26.99→26.90 µJ · div=6.53e-13</td><td><span class="pass">PASS</span></td></tr>
-        <tr><td class="mono"><strong>T3</strong> 零重力 Laplace</td><td>多尺度静泡寄生流与凝聚</td><td class="mono">max_u=0.00636 · drift/R=0.0496 · vol_err=1.38e-10 · nMaj=1</td><td><span class="pass">PASS</span></td></tr>
-        <tr><td class="mono"><strong>T4</strong> 自适应子步</td><td>剪切子步守恒与拓扑</td><td class="mono">ns=[1,2,4] · vol_err=5.35e-13 · nMaj=1 · minLF=1</td><td><span class="pass">PASS</span></td></tr>
-        <tr><td class="mono"><strong>T5</strong> 单泡上浮</td><td>浮升速度与能量收支</td><td class="mono">vyEnd=0.1184 · eGain 0.1083 vs 0.1645 µJ · vol_err=1.43e-10</td><td><span class="pass">PASS</span></td></tr>
-        <tr><td class="mono"><strong>T5b</strong> 微泡上浮</td><td><code>r=4, 8</code> 尺度响应与守恒</td><td class="mono">vyR4=0.0818 · vyR8=0.0426 · liq_err=1.47e-13 · div=1.29e-10</td><td><span class="pass">PASS</span></td></tr>
-        <tr><td class="mono"><strong>T6</strong> 细泡强变形</td><td><code>r=8, 16</code> 包围盒扩展稳态</td><td class="mono">nMaj=1 · minLF=1 · be_r8=1.091 · be_r16=1.175 · vol_err=4.89e-10</td><td><span class="pass">PASS</span></td></tr>
-        <tr><td class="mono"><strong>T7</strong> 壁面+破膜</td><td>钉扎静稳（56×↑）与保液开孔</td><td class="mono">dyWall=0.000118 mm · wallVy=0.000245 m/s · vol_err=7.19e-15</td><td><span class="pass">PASS</span></td></tr>
-        <tr><td class="mono"><strong>T8</strong> PLIC 算子</td><td>延拓/限制/通量精度与吞吐</td><td class="mono">op_err=4.44e-16 · restr=1.97e-15 · liq=3.69e-16 · 91.36 ms/step</td><td><span class="pass">PASS</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="two-col">
-    <div class="mini">
-      <span class="k amber">100 ms 无损加速对照</span><br>
-      <strong>554.3 s</strong> vs 基线 <strong>4,182.6 s</strong>（<strong>7.55×</strong>，同 1,574 步）<br>
-      破膜数 <code>pop = 2</code>（完全一致）· <code>|ΔEk/Ek| = 0.2985%</code><br>
-      <code>max_n_major = 1</code> · <code>max_box_exp = 1.374</code>（基线 3.467）<br>
-      <code>liq_rel_err = -6.77e-12</code>（改善 52×）· <code>max_div = 7.95e-10</code>
+    <div class="equation" aria-label="公式 5">
+      <math display="block">
+        <mrow>
+          <mfrac><mrow><mi>d</mi><mi>h</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+          <mo>=</mo>
+          <mo>−</mo><mn>3.5</mn>
+          <mfrac>
+            <mrow><mi>σ</mi><mspace width="0.12em"/><msub><mi>ℓ</mi><mi>c</mi></msub></mrow>
+            <mrow><msub><mi>μ</mi><mi>l</mi></msub><mspace width="0.12em"/><msup><mi>R</mi><mn>3.5</mn></msup></mrow>
+          </mfrac>
+          <msup><mi>h</mi><mn>2.5</mn></msup>
+          <mo>,</mo>
+          <mspace width="2.2em"/>
+          <msub><mi>ℓ</mi><mi>c</mi></msub>
+          <mo>=</mo>
+          <msqrt>
+            <mfrac><mi>σ</mi><mrow><msub><mi>ρ</mi><mi>l</mi></msub><mi>g</mi></mrow></mfrac>
+          </msqrt>
+          <mo>.</mo>
+        </mrow>
+      </math>
+      <span class="eq-number">(5)</span>
     </div>
-    <div class="mini">
-      <span class="k green">2.0 s 生产运行实时状态（2026-12-20）</span><br>
-      任务 <code>cup60mm_r1_v2_2000ms</code> · 已推进至 <strong>t = 980.0 ms</strong><br>
-      <code>steps = 15,267</code> · 活跃 <code>56</code> / <strong>已破膜 44 泡</strong><br>
-      <code>max_n_major = 1</code> · <code>minLF = 0.9944</code> · <code>maxU = 0.0615 m/s</code><br>
-      <code>max_vol_err = 1.54e-5</code> · <code>liq_rel_err = -1.23e-10</code> · <code>div = 8.77e-13</code>
-    </div>
-  </div>
 
-  <div class="live-box">
-    <div>
-      <div class="live-title">查看已有 0–100 ms 静止机位 Blender Cycles 视频与详细第一性原理评分</div>
-      <div class="live-meta">51 帧 100% 真实 Marching-Cubes（<code>fallback = 0</code>）· OptiX 1280×720 64 spp · 2.0 s 长算完成后将渲染全片并更新至此页。</div>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="cta" href="../2026-12-19-method/">打开 100 ms 视频与评分 →</a>
-      <a class="cta ghost" href="../">返回项目主页</a>
-    </div>
-  </div>
+    <!-- Section 4 -->
+    <h2 id="sec-4">4. 物理零改动的 GPU 核融合与动态算力礼让</h2>
+    <p>
+      未融合基线在 100 ms 上耗时 <code>4,182.6 s</code>（69.7 分钟），主要瓶颈在于大量细碎 kernel 启动、重复 <code>atan2</code> 切格几何求积与 host 同步。
+      R1-v2 在保持物理方程与时间步数不变的前提下实现了 <strong>7.55×</strong> 实测提速，并内置基于 NVML 的动态剩余算力调度器。
+    </p>
 
-  <div class="footer-note">
-    <span>源码：<code>veil_cup60_r1_mvof_gpu.cu</code>（<code>sm_120</code> · RTX 5090）· <code>PlicRefinement.h</code> · <code>CylinderCupGeometry.h</code></span>
-    <span><a href="../#archive">进展目录</a> · <a href="../2026-12-19/">v8.2 修复报告</a> · <a href="../2026-12-17/">Stage 8 消融报告</a></span>
-  </div>
+    <figure class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" role="img" aria-label="GPU无损核融合提速对比与NVML动态剩余算力分配">
+        <title>图 4：GPU 无损核融合提速与动态算力礼让</title>
+        <rect width="920" height="280" fill="#f6f9f8"/>
 
-</main>
+        <!-- Left half: speedup bars -->
+        <text x="34" y="38" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">100 ms 实测耗时（同 1,574 步）</text>
+
+        <text x="34" y="84" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#52696e">未融合基线</text>
+        <rect x="136" y="66" width="290" height="26" rx="4" fill="#c7d6d2"/>
+        <text x="436" y="84" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#52696e">4,182.6 s</text>
+
+        <text x="34" y="132" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="600" fill="#203d43">R1-v2 融合</text>
+        <rect x="136" y="114" width="38" height="26" rx="4" fill="#337c77"/>
+        <text x="184" y="132" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="600" fill="#087b72">554.3 s（7.55× 提速）</text>
+
+        <line x1="34" y1="168" x2="480" y2="168" stroke="#d5e2de" stroke-width="1"/>
+        <text x="34" y="196" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#203d43">· 预计算切格几何（消除每步 1.65 s 的 atan2）</text>
+        <text x="34" y="221" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#203d43">· 统一并行波次调度（串行 27 波 → 12 波）</text>
+        <text x="34" y="246" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="14" fill="#203d43">· 512 线程 FP64 RB-SOR + FP64/FP32 PCG</text>
+
+        <!-- Vertical divider -->
+        <line x1="518" y1="28" x2="518" y2="256" stroke="#d5e2de" stroke-width="1"/>
+
+        <!-- Right half: NVML curve -->
+        <text x="550" y="38" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="600" fill="#203d43">NVML 动态算力分配</text>
+
+        <g transform="translate(596,68)">
+          <rect width="276" height="148" fill="#ffffff" stroke="#cbd9d5" stroke-width="1"/>
+          <line x1="0" y1="74" x2="276" y2="74" stroke="#e8efed" stroke-dasharray="3,3"/>
+          <line x1="138" y1="0" x2="138" y2="148" stroke="#e8efed" stroke-dasharray="3,3"/>
+          <polygon points="0,0 28,0 28,22 248,140 248,148 0,148" fill="#337c77" fill-opacity="0.1"/>
+          <polyline points="0,0 28,0 28,22 248,140 248,148 276,148" fill="none" stroke="#337c77" stroke-width="2.4"/>
+          <circle cx="207" cy="118" r="4.5" fill="#087b72"/>
+          <text x="214" y="106" text-anchor="start" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#087b72">75%→20%</text>
+          <text x="-8" y="5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#52696e">100%</text>
+          <text x="-8" y="78" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#52696e">50%</text>
+          <text x="-8" y="151" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#52696e">0%</text>
+          <text x="0" y="168" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#52696e">0%</text>
+          <text x="138" y="168" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#52696e">50%</text>
+          <text x="276" y="168" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#52696e">100%</text>
+          <text x="138" y="191" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#52696e">其他进程 GPU 占用率</text>
+        </g>
+      </svg>
+    </figure>
+    <p class="caption">图 4｜左：四项无损 GPU 优化的实测耗时对比（RTX 5090，<code>sm_120</code>）；右：<code>--gpu-share-auto</code> 按剩余算力动态调节占空比，并在每 15 s 探测前等待 1.1 s NVML 衰减窗以避免误触发。</p>
+
+    <ul>
+      <li><strong>几何预计算：</strong>在 <code>setup()</code> 与 <code>repackFineBoxes()</code> 中缓存 <code>fineCellVol</code> 和 <code>fineFaceArea</code>，消除热循环中的重复 FP64 <code>atan2/sqrt</code>。</li>
+      <li><strong>统一并行波次：</strong>用按泡步长数组 <code>dFineDtSub</code> 将 5 组串行子步循环（27 波）合并为单循环（12 波），数值位精确等价。</li>
+      <li><strong>混合精度细补丁 PCG：</strong>外层使用精确 FP64 残差修正（最多 4 轮，容差 <math><msup><mn>10</mn><mrow><mo>−</mo><mn>20</mn></mrow></msup></math>），内层复用现有缓冲执行纯 FP32 Jacobi-PCG，零额外显存占用并利用 RTX 5090 的 64:1 FP32:FP64 算力比。</li>
+    </ul>
+
+    <!-- Section 5 -->
+    <h2 id="sec-5">5. 离散算子与诚实物理边界</h2>
+    <p>下表区分了完整三维求解的部分与仍依赖亚网格闭合的假设：</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">模块</th>
+            <th style="width:42%">离散形式</th>
+            <th style="width:40%">诚实物理边界</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Multi-VOF 界面</strong></td>
+            <td>MYCS 法向 + 解析 PLIC 截切（FP64）+ 三向分裂；细补丁经体积加权限制回粗网格。</td>
+            <td>液相由 <code>1 − Σc_k</code> 闭合，不做人为重归一；最细气泡受 <code>D/h_f ≥ 4</code> 分辨率约束。</td>
+          </tr>
+          <tr>
+            <td><strong>质量–动量一致</strong></td>
+            <td>修正 Arrufat（2021）双控制体，三向间冻结 <code>uStart</code>，耦合细→粗气相通量。</td>
+            <td>全局速度、压力与黏性仍在 <code>h_c = 0.40 mm</code> 粗网格上求解。</td>
+          </tr>
+          <tr>
+            <td><strong>黏性与压力投影</strong></td>
+            <td>SPD 后向欧拉隐式黏性（<code>1e-8</code>）；混合精度 FP64/FP32 MGPCG（<code>div ≤ 1e-9</code>）。</td>
+            <td>按牛顿流体（<code>1.80 mPa·s</code>）处理，暂未耦合蛋白吸附弹性与 Marangoni 应力。</td>
+          </tr>
+          <tr>
+            <td><strong>分尺度表面张力</strong></td>
+            <td>Popinet 曲率层次 + Gauss 零自力标定；<code>r = 8, 16</code> 与壁面使用 Hysing 隐式松弛。</td>
+            <td><code>c_stab = 1/2</code> 引入 Δt-一致数值阻尼以抑制微泡寄生流，不改变稳态 Laplace 平衡。</td>
+          </tr>
+          <tr>
+            <td><strong>圆柱切壁钉扎</strong></td>
+            <td><code>cutPlane</code> 滞后区间 <code>[64°, 116°]</code>；Furmidge 钉扎力上限；统一阈值 <code>0.05</code>。</td>
+            <td>假设玻璃壁面均一、接触角常数，未刻画微观成核凹坑。</td>
+          </tr>
+          <tr>
+            <td><strong>自由面破膜</strong></td>
+            <td>Lhuissier–Villermaux 排液减薄律；触发后精确并入大气标签 0 并记录 <code>ΔE_s</code>。</td>
+            <td>属于亚网格润滑闭合，无法直接分辨纳米级泡帽液膜，真实寿命需实验标定。</td>
+          </tr>
+          <tr>
+            <td><strong>尾迹残屑回并</strong></td>
+            <td>仅在 <code>boxExp &gt; 2.0</code> 时，回收 <code>&lt;10⁻⁴</code> 体积且 <code>max f &lt; 0.05</code> 的游离微屑。</td>
+            <td>只防止极小游离碎屑撑爆包围盒，不影响真实大尺度分裂。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 6 -->
+    <h2 id="sec-6">6. 实测验证：9 项自检与 100 ms 无损对照</h2>
+    <p>当前二进制（RTX 5090，<code>sm_120</code>）通过全部 9 项算子与物理自检（<code>SELFTEST_ALL_PASSED=true</code>，耗时 6m21s）：</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:19%">测试项</th>
+            <th style="width:27%">检查内容</th>
+            <th style="width:45%">实测结果</th>
+            <th style="width:9%">状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">T1 静水</td><td>静力平衡与零伪流</td><td class="mono">vol_err=0 · max_u=0 · div=0</td><td class="status-ok">通过</td></tr>
+          <tr><td class="mono">T2 毛细波</td><td>表面能–动能耗散衰减</td><td class="mono">hRms 0.2853→0.2056 mm · div=6.53e-13</td><td class="status-ok">通过</td></tr>
+          <tr><td class="mono">T3 零重力 Laplace</td><td>多尺度静泡寄生流</td><td class="mono">max_u=0.00636 · drift/R=0.0496 · nMaj=1</td><td class="status-ok">通过</td></tr>
+          <tr><td class="mono">T4 自适应子步</td><td>剪切子步守恒与拓扑</td><td class="mono">ns=[1,2,4] · vol_err=5.35e-13 · minLF=1</td><td class="status-ok">通过</td></tr>
+          <tr><td class="mono">T5 单泡上浮</td><td>浮升速度与能量收支</td><td class="mono">vyEnd=0.1184 · vol_err=1.43e-10</td><td class="status-ok">通过</td></tr>
+          <tr><td class="mono">T5b 微泡上浮</td><td>r=4, 8 尺度响应与守恒</td><td class="mono">vyR4=0.0818 · vyR8=0.0426 · liq_err=1.47e-13</td><td class="status-ok">通过</td></tr>
+          <tr><td class="mono">T6 细泡强变形</td><td>r=8, 16 包围盒扩展稳态</td><td class="mono">nMaj=1 · be_r8=1.091 · be_r16=1.175</td><td class="status-ok">通过</td></tr>
+          <tr><td class="mono">T7 壁面 + 破膜</td><td>钉扎静稳（56×↑）与开孔</td><td class="mono">dyWall=0.000118 mm · vol_err=7.19e-15</td><td class="status-ok">通过</td></tr>
+          <tr><td class="mono">T8 PLIC 算子</td><td>延拓/限制/通量精度与耗时</td><td class="mono">op_err=4.44e-16 · restr=1.97e-15 · 91.36 ms/step</td><td class="status-ok">通过</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      <strong>100 ms 无损加速对照：</strong>基线 <code>4,182.6 s</code> 对比融合后 <code>554.3 s</code>（<strong>7.55×</strong>，同 <code>1,574</code> 步），
+      破膜计数一致（<code>pop = 2</code>），<code>|ΔEk/Ek| = 0.2985%</code>，<code>max_n_major = 1</code>，<code>max_box_exp = 1.374</code>（基线 3.467），
+      <code>liq_rel_err = -6.77e-12</code>，<code>max_div = 7.95e-10</code>。
+    </p>
+
+    <div class="links-row">
+      <a href="../2026-12-19-method/">查看 0–100 ms 静止机位 Blender Cycles 视频与详细评分 →</a>
+      <a href="../">返回 VEIL 项目主页</a>
+    </div>
+  </main>
+</div>
+
+<footer>
+  VEIL · R1-v2 方法说明 · 源码 <code>veil_cup60_r1_mvof_gpu.cu</code> / <code>PlicRefinement.h</code> / <code>CylinderCupGeometry.h</code>
+</footer>
+
 </body>
 </html>
