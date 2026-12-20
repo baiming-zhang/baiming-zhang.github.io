@@ -200,12 +200,13 @@
     <strong><span lang="zh">目录导航</span><span lang="en">Contents</span></strong>
     <ul>
       <li><a href="#overview"><span lang="zh">1. 模型透明度与核心指标</span><span lang="en">1. Model Honesty &amp; KPIs</span></a></li>
-      <li><a href="#optix"><span lang="zh">2. RTX 5090 OPTIX 写实视频与序列</span><span lang="en">2. OPTIX Video &amp; Progression</span></a></li>
-      <li><a href="#closeup"><span lang="zh">3. 液面浮沫与穹顶特写对比</span><span lang="en">3. Foam-Head Close-Up</span></a></li>
-      <li><a href="#multiview"><span lang="zh">4. 多视角科学演化与毛细波</span><span lang="en">4. Multi-View &amp; Capillary Waves</span></a></li>
-      <li><a href="#physics"><span lang="zh">5. 物理诊断与 6/6 膜破事件</span><span lang="en">5. Diagnostics &amp; Rupture Events</span></a></li>
-      <li><a href="#wall"><span lang="zh">6. 壁面 VOF 切片诚实审计</span><span lang="en">6. Wall-Bubble VOF Audit</span></a></li>
-      <li><a href="#gates"><span lang="zh">7. 10/10 自检与壁面稳定门禁</span><span lang="en">7. Verification Gates (10/10)</span></a></li>
+      <li><a href="#macro-proof"><span lang="zh">2. A/B 对照与超微距实证（看清 10 万泡）</span><span lang="en">2. A/B &amp; Ultra-Macro Proof (100k Bubbles)</span></a></li>
+      <li><a href="#optix"><span lang="zh">3. RTX 5090 OPTIX 写实视频与序列</span><span lang="en">3. OPTIX Video &amp; Progression</span></a></li>
+      <li><a href="#closeup"><span lang="zh">4. 液面浮沫与穹顶特写对比</span><span lang="en">4. Foam-Head Close-Up</span></a></li>
+      <li><a href="#multiview"><span lang="zh">5. 多视角科学演化与毛细波</span><span lang="en">5. Multi-View &amp; Capillary Waves</span></a></li>
+      <li><a href="#physics"><span lang="zh">6. 物理诊断与 6/6 膜破事件</span><span lang="en">6. Diagnostics &amp; Rupture Events</span></a></li>
+      <li><a href="#wall"><span lang="zh">7. 壁面 VOF 切片诚实审计</span><span lang="en">7. Wall-Bubble VOF Audit</span></a></li>
+      <li><a href="#gates"><span lang="zh">8. 10/10 自检与壁面稳定门禁</span><span lang="en">8. Verification Gates (10/10)</span></a></li>
     </ul>
   </aside>
 
@@ -246,8 +247,30 @@
       </p>
     </section>
 
+    <section id="macro-proof">
+      <h2><span lang="zh">2. A/B 对照与 12 µm/px 超微距实证：清晰看见 100,000 颗亚网格微气泡</span><span lang="en">2. A/B Comparison &amp; 12 µm/px Ultra-Macro Proof of 100,000 Microbubbles</span></h2>
+      <p>
+        <span lang="zh">在原始全景机位（<code>335 mm</code> 距杯心、<code>54 mm</code> 镜头、<code>1280×720</code>）下，<code>1 px ≈ 174 µm</code>，而 10 万颗啤酒微气泡的中位直径仅为 <code>d₅₀ = 85 µm（0.49 px）</code>，<strong>75% 小于 0.8 像素</strong>；再加上杯外 1.6 万面片凝露水珠与 <code>transmission_bounces=12</code> 透射截断，全景成图中微气泡自然融合为“细密金沙感”。以下两张图直接读取 <strong>完全未修改的 <code>t = 300 ms</code> 物理数据</strong>（<code>micro-0030.bin</code>，<code>99,708</code> 颗活跃微泡，<strong>零半径放大</strong>），仅隐藏杯外凝露并将 <code>transmission_bounces</code> 提高至 <code>32</code>、切换 <code>TIR</code> 掠射全反射边缘材质、推进至微距机位（<code>~12–42 µm/px</code>）。</span>
+        <span lang="en">In the original wide shot (<code>335 mm</code> distance, <code>54 mm</code> lens, <code>1280×720</code>), <code>1 px ≈ 174 µm</code>, while the median microbubble diameter is <code>d₅₀ = 85 µm (0.49 px)</code>—<strong>75% are smaller than 0.8 px</strong>—combined with exterior condensation droplets and <code>transmission_bounces=12</code> darkening dense clusters. The two plates below render the <strong>exact unmodified <code>t = 300 ms</code> dataset</strong> (<code>micro-0030.bin</code>, <code>99,708</code> active spheres, <strong>ZERO radius inflation</strong>) with condensation hidden, <code>transmission_bounces=32</code>, TIR grazing-rim shading, and macro lenses (<code>~12–42 µm/px</code>).</span>
+      </p>
+      <figure>
+        <img loading="lazy" src="./cup60mm_100k_ab_comparison.png" alt="A/B comparison at t=300ms: Hero MVOF only vs Hero MVOF + 99,708 microbubbles">
+        <figcaption>
+          <span lang="zh">同机位、同帧（<code>t = 300 ms</code>）A/B 对照（<code>1600×1200, 96 spp, ~42 µm/px</code>）：左仅显示 94 颗活跃 Hero MVOF 气泡；右叠加全部 99,708 颗活跃 60–300 µm 微气泡。左下角放大框取自完全相同的像素坐标。</span>
+          <span lang="en">Identical-camera A/B comparison at <code>t = 300 ms</code> (<code>1600×1200, 96 spp, ~42 µm/px</code>): Left shows only the 94 active Hero MVOF bubbles; Right adds all 99,708 active 60–300 µm microbubbles. Insets crop the exact same coordinates.</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="./cup60mm_100k_macro_proof.png" alt="Ultra-macro proof at ~12 um/px showing individual 60-300 um CO2 microbubbles and meniscus foam head">
+        <figcaption>
+          <span lang="zh">超微距实证拼板：左上为杯内 <code>105 mm</code> 微距（<code>~12 µm/px</code>，中位 85 µm 微气泡占 ~7 像素）；右上为自由液面 <code>95 mm</code> 微距（<code>~18 µm/px</code>，可见 1,618 颗漂浮微气泡与 16 颗 Hero 穹顶）；左下为黄框区域的 <code>1.5×</code> 原像素放大，颗颗清晰可辨。</span>
+          <span lang="en">Ultra-macro optical proof: top-left interior macro (<code>105 mm, ~12 µm/px</code>; <code>d₅₀ = 85 µm</code> spans ~7 px); top-right meniscus macro (<code>95 mm, ~18 µm/px</code>; 1,618 floating µBubbles + 16 Hero domes); bottom-left <code>1.5×</code> native pixel zoom.</span>
+        </figcaption>
+      </figure>
+    </section>
+
     <section id="optix">
-      <h2><span lang="zh">2. RTX 5090 OPTIX 照片级 31 帧演化视频与序列</span><span lang="en">2. Photorealistic RTX 5090 OPTIX Video &amp; Progression</span></h2>
+      <h2><span lang="zh">3. RTX 5090 OPTIX 照片级 31 帧演化视频与序列</span><span lang="en">3. Photorealistic RTX 5090 OPTIX Video &amp; Progression</span></h2>
       <p>
         <span lang="zh">100 颗 Hero 气泡由真实 <code>frame-XXXX.f32</code> / <code>fine-XXXX.f32</code> 经 Marching Tetrahedra 6（MT6）直接提取等值面并生成突出自由面的漂浮穹顶；100,000 颗活跃微气泡通过 Blender 4.5 Geometry Nodes 点云实例化加载 <code>micro-XXXX.bin</code>，复用 <code>CO2 gas interface</code> 光学材质。</span>
         <span lang="en">The 100 Hero bubbles are extracted directly from genuine <code>frame-XXXX.f32</code> / <code>fine-XXXX.f32</code> fields via 6-tetrahedra Marching Tetrahedra (MT6) with protruding floating domes; active microbubbles from <code>micro-XXXX.bin</code> are instanced via Blender 4.5 Geometry Nodes using the <code>CO2 gas interface</code> shader.</span>
@@ -269,7 +292,7 @@
     </section>
 
     <section id="closeup">
-      <h2><span lang="zh">3. 自由液面浮沫与 Hero 穹顶特写对比</span><span lang="en">3. Close-Up: Floating Foam Head &amp; Hero Domes</span></h2>
+      <h2><span lang="zh">4. 自由液面浮沫与 Hero 穹顶特写对比</span><span lang="en">4. Close-Up: Floating Foam Head &amp; Hero Domes</span></h2>
       <figure>
         <img loading="lazy" src="./cup60mm_100k_foam_head_closeup.png" alt="Close-up comparison of beer foam head at t=0ms vs t=300ms">
         <figcaption>
@@ -280,7 +303,7 @@
     </section>
 
     <section id="multiview">
-      <h2><span lang="zh">4. 多视角科学演化视频与真实毛细波</span><span lang="en">4. Multi-View Scientific Evolution &amp; Capillary Waves</span></h2>
+      <h2><span lang="zh">5. 多视角科学演化视频与真实毛细波</span><span lang="en">5. Multi-View Scientific Evolution &amp; Capillary Waves</span></h2>
       <figure>
         <video controls playsinline preload="metadata" poster="./cup60mm_0-300ms_multiview_keyframes.png" src="./VEIL_cup60mm_0-300ms_multiview_15fps.mp4"></video>
         <figcaption>
@@ -298,7 +321,7 @@
     </section>
 
     <section id="physics">
-      <h2><span lang="zh">5. 物理诊断面板与 6/6 物理膜破事件</span><span lang="en">5. Physics Diagnostics &amp; Rupture Events</span></h2>
+      <h2><span lang="zh">6. 物理诊断面板与 6/6 物理膜破事件</span><span lang="en">6. Physics Diagnostics &amp; Rupture Events</span></h2>
       <figure>
         <img loading="lazy" src="./cup60mm_0-300ms_physics_dashboard.png" alt="VEIL Route-B 0-300ms 6-panel physics dashboard">
         <figcaption>
@@ -335,7 +358,7 @@
     </section>
 
     <section id="wall">
-      <h2><span lang="zh">6. 壁面气泡 vs. 体相微气泡 VOF 切片审计</span><span lang="en">6. Wall-Bubble vs. Bulk Fine-VOF Slice Audit</span></h2>
+      <h2><span lang="zh">7. 壁面气泡 vs. 体相微气泡 VOF 切片审计</span><span lang="en">7. Wall-Bubble vs. Bulk Fine-VOF Slice Audit</span></h2>
       <figure>
         <img loading="lazy" src="./cup60mm_wall_pancake_vof_slices.png" alt="Radial-vertical fine VOF cross-sections of wall and bulk bubbles">
         <figcaption>
@@ -350,7 +373,7 @@
     </section>
 
     <section id="gates">
-      <h2><span lang="zh">7. 验证门禁汇总（--selftest &amp; --wall-stability-test）</span><span lang="en">7. Verification Gates Summary</span></h2>
+      <h2><span lang="zh">8. 验证门禁汇总（--selftest &amp; --wall-stability-test）</span><span lang="en">8. Verification Gates Summary</span></h2>
       <div class="table-wrap">
         <table>
           <thead>
