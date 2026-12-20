@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VEIL v9.4 Route-B：100 Hero Cirrus-PLIC+ALE-MVOF 气泡 + 100,000 GPU 双向耦合亚网格 CO₂ 微气泡 0–300 ms 啤酒浮沫实测、10/10 自检通过、6/6 物理破膜与 RTX 5090 OPTIX 写实渲染">
+<title>VEIL v9.4 · 10 万泡泡啤酒浮沫 300 ms OPTIX 实测 (2026-12-20)</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+  body {
+    margin: 0;
+    color: #1f363d;
+    background: #ffffff;
+    font: 16px/1.8 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  html[lang="zh-CN"] [lang="en"] { display: none !important; }
+  html[lang="en"] [lang="zh"] { display: none !important; }
+  a { color: #087b72; text-underline-offset: 4px; }
+  a:hover { color: #055952; }
+  header {
+    border-bottom: 1px solid #dbe5e2;
+    padding: 15px 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+    background: #fafcfb;
+  }
+  header strong { color: #123b3e; letter-spacing: 0.02em; font-size: 15.5px; }
+  header a { text-decoration: none; }
+  .tools { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .lang-btn {
+    background: #ffffff;
+    border: 1px solid #86aaa4;
+    color: #123b3e;
+    border-radius: 5px;
+    padding: 4px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-btn:hover { background: #eef6f4; }
+  .layout {
+    max-width: 1380px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 940px);
+    gap: 48px;
+    padding: 34px 28px 88px;
+  }
+  aside {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: 90vh;
+    overflow: auto;
+    font-size: 13.4px;
+    line-height: 1.65;
+    padding-right: 8px;
+  }
+  aside strong { color: #123b3e; font-size: 12.6px; letter-spacing: 0.05em; text-transform: uppercase; }
+  aside ul { padding: 0; list-style: none; margin: 12px 0 0; }
+  aside li { margin: 8px 0; }
+  aside a { text-decoration: none; color: #516b6e; display: block; padding: 2px 0; }
+  aside a:hover { color: #087b72; text-decoration: underline; }
+  main { min-width: 0; }
+  .eyebrow {
+    font-size: 12px;
+    color: #0e7a6d;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(26px, 3.1vw, 39px);
+    line-height: 1.26;
+    letter-spacing: -0.02em;
+    margin: 10px 0 12px;
+    color: #123b3e;
+  }
+  .subtitle { color: #4c6469; font-size: 16.5px; margin: 0 0 22px; max-width: 78ch; }
+  h2 {
+    font-size: clamp(21px, 2.3vw, 27px);
+    color: #123b3e;
+    margin: 46px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dbe5e2;
+  }
+  h3 { font-size: 17px; color: #16484b; margin: 22px 0 8px; }
+  p { max-width: 78ch; margin: 10px 0; }
+  code {
+    background: #f1f6f5;
+    color: #10494c;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .notice {
+    background: #f2f9f7;
+    border-left: 4px solid #0e7a6d;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 14.8px;
+  }
+  .caveat {
+    background: #fff9ed;
+    border-left: 4px solid #d97706;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14.5px;
+    color: #5c3d08;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 14px;
+    margin: 24px 0 14px;
+  }
+  .kpi {
+    border: 1px solid #dbe5e2;
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: #fafcfb;
+  }
+  .kpi .v {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0e7a6d;
+    line-height: 1.25;
+  }
+  .kpi .l { font-size: 12.8px; color: #516b6e; margin-top: 4px; }
+  figure {
+    margin: 20px 0;
+    border: 1px solid #e3ebe8;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fafcfb;
+  }
+  video, img { width: 100%; height: auto; display: block; }
+  figcaption {
+    padding: 10px 14px;
+    font-size: 13.6px;
+    color: #465d66;
+    border-top: 1px solid #e3ebe8;
+    background: #ffffff;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+    margin: 16px 0;
+    border: 1px solid #dbe5e2;
+  }
+  th, td {
+    padding: 9px 11px;
+    border-bottom: 1px solid #e5ecea;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f3f8f7; color: #123b3e; font-weight: 650; }
+  td.num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.9px; }
+  .pass { color: #0b7a53; font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+  footer {
+    border-top: 1px solid #dbe5e2;
+    margin-top: 56px;
+    padding-top: 20px;
+    font-size: 13.5px;
+    color: #516b6e;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 920px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; padding: 24px 18px 64px; }
+    aside { position: static; max-height: none; border-bottom: 1px solid #dbe5e2; padding-bottom: 14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <strong>VEIL · Route-B v9.4 (2026-12-20)</strong>
+  <div class="tools">
+    <a href="../"><span lang="zh">← VEIL 主页</span><span lang="en">← VEIL Home</span></a>
+    <a href="../2026-12-20-latest/"><span lang="zh">v9.3 全栈解析</span><span lang="en">v9.3 Deep-Dive</span></a>
+    <a href="/project/"><span lang="zh">项目目录</span><span lang="en">Projects</span></a>
+    <button class="lang-btn" id="toggle" type="button">English</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <strong><span lang="zh">目录导航</span><span lang="en">Contents</span></strong>
+    <ul>
+      <li><a href="#overview"><span lang="zh">1. 模型透明度与核心指标</span><span lang="en">1. Model Honesty &amp; KPIs</span></a></li>
+      <li><a href="#optix"><span lang="zh">2. RTX 5090 OPTIX 写实视频与序列</span><span lang="en">2. OPTIX Video &amp; Progression</span></a></li>
+      <li><a href="#closeup"><span lang="zh">3. 液面浮沫与穹顶特写对比</span><span lang="en">3. Foam-Head Close-Up</span></a></li>
+      <li><a href="#multiview"><span lang="zh">4. 多视角科学演化与毛细波</span><span lang="en">4. Multi-View &amp; Capillary Waves</span></a></li>
+      <li><a href="#physics"><span lang="zh">5. 物理诊断与 6/6 膜破事件</span><span lang="en">5. Diagnostics &amp; Rupture Events</span></a></li>
+      <li><a href="#wall"><span lang="zh">6. 壁面 VOF 切片诚实审计</span><span lang="en">6. Wall-Bubble VOF Audit</span></a></li>
+      <li><a href="#gates"><span lang="zh">7. 10/10 自检与壁面稳定门禁</span><span lang="en">7. Verification Gates (10/10)</span></a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="eyebrow">2026 · 12 · 20 · VEIL v9.4 · Route-B Multiscale Beer Foam Run</div>
+    <h1>
+      <span lang="zh">100,100 颗气泡啤酒浮沫 0–300 ms 实测与 RTX 5090 OPTIX 写实渲染</span>
+      <span lang="en">100,100-Bubble Floating Beer Foam (0–300 ms) &amp; RTX 5090 OPTIX Renders</span>
+    </h1>
+    <p class="subtitle">
+      <span lang="zh">在 <code>D = 60 mm</code> 圆柱啤酒杯、<code>160³</code> 粗网格（<code>h_c = 0.40 mm</code>）与局部加密至 <code>25 µm</code> 的同一 GPU 求解器中，完成 <strong>100 颗真实界面 Hero MVOF 气泡 + 100,000 颗双向耦合亚网格 CO₂ 微气泡</strong> 的 300 ms 零中止完整运行，并以 <code>1.4–1.6 s/帧</code> 在 RTX 5090 OPTIX 上渲染全部 31 帧 <code>1280×720 64-spp</code> 写实序列。</span>
+      <span lang="en">A zero-abort 300 ms multiscale simulation inside a <code>D = 60 mm</code> beer glass (<code>160³</code> base grid, <code>h_c = 0.40 mm</code>, refined down to <code>25 µm</code>) coupling <strong>100 interface-resolved Hero MVOF bubbles</strong> with <strong>100,000 GPU two-way coupled sub-grid CO₂ microbubbles</strong>, rendered across all 31 frames at <code>1280×720 64-spp</code> on RTX 5090 OPTIX in 48 s (<code>1.4–1.6 s/frame</code>).</span>
+    </p>
+
+    <section id="overview">
+      <h2><span lang="zh">1. 物理模型透明度与核心指标</span><span lang="en">1. Physics Transparency &amp; Headline Metrics</span></h2>
+      <div class="notice">
+        <span lang="zh"><strong>模型边界诚实声明（AGENTS.md）：</strong>
+        ① <strong>100 颗 Hero 气泡</strong>（<code>d = 0.10–3.00 mm</code>，含 20 颗壁面钉扎气泡）为 100% <strong>Cirrus-PLIC + ALE-MVOF + GigaVoxel 局部加密真实界面</strong>（<code>r2=18, r4=21, r8=21, r16=40</code>），配备 GPU 表面活性剂 8 环保守液膜 PDE 与迟滞破裂；
+        ② <strong>100,000 颗亚网格微气泡</strong>（<code>d = 0.06–0.30 mm &lt; h_c = 0.40 mm</code>，含 10,000 颗壁面钉扎与 20,000 颗成核羽流）为按用户选定 <strong>Route B</strong> 实现的 <strong>GPU 双向耦合欧拉-拉格朗日微气泡群</strong>，共享同一 <code>160³</code> MAC 速度场并耦合 Tomiyama 污染曳力、Furmidge 壁面钉扎与 <code>Bo²</code> 抑制边缘再生 + Boussinesq–Scriven 液膜迁移率排液（<code>0.005 × mob</code>），绝不将亚网格粒子冒充为逐泡 PLIC 界面。</span>
+        <span lang="en"><strong>Model Honesty Disclosure (AGENTS.md):</strong>
+        (1) The <strong>100 Hero bubbles</strong> (<code>d = 0.10–3.00 mm</code>, including 20 wall-pinned) are 100% <strong>interface-resolved Cirrus-PLIC + ALE-MVOF + GigaVoxel local patches</strong> (<code>r2=18, r4=21, r8=21, r16=40</code>, finest <code>25 µm</code>) with a GPU 8-ring conservative surfactant thin-film PDE;
+        (2) The <strong>100,000 sub-grid microbubbles</strong> (<code>d = 0.06–0.30 mm &lt; h_c = 0.40 mm</code>, 10,000 wall-pinned + 20,000 nucleation plumes) use the user-selected <strong>Route-B GPU two-way coupled Euler–Lagrange swarm</strong> on the shared <code>160³</code> MAC velocity field with Tomiyama drag, Furmidge pinning, and <code>Bo²</code>-suppressed drainage with Boussinesq–Scriven film immobilization (<code>0.005 × mob</code>). Sub-grid particles are never represented as per-bubble PLIC interfaces.</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="v">100,100</div><div class="l"><span lang="zh">总气泡数（100 Hero MVOF + 100,000 µBub）</span><span lang="en">Total bubbles (100 Hero MVOF + 100k µBub)</span></div></div>
+        <div class="kpi"><div class="v">16 / 1,618</div><div class="l"><span lang="zh">t=300 ms 同时漂浮（Hero 峰值 17 / 微气泡浮沫）</span><span lang="en">Floating at t=300 ms (Hero peak 17 / µBub raft)</span></div></div>
+        <div class="kpi"><div class="v">6 / 6</div><div class="l"><span lang="zh">Hero 全部物理膜破（pop_reason=1，0 安全破裂）</span><span lang="en">Physical ruptures (pop_reason=1, 0 safety breaches)</span></div></div>
+        <div class="kpi"><div class="v">7.34×10⁻¹⁰</div><div class="l"><span lang="zh">液体体积相对误差（4,590 步，0 中止）</span><span lang="en">Liquid volume rel. error (4,590 steps, 0 aborts)</span></div></div>
+        <div class="kpi"><div class="v">10 / 10</div><div class="l"><span lang="zh">--selftest 全通过（含 Test 9 与 100k Test 10）</span><span lang="en">--selftest passed (incl. Test 9 &amp; 100k Test 10)</span></div></div>
+        <div class="kpi"><div class="v">48 s</div><div class="l"><span lang="zh">RTX 5090 OPTIX 渲染 31 帧 1280×720 64-spp</span><span lang="en">RTX 5090 OPTIX time for 31× 1280×720 64-spp frames</span></div></div>
+      </div>
+
+      <p>
+        <span lang="zh">完整运行参数：<code>cup60mm_r1_v2_100k_beer_float</code>，<code>duration=300 ms</code>，<code>frame=10 ms</code>（31 帧），<code>4,590</code> 步，墙钟耗时 <code>1,569.1 s</code>，<code>surfaceMode=beer</code>（<code>μ_s = 4×10⁻⁶ Pa·s·m</code>，<code>h₀ = 7.5 µm</code>，<code>h_rupt = 1.5 µm</code>，<code>Ma = 2.5</code>，<code>dampRate = 180 s⁻¹</code>，<code>enterClearanceH = 2.0</code>，<code>eqClearanceH = 0.85</code>，<code>springK = 6.0</code>）。所有 31 帧均满足 <code>max_n_major = 1</code>、<code>min_largest_frac = 0.9852</code>、<code>max_div = 9.40×10⁻¹⁰ s⁻¹</code>、<code>max_u = 0.404 m/s</code>（末帧 <code>0.296 m/s</code>）。</span>
+        <span lang="en">Run configuration: <code>cup60mm_r1_v2_100k_beer_float</code>, <code>300 ms</code>, <code>10 ms/frame</code> (31 frames), <code>4,590</code> steps, wall time <code>1,569.1 s</code>, <code>surfaceMode=beer</code> (<code>μ_s = 4×10⁻⁶ Pa·s·m</code>, <code>h₀ = 7.5 µm</code>, <code>h_rupt = 1.5 µm</code>, <code>Ma = 2.5</code>, <code>dampRate = 180 s⁻¹</code>). All 31 frames held <code>max_n_major = 1</code>, <code>min_largest_frac = 0.9852</code>, <code>max_div = 9.40×10⁻¹⁰ s⁻¹</code>, and <code>max_u = 0.404 m/s</code> (final <code>0.296 m/s</code>).</span>
+      </p>
+    </section>
+
+    <section id="optix">
+      <h2><span lang="zh">2. RTX 5090 OPTIX 照片级 31 帧演化视频与序列</span><span lang="en">2. Photorealistic RTX 5090 OPTIX Video &amp; Progression</span></h2>
+      <p>
+        <span lang="zh">100 颗 Hero 气泡由真实 <code>frame-XXXX.f32</code> / <code>fine-XXXX.f32</code> 经 Marching Tetrahedra 6（MT6）直接提取等值面并生成突出自由面的漂浮穹顶；100,000 颗活跃微气泡通过 Blender 4.5 Geometry Nodes 点云实例化加载 <code>micro-XXXX.bin</code>，复用 <code>CO2 gas interface</code> 光学材质。</span>
+        <span lang="en">The 100 Hero bubbles are extracted directly from genuine <code>frame-XXXX.f32</code> / <code>fine-XXXX.f32</code> fields via 6-tetrahedra Marching Tetrahedra (MT6) with protruding floating domes; active microbubbles from <code>micro-XXXX.bin</code> are instanced via Blender 4.5 Geometry Nodes using the <code>CO2 gas interface</code> shader.</span>
+      </p>
+      <figure>
+        <video controls playsinline preload="metadata" poster="./cup60mm_100k_blender_progression.png" src="./VEIL_cup60mm_100k_0-300ms_blender_10fps.mp4"></video>
+        <figcaption>
+          <span lang="zh">VEIL Route-B 0–300 ms 完整 31 帧 Blender 4.5 Cycles OPTIX 视频（1280×720, 64 spp, 10 fps）。总计 100,100 颗气泡在玻璃杯中上浮、停泊、堆积浮沫并自然破裂。</span>
+          <span lang="en">Full 31-frame Blender 4.5 Cycles OPTIX video (0–300 ms, 1280×720, 64 spp, 10 fps) showing 100,100 bubbles rising, docking into a shimmering foam head, and bursting physically.</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="./cup60mm_100k_blender_progression.png" alt="VEIL Route-B 0-300ms RTX 5090 OPTIX 2x3 progression strip">
+        <figcaption>
+          <span lang="zh">六个里程碑（0 / 60 / 120 / 180 / 240 / 300 ms）的 2×3 高清演化拼图，左上角标注实时 Hero <code>act/flt/pop</code> 与微气泡 <code>float/pop/wall</code> 统计。</span>
+          <span lang="en">2×3 milestone strip (0 / 60 / 120 / 180 / 240 / 300 ms) annotated with live Hero <code>act/flt/pop</code> and microbubble <code>float/pop/wall</code> counts.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="closeup">
+      <h2><span lang="zh">3. 自由液面浮沫与 Hero 穹顶特写对比</span><span lang="en">3. Close-Up: Floating Foam Head &amp; Hero Domes</span></h2>
+      <figure>
+        <img loading="lazy" src="./cup60mm_100k_foam_head_closeup.png" alt="Close-up comparison of beer foam head at t=0ms vs t=300ms">
+        <figcaption>
+          <span lang="zh">左：<code>t = 0 ms</code> 初始平静弯月面（0 Hero 漂浮，0 微气泡漂浮）；右：<code>t = 300 ms</code> 形成清晰浮沫层与折射气泡穹顶（16 Hero 漂浮，6 物理破裂 <code>pop_reason=1</code>，1,618 微气泡漂浮，292 自然破裂）。</span>
+          <span lang="en">Left: initial meniscus at <code>t = 0 ms</code> (0 Hero / 0 µBub floating). Right: <code>t = 300 ms</code> showing glistening Hero domes and dense microbubble foam head (16 Hero floating, 6 physical ruptures, 1,618 µBub floating, 292 popped).</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="multiview">
+      <h2><span lang="zh">4. 多视角科学演化视频与真实毛细波</span><span lang="en">4. Multi-View Scientific Evolution &amp; Capillary Waves</span></h2>
+      <figure>
+        <video controls playsinline preload="metadata" poster="./cup60mm_0-300ms_multiview_keyframes.png" src="./VEIL_cup60mm_0-300ms_multiview_15fps.mp4"></video>
+        <figcaption>
+          <span lang="zh">0–300 ms 三联多视角动画：左为正视真实液面与分尺度气泡叠加 100k 微气泡群，中为俯视毛细波高度场 <code>η(x, z)</code> 与漂浮微气泡/Hero 穹顶，右为实时双轴计数、峰值速度与液体动能。</span>
+          <span lang="en">3-panel multi-view evolution (0–300 ms): front elevation with VOF free surface &amp; 100k microbubble swarm, top-down capillary wave height <code>η(x, z)</code> beneath floating foam &amp; Hero domes, and live dual-axis telemetry.</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="./cup60mm_0-300ms_multiview_keyframes.png" alt="0-300ms multi-view keyframe contact sheet">
+        <figcaption>
+          <span lang="zh">多视角 6 帧关键帧条带（绿圈 = 正在自由液面驻留排液的 Hero 气泡）。</span>
+          <span lang="en">6-frame multi-view keyframe strip (emerald rings highlight Hero bubbles actively dwelling &amp; draining at the free surface).</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="physics">
+      <h2><span lang="zh">5. 物理诊断面板与 6/6 物理膜破事件</span><span lang="en">5. Physics Diagnostics &amp; Rupture Events</span></h2>
+      <figure>
+        <img loading="lazy" src="./cup60mm_0-300ms_physics_dashboard.png" alt="VEIL Route-B 0-300ms 6-panel physics dashboard">
+        <figcaption>
+          <span lang="zh">6 联物理诊断：(a) 气泡上升轨迹与液面平顶驻留段；(b) 终端速度 vs 初始直径对照经典曲线；(c) Hero 漂浮/破膜与 100k 微气泡浮沫堆积曲线（中位驻留 <code>66.3 ms</code>）；(d) 累积能量收支；(e) 液体守恒、散度与气体误差；(f) 拓扑连通与细网格框膨胀门禁。</span>
+          <span lang="en">6-panel diagnostics: (a) rise trajectories with surface dwell plateaus; (b) rise speed vs. diameter against classical curves; (c) Hero &amp; 100k microbubble floating/burst curves (median dwell <code>66.3 ms</code>); (d) energy budget; (e) conservation &amp; divergence; (f) topology &amp; box-expansion gates.</span>
+        </figcaption>
+      </figure>
+
+      <h3><span lang="zh">Hero MVOF 物理破裂事件完整记录（<code>cap_events.csv</code>）</span><span lang="en">Complete Hero MVOF Rupture Log (<code>cap_events.csv</code>)</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span lang="zh">时刻</span><span lang="en">Time</span></th>
+              <th>Label</th>
+              <th><span lang="zh">加密</span><span lang="en">Refine</span></th>
+              <th>d₀ (mm)</th>
+              <th><span lang="zh">液面驻留</span><span lang="en">Dwell</span></th>
+              <th><span lang="zh">破裂膜厚</span><span lang="en">h_rupt</span></th>
+              <th><span lang="zh">原因</span><span lang="en">Reason</span></th>
+              <th><span lang="zh">液膜守恒误差</span><span lang="en">Film Bal. Err</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">230 ms</td><td class="num">#76</td><td class="num">r=4</td><td class="num">1.068</td><td class="num">113.99 ms</td><td class="num">1.4998 µm</td><td class="pass">1 (physical)</td><td class="num">5.86e-13</td></tr>
+            <tr><td class="num">240 ms</td><td class="num">#75</td><td class="num">r=4</td><td class="num">1.023</td><td class="num">105.23 ms</td><td class="num">1.4992 µm</td><td class="pass">1 (physical)</td><td class="num">4.43e-11</td></tr>
+            <tr><td class="num">250 ms</td><td class="num">#66</td><td class="num">r=8</td><td class="num">0.694</td><td class="num">52.94 ms</td><td class="num">1.5000 µm</td><td class="pass">1 (physical)</td><td class="num">8.71e-16</td></tr>
+            <tr><td class="num">260 ms</td><td class="num">#68</td><td class="num">r=8</td><td class="num">0.756</td><td class="num">61.44 ms</td><td class="num">1.4982 µm</td><td class="pass">1 (physical)</td><td class="num">8.19e-15</td></tr>
+            <tr><td class="num">290 ms</td><td class="num">#70</td><td class="num">r=4</td><td class="num">0.825</td><td class="num">71.24 ms</td><td class="num">1.4998 µm</td><td class="pass">1 (physical)</td><td class="num">3.63e-12</td></tr>
+            <tr><td class="num">300 ms</td><td class="num">#65</td><td class="num">r=8</td><td class="num">0.665</td><td class="num">49.28 ms</td><td class="num">1.4993 µm</td><td class="pass">1 (physical)</td><td class="num">5.77e-13</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="wall">
+      <h2><span lang="zh">6. 壁面气泡 vs. 体相微气泡 VOF 切片审计</span><span lang="en">6. Wall-Bubble vs. Bulk Fine-VOF Slice Audit</span></h2>
+      <figure>
+        <img loading="lazy" src="./cup60mm_wall_pancake_vof_slices.png" alt="Radial-vertical fine VOF cross-sections of wall and bulk bubbles">
+        <figcaption>
+          <span lang="zh">直接读取 <code>fine-XXXX.f32</code> 的径向-垂向切片：底部体相微气泡（<code>#46, r=16, 25 µm</code>）在 0–300 ms 内始终保持完美圆形（<code>Δy=0.30 mm</code>）。</span>
+          <span lang="en">Direct <code>fine-XXXX.f32</code> cross-sections: bulk microbubble <code>#46</code> (<code>r=16, 25 µm</code>) stays perfectly circular across 0–300 ms (<code>Δy = 0.30 mm</code>).</span>
+        </figcaption>
+      </figure>
+      <div class="caveat">
+        <span lang="zh"><strong>诚实局限记录：</strong>在独立的 250 ms <code>--wall-stability-test</code>（3,825 步）中，关闭开放壁冠 Gauss 平移后 <code>max_box_exp = 1.000</code>、<code>max_dy_wall = 0.017 mm</code> 完美通过；但在 100 气泡全耦合强流场运行中，<code>Wall #2</code>（<code>Δy: 0.20 → 0.62 mm</code>）与 <code>Wall #9</code>（<code>0.50 → 1.00 mm</code>）仍出现缓慢垂向拉长（<code>max_box_exp = 2.35</code>，未触发 <code>8.0</code> 中止）。后续可进一步强化切壁三相对接触角曲率边界条件。</span>
+        <span lang="en"><strong>Honest Limitation:</strong> In the isolated 250 ms <code>--wall-stability-test</code> (3,825 steps), disabling the closed-surface Gauss shift on open wall caps achieved <code>max_box_exp = 1.000</code> and <code>max_dy_wall = 0.017 mm</code>. However, under full 100-bubble coupled flow, <code>Wall #2</code> (<code>Δy: 0.20 → 0.62 mm</code>) and <code>Wall #9</code> (<code>0.50 → 1.00 mm</code>) still show slow vertical elongation (<code>max_box_exp = 2.35</code>, well below the <code>8.0</code> abort gate). Strengthening the cut-wall contact-angle curvature BC remains a clean follow-up.</span>
+      </div>
+    </section>
+
+    <section id="gates">
+      <h2><span lang="zh">7. 验证门禁汇总（--selftest &amp; --wall-stability-test）</span><span lang="en">7. Verification Gates Summary</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span lang="zh">测试项</span><span lang="en">Gate</span></th>
+              <th><span lang="zh">状态</span><span lang="en">Status</span></th>
+              <th><span lang="zh">关键数值证据</span><span lang="en">Key Measured Evidence</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Tests 1–8 (Legacy R1-v2 Suite)</td><td class="pass">PASS (8/8)</td><td class="num">Hydrostatic max_u=0; Free-decay vol_err=7.87e-14; ZeroG fineDiv=2.44e-12; MultiSub vol_err=5.36e-13; PLIC op_err=4.44e-16; 95.0 ms/step</td></tr>
+            <tr><td>Test 9A (Surfactant Floating Hold)</td><td class="pass">PASS</td><td class="num">dr=2, pop=0, minDwell=110.32 ms, liq_err=1.99e-14, film_bal=7.56e-13</td></tr>
+            <tr><td>Test 9B (Delayed Physical Rupture)</td><td class="pass">PASS</td><td class="num">pop_reason=1, dwell=188.28 ms, hEnd=1.9999 µm, liq_err=1.75e-14</td></tr>
+            <tr><td>Test 10 (Route-B 100k Two-Way Swarm)</td><td class="pass">PASS</td><td class="num">r/f/p/w=89997/2/1/10000, oob=0, liq_err=7.85e-14, div=9.86e-10, 116.4 ms/step (+21.4 ms/step)</td></tr>
+            <tr><td>--wall-stability-test (250 ms)</td><td class="pass">PASS</td><td class="num">steps=3825, maxBE=1.0, nMaj=1, minLF=1.0, maxDy=0.0174 mm, vErr=4.98e-12</td></tr>
+            <tr><td>Production Run (0–300 ms, 100,100 bubbles)</td><td class="pass">COMPLETE</td><td class="num">steps=4590, wall=1569.1 s, Hero 94/16/6 (6/6 physical), µBub 88090/1618/292/10000, liqErr=7.34e-10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.8px;color:#516b6e">
+        <span lang="zh">注：在完成 10/10 <code>--selftest</code> 后，针对 <code>beer</code> 模式补充了两项物理对齐（微气泡浮力载荷对齐 + <code>Bo²</code> 边缘再生抑制与蛋白表面活性剂迁移率 <code>0.005×mob</code>，以及 Hero 大气泡 <code>springK=6.0 / dampRate=180.0 / alphaHold≤6.0</code>），并将生产时长收敛为 300 ms 全 31 帧高质量序列；原源码备份保留为 <code>veil_cup60_r1_mvof_gpu.cu.pre_100k.bak</code>。</span>
+        <span lang="en">Note: After the 10/10 <code>--selftest</code> pass, the <code>beer</code> production profile aligned microbubble squeeze load with Hero MVOF, applied <code>Bo²</code> marginal-regeneration suppression and Boussinesq–Scriven film immobilization (<code>0.005×mob</code>), and stiffened Hero cap arrest (<code>springK=6.0, dampRate=180.0, alphaHold≤6.0</code>), targeting a clean 300 ms 31-frame run.</span>
+      </p>
+    </section>
+
+    <footer>
+      <div><a href="../"><span lang="zh">← 返回 VEIL 主页</span><span lang="en">← Back to VEIL Home</span></a> · <a href="../2026-12-20-latest/"><span lang="zh">v9.3 全栈架构解析</span><span lang="en">v9.3 Architecture Deep-Dive</span></a></div>
+      <div>VEIL · 2026-12-20 · RTX 5090 CUDA + OPTIX</div>
+    </footer>
+  </main>
+</div>
+
+<script>
+document.getElementById('toggle').addEventListener('click', function() {
+  const toEn = document.documentElement.lang !== 'en';
+  document.documentElement.lang = toEn ? 'en' : 'zh-CN';
+  this.textContent = toEn ? '中文' : 'English';
+});
+</script>
+</body>
+</html>
