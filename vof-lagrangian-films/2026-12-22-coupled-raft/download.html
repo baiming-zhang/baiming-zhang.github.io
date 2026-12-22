@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下载单文件离线 HTML · VEIL v9.5 (2026-12-22)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1f363d;font:16px/1.8 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:720px;margin:9vh auto;padding:28px}h1{font-size:clamp(25px,4.5vw,34px);line-height:1.35;margin:16px 0;color:#123b3e}p{color:#4c6568}a{color:#087b72;text-underline-offset:4px}.button{display:inline-block;background:#0b7a6f;color:#fff;border-radius:6px;padding:12px 24px;text-decoration:none;font-weight:650}.button:hover{background:#06574f}svg{width:34px;height:34px;color:#0b7a6f}#status{min-height:54px;font-size:15px;color:#0b5e55;font-weight:500}.detail{border-top:1px solid #d9e6e3;margin-top:24px;padding-top:16px;font-size:14px}code{background:#edf3f2;padding:2px 6px;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>
+  <h1>下载完整的单文件离线 HTML · VEIL v9.5</h1>
+  <p>这是一个 <strong>12.55 MB</strong> 的独立 <code>.html</code> 文件（<code>VEIL_v9.5_Coupled_Raft_Offline.html</code>）。<strong>双视角同步渲染视频（MP4）</strong>、<strong>全杯渲染视频（MP4）</strong>、<strong>3 张高清实测图版</strong>、<strong>完整第一性原理方法与控制方程</strong>、<strong>交互式排液/Cheerios 物理计算器</strong>以及<strong>破膜与自检数据表</strong>均已 100% 内嵌于单文件内。下载后无需解压、断网也可直接双击播放。</p>
+  <a class="button" id="download" href="downloads/VEIL_v9.5_Coupled_Raft_Offline.html" download="VEIL_v9.5_Coupled_Raft_Offline.html">⬇ 下载离线 HTML 文件 (12.55 MB)</a>
+  <p id="status" role="status" aria-live="polite">正在准备自动下载……如果没有自动开始，请点击上方按钮。</p>
+  <p class="detail">
+    文件名：<code>VEIL_v9.5_Coupled_Raft_Offline.html</code>（精确字节数：<code>12,554,061 bytes</code>）<br>
+    无需附带任何外部媒体文件夹，也不需要启动本地服务器。<br>
+    <a href="./">← 返回在线报告页</a> · <a href="../">返回 VEIL 项目主页</a>
+  </p>
+  <noscript>请启用浏览器的 JavaScript 以完成大文件离线包打包保存，或直接右键上方按钮另存为。</noscript>
+</main>
+<script id="download-code">
+(()=>{
+  const button=document.getElementById('download'),status=document.getElementById('status');
+  let busy=false;
+  async function download(event){
+    if(event)event.preventDefault();
+    if(busy)return;
+    busy=true;
+    button.setAttribute('aria-busy','true');
+    status.textContent='正在读取单文件离线 HTML（含内嵌双视频，共 12.55 MB），请稍候……';
+    try{
+      const response=await fetch(button.getAttribute('href'));
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const bytes=await response.arrayBuffer();
+      if(bytes.byteLength!==12554061)throw Error('Incomplete file: '+bytes.byteLength);
+      const url=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='VEIL_v9.5_Coupled_Raft_Offline.html';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      status.textContent='✓ 文件已交给浏览器保存（VEIL_v9.5_Coupled_Raft_Offline.html）。保存后断网直接双击即可打开查看与播放视频！';
+    }catch(error){
+      status.textContent='自动下载暂未完成，请点击上方按钮重试。';
+      console.error(error);
+    }finally{
+      busy=false;
+      button.removeAttribute('aria-busy');
+    }
+  }
+  button.addEventListener('click',download);
+  download();
+})();
+</script>
+</body>
+</html>
