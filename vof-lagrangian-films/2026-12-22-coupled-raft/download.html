@@ -12,11 +12,11 @@
 <main>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>
   <h1>下载单文件离线完整版 HTML · VEIL v9.6</h1>
-  <p>这是一个 <strong>16.77 MB</strong> 的独立 <code>.html</code> 文件（<code>VEIL_v9.5_Coupled_Raft_Offline.html</code>）。<strong>两尺度微米体元 DNS 计算均质化完整理论</strong>、<strong>连续单峰粒径谱</strong>、<strong>Algorithms 1–5 完整算法伪代码</strong>、<strong>双视角与全杯同步渲染视频</strong>、<strong>3 张高清图版</strong>以及<strong>交互计算器与数据表</strong>均 100% 内嵌于单文件内，下载后断网直接双击即可打开。</p>
-  <a class="button" id="download" href="downloads/VEIL_v9.5_Coupled_Raft_Offline.html" download="VEIL_v9.5_Coupled_Raft_Offline.html">⬇ 下载完整离线 HTML 文件 (16.77 MB)</a>
+  <p>这是一个 <strong>10.06 MB</strong> 的独立 <code>.html</code> 文件（<code>VEIL_v9.5_Coupled_Raft_Offline.html</code>）。<strong>两尺度微米体元 DNS 计算均质化完整理论</strong>、<strong>连续单峰粒径谱</strong>、<strong>Algorithms 1–5 完整算法伪代码</strong>、<strong>双视角与全杯同步渲染视频</strong>、<strong>3 张高清图版</strong>以及<strong>交互计算器与数据表</strong>均 100% 内嵌于单文件内，下载后断网直接双击即可打开。</p>
+  <a class="button" id="download" href="downloads/VEIL_v9.5_Coupled_Raft_Offline.html" download="VEIL_v9.5_Coupled_Raft_Offline.html">⬇ 下载完整离线 HTML 文件 (10.06 MB)</a>
   <p id="status" role="status" aria-live="polite">正在准备自动下载……若未自动开始，请点击上方按钮。</p>
   <p class="detail">
-    文件名：<code>VEIL_v9.5_Coupled_Raft_Offline.html</code>，精确字节数：<code>16,765,110 bytes</code><br>
+    文件名：<code>VEIL_v9.5_Coupled_Raft_Offline.html</code>，精确字节数：<code>10,060,346 bytes</code><br>
     无需任何外部媒体目录或本地服务器。<br>
     <a href="./">← 返回在线报告页</a> · <a href="../">返回 VEIL 项目主页</a>
   </p>
@@ -30,12 +30,12 @@
     if(busy)return;
     busy=true;
     button.setAttribute('aria-busy','true');
-    status.textContent='正在读取单文件离线完整版 HTML（共 16.77 MB），请稍候……';
+    status.textContent='正在读取单文件离线完整版 HTML（共 10.06 MB），请稍候……';
     try{
       const response=await fetch(button.getAttribute('href'));
       if(!response.ok)throw Error('HTTP '+response.status);
       const bytes=await response.arrayBuffer();
-      if(bytes.byteLength!==16765110)throw Error('Incomplete file: '+bytes.byteLength);
+      if(bytes.byteLength!==10060346)throw Error('Incomplete file: '+bytes.byteLength);
       const url=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
       const link=document.createElement('a');
       link.href=url;
