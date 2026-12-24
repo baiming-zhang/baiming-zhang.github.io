@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>液面泡沫薄膜–液脊耦合排液与破膜拓扑演化 · Coupled Thin-Film &amp; Plateau-Border Drainage and Rupture</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: #1e353b;
+    background: #ffffff;
+    font: 16px/1.82 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  html[lang="zh-CN"] [lang="en"] { display: none !important; }
+  html[lang="en"] [lang="zh"] { display: none !important; }
+  a { color: #087b72; text-underline-offset: 4px; }
+  header {
+    border-bottom: 1px solid #dbe5e2;
+    padding: 15px 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #fafcfb;
+    font-size: 14.5px;
+  }
+  header strong { color: #123b3e; font-size: 15.5px; }
+  .tools { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .tools a { text-decoration: none; }
+  .lang-btn {
+    background: #ffffff;
+    border: 1px solid #86aaa4;
+    color: #123b3e;
+    border-radius: 5px;
+    padding: 4px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .dl-btn {
+    display: inline-block;
+    background: #0b7a6f;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  main { max-width: 1140px; margin: auto; padding: 34px 24px 88px; }
+  .eyebrow { font-size: 12px; color: #0e7a6d; letter-spacing: 0.11em; font-weight: 700; text-transform: uppercase; }
+  h1 { font-size: clamp(26px, 3.1vw, 37px); line-height: 1.28; margin: 10px 0 14px; color: #123b3e; }
+  h2 { font-size: 23px; margin: 46px 0 14px; padding-top: 20px; border-top: 1px solid #dbe5e2; color: #123b3e; }
+  h3 { font-size: 17.5px; margin: 22px 0 8px; color: #154246; }
+  p { margin: 11px 0; max-width: 88ch; }
+  .lead { font-size: 16.5px; color: #3b555b; }
+  .callout {
+    background: #f1f8f6;
+    border: 1px solid #bcdbd2;
+    border-radius: 8px;
+    padding: 15px 19px;
+    margin: 20px 0;
+  }
+  .findings {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+    padding: 18px 0;
+    border-top: 1px solid #dbe5e2;
+    border-bottom: 1px solid #dbe5e2;
+  }
+  .finding strong { display: block; font-size: 20.5px; color: #0e6f64; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .finding span { display: block; font-size: 13px; color: #546d70; line-height: 1.5; }
+  figure.media { margin: 20px 0 8px; }
+  figure.media img, figure.media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #d5e2df;
+    background: #0c171a;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 18px 0;
+  }
+  .grid-2 figure { margin: 0; }
+  .caption { font-size: 13.5px; color: #556d70; margin: 7px 0 18px; line-height: 1.68; }
+  .equation {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    overflow-x: auto;
+    background: #f6f9fa;
+    border-left: 3.5px solid #4f9d91;
+    padding: 13px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .equation math { font-size: 1.04em; flex-shrink: 0; }
+  .eq-num { margin-left: auto; color: #788b8d; font: 12.5px ui-monospace, Consolas, monospace; }
+  math { font-family: "Cambria Math", "STIX Two Math", math, serif; }
+  code { font: 12.6px ui-monospace, Consolas, monospace; background: #edf3f2; padding: 1.5px 5.5px; border-radius: 3.5px; }
+  .table-scroll { overflow-x: auto; margin: 18px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.4px; min-width: 680px; }
+  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid #dbe5e2; font-variant-numeric: tabular-nums; }
+  th { background: #eef5f3; color: #2c514e; font-weight: 600; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12.4px; }
+  .status-ok { color: #087b72; font-weight: 700; white-space: nowrap; }
+  .status-warn { color: #b45309; font-weight: 700; white-space: nowrap; }
+  footer { border-top: 1px solid #dbe5e2; padding: 24px 5vw; text-align: center; color: #607876; font-size: 13px; background: #fafcfb; }
+  @media (max-width: 820px) {
+    .findings, .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <strong>
+    <span lang="zh">VEIL · 非流形液面泡沫薄膜–液脊耦合排液与破膜拓扑演化</span>
+    <span lang="en">VEIL · Coupled Thin-Film &amp; Plateau-Border Drainage and Rupture Evolution</span>
+  </strong>
+  <div class="tools">
+    <a href="../"><span lang="zh">← 返回 VEIL 主页</span><span lang="en">← VEIL Home</span></a><a href="../2026-12-24-foam-morphology/"><span lang="zh">上一步：静态几何形态</span><span lang="en">Prev: Foam Morphology</span></a><a href="#video-sec"><span lang="zh">动态排液破膜视频</span><span lang="en">Cascade Video</span></a><a href="#pde-sec"><span lang="zh">耦合排液与拓扑方程</span><span lang="en">Coupled PDEs</span></a><a href="./download.html"><span lang="zh">⬇ 离线单文件 HTML (3.40 MB)</span><span lang="en">⬇ Offline HTML (3.40 MB)</span></a>
+    <button class="lang-btn" id="lang-toggle" type="button">English</button>
+  </div>
+</header>
+
+<main>
+  <div class="eyebrow">2026-12-24 · Saye–Sethian Multiscale Foam Dynamics + 2D Manifold Film PDE + 1D KHS Network PDE + Dual-Mode Topological Rupture</div>
+  <h1>
+    <span lang="zh">液面多气泡薄膜–液脊耦合排液与双模式破膜拓扑演化：三维流形 PDE、Airy 薄膜干涉与机器零液量守恒</span>
+    <span lang="en">Coupled Thin-Film &amp; Plateau-Border Drainage and Dual-Mode Rupture Topological Evolution on a Liquid Surface</span>
+  </h1>
+  <p class="lead">
+    <span lang="zh">在已验证的非流形零间隙液面泡沫几何复形之上，进一步接入完整的薄膜–液脊–液池三级耦合排液与破膜拓扑重排动力学：在每一张三维弯曲顶帽 <math><msub><mi>Σ</mi><mrow><mn>0</mn><mo>,</mo><mi>k</mi></mrow></msub></math> 与内部共享隔膜 <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub></math> 的三角网格上直接求解二维流形守恒有限体积润滑–Marangoni–DLVO 膜厚偏微分方程（PDE），通过边缘再生毛细抽吸通量双向耦合至三维 <math><msup><mn>120</mn><mo>∘</mo></msup></math> Plateau 液脊通道网络上的 Koehler–Hilgenfeldt–Stone 一维重力–毛细排液方程并排入下方液池；当局部薄膜排液至临界黑膜厚度 <math><msub><mi>h</mi><mi>crit</mi></msub><mo>=</mo><mn>140</mn><mspace width="0.2em"/><mi>nm</mi></math> 时，统一触发外露泡帽向大气开孔破膜与内部共享隔膜穿孔并泡两类真实泡沫拓扑跃迁，残余膜液按 Taylor–Culick 回缩守恒注入周界液脊，相邻气泡经 T1 邻接翻转与变分松弛重回 <math><msup><mn>120.0</mn><mo>∘</mo></msup></math> 平衡态。</span>
+    <span lang="en">Building directly atop our watertight non-manifold liquid-surface foam complex, this solver couples three-tier liquid drainage with topological rupture and rearrangement dynamics: a conservative 2D manifold finite-volume lubrication–Marangoni–DLVO film thickness Partial Differential Equation (PDE) on every curved cap <math><msub><mi>Σ</mi><mrow><mn>0</mn><mo>,</mo><mi>k</mi></mrow></msub></math> and internal septum <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub></math>; marginal-regeneration suction coupling into a 1D Koehler–Hilgenfeldt–Stone Kirchhoff network PDE along all 3D <math><msup><mn>120</mn><mo>∘</mo></msup></math> Plateau borders discharging into the underlying liquid pool; and automatic execution of both exterior cap bursting and internal septum coalescence whenever a lamella thins to the critical black-film threshold <math><msub><mi>h</mi><mi>crit</mi></msub><mo>=</mo><mn>140</mn><mspace width="0.2em"/><mi>nm</mi></math>, complete with Taylor–Culick liquid retraction and T1 geometric re-equilibration.</span>
+  </p>
+
+  
+        <div class="callout" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <strong>
+              <span lang="zh">浏览器直接高清观看 + 独立单文件离线包 (3.40 MB)</span>
+              <span lang="en">Direct Browser High-Res Viewing + Standalone Offline HTML (3.40 MB)</span>
+            </strong>
+            <p style="margin:4px 0 0;font-size:14px;color:#355256">
+              <span lang="zh">点击页面中任意图片可在新标签页打开全分辨率原图；亦可一键下载内嵌全部视频与图版的单文件 <code>VEIL_Foam_Drainage_and_Rupture_Offline.html</code>。</span>
+              <span lang="en">Select any figure to open full-resolution original in a new tab, or download the self-contained <code>VEIL_Foam_Drainage_and_Rupture_Offline.html</code>.</span>
+            </p>
+          </div>
+          <a class="dl-btn" id="direct-offline-dl" href="./downloads/VEIL_Foam_Drainage_and_Rupture_Offline.html" download="VEIL_Foam_Drainage_and_Rupture_Offline.html">
+            <span lang="zh">⬇ 下载离线单文件 HTML (3.40 MB)</span>
+            <span lang="en">⬇ Download Offline HTML (3.40 MB)</span>
+          </a>
+        </div>
+        
+
+  <div class="findings">
+    <div class="finding">
+      <strong>10 → 5 泡级联</strong>
+      <span lang="zh">0–470 ms 内连续触发 4 次外露泡帽破膜与 1 次内部隔膜并泡及 T1 重排</span>
+      <span lang="en">4 exterior cap bursts and 1 internal septum coalescence across 0–470 ms</span>
+    </div>
+    <div class="finding">
+      <strong>7.06e-15</strong>
+      <span lang="zh">薄膜 + Plateau 液脊 + 液池三库总液量全程（含 5 次拓扑破膜）相对守恒误差</span>
+      <span lang="en">Three-reservoir total liquid conservation error across all 5 topological ruptures</span>
+    </div>
+    <div class="finding">
+      <strong>2,200 → 140 nm</strong>
+      <span lang="zh">三维流形逐面解析薄膜减薄与 Airy 光学干涉色演化，湿液脊由 230 µm 排液收缩至干泡沫态</span>
+      <span lang="en">Surface-resolved thinning with physical Airy interference optics and wet-to-dry Plateau borders</span>
+    </div>
+    <div class="finding">
+      <strong>1.68e-15</strong>
+      <span lang="zh">存活气泡与并泡合并腔体的散度定理闭合气体体积最大相对误差，液脊二面角重回 120.0°</span>
+      <span lang="en">Max enclosed gas volume relative error across bursting, coalescence, and 120.0° re-equilibration</span>
+    </div>
+  </div>
+
+  <h2 id="video-sec">
+    <span lang="zh">1. 薄膜–液脊耦合排液、内部隔膜并泡与外露泡帽级联破膜同步视频</span>
+    <span lang="en">1. Synchronized 3D OptiX &amp; Live Manifold-Thickness Cross-Section Evolution Video</span>
+  </h2>
+  <figure class="media">
+    <video controls playsinline preload="metadata" poster="./Foam_Drainage_Rupture_Initial_Dual.png" src="./Foam_Drainage_Rupture_Evolution.mp4"></video>
+  </figure>
+  <p class="caption">
+    <span lang="zh"><strong>视频 1 · 10 泡多分散液面泡沫簇 0–470 ms 排液与破膜拓扑级联（1920×1040）：</strong>左栏为 Blender 4.5 Cycles RTX 5090 OptiX 渲染，泡膜高光反射率直接由二维流形 PDE 解出的局部膜厚 <math><mi>h</mi><mo>(</mo><mi mathvariant="bold">x</mi><mo>,</mo><mi>t</mi><mo>)</mo></math> 经 Airy 薄膜干涉方程驱动，同时金色三圆弧内凹 Plateau 液脊随一维网络排液真实变细；右上为 <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.26</mn><mspace width="0.2em"/><mi>mm</mi></math> 水平切片膜厚热力图；右下为薄膜、液脊与液池三库液量实时守恒曲线。</span>
+    <span lang="en"><strong>Video 1 · Coupled Drainage &amp; Multi-Mode Rupture Cascade of a 10-Bubble Liquid-Surface Foam Cluster, 0–470 ms, 1920×1040:</strong> Left shows the Blender 4.5 Cycles OptiX render with per-vertex Airy thin-film interference specular color driven by PDE thickness <math><mi>h</mi><mo>(</mo><mi mathvariant="bold">x</mi><mo>,</mo><mi>t</mi><mo>)</mo></math> alongside dynamically thinning 3D concave Plateau borders; top-right shows the horizontal cross-section at <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.26</mn><mspace width="0.2em"/><mi>mm</mi></math> colored by film thickness; bottom-right tracks the live three-reservoir liquid volume budget.</span>
+  </p>
+
+  <figure class="media">
+    <a href="./Foam_Drainage_Rupture_3D_Progression.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Foam_Drainage_Rupture_3D_Progression.png" alt="6-keyframe 3D OptiX topological drainage and rupture progression"></a>
+  </figure>
+  <p class="caption">
+    <span lang="zh"><strong>图 1 · 液面泡沫排液与四次拓扑跃迁三维关键帧序列（点击图片可在新标签页放大查看原图）：</strong>清晰展现初始饱满湿液脊收缩为纤细干泡沫液脊、内部隔膜穿孔合并成大泡、以及过临界外露泡帽依次破膜回弹并触发邻泡 T1 重排的完整生命周期。</span>
+    <span lang="en"><strong>Figure 1 · Six-Keyframe 3D OptiX Progression Across Drainage, Coalescence, and Cap-Burst Rearrangements:</strong> Shows swollen wet Plateau borders draining into slender channels, internal septum coalescence, and sequential exterior cap bursts with crater rebound and T1 neighbor sliding.</span>
+  </p>
+
+  <div class="grid-2">
+    <div>
+      <figure class="media"><a href="./Foam_Drainage_Rupture_Initial_Dual.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Foam_Drainage_Rupture_Initial_Dual.png" alt="Initial wet surface foam state at t = 0 ms"></a></figure>
+      <p class="caption">
+        <span lang="zh"><strong>图 2a · 初始湿泡沫态（<math><mi>t</mi><mo>=</mo><mn>0</mn><mspace width="0.2em"/><mi>ms</mi></math>，<math><mi>N</mi><mo>=</mo><mn>10</mn></math>）：</strong>初始膜厚约 <math><mn>2200</mn><mspace width="0.2em"/><mi>nm</mi></math>，内凹三角湿 Plateau 液脊饱满（半径约 <math><mn>220</mn><mspace width="0.2em"/><mi>μm</mi></math>）。</span>
+        <span lang="en"><strong>Figure 2a · Initial Wet Surface Foam (<math><mi>t</mi><mo>=</mo><mn>0</mn><mspace width="0.2em"/><mi>ms</mi></math>, <math><mi>N</mi><mo>=</mo><mn>10</mn></math>):</strong> Young <math><mn>2200</mn><mspace width="0.2em"/><mi>nm</mi></math> lamellae bounded by swollen <math><mn>220</mn><mspace width="0.2em"/><mi>μm</mi></math> wet Plateau borders.</span>
+      </p>
+    </div>
+    <div>
+      <figure class="media"><a href="./Foam_Drainage_Rupture_Final_Dual.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Foam_Drainage_Rupture_Final_Dual.png" alt="Final post-cascade stabilized raft state"></a></figure>
+      <p class="caption">
+        <span lang="zh"><strong>图 2b · 级联破膜与并泡后稳态泡沫筏（<math><mi>t</mi><mo>=</mo><mrow><mn>470</mn></mrow><mspace width="0.2em"/><mi>ms</mi></math>，<math><mi>N</mi><mo>=</mo><mrow><mn>5</mn></mrow></math>）：</strong>大泡破膜泄压后剩余小泡由 DLVO 分离压锁止稳泡，液脊排液至干极限平衡。</span>
+        <span lang="en"><strong>Figure 2b · Post-Cascade Stabilized Foam Raft (<math><mi>t</mi><mo>=</mo><mrow><mn>470</mn></mrow><mspace width="0.2em"/><mi>ms</mi></math>, <math><mi>N</mi><mo>=</mo><mrow><mn>5</mn></mrow></math>):</strong> Remaining low-Bond cells stabilized by DLVO disjoining pressure with drained dry-limit Plateau borders.</span>
+      </p>
+    </div>
+  </div>
+
+  <h2 id="pde-sec">
+    <span lang="zh">2. 薄膜–液脊–液池三级耦合排液方程与双模式拓扑破膜算子</span>
+    <span lang="en">2. Coupled 2D-Manifold Film &amp; 1D-Network Plateau-Border PDEs and Rupture Operators</span>
+  </h2>
+  <p>
+    <span lang="zh">在非流形网格的每张薄膜曲面 <math><msub><mi>Σ</mi><mi>γ</mi></msub></math> 上，涵盖全部外露泡帽 <math><msub><mi>Σ</mi><mrow><mn>0</mn><mo>,</mo><mi>k</mi></mrow></msub></math> 与内部共享隔膜 <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub></math>，求解器直接以三角单元液体体积 <math><msub><mi>v</mi><mi>f</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>A</mi><mi>f</mi></msub><msub><mi>h</mi><mi>f</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></math> 为守恒变量离散二维流形薄膜排液方程，耦合切向重力、Derjaguin–Landau–Verwey–Overbeek (DLVO) 分离压 <math><msub><mi>Π</mi><mi>DLVO</mi></msub><mo>(</mo><mi>h</mi><mo>)</mo><mo>=</mo><msub><mi>Π</mi><mi>el</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>κ</mi><mi>D</mi></msub><mi>h</mi></mrow></msup><mo>−</mo><msub><mi>A</mi><mi>H</mi></msub><mo>/</mo><mo>(</mo><mn>6</mn><mi>π</mi><msup><mi>h</mi><mn>3</mn></msup><mo>)</mo></math> 与 Gibbs–Marangoni 界面切向均匀化扩散；在薄膜周界 <math><mo>∂</mo><msub><mi>Σ</mi><mi>γ</mi></msub></math> 处，按含分离压反力的 Lhuissier–Villermaux 边缘再生毛细抽吸律向相邻三维 Plateau 液脊边 <math><mi>e</mi><mo>∈</mo><msub><mi mathvariant="script">E</mi><mi>PB</mi></msub></math> 守恒抽取液量 <math><msub><mi>q</mi><mrow><mi>γ</mi><mo>→</mo><mi>e</mi></mrow></msub></math>：</span>
+    <span lang="en">Across every curved lamella sheet <math><msub><mi>Σ</mi><mi>γ</mi></msub></math>, encompassing both exposed domes <math><msub><mi>Σ</mi><mrow><mn>0</mn><mo>,</mo><mi>k</mi></mrow></msub></math> and internal shared septa <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub></math>, triangle liquid volume <math><msub><mi>v</mi><mi>f</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>A</mi><mi>f</mi></msub><msub><mi>h</mi><mi>f</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></math> evolves under tangential gravity, Derjaguin–Landau–Verwey–Overbeek (DLVO) disjoining pressure <math><msub><mi>Π</mi><mi>DLVO</mi></msub><mo>(</mo><mi>h</mi><mo>)</mo></math>, and Gibbs–Marangoni tangential homogenization, while disjoining-balanced Lhuissier–Villermaux marginal-regeneration suction <math><msub><mi>q</mi><mrow><mi>γ</mi><mo>→</mo><mi>e</mi></mrow></msub></math> transfers liquid conservatively into the bounding 3D Plateau borders <math><mi>e</mi><mo>∈</mo><msub><mi mathvariant="script">E</mi><mi>PB</mi></msub></math>:</span>
+  </p>
+  <div class="equation">
+    <math display="block">
+      <mfrac><mrow><mo>∂</mo><mi>h</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac>
+      <mo>+</mo><msub><mo>∇</mo><mi>s</mi></msub><mo>⋅</mo>
+      <mrow><mo>[</mo><mrow>
+        <mfrac><mrow><msub><mi>M</mi><mi>γ</mi></msub><msup><mi>h</mi><mn>3</mn></msup></mrow><mrow><mn>12</mn><msub><mi>μ</mi><mi>l</mi></msub></mrow></mfrac>
+        <mrow><mo>(</mo><mrow><msub><mi>ρ</mi><mi>l</mi></msub><msub><mi mathvariant="bold">g</mi><mi>s</mi></msub><mo>+</mo><msub><mo>∇</mo><mi>s</mi></msub><msub><mi>Π</mi><mi>DLVO</mi></msub><mo>(</mo><mi>h</mi><mo>)</mo></mrow><mo>)</mo></mrow>
+        <mo>−</mo><msub><mi>D</mi><mi>Ma</mi></msub><msub><mo>∇</mo><mi>s</mi></msub><mi>h</mi>
+      </mrow><mo>]</mo></mrow>
+      <mo>=</mo><mn>0</mn>
+      <mo>,</mo><mspace width="1.4em"/>
+      <msub><mi>q</mi><mrow><mi>γ</mi><mo>→</mo><mi>e</mi></mrow></msub>
+      <mo>=</mo><msub><mi>C</mi><mrow><mi>MR</mi><mo>,</mo><mi>γ</mi></mrow></msub>
+      <msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>Π</mi><mi>DLVO</mi></msub><mo>(</mo><msub><mi>h</mi><mi>b</mi></msub><mo>)</mo></mrow><mrow><mi>σ</mi><mo>/</mo><msub><mi>r</mi><mi>PB</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow><mo>+</mo></msub>
+      <mfrac><mi>σ</mi><msub><mi>μ</mi><mi>l</mi></msub></mfrac><mfrac><msubsup><mi>h</mi><mi>b</mi><mrow><mn>7</mn><mo>/</mo><mn>4</mn></mrow></msubsup><msubsup><mi>r</mi><mi>PB</mi><mrow><mn>3</mn><mo>/</mo><mn>4</mn></mrow></msubsup></mfrac>
+    </math>
+    <span class="eq-num">(1)</span>
+  </div>
+  <p>
+    <span lang="zh">沿每条三维 Plateau 液脊弧长 <math><mi>s</mi></math>，内凹三角液脊截面积 <math><msub><mi>A</mi><mi>PB</mi></msub><mo>(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>c</mi><mi>g</mi></msub><msubsup><mi>r</mi><mi>PB</mi><mn>2</mn></msubsup></math>（其中 <math><msub><mi>c</mi><mi>g</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><mo>−</mo><mi>π</mi><mo>/</mo><mn>2</mn><mo>≈</mo><mn>0.1613</mn></math>）满足含薄膜汇入源项的一维 Koehler–Hilgenfeldt–Stone 重力–毛细网络排液方程，并在四面体四棱顶点满足星形 Kirchhoff 流量守恒，在底部弯月面水线处排入下方液池 <math><msub><mi>V</mi><mi>pool</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></math>：</span>
+    <span lang="en">Along each 3D Plateau border arc <math><mi>s</mi></math>, the concave triangular cross-sectional liquid area <math><msub><mi>A</mi><mi>PB</mi></msub><mo>(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>c</mi><mi>g</mi></msub><msubsup><mi>r</mi><mi>PB</mi><mn>2</mn></msubsup></math> (<math><msub><mi>c</mi><mi>g</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><mo>−</mo><mi>π</mi><mo>/</mo><mn>2</mn></math>) obeys the 1D Koehler–Hilgenfeldt–Stone PDE with Star-Kirchhoff conservation at tetrahedral vertices and base discharge into <math><msub><mi>V</mi><mi>pool</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></math>:</span>
+  </p>
+  <div class="equation">
+    <math display="block">
+      <mfrac><mrow><mo>∂</mo><msub><mi>A</mi><mi>PB</mi></msub></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac>
+      <mo>+</mo><mfrac><mo>∂</mo><mrow><mo>∂</mo><mi>s</mi></mrow></mfrac>
+      <mrow><mo>[</mo><mrow>
+        <mfrac><msub><mi>K</mi><mi>PB</mi></msub><msub><mi>μ</mi><mi>l</mi></msub></mfrac><msubsup><mi>A</mi><mi>PB</mi><mn>2</mn></msubsup>
+        <mrow><mo>(</mo><mrow><mo>−</mo><msub><mi>ρ</mi><mi>l</mi></msub><mi>g</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>s</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mo>∂</mo><msub><mi>p</mi><mi>PB</mi></msub></mrow><mrow><mo>∂</mo><mi>s</mi></mrow></mfrac></mrow><mo>)</mo></mrow>
+      </mrow><mo>]</mo></mrow>
+      <mo>=</mo><munder><mo>∑</mo><mrow><mi>γ</mi><mo>∋</mo><mi>e</mi></mrow></munder><msub><mi>q</mi><mrow><mi>γ</mi><mo>→</mo><mi>e</mi></mrow></msub>
+      <mo>,</mo><mspace width="1.6em"/>
+      <msub><mi>p</mi><mi>PB</mi></msub><mo>=</mo><msub><mover><mi>p</mi><mo>¯</mo></mover><mi>gas</mi></msub><mo>−</mo><mfrac><mrow><mi>σ</mi><msqrt><msub><mi>c</mi><mi>g</mi></msub></msqrt></mrow><msqrt><msub><mi>A</mi><mi>PB</mi></msub></msqrt></mfrac>
+    </math>
+    <span class="eq-num">(2)</span>
+  </div>
+  <div class="equation">
+    <math display="block">
+      <msub><mi>V</mi><mi>films</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msub><mi>V</mi><mi>PB</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msub><mi>V</mi><mi>pool</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo>
+      <mo>≡</mo><msub><mi>V</mi><mrow><mi>liq</mi><mo>,</mo><mi>tot</mi></mrow></msub><mo>(</mo><mn>0</mn><mo>)</mo>
+      <mo>,</mo><mspace width="1.6em"/>
+      <mtext>Mode I: </mtext><msup><mi>k</mi><mo>*</mo></msup><mo>↦</mo><mn>0</mn>
+      <mo>,</mo><mspace width="1.2em"/>
+      <mtext>Mode II: </mtext><msup><mi>j</mi><mo>*</mo></msup><mo>↦</mo><msup><mi>k</mi><mo>*</mo></msup><mo>,</mo><mspace width="0.35em"/>
+      <msubsup><mi>V</mi><msup><mi>k</mi><mo>*</mo></msup><mo>+</mo></msubsup><mo>=</mo><msubsup><mi>V</mi><msup><mi>k</mi><mo>*</mo></msup><mo>−</mo></msubsup><mo>+</mo><msubsup><mi>V</mi><msup><mi>j</mi><mo>*</mo></msup><mo>−</mo></msubsup>
+    </math>
+    <span class="eq-num">(3)</span>
+  </div>
+
+  <h2 id="verif-sec">
+    <span lang="zh">3. 六联截面膜厚分布、三库液量守恒与拓扑事件台账</span>
+    <span lang="en">3. Six-Panel Thickness Cross-Sections, Liquid Conservation &amp; Topological Event Ledger</span>
+  </h2>
+  <figure class="media">
+    <a href="./Foam_Drainage_Rupture_Verification.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Foam_Drainage_Rupture_Verification.png" alt="6-panel drainage, thickness cross-sections, and conservation verification"></a>
+  </figure>
+  <p class="caption">
+    <span lang="zh"><strong>图 3 · 薄膜–液脊耦合排液与破膜拓扑演化定量验证：</strong><code>(a)–(c)</code> 初始湿泡沫态、并泡与破膜中期重排态以及终态泡沫筏在 <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.26</mn><mspace width="0.2em"/><mi>mm</mi></math> 处的水平截面膜厚分布，色标覆盖 <math><mn>140</mn><mtext>–</mtext><mn>2250</mn><mspace width="0.2em"/><mi>nm</mi></math>，金色曲边三角为动态收缩的湿 Plateau 液脊；<code>(d)</code> 薄膜、Plateau 液脊、排入液池与总液量时间序列；<code>(e)</code> 外露泡帽与内部隔膜最薄厚度 <math><msub><mi>h</mi><mi>min</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></math> 及平均液脊半径 <math><mo>⟨</mo><msub><mi>r</mi><mi>PB</mi></msub><mo>⟩</mo><mo>(</mo><mi>t</mi><mo>)</mo></math>；<code>(f)</code> 三库液量守恒误差、单泡气体体积误差与活跃气泡数阶梯曲线 <math><mi>N</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> · <a href="./Foam_Drainage_Rupture_Verification.pdf" target="_blank">Vector PDF ↗</a> · <a href="./drainage_rupture_summary.json" target="_blank">JSON Ledger ↗</a>。</span>
+    <span lang="en"><strong>Figure 3 · Quantitative Verification of Coupled Thin-Film–Plateau-Border Drainage and Topological Rupture:</strong> <code>(a)–(c)</code> Horizontal cross-sections at <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.26</mn><mspace width="0.2em"/><mi>mm</mi></math> colored by PDE film thickness across initial, mid-cascade, and final states; <code>(d)</code> three-reservoir liquid volume budget; <code>(e)</code> minimum cap and septum thickness <math><msub><mi>h</mi><mi>min</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></math> alongside mean Plateau-border radius <math><mo>⟨</mo><msub><mi>r</mi><mi>PB</mi></msub><mo>⟩</mo><mo>(</mo><mi>t</mi><mo>)</mo></math>; <code>(f)</code> log-scale liquid and gas volume conservation residuals alongside active bubble count <math><mi>N</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> · <a href="./Foam_Drainage_Rupture_Verification.pdf" target="_blank">Vector PDF ↗</a> · <a href="./drainage_rupture_summary.json" target="_blank">JSON Ledger ↗</a>.</span>
+  </p>
+
+  <h3>
+    <span lang="zh">3.1 拓扑破膜与并泡事件台账</span>
+    <span lang="en">3.1 Topological Cap-Burst &amp; Coalescence Event Ledger</span>
+  </h3>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><span lang="zh">发生时刻</span><span lang="en">Time</span></th>
+          <th><span lang="zh">拓扑跃迁模式与涉及气泡</span><span lang="en">Topological Transition Mode</span></th>
+          <th>h<sub>rupt</sub></th>
+          <th><span lang="zh">回缩入液脊液量</span><span lang="en">Retracted Liquid</span></th>
+          <th><span lang="zh">重排后泡数</span><span lang="en">Post N</span></th>
+          <th><span lang="zh">重排后三膜角</span><span lang="en">Post Dihedral</span></th>
+          <th>max |ΔV<sub>gas</sub>|/V<sub>0</sub></th>
+          <th>ΔV<sub>liq,3-res</sub>/V<sub>0</sub></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class='mono'>#1</td><td class='mono'>248.2 ms</td><td><span class="status-ok"><span lang="zh">模式 II · 内部隔膜并泡（#2 + #5 合并）</span><span lang="en">Mode II · Internal Septum Coalescence (#2 + #5)</span></span></td><td class='mono'>139.4 nm</td><td class='mono'>0.35 nL</td><td class='mono'>9</td><td class='mono'>120.0°</td><td class='mono'>9.87e-16</td><td class='mono'>+5.56e-15</td></tr>
+<tr><td class='mono'>#2</td><td class='mono'>348.4 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#2 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#2 → Air)</span></span></td><td class='mono'>138.7 nm</td><td class='mono'>3.22 nL</td><td class='mono'>8</td><td class='mono'>120.0°</td><td class='mono'>3.95e-16</td><td class='mono'>+3.42e-15</td></tr>
+<tr><td class='mono'>#3</td><td class='mono'>414.6 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#6 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#6 → Air)</span></span></td><td class='mono'>139.7 nm</td><td class='mono'>3.54 nL</td><td class='mono'>7</td><td class='mono'>120.0°</td><td class='mono'>1.05e-15</td><td class='mono'>+5.77e-15</td></tr>
+<tr><td class='mono'>#4</td><td class='mono'>418.8 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#4 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#4 → Air)</span></span></td><td class='mono'>137.6 nm</td><td class='mono'>1.37 nL</td><td class='mono'>6</td><td class='mono'>120.0°</td><td class='mono'>1.68e-15</td><td class='mono'>+5.77e-15</td></tr>
+<tr><td class='mono'>#5</td><td class='mono'>425.0 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#3 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#3 → Air)</span></span></td><td class='mono'>136.6 nm</td><td class='mono'>5.38 nL</td><td class='mono'>5</td><td class='mono'>120.0°</td><td class='mono'>7.90e-16</td><td class='mono'>+5.35e-15</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>
+    <span lang="zh">3.2 关键帧三库液量与膜厚演化时间序列</span>
+    <span lang="en">3.2 Keyframe Three-Reservoir Liquid Inventory &amp; Film Thickness Telemetry</span>
+  </h3>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>t</th>
+          <th>N</th>
+          <th>h<sub>min,cap</sub> / h<sub>min,sep</sub></th>
+          <th>⟨r<sub>PB</sub>⟩</th>
+          <th>V<sub>films</sub></th>
+          <th>V<sub>PB</sub></th>
+          <th>ΔV<sub>pool</sub></th>
+          <th>ΔV<sub>liq,tot</sub>/V<sub>0</sub></th>
+          <th><span lang="zh">状态阶段</span><span lang="en">Stage</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class='mono'>0.0 ms</td><td class='mono'>10</td><td class='mono'>2074.7 / 2150.6 nm</td><td class='mono'>200.5 µm</td><td class='mono'>229.14 nL</td><td class='mono'>254.37 nL</td><td class='mono'>0.00 nL</td><td class='mono'>+0.00e+00</td><td>Initial Wet Surface Foam</td></tr>
+<tr><td class='mono'>180.2 ms</td><td class='mono'>10</td><td class='mono'>286.2 / 204.9 nm</td><td class='mono'>174.6 µm</td><td class='mono'>73.19 nL</td><td class='mono'>222.37 nL</td><td class='mono'>187.96 nL</td><td class='mono'>+2.14e-15</td><td>Coupled Film-PB Drainage</td></tr>
+<tr><td class='mono'>246.0 ms</td><td class='mono'>10</td><td class='mono'>223.1 / 139.4 nm</td><td class='mono'>168.6 µm</td><td class='mono'>55.11 nL</td><td class='mono'>208.60 nL</td><td class='mono'>219.81 nL</td><td class='mono'>+5.56e-15</td><td>Pre-Coalescence Septum (#2-#5 h=139 nm)</td></tr>
+<tr><td class='mono'>246.7 ms</td><td class='mono'>9</td><td class='mono'>223.1 / 139.4 nm</td><td class='mono'>168.6 µm</td><td class='mono'>54.76 nL</td><td class='mono'>208.85 nL</td><td class='mono'>219.91 nL</td><td class='mono'>+5.56e-15</td><td>Capillary Recoil & T1 Rearrangement (1/2)</td></tr>
+<tr><td class='mono'>248.2 ms</td><td class='mono'>9</td><td class='mono'>209.4 / 346.0 nm</td><td class='mono'>169.0 µm</td><td class='mono'>54.76 nL</td><td class='mono'>185.42 nL</td><td class='mono'>243.33 nL</td><td class='mono'>+5.56e-15</td><td>Post-Coalescence Equilibrium (N=9, Merged #2+#5)</td></tr>
+<tr><td class='mono'>338.3 ms</td><td class='mono'>9</td><td class='mono'>145.7 / 258.3 nm</td><td class='mono'>161.5 µm</td><td class='mono'>38.90 nL</td><td class='mono'>169.36 nL</td><td class='mono'>275.26 nL</td><td class='mono'>+2.78e-15</td><td>Coupled Film-PB Drainage</td></tr>
+<tr><td class='mono'>346.2 ms</td><td class='mono'>9</td><td class='mono'>138.7 / 250.4 nm</td><td class='mono'>160.9 µm</td><td class='mono'>37.86 nL</td><td class='mono'>167.97 nL</td><td class='mono'>277.68 nL</td><td class='mono'>+3.64e-15</td><td>Pre-Burst Critical Film (Bubble #2 Cap h=139 nm)</td></tr>
+<tr><td class='mono'>347.6 ms</td><td class='mono'>8</td><td class='mono'>138.7 / 250.4 nm</td><td class='mono'>160.9 µm</td><td class='mono'>34.65 nL</td><td class='mono'>138.59 nL</td><td class='mono'>310.28 nL</td><td class='mono'>+3.42e-15</td><td>Capillary Recoil & T1 Rearrangement (2/2)</td></tr>
+<tr><td class='mono'>348.4 ms</td><td class='mono'>8</td><td class='mono'>161.4 / 237.9 nm</td><td class='mono'>162.5 µm</td><td class='mono'>34.65 nL</td><td class='mono'>123.61 nL</td><td class='mono'>325.25 nL</td><td class='mono'>+3.42e-15</td><td>Post-Burst Equilibrium (N=8, Crater Rebound & T1)</td></tr>
+<tr><td class='mono'>412.4 ms</td><td class='mono'>8</td><td class='mono'>139.7 / 210.6 nm</td><td class='mono'>155.3 µm</td><td class='mono'>27.93 nL</td><td class='mono'>113.79 nL</td><td class='mono'>341.80 nL</td><td class='mono'>+5.99e-15</td><td>Pre-Burst Critical Film (Bubble #6 Cap h=140 nm)</td></tr>
+<tr><td class='mono'>413.1 ms</td><td class='mono'>7</td><td class='mono'>139.7 / 210.6 nm</td><td class='mono'>155.3 µm</td><td class='mono'>24.39 nL</td><td class='mono'>97.33 nL</td><td class='mono'>361.80 nL</td><td class='mono'>+5.77e-15</td><td>Capillary Recoil & T1 Rearrangement (1/2)</td></tr>
+<tr><td class='mono'>414.6 ms</td><td class='mono'>7</td><td class='mono'>140.9 / 205.5 nm</td><td class='mono'>155.9 µm</td><td class='mono'>24.39 nL</td><td class='mono'>81.44 nL</td><td class='mono'>377.69 nL</td><td class='mono'>+5.77e-15</td><td>Post-Burst Equilibrium (N=7, Crater Rebound & T1)</td></tr>
+<tr><td class='mono'>416.6 ms</td><td class='mono'>7</td><td class='mono'>137.6 / 205.6 nm</td><td class='mono'>154.8 µm</td><td class='mono'>24.18 nL</td><td class='mono'>80.90 nL</td><td class='mono'>378.44 nL</td><td class='mono'>+5.77e-15</td><td>Pre-Burst Critical Film (Bubble #4 Cap h=138 nm)</td></tr>
+<tr><td class='mono'>417.3 ms</td><td class='mono'>6</td><td class='mono'>137.6 / 205.6 nm</td><td class='mono'>154.8 µm</td><td class='mono'>22.81 nL</td><td class='mono'>68.88 nL</td><td class='mono'>391.82 nL</td><td class='mono'>+5.77e-15</td><td>Capillary Recoil & T1 Rearrangement (1/2)</td></tr>
+<tr><td class='mono'>418.8 ms</td><td class='mono'>6</td><td class='mono'>142.8 / 163.0 nm</td><td class='mono'>158.0 µm</td><td class='mono'>22.81 nL</td><td class='mono'>56.14 nL</td><td class='mono'>404.56 nL</td><td class='mono'>+5.77e-15</td><td>Post-Burst Equilibrium (N=6, Crater Rebound & T1)</td></tr>
+<tr><td class='mono'>422.8 ms</td><td class='mono'>6</td><td class='mono'>136.6 / 154.4 nm</td><td class='mono'>155.9 µm</td><td class='mono'>22.38 nL</td><td class='mono'>55.31 nL</td><td class='mono'>405.83 nL</td><td class='mono'>+5.56e-15</td><td>Pre-Burst Critical Film (Bubble #3 Cap h=137 nm)</td></tr>
+<tr><td class='mono'>425.0 ms</td><td class='mono'>5</td><td class='mono'>193.3 / 172.9 nm</td><td class='mono'>160.5 µm</td><td class='mono'>17.00 nL</td><td class='mono'>27.65 nL</td><td class='mono'>438.87 nL</td><td class='mono'>+5.35e-15</td><td>Post-Burst Equilibrium (N=5, Crater Rebound & T1)</td></tr>
+<tr><td class='mono'>470.0 ms</td><td class='mono'>5</td><td class='mono'>155.9 / 161.4 nm</td><td class='mono'>135.7 µm</td><td class='mono'>14.40 nL</td><td class='mono'>20.38 nL</td><td class='mono'>448.74 nL</td><td class='mono'>+7.06e-15</td><td>Coupled Film-PB Drainage</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <span lang="zh">VEIL · 液面泡沫薄膜–液脊耦合排液与破膜拓扑演化 · 张柏铭 · 2026-12-24</span>
+  <span lang="en">VEIL · Coupled Thin-Film &amp; Plateau-Border Drainage and Rupture Evolution · Baiming Zhang · 2026-12-24</span>
+</footer>
+
+<script>
+(() => {
+  const btn = document.getElementById('lang-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const toEn = document.documentElement.lang !== 'en';
+      document.documentElement.lang = toEn ? 'en' : 'zh-CN';
+      btn.textContent = toEn ? '中文' : 'English';
+    });
+  }
+  
+        (() => {
+          const btn = document.getElementById('direct-offline-dl');
+          if (!btn) return;
+          let busy = false;
+          btn.addEventListener('click', async (ev) => {
+            ev.preventDefault();
+            if (busy) return;
+            busy = true;
+            try {
+              const resp = await fetch(btn.getAttribute('href'));
+              if (!resp.ok) throw new Error('HTTP ' + resp.status);
+              const buf = await resp.arrayBuffer();
+              if (3404557 > 0 && buf.byteLength !== 3404557) throw new Error('Size mismatch');
+              const blobUrl = URL.createObjectURL(new Blob([buf], { type: 'text/html;charset=utf-8' }));
+              const a = document.createElement('a');
+              a.href = blobUrl;
+              a.download = 'VEIL_Foam_Drainage_and_Rupture_Offline.html';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+            } catch (e) {
+              window.location.href = './download.html';
+            } finally {
+              busy = false;
+            }
+          });
+        })();
+        
+})();
+</script>
+</body>
+</html>
