@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下载单文件离线完整版 HTML · VEIL v9.7 (三维 VOF 多面体接触 + 纯菲涅尔全反射单层浮沫 + Algorithms 1–5)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1f363d;font:16px/1.8 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:720px;margin:9vh auto;padding:28px}h1{font-size:clamp(24px,4.2vw,33px);line-height:1.35;margin:16px 0;color:#123b3e}p{color:#4c6568}a{color:#087b72;text-underline-offset:4px}.button{display:inline-block;background:#0b7a6f;color:#fff;border-radius:6px;padding:12px 24px;text-decoration:none;font-weight:650}.button:hover{background:#06574f}svg{width:34px;height:34px;color:#0b7a6f}#status{min-height:54px;font-size:15px;color:#0b5e55;font-weight:500}.detail{border-top:1px solid #d9e6e3;margin-top:24px;padding-top:16px;font-size:14px}code{background:#edf3f2;padding:2px 6px;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>
+  <h1>下载单文件离线完整版 HTML · VEIL v9.7</h1>
+  <p>这是一个 <strong>11.85 MB</strong> 的独立 <code>.html</code> 文件（<code>VEIL_v9.7_Pure_VOF_Contact_Monolayer_Offline.html</code>）。直接三维 VOF 薄膜分离压接触方法、单层表面覆盖标度律、纯菲涅尔全反射光学物理、Algorithms 1–5 完整伪代码、76,360 泡双视角与全杯同步渲染视频、原始 <code>cFine = 0.5</code> 蜂窝接触截面图及六联物理诊断图均 100% 内嵌于单文件内，下载后断网直接双击即可打开。</p>
+  <a class="button" id="download" href="downloads/VEIL_v9.7_Pure_VOF_Contact_Monolayer_Offline.html" download="VEIL_v9.7_Pure_VOF_Contact_Monolayer_Offline.html">⬇ 下载完整离线 HTML 文件 (11.85 MB)</a>
+  <p id="status" role="status" aria-live="polite">正在准备自动下载……若未自动开始，请点击上方按钮。</p>
+  <p class="detail">
+    文件名：<code>VEIL_v9.7_Pure_VOF_Contact_Monolayer_Offline.html</code>，精确字节数：<code>11,848,359 bytes</code><br>
+    无需任何外部媒体目录或本地服务器。<br>
+    <a href="./">← 返回在线报告页</a> · <a href="../">返回 VEIL 项目主页</a>
+  </p>
+</main>
+<script id="download-code">
+(()=>{
+  const button=document.getElementById('download'),status=document.getElementById('status');
+  let busy=false;
+  async function download(event){
+    if(event)event.preventDefault();
+    if(busy)return;
+    busy=true;
+    button.setAttribute('aria-busy','true');
+    status.textContent='正在读取单文件离线完整版 HTML（共 11.85 MB），请稍候……';
+    try{
+      const response=await fetch(button.getAttribute('href'));
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const bytes=await response.arrayBuffer();
+      if(bytes.byteLength!==11848359)throw Error('Incomplete file: '+bytes.byteLength);
+      const url=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='VEIL_v9.7_Pure_VOF_Contact_Monolayer_Offline.html';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      status.textContent='✓ 文件已交给浏览器保存（VEIL_v9.7_Pure_VOF_Contact_Monolayer_Offline.html），保存后断网直接双击即可打开！';
+    }catch(error){
+      status.textContent='自动下载暂未完成，请点击上方按钮重试。';
+      console.error(error);
+    }finally{
+      busy=false;
+      button.removeAttribute('aria-busy');
+    }
+  }
+  button.addEventListener('click',download);
+  download();
+})();
+</script>
+</body>
+</html>
