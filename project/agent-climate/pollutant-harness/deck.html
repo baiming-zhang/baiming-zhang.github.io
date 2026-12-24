@@ -252,7 +252,7 @@
 
     .thumbs {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -347,12 +347,13 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-eyebrow">PollutantBench v1 &middot; 8 Slides &middot; 16:9</span>
+        <span class="brand-eyebrow">PollutantBench v1 &middot; 6 Slides &middot; 60 Perturbed Cases &middot; 16:9</span>
         <h1 class="brand-title">Building Atmospheric Dispersion Simulators</h1>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="PollutantBench_v1_Deck.pptx" download>Download PPTX (2.37 MB)</a>
-        <a class="btn btn-secondary" href="PollutantBench_v1_Deck.pdf" download>Download PDF (0.87 MB)</a>
+        <a class="btn btn-primary" href="PollutantBench_v1_Deck.pptx" download>Download PPTX (2.29 MB)</a>
+        <a class="btn btn-secondary" href="PollutantBench_v1_Deck.pdf" download>Download PDF (0.77 MB)</a>
+        <a class="btn btn-ghost" href="https://docs.google.com/presentation/d/1jXOzIkaKhTDkIELcW2ojiG0z6QmbfBcgk1N1YzmaAOY/edit#slide=id.slide_1798146192640397800_0" target="_blank" rel="noopener">Google Slides</a>
         <a class="btn btn-ghost" href="index.html">Report</a>
         <a class="btn btn-ghost" href="showcase.html">3D Showcase</a>
       </div>
@@ -369,7 +370,7 @@
       <div class="controls">
         <div class="nav-group">
           <button id="prevBtn" class="nav-btn" type="button" aria-label="Previous slide">&larr; Prev</button>
-          <span id="counter" class="slide-counter">1 / 8</span>
+          <span id="counter" class="slide-counter">1 / 6</span>
           <button id="nextBtn" class="nav-btn" type="button" aria-label="Next slide">Next &rarr;</button>
         </div>
         <div class="slide-meta">
@@ -398,12 +399,10 @@
       const slides = [
         { file: "deck_slides/slide_01.png", title: "Building Atmospheric Dispersion Simulators" },
         { file: "deck_slides/slide_02.png", title: "Tracking plumes across terrain and weather" },
-        { file: "deck_slides/slide_03.png", title: "Three analytical PDEs, three real field tests" },
+        { file: "deck_slides/slide_03.png", title: "Build on 6 tasks, score on 60 unseen cases" },
         { file: "deck_slides/slide_04.png", title: "Where the 100 points come from" },
-        { file: "deck_slides/slide_05.png", title: "Results on the 0–100 gated scale" },
-        { file: "deck_slides/slide_06.png", title: "Do generated solvers generalize to 60 cases?" },
-        { file: "deck_slides/slide_07.png", title: "What matters inside the harness" },
-        { file: "deck_slides/slide_08.png", title: "Where physics still breaks" }
+        { file: "deck_slides/slide_05.png", title: "Results across 60 perturbed cases" },
+        { file: "deck_slides/slide_06.png", title: "Physics bottlenecks & harness ablations" }
       ];
 
       let index = 0;
