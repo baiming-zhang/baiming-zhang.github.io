@@ -11,11 +11,11 @@
 <body>
 <main>
   <h1>下载单文件离线完整版 HTML · 60 mm 啤酒杯气泡上浮耦合非流形泡沫层</h1>
-  <p>独立单文件 <code>VEIL_Cup60_Rising_NonManifold_Foam_Offline.html</code>（<strong>8.49 MB</strong>），内嵌 0–2.0 s 全杯与杯口双视角演化视频、112 mm 超微距多面体液膜特写、杯口六帧序列及显式通量守恒验证图，断网双击直接播放。</p>
-  <a class="button" id="download" href="downloads/VEIL_Cup60_Rising_NonManifold_Foam_Offline.html" download="VEIL_Cup60_Rising_NonManifold_Foam_Offline.html">⬇ 下载完整离线 HTML (8.49 MB)</a>
+  <p>独立单文件 <code>VEIL_Cup60_Rising_NonManifold_Foam_Offline.html</code>（<strong>8.99 MB</strong>），内嵌 0–2.0 s 全杯与杯口双视角演化视频、112 mm 超微距多面体液膜特写、杯口六帧序列及显式通量守恒验证图，断网双击直接播放。</p>
+  <a class="button" id="download" href="downloads/VEIL_Cup60_Rising_NonManifold_Foam_Offline.html" download="VEIL_Cup60_Rising_NonManifold_Foam_Offline.html">⬇ 下载完整离线 HTML (8.99 MB)</a>
   <p id="status" role="status" aria-live="polite">正在准备自动下载……</p>
   <p class="detail">
-    精确字节数：<code>8,489,988 bytes</code> · <a href="./">← 返回在线网页</a> · <a href="../">返回 VEIL 主页</a>
+    精确字节数：<code>8,988,980 bytes</code> · <a href="./">← 返回在线网页</a> · <a href="../">返回 VEIL 主页</a>
   </p>
 </main>
 <script>
@@ -26,12 +26,12 @@
     if(event)event.preventDefault();
     if(busy)return;
     busy=true;
-    status.textContent='正在读取离线单文件 HTML（8.49 MB），请稍候……';
+    status.textContent='正在读取离线单文件 HTML（8.99 MB），请稍候……';
     try{
       const response=await fetch(button.getAttribute('href'));
       if(!response.ok)throw Error('HTTP '+response.status);
       const bytes=await response.arrayBuffer();
-      if(bytes.byteLength!==8489988)throw Error('Incomplete: '+bytes.byteLength);
+      if(bytes.byteLength!==8988980)throw Error('Incomplete: '+bytes.byteLength);
       const url=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
       const link=document.createElement('a');
       link.href=url;
