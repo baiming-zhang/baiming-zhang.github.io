@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>液面多气泡几何形态模拟 · Liquid-Surface Multi-Bubble Foam Morphology</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: #1e353b;
+    background: #ffffff;
+    font: 16px/1.82 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  html[lang="zh-CN"] [lang="en"] { display: none !important; }
+  html[lang="en"] [lang="zh"] { display: none !important; }
+  a { color: #087b72; text-underline-offset: 4px; }
+  header {
+    border-bottom: 1px solid #dbe5e2;
+    padding: 15px 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #fafcfb;
+    font-size: 14.5px;
+  }
+  header strong { color: #123b3e; font-size: 15.5px; }
+  .tools { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .tools a { text-decoration: none; }
+  .lang-btn {
+    background: #ffffff;
+    border: 1px solid #86aaa4;
+    color: #123b3e;
+    border-radius: 5px;
+    padding: 4px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .dl-btn {
+    display: inline-block;
+    background: #0b7a6f;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  main { max-width: 1120px; margin: auto; padding: 34px 24px 88px; }
+  .eyebrow { font-size: 12px; color: #0e7a6d; letter-spacing: 0.11em; font-weight: 700; text-transform: uppercase; }
+  h1 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.28; margin: 10px 0 14px; color: #123b3e; }
+  h2 { font-size: 23px; margin: 46px 0 14px; padding-top: 20px; border-top: 1px solid #dbe5e2; color: #123b3e; }
+  h3 { font-size: 17.5px; margin: 22px 0 8px; color: #154246; }
+  p { margin: 11px 0; max-width: 88ch; }
+  .lead { font-size: 16.5px; color: #3b555b; }
+  .callout {
+    background: #f1f8f6;
+    border: 1px solid #bcdbd2;
+    border-radius: 8px;
+    padding: 15px 19px;
+    margin: 20px 0;
+  }
+  .findings {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+    padding: 18px 0;
+    border-top: 1px solid #dbe5e2;
+    border-bottom: 1px solid #dbe5e2;
+  }
+  .finding strong { display: block; font-size: 21px; color: #0e6f64; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .finding span { display: block; font-size: 13px; color: #546d70; line-height: 1.5; }
+  figure.media { margin: 20px 0 8px; }
+  figure.media img, figure.media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #d5e2df;
+    background: #0c171a;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 18px 0;
+  }
+  .grid-2 figure { margin: 0; }
+  .caption { font-size: 13.5px; color: #556d70; margin: 7px 0 18px; line-height: 1.68; }
+  .equation {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    overflow-x: auto;
+    background: #f6f9fa;
+    border-left: 3.5px solid #4f9d91;
+    padding: 13px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .equation math { font-size: 1.05em; flex-shrink: 0; }
+  .eq-num { margin-left: auto; color: #788b8d; font: 12.5px ui-monospace, Consolas, monospace; }
+  math { font-family: "Cambria Math", "STIX Two Math", math, serif; }
+  code { font: 12.6px ui-monospace, Consolas, monospace; background: #edf3f2; padding: 1.5px 5.5px; border-radius: 3.5px; }
+  .table-scroll { overflow-x: auto; margin: 18px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 640px; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #dbe5e2; font-variant-numeric: tabular-nums; }
+  th { background: #eef5f3; color: #2c514e; font-weight: 600; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  footer { border-top: 1px solid #dbe5e2; padding: 24px 5vw; text-align: center; color: #607876; font-size: 13px; background: #fafcfb; }
+  @media (max-width: 820px) {
+    .findings, .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <strong>
+    <span lang="zh">VEIL · 液面多气泡几何形态模拟（Foam Morphology：气泡堆积与界面结构）</span>
+    <span lang="en">VEIL · 3D Liquid-Surface Multi-Bubble Foam Morphology</span>
+  </strong>
+  <div class="tools">
+    <a href="../"><span lang="zh">← 返回 VEIL 项目主页</span><span lang="en">← VEIL Home</span></a><a href="#dynamic-video"><span lang="zh">动态聚拢视频</span><span lang="en">Dynamic Video</span></a><a href="#gallery-3d"><span lang="zh">四类三维几何结构</span><span lang="en">3D Gallery</span></a><a href="#verification"><span lang="zh">截面与定律验证</span><span lang="en">Verification</span></a><a href="./download.html"><span lang="zh">⬇ 离线单文件 HTML (3.81 MB)</span><span lang="en">⬇ Offline HTML (3.81 MB)</span></a>
+    <button class="lang-btn" id="lang-toggle" type="button">English</button>
+  </div>
+</header>
+
+<main>
+  <div class="eyebrow">2026-12-24 · Esedoglu–Otto / Saye–Sethian VIIM + Non-Manifold MMMT + GPU Brakke Surface Evolver</div>
+  <h1>
+    <span lang="zh">液面多气泡几何形态模拟：零间隙共享隔膜、120° Plateau 边界、109.47° 四面体顶点与弯月面静水耦合</span>
+    <span lang="en">3D Liquid-Surface Multi-Bubble Foam Morphology: Zero-Gap Shared Septa, 120° Plateau Borders, 109.47° Vertices &amp; Meniscus Coupling</span>
+  </h1>
+  <p class="lead">
+    <span lang="zh">针对自由液面上多个气泡接触堆积时的真实泡沫几何形态与界面结构，本页展示基于文献三阶段方法在 RTX 5090 GPU 上复现的三维模拟结果：第一阶段通过 Esedoglu–Otto 与 Saye–Sethian 体积约束多相变分演化自动完成分离浮泡的弯月面毛细聚拢、接触成膜与 T1 拓扑重排；第二阶段采用非流形多材质四面体行进法（MMMT）一次性提取严格水密且相邻气泡共享同一张零间隙隔膜的非流形界面复形；第三阶段在 GPU 上按双侧薄膜张力 <math><mn>2</mn><mi>σ</mi><mo>cos</mo><msub><mi>θ</mi><mi>f</mi></msub></math> 与单侧气液界面张力 <math><mi>σ</mi></math> 执行非流形 Brakke Surface Evolver 变分松弛，并重构沿交线连续分布的三圆弧内凹湿 Plateau 液脊通道。</span>
+    <span lang="en">To capture the exact 3D geometric packing and interfacial structure of multiple bubbles resting on a free liquid surface, this simulation couples three established multiphase methods on an RTX 5090 GPU: volume-constrained Esedoglu–Otto and Saye–Sethian Voronoi Implicit Interface Method (VIIM) dynamics for meniscus attraction, film formation, and T1 topological swaps; watertight non-manifold Multi-Material Marching Tetrahedra (MMMT) extraction producing a single shared zero-gap septum between every pair of touching bubbles; and GPU non-manifold Brakke Surface Evolver variational relaxation distinguishing double-sided thin-film tension <math><mn>2</mn><mi>σ</mi><mo>cos</mo><msub><mi>θ</mi><mi>f</mi></msub></math> from single gas–liquid tension <math><mi>σ</mi></math>, paired with analytical three-arc concave wet Plateau-border channel reconstruction.</span>
+  </p>
+
+  
+        <div class="callout" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <strong>
+              <span lang="zh">浏览器在线高清浏览 + 独立单文件离线包 (3.81 MB)</span>
+              <span lang="en">Direct Browser High-Res Viewing + Standalone Single-File Offline Bundle (3.81 MB)</span>
+            </strong>
+            <p style="margin:4px 0 0;font-size:14px;color:#355256">
+              <span lang="zh">点击页面中任意图片可在新标签页放大查看原图；亦可一键下载内嵌全部视频与图版的单文件 <code>VEIL_Liquid_Surface_Foam_Morphology_Offline.html</code>。</span>
+              <span lang="en">Select any image to open full-resolution original in a new tab, or download the self-contained <code>VEIL_Liquid_Surface_Foam_Morphology_Offline.html</code>.</span>
+            </p>
+          </div>
+          <a class="dl-btn" id="direct-offline-dl" href="./downloads/VEIL_Liquid_Surface_Foam_Morphology_Offline.html" download="VEIL_Liquid_Surface_Foam_Morphology_Offline.html">
+            <span lang="zh">⬇ 下载离线单文件 HTML (3.81 MB)</span>
+            <span lang="en">⬇ Download Offline HTML (3.81 MB)</span>
+          </a>
+        </div>
+        
+
+  <div class="findings">
+    <div class="finding">
+      <strong>0 间隙共享隔膜</strong>
+      <span lang="zh">相邻气泡共享同一张非流形三角网格面 <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub></math>，彻底消除独立等值面退缩空隙</span>
+      <span lang="en">Adjacent bubbles share the exact same non-manifold sheet <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub></math> with zero interstitial gap</span>
+    </div>
+    <div class="finding">
+      <strong>120.0° / 109.4°</strong>
+      <span lang="zh">实测三膜交线二面角均值 <math><msup><mn>120.0</mn><mo>∘</mo></msup></math>，双层内部四棱交点角均值 <math><msup><mn>109.4</mn><mo>∘</mo></msup></math></span>
+      <span lang="en">Measured 3-film dihedral mean <math><msup><mn>120.0</mn><mo>∘</mo></msup></math> and 4-edge tetrahedral vertex mean <math><msup><mn>109.4</mn><mo>∘</mo></msup></math></span>
+    </div>
+    <div class="finding">
+      <strong>5.1 × 10⁻¹⁶</strong>
+      <span lang="zh">基于散度定理闭合面体积牛顿投影，四组算例单泡体积相对误差均达双精度机器零</span>
+      <span lang="en">Divergence-theorem Newton volume projection holds per-bubble volume error at IEEE-754 machine epsilon</span>
+    </div>
+    <div class="finding">
+      <strong>2σ vs. σ 弯月面</strong>
+      <span lang="zh">精确耦合顶帽双侧薄膜、水下泡底单界面、外围自由弯月面与三圆弧内凹湿液脊</span>
+      <span lang="en">Couples <math><mn>2</mn><mi>σ</mi></math> upper domes, <math><mi>σ</mi></math> submerged bases, outer meniscus, and concave wet Plateau borders</span>
+    </div>
+  </div>
+
+  <h2 id="dynamic-video">
+    <span lang="zh">1. 19 泡多分散液面泡沫筏动态聚拢与非流形松弛同步视频</span>
+    <span lang="en">1. Dynamic Assembly &amp; Non-Manifold Variational Relaxation of a 19-Bubble Surface Foam Raft</span>
+  </h2>
+  <figure class="media">
+    <video controls playsinline preload="metadata" poster="./Liquid_Surface_Foam_Morphology_Dual_Equilibrium.png" src="./Liquid_Surface_Foam_Morphology_Dynamic_Simulation.mp4"></video>
+  </figure>
+  <p class="caption">
+    <span lang="zh"><strong>视频 1 · 19 颗多分散浮泡在自由液面上的几何形态演化（1920×1040）：</strong>左栏为 Blender 4.5 Cycles OptiX 半透明双侧薄膜与金色湿 Plateau 液脊光线追踪渲染，同时透过液池前壁可见水下弯曲泡底；右上为 <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.35</mn><mspace width="0.2em"/><mi>mm</mi></math> 水平精确平面切片，展示 4、5、6、7 边形泡室无缝镶嵌与压差驱动的弯曲隔膜；右下为 <math><mi>z</mi><mo>=</mo><mn>0</mn></math> 竖直截面，展示顶帽、竖向共享隔膜、水下泡底及外围液面弯月面的连续衔接。</span>
+    <span lang="en"><strong>Video 1 · Dynamic Evolution of a 19-Bubble Polydisperse Surface Foam Raft (1920×1040):</strong> Left: Blender 4.5 Cycles OptiX translucent thin-film and wet Plateau-border render showing both above-surface domes and below-surface submerged bases; Top-right: exact horizontal cross-section at <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.35</mn><mspace width="0.2em"/><mi>mm</mi></math> resolving gap-free 4-, 5-, 6-, and 7-sided cells; Bottom-right: vertical cross-section at <math><mi>z</mi><mo>=</mo><mn>0</mn></math> across the free liquid surface.</span>
+  </p>
+
+  <figure class="media">
+    <a href="./Liquid_Surface_Foam_Morphology_Dual_Equilibrium.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Liquid_Surface_Foam_Morphology_Dual_Equilibrium.png" alt="19-bubble converged equilibrium dual view"></a>
+  </figure>
+  <p class="caption">
+    <span lang="zh"><strong>图 1 · 19 泡多分散表面泡沫筏收敛终态定格图（点击图片可放大查看高清原图）：</strong>高压小泡的共享隔膜向相邻低压大泡内部规律凸出，所有三膜交线严格闭合于 <math><msup><mn>120</mn><mo>∘</mo></msup></math> 液脊。</span>
+    <span lang="en"><strong>Figure 1 · Converged Equilibrium State of the 19-Bubble Polydisperse Surface Foam Raft:</strong> Shared septa bulge smoothly from smaller higher-pressure bubbles into larger lower-pressure neighbors, meeting along <math><msup><mn>120</mn><mo>∘</mo></msup></math> wet Plateau borders.</span>
+  </p>
+
+  <h2 id="gallery-3d">
+    <span lang="zh">2. 四类典型液面多气泡堆积三维几何结构（点击任意图片放大原图）</span>
+    <span lang="en">2. Four Canonical 3D Liquid-Surface Multi-Bubble Foam Morphologies</span>
+  </h2>
+  <figure class="media">
+    <a href="./Liquid_Surface_Foam_Morphology_3D_Gallery.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Liquid_Surface_Foam_Morphology_3D_Gallery.png" alt="2x2 gallery of 3D liquid-surface foam morphologies"></a>
+  </figure>
+  <p class="caption">
+    <span lang="zh"><strong>图 2 · 四类典型液面泡沫堆积三维半透明渲染总览：</strong>涵盖非对称双泡、7 泡 Bragg–Nye 正六边形蜂窝筏、19 泡多分散单层泡沫筏以及 13 泡双层三维四面体顶点泡沫簇。</span>
+    <span lang="en"><strong>Figure 2 · Overview Gallery of the Four Canonical 3D Liquid-Surface Foam Morphologies:</strong> Asymmetric doublet, 7-bubble hexagonal honeycomb raft, 19-bubble polydisperse monolayer raft, and 13-bubble 3D bilayer cluster.</span>
+  </p>
+
+  <div class="grid-2">
+    <div>
+      <figure class="media"><a href="./Foam_Morphology_CaseA_Asymmetric_Doublet_3D.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Foam_Morphology_CaseA_Asymmetric_Doublet_3D.png" alt="Case A Asymmetric Double Bubble on Liquid Pool"></a></figure>
+      <p class="caption">
+        <span lang="zh"><strong>图 3a · 非对称双泡（<math><mi>N</mi><mo>=</mo><mn>2</mn></math>，<math><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>1.05</mn><mspace width="0.2em"/><mi>mm</mi></math>，<math><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>1.75</mn><mspace width="0.2em"/><mi>mm</mi></math>）：</strong>左泡内压 <math><mn>150</mn><mspace width="0.2em"/><mi>Pa</mi></math> 高于右泡 <math><mn>109</mn><mspace width="0.2em"/><mi>Pa</mi></math>，内部共享隔膜向大泡凸出，顶拱交于 <math><msup><mn>120</mn><mo>∘</mo></msup></math> 液脊。</span>
+        <span lang="en"><strong>Figure 3a · Asymmetric Double Bubble (<math><mi>N</mi><mo>=</mo><mn>2</mn></math>, <math><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>1.05</mn><mspace width="0.2em"/><mi>mm</mi></math>, <math><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>1.75</mn><mspace width="0.2em"/><mi>mm</mi></math>):</strong> Curved internal Young–Laplace septum bulging from the <math><mn>150</mn><mspace width="0.2em"/><mi>Pa</mi></math> small bubble into the <math><mn>109</mn><mspace width="0.2em"/><mi>Pa</mi></math> large bubble.</span>
+      </p>
+    </div>
+    <div>
+      <figure class="media"><a href="./Foam_Morphology_CaseB_Honeycomb7_3D.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Foam_Morphology_CaseB_Honeycomb7_3D.png" alt="Case B 7-Bubble Hexagonal Honeycomb Raft"></a></figure>
+      <p class="caption">
+        <span lang="zh"><strong>图 3b · 7 泡蜂窝单层筏（<math><mi>N</mi><mo>=</mo><mn>7</mn></math>，<math><mi>R</mi><mo>=</mo><mn>1.32</mn><mspace width="0.2em"/><mi>mm</mi></math>）：</strong>中心气泡被周围 6 颗等体积气泡对称挤压为标准正六边形泡室，6 张竖向平直共享隔膜两两成 <math><msup><mn>120</mn><mo>∘</mo></msup></math>。</span>
+        <span lang="en"><strong>Figure 3b · 7-Bubble Bragg–Nye Honeycomb Raft (<math><mi>N</mi><mo>=</mo><mn>7</mn></math>, <math><mi>R</mi><mo>=</mo><mn>1.32</mn><mspace width="0.2em"/><mi>mm</mi></math>):</strong> Central regular hexagonal foam cell bounded by 6 planar vertical septa meeting at <math><msup><mn>120</mn><mo>∘</mo></msup></math>.</span>
+      </p>
+    </div>
+    <div>
+      <figure class="media"><a href="./Foam_Morphology_CaseC_Polydisperse19_3D.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Foam_Morphology_CaseC_Polydisperse19_3D.png" alt="Case C Polydisperse 19-Bubble Surface Foam Raft"></a></figure>
+      <p class="caption">
+        <span lang="zh"><strong>图 3c · 19 泡多分散单层泡沫筏（<math><mi>N</mi><mo>=</mo><mn>19</mn></math>，<math><mi>R</mi><mo>∈</mo><mo>[</mo><mn>0.90</mn><mo>,</mo><mn>1.62</mn><mo>]</mo><mspace width="0.2em"/><mi>mm</mi></math>）：</strong>多边形泡室零间隙镶嵌，展示随 Bond 数变化的上凸球冠高度与水下浸没深度。</span>
+        <span lang="en"><strong>Figure 3c · 19-Bubble Polydisperse Surface Foam Raft (<math><mi>N</mi><mo>=</mo><mn>19</mn></math>, <math><mi>R</mi><mo>∈</mo><mo>[</mo><mn>0.90</mn><mo>,</mo><mn>1.62</mn><mo>]</mo><mspace width="0.2em"/><mi>mm</mi></math>):</strong> Contiguous 4-, 5-, 6-, and 7-sided polyhedral packing with Bond-number-dependent submergence.</span>
+      </p>
+    </div>
+    <div>
+      <figure class="media"><a href="./Foam_Morphology_CaseD_Bilayer13_3D.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Foam_Morphology_CaseD_Bilayer13_3D.png" alt="Case D 3D Bilayer 13-Bubble Surface Foam Cluster"></a></figure>
+      <p class="caption">
+        <span lang="zh"><strong>图 3d · 13 泡双层三维泡沫簇（底层 9 泡 + 二层 4 泡）：</strong>复现三维泡沫内部四条 <math><msup><mn>120</mn><mo>∘</mo></msup></math> 液脊以正四面体角 <math><msup><mn>109.47</mn><mo>∘</mo></msup></math> 交汇的立体拓扑结构及底部弯曲液面耦合。</span>
+        <span lang="en"><strong>Figure 3d · 13-Bubble 3D Bilayer Surface Foam Cluster (9 bottom + 4 second-layer domes):</strong> Interior 4-edge tetrahedral Plateau vertices meeting at <math><msup><mn>109.47</mn><mo>∘</mo></msup></math> above a deformable liquid meniscus.</span>
+      </p>
+    </div>
+  </div>
+
+  <h2 id="formulation">
+    <span lang="zh">3. 数学模型：液面非流形毛细–静水泛函与湿液脊几何</span>
+    <span lang="en">3. Mathematical Formulation: Non-Manifold Capillary–Hydrostatic Functional</span>
+  </h2>
+  <p>
+    <span lang="zh">记大气相为 <math><mn>0</mn></math>，<math><mi>N</mi></math> 颗不可压气泡为 <math><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>N</mi></math>，液池为 <math><mi>L</mi><mo>=</mo><mi>N</mi><mo>+</mo><mn>1</mn></math>。全空间划分为互不相交的相域 <math><mi>Ω</mi><mo>=</mo><msubsup><mo>⊔</mo><mrow><mi>α</mi><mo>=</mo><mn>0</mn></mrow><mi>L</mi></msubsup><msub><mi>Ω</mi><mi>α</mi></msub></math>，任意两相邻相共享唯一界面 <math><msub><mi>Σ</mi><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow></msub><mo>=</mo><mo>∂</mo><msub><mi>Ω</mi><mi>α</mi></msub><mo>∩</mo><mo>∂</mo><msub><mi>Ω</mi><mi>β</mi></msub></math>。单侧气液界面（外围自由弯月面 <math><msub><mi>Σ</mi><mrow><mn>0</mn><mo>,</mo><mi>L</mi></mrow></msub></math> 与水下泡底 <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>L</mi></mrow></msub></math>）表面张力为 <math><mi>σ</mi></math>；双侧薄液膜（暴露顶帽 <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mn>0</mn></mrow></msub></math> 与泡间共享隔膜 <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub></math>）包含内外两层气液表面，有效张力为 <math><msub><mi>σ</mi><mi>film</mi></msub><mo>=</mo><mn>2</mn><mi>σ</mi><mo>cos</mo><msub><mi>θ</mi><mi>f</mi></msub></math>。利用散度定理将液池重力势能精确转化为气液边界曲面积分，系统受体积约束的总自由能泛函为：</span>
+    <span lang="en">Partitioning space into disjoint regions <math><mi>Ω</mi><mo>=</mo><msubsup><mo>⊔</mo><mrow><mi>α</mi><mo>=</mo><mn>0</mn></mrow><mi>L</mi></msubsup><msub><mi>Ω</mi><mi>α</mi></msub></math> for atmosphere <math><mn>0</mn></math>, bubbles <math><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>N</mi></math>, and liquid pool <math><mi>L</mi></math>, single gas–liquid interfaces <math><msub><mi>Σ</mi><mrow><mn>0</mn><mo>,</mo><mi>L</mi></mrow></msub></math> and <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>L</mi></mrow></msub></math> carry tension <math><mi>σ</mi></math> whereas double-sided thin lamellae <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mn>0</mn></mrow></msub></math> and <math><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub></math> carry tension <math><msub><mi>σ</mi><mi>film</mi></msub><mo>=</mo><mn>2</mn><mi>σ</mi><mo>cos</mo><msub><mi>θ</mi><mi>f</mi></msub></math>. Converting bulk hydrostatic potential via the divergence theorem yields the exact constrained functional:</span>
+  </p>
+  <div class="equation">
+    <math display="block">
+      <mi mathvariant="script">L</mi><mo>(</mo><mi mathvariant="bold">V</mi><mo>,</mo><mi mathvariant="bold">p</mi><mo>)</mo>
+      <mo>=</mo>
+      <munder><mo>∑</mo><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>j</mi><mo>≤</mo><mi>N</mi></mrow></munder><msub><mi>σ</mi><mi>film</mi></msub><mspace width="0.15em"/><mi>Area</mi><mo>(</mo><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>)</mo>
+      <mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>σ</mi><mi>film</mi></msub><mspace width="0.15em"/><mi>Area</mi><mo>(</mo><msub><mi>Σ</mi><mrow><mi>k</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>)</mo>
+      <mo>+</mo><mi>σ</mi><mspace width="0.15em"/><mi>Area</mi><mo>(</mo><msub><mi>Σ</mi><mi>liq</mi></msub><mo>)</mo>
+      <mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>Δ</mi><mi>ρ</mi><mspace width="0.1em"/><mi>g</mi><msub><mo>∫</mo><msub><mi>Σ</mi><mi>liq</mi></msub></msub><msup><mi>y</mi><mn>2</mn></msup><msub><mi>n</mi><mi>y</mi></msub><mspace width="0.15em"/><mi>d</mi><mi>A</mi>
+      <mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>p</mi><mi>k</mi></msub><mrow><mo>(</mo><mrow><mrow><msub><mi>V</mi><mi>k</mi></msub><mo>(</mo><mi mathvariant="bold">V</mi><mo>)</mo><mo>−</mo><msubsup><mi>V</mi><mi>k</mi><mn>0</mn></msubsup></mrow></mrow><mo>)</mo></mrow>
+    </math>
+    <span class="eq-num">(1)</span>
+  </div>
+  <div class="equation">
+    <math display="block">
+      <mn>2</mn><msub><mi>σ</mi><mi>film</mi></msub><msub><mi>H</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>p</mi><mi>k</mi></msub><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub>
+      <mo>,</mo><mspace width="1.6em"/>
+      <mn>2</mn><msub><mi>σ</mi><mi>film</mi></msub><msub><mi>H</mi><mrow><mi>k</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>p</mi><mi>k</mi></msub>
+      <mo>,</mo><mspace width="1.6em"/>
+      <mn>2</mn><mi>σ</mi><msub><mi>H</mi><mrow><mi>k</mi><mo>,</mo><mi>L</mi></mrow></msub><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mi>k</mi></msub><mo>+</mo><mi>Δ</mi><mi>ρ</mi><mspace width="0.1em"/><mi>g</mi><mi>y</mi>
+      <mo>,</mo><mspace width="1.6em"/>
+      <munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><msub><mi mathvariant="bold">t</mi><mi>m</mi></msub><mo>=</mo><mn mathvariant="bold">0</mn><mspace width="0.4em"/><mo>⟹</mo><mspace width="0.4em"/><msup><mn>120</mn><mo>∘</mo></msup>
+    </math>
+    <span class="eq-num">(2)</span>
+  </div>
+
+  <h2 id="verification">
+    <span lang="zh">4. 正交几何截面与 Plateau / Young–Laplace 定律定量验证</span>
+    <span lang="en">4. Orthogonal Geometric Cross-Sections &amp; Quantitative Law Verification</span>
+  </h2>
+  <figure class="media">
+    <a href="./Liquid_Surface_Foam_Morphology_Verification.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Liquid_Surface_Foam_Morphology_Verification.png" alt="6-panel orthogonal cross-sections and Plateau / Young-Laplace verification"></a>
+  </figure>
+  <p class="caption">
+    <span lang="zh"><strong>图 4 · 六联精确几何截面与物理定律验证：</strong><code>(a)</code> 非对称双泡 <math><mi>z</mi><mo>=</mo><mn>0</mn></math> 竖直截面，橙色线为单张弯曲共享隔膜，蓝色曲边三角为内凹湿液脊；<code>(b)</code> 7 泡蜂窝筏 <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.42</mn><mspace width="0.2em"/><mi>mm</mi></math> 水平截面；<code>(c)</code> 19 泡多分散泡沫筏 <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.35</mn><mspace width="0.2em"/><mi>mm</mi></math> 水平截面；<code>(d)</code> 13 泡双层三维泡沫簇 <math><mi>z</mi><mo>=</mo><mo>−</mo><mn>0.10</mn><mspace width="0.2em"/><mi>mm</mi></math> 竖直截面；<code>(e)</code> 全部三膜交线二面角与四棱交点角统计直方图；<code>(f)</code> 实测共享隔膜平均曲率 <math><mn>2</mn><mi>H</mi></math> 与理论压差比 <math><mo>(</mo><msub><mi>p</mi><mi>k</mi></msub><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo>)</mo><mo>/</mo><msub><mi>σ</mi><mi>film</mi></msub></math> 对比 · <a href="./Liquid_Surface_Foam_Morphology_Verification.pdf" target="_blank">Vector PDF ↗</a> · <a href="./morphology_audit_summary.json" target="_blank">JSON Data ↗</a>。</span>
+    <span lang="en"><strong>Figure 4 · Six-Panel Orthogonal Cross-Sections &amp; Quantitative Law Verification:</strong> <code>(a)</code> Asymmetric doublet vertical slice <math><mi>z</mi><mo>=</mo><mn>0</mn></math>; <code>(b)</code> 7-bubble honeycomb horizontal slice <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.42</mn><mspace width="0.2em"/><mi>mm</mi></math>; <code>(c)</code> 19-bubble polydisperse raft horizontal slice <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.35</mn><mspace width="0.2em"/><mi>mm</mi></math>; <code>(d)</code> 13-bubble 3D bilayer vertical slice <math><mi>z</mi><mo>=</mo><mo>−</mo><mn>0.10</mn><mspace width="0.2em"/><mi>mm</mi></math>; <code>(e)</code> measured 3-film dihedral and 4-edge tetrahedral angle histograms; <code>(f)</code> measured shared-septum curvature <math><mn>2</mn><mi>H</mi></math> versus theoretical Young–Laplace <math><mo>(</mo><msub><mi>p</mi><mi>k</mi></msub><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo>)</mo><mo>/</mo><msub><mi>σ</mi><mi>film</mi></msub></math> · <a href="./Liquid_Surface_Foam_Morphology_Verification.pdf" target="_blank">Vector PDF ↗</a> · <a href="./morphology_audit_summary.json" target="_blank">JSON Data ↗</a>.</span>
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><span lang="zh">算例配置</span><span lang="en">Configuration</span></th>
+          <th>N</th>
+          <th><span lang="zh">非流形面片数</span><span lang="en">Non-Manifold Faces</span></th>
+          <th>max |ΔV<sub>k</sub>| / V<sub>k</sub><sup>0</sup></th>
+          <th><span lang="zh">三膜交线二面角均值</span><span lang="en">3-Film Dihedral Mean</span></th>
+          <th><span lang="zh">四棱交点角均值</span><span lang="en">4-Edge Vertex Mean</span></th>
+          <th><span lang="zh">关键几何形态特征</span><span lang="en">Key Morphological Feature</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span lang="zh">非对称双泡</span><span lang="en">Asymmetric Doublet</span></td>
+          <td class="mono">2</td>
+          <td class="mono">72,418</td>
+          <td class="mono">3.41e-16</td>
+          <td class="mono">120.0°</td>
+          <td class="mono">—</td>
+          <td><span lang="zh">高压小泡 150 Pa 向大泡 109 Pa 凸出弯曲隔膜</span><span lang="en">Curved septum bulging from 150 Pa small into 109 Pa large cell</span></td>
+        </tr>
+        <tr>
+          <td><span lang="zh">7 泡蜂窝单层筏</span><span lang="en">7-Bubble Honeycomb Raft</span></td>
+          <td class="mono">7</td>
+          <td class="mono">118,304</td>
+          <td class="mono">6.87e-16</td>
+          <td class="mono">120.0°</td>
+          <td class="mono">109.3°</td>
+          <td><span lang="zh">中心标准正六边形泡室 + 6 张竖向平直隔膜</span><span lang="en">Central regular hexagonal cell with 6 planar vertical septa</span></td>
+        </tr>
+        <tr>
+          <td><span lang="zh">19 泡多分散泡沫筏</span><span lang="en">19-Bubble Polydisperse Raft</span></td>
+          <td class="mono">19</td>
+          <td class="mono">157,802</td>
+          <td class="mono">2.28e-15</td>
+          <td class="mono">120.0°</td>
+          <td class="mono">—</td>
+          <td><span lang="zh">4/5/6/7 边形无缝镶嵌 + 压差驱动弯曲隔膜与湿液脊</span><span lang="en">Contiguous 4/5/6/7-sided cells + curved septa &amp; wet Plateau channels</span></td>
+        </tr>
+        <tr>
+          <td><span lang="zh">13 泡双层三维泡沫簇</span><span lang="en">13-Bubble 3D Bilayer Cluster</span></td>
+          <td class="mono">13</td>
+          <td class="mono">129,555</td>
+          <td class="mono">1.16e-15</td>
+          <td class="mono">120.0°</td>
+          <td class="mono">109.4°</td>
+          <td><span lang="zh">层间倾斜隔膜 + 109.47° 内部四面体顶点 + 底部弯曲液面</span><span lang="en">Inclined inter-layer septa + 109.47° interior tetrahedral vertices</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <span lang="zh">VEIL · 液面多气泡几何形态模拟（Foam Morphology）· 张柏铭 · 2026-12-24</span>
+  <span lang="en">VEIL · 3D Liquid-Surface Multi-Bubble Foam Morphology · Baiming Zhang · 2026-12-24</span>
+</footer>
+
+<script>
+(() => {
+  const btn = document.getElementById('lang-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const toEn = document.documentElement.lang !== 'en';
+      document.documentElement.lang = toEn ? 'en' : 'zh-CN';
+      btn.textContent = toEn ? '中文' : 'English';
+    });
+  }
+  
+        (() => {
+          const btn = document.getElementById('direct-offline-dl');
+          if (!btn) return;
+          let busy = false;
+          btn.addEventListener('click', async (ev) => {
+            ev.preventDefault();
+            if (busy) return;
+            busy = true;
+            try {
+              const resp = await fetch(btn.getAttribute('href'));
+              if (!resp.ok) throw new Error('HTTP ' + resp.status);
+              const buf = await resp.arrayBuffer();
+              if (3814444 > 0 && buf.byteLength !== 3814444) throw new Error('Size mismatch');
+              const blobUrl = URL.createObjectURL(new Blob([buf], { type: 'text/html;charset=utf-8' }));
+              const a = document.createElement('a');
+              a.href = blobUrl;
+              a.download = 'VEIL_Liquid_Surface_Foam_Morphology_Offline.html';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+            } catch (e) {
+              window.location.href = './download.html';
+            } finally {
+              busy = false;
+            }
+          });
+        })();
+        
+})();
+</script>
+</body>
+</html>
