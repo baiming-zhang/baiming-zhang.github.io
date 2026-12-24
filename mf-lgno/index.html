@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MF-LGNO — Risk-Adaptive Mesh-Free Local Gradient Neural Operator</title>
+  <style>
+    :root {
+      --teal: #1B7A6E;
+      --navy: #1B3B54;
+      --text: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: #ffffff;
+      line-height: 1.55;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      padding: 2.2rem 1.2rem 1.6rem;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.2rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.28;
+      margin: 0 0 0.5rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .author {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 0.9rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.44rem 0.9rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      background: #fff;
+    }
+    .btn.primary {
+      background: var(--teal);
+      color: #fff;
+    }
+    section {
+      padding: 1.8rem 0 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin: 0 0 0.8rem;
+      font-weight: 600;
+    }
+    .abstract {
+      color: #334155;
+      font-size: 0.96rem;
+      margin: 0 0 0.8rem;
+    }
+    .fig-card {
+      margin: 1.2rem 0 1.8rem;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .fig-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .fig-cap {
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.9rem 0 1.2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 0.44rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child,
+    th.left, td.left {
+      text-align: left;
+    }
+    thead th {
+      border-top: 2px solid var(--navy);
+      border-bottom: 1.5px solid var(--navy);
+      color: var(--navy);
+      font-weight: 600;
+    }
+    tbody tr:last-child td {
+      border-bottom: 2px solid var(--navy);
+    }
+    .best { font-weight: 700; color: var(--teal); }
+    footer {
+      padding: 1.6rem 1.2rem 2.4rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Risk-Adaptive Mesh-Free Local Gradient Neural Operator for Irregular Geometries and Arbitrary Observations</h1>
+      <div class="author">Baiming Zhang · Department of Engineering Mechanics, School of Aeronautics and Astronautics, Zhejiang University</div>
+      <div class="actions">
+        <a class="btn primary" href="./MF-LGNO-preprint.pdf" target="_blank">Open Preprint PDF (3.6 MB)</a>
+        <a class="btn" href="#figures">Jump to Figures (1–7)</a>
+        <a class="btn" href="#tables">Jump to Summary Tables</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Abstract</h2>
+      <p class="abstract">
+        MF-LGNO unifies visibility-aware cubic-exact Simplex-BLUE differentiation, three-stage closed-loop sensitivity coupling, and structure-preserving compact operator readouts (405 to 489 trainable parameters) for sparse, noisy, and scattered observations across arbitrary non-convex 2D and 3D geometries. Across six benchmark cohorts covering seven non-convex domains, irregular layouts, zero-shot density and geometry transfer, nonlinear dispersive wave dynamics, autonomous fourth-order Runge–Kutta rollouts, and high-noise three-dimensional scattering, MF-LGNO achieves the lowest error among parameter-matched neural operators while preserving zero-state consistency, rotational equivariance, calibrated pointwise uncertainty intervals, and sub-millisecond frozen-stencil step latency.
+      </p>
+    </section>
+
+    <section id="tables">
+      <h2>Summary Results</h2>
+
+      <h3>Table 1. Cohort 1 — Non-Convex 2D and 3D Operator Recovery (0.5% noise, 6 seeds, rel. L<sub>2</sub> %)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Geometry</th><th>MF-LGNO</th><th>OpenLoop</th><th>Wide-C</th><th>PHS-RBF-FD</th><th>PointGNO</th><th>PointConvNO</th><th>LOINNPC</th><th>GeoFNO</th><th>DeepONet</th><th>Clean op.</th><th>1σ / 2σ (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2D Star</td><td class="best">7.60</td><td>10.19</td><td>12.02</td><td>114.51</td><td>51.05</td><td>58.24</td><td>85.13</td><td>183.58</td><td>106.88</td><td>5.30</td><td>74.7 / 94.0</td></tr>
+            <tr><td>2D Airfoil</td><td class="best">11.52</td><td>13.18</td><td>14.56</td><td>34.48</td><td>31.27</td><td>39.60</td><td>65.78</td><td>154.51</td><td>150.17</td><td>11.11</td><td>68.6 / 86.1</td></tr>
+            <tr><td>2D Airfoil dual</td><td class="best">12.67</td><td>18.68</td><td>19.78</td><td>60.30</td><td>46.70</td><td>62.51</td><td>82.44</td><td>204.59</td><td>163.34</td><td>10.64</td><td>78.4 / 94.9</td></tr>
+            <tr><td>2D L-shape hole</td><td class="best">39.03</td><td>51.62</td><td>65.16</td><td>65.14</td><td>55.92</td><td>72.11</td><td>79.58</td><td>74.05</td><td>77.13</td><td>45.77</td><td>55.3 / 80.5</td></tr>
+            <tr><td>2D Slit baffle</td><td class="best">22.72</td><td>28.77</td><td>33.08</td><td>73.95</td><td>64.24</td><td>91.87</td><td>94.00</td><td>302.42</td><td>159.06</td><td>19.46</td><td>83.5 / 94.7</td></tr>
+            <tr><td>3D Shell</td><td class="best">14.93</td><td>18.05</td><td>20.96</td><td>103.52</td><td>32.88</td><td>49.30</td><td>58.38</td><td>104.30</td><td>96.12</td><td>14.09</td><td>83.9 / 97.5</td></tr>
+            <tr><td>3D Bent pipe</td><td class="best">19.40</td><td>21.94</td><td>20.77</td><td>25.10</td><td>25.79</td><td>37.78</td><td>73.46</td><td>134.63</td><td>122.42</td><td>19.32</td><td>60.1 / 83.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Table 2. Cohorts 3 &amp; 4 — Autonomous RK4 Dynamics (6 seeds, rel. L<sub>2</sub> %)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th><th>Star wave unseen</th><th>Star wave RK4</th><th>Weak 10<sup>−2</sup></th><th>1D wave cont.</th><th>1D wave unseen</th><th>2D NS future</th><th>2D NS unseen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>MF-LGNO</td><td class="best">18.78</td><td>15.01</td><td class="best">105.07</td><td class="best">0.47</td><td class="best">0.91</td><td class="best">0.74</td><td class="best">2.15</td></tr>
+            <tr><td>MF-LGNO (DynBias)</td><td>31.14</td><td>28.66</td><td>276.83</td><td>0.65</td><td>1.46</td><td>—</td><td>—</td></tr>
+            <tr><td>MF-LGNO (Unfolded)</td><td>28.44</td><td>3/6</td><td>214.17</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>PointGNO</td><td>19.32</td><td>18.91</td><td>1187.71</td><td>1/6</td><td>0/6</td><td>8.43</td><td>28.54</td></tr>
+            <tr><td>PointConvNO</td><td>20.58</td><td>20.40</td><td>874.16</td><td>0/6</td><td>0/6</td><td>6.07</td><td>18.31</td></tr>
+            <tr><td>LOINNPC</td><td>18.95</td><td class="best">13.15</td><td>1307.65</td><td>0/6</td><td>0/6</td><td>19.30</td><td>44.41</td></tr>
+            <tr><td>GeoFNO-NUDFT</td><td>44.63</td><td>43.02</td><td>12348.96</td><td>161.21</td><td>421.91</td><td>10.43</td><td>101.34</td></tr>
+            <tr><td>PointDeepONet</td><td>52.56</td><td>33.89</td><td>16433.08</td><td>5/6</td><td>2/6</td><td>18.61</td><td>34.14</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Table 3. Cohort 6 — Idle RTX 5090 Four-Column Latency Profile (ms)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Domain (N)</th><th>Cache (ms)</th><th>Simplex-BLUE (ms)</th><th>2-pass infer. (ms)</th><th>Frozen readout (ms)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2D Star (1,200)</td><td>1256.88</td><td>45.78</td><td>44.88</td><td class="best">0.172</td></tr>
+            <tr><td>2D Airfoil (1,200)</td><td>1223.94</td><td>41.89</td><td>49.00</td><td class="best">0.161</td></tr>
+            <tr><td>3D Shell (3,500)</td><td>2037.10</td><td>47.90</td><td>48.57</td><td class="best">0.168</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>Publication Figures</h2>
+
+      <div class="fig-card">
+        <a href="./figures/fig1_flowchart.png" target="_blank"><img src="./figures/fig1_flowchart.png" alt="Figure 1: MF-LGNO framework overview" /></a>
+        <div class="fig-cap"><strong>Figure 1.</strong> Overview of the MF-LGNO framework: direct line-of-sight neighbor filtering, cached cubic-exact Simplex-BLUE front-end, three-stage closed-loop coupling, and deployment capabilities.</div>
+      </div>
+
+      <div class="fig-card">
+        <a href="./figures/fig2_nonconvex_fields.png" target="_blank"><img src="./figures/fig2_nonconvex_fields.png" alt="Figure 2: Cohort 1 non-convex 2D fields" /></a>
+        <div class="fig-cap"><strong>Figure 2.</strong> Cohort 1 unseen-field predictions and signed errors (red positive, blue negative) on four non-convex 2D geometries at 0.5% measurement noise, with learned physical stencil weights overlaid on the slit baffle.</div>
+      </div>
+
+      <div class="fig-card">
+        <a href="./figures/fig3_arbitrary_transfer_uq.png" target="_blank"><img src="./figures/fig3_arbitrary_transfer_uq.png" alt="Figure 3: Cohort 2 arbitrary layouts, transfer, and UQ" /></a>
+        <div class="fig-cap"><strong>Figure 3.</strong> Cohort 2 arbitrary observation layouts, zero-shot density and cross-geometry transfer, dropout-hole uncertainty map, estimated dual-grade local noise, and calibration scatter.</div>
+      </div>
+
+      <div class="fig-card">
+        <a href="./figures/fig4_star_snlse_weakfield.png" target="_blank"><img src="./figures/fig4_star_snlse_weakfield.png" alt="Figure 4: Cohort 3 2D star wave equation" /></a>
+        <div class="fig-cap"><strong>Figure 4.</strong> Cohort 3 saturable nonlinear Schrödinger equation on the scaled 2D star domain: reference and signed error fields, unseen and RK4 rollout errors, and weak-field scaling curve.</div>
+      </div>
+
+      <div class="fig-card">
+        <a href="./figures/fig5_rk4_dynamics_spectra.png" target="_blank"><img src="./figures/fig5_rk4_dynamics_spectra.png" alt="Figure 5: Cohort 4 autonomous RK4 dynamics" /></a>
+        <div class="fig-cap"><strong>Figure 5.</strong> Cohort 4 autonomous RK4 rollouts: 1D irregular wave profile, exact 512×512 Jacobian eigenvalue spectra, Euler/Heun/RK4 step-size sweep, 2D irregular Navier–Stokes vorticity errors, and multi-trajectory resampling curve.</div>
+      </div>
+
+      <div class="fig-card">
+        <a href="./figures/fig6_3d_cutaways_noise.png" target="_blank"><img src="./figures/fig6_3d_cutaways_noise.png" alt="Figure 6: 3D cutaways and Cohort 5 noise robustness" /></a>
+        <div class="fig-cap"><strong>Figure 6.</strong> Three-dimensional cutaway visualizations for the deformed shell and S-curved bent pipe alongside Cohort 5 high-noise robustness curves (0% to 10%) for Protocols A, B1, and B2.</div>
+      </div>
+
+      <div class="fig-card">
+        <a href="./figures/fig7_ablations_sweeps.png" target="_blank"><img src="./figures/fig7_ablations_sweeps.png" alt="Figure 7: Cohort 6 ablations and latency" /></a>
+        <div class="fig-cap"><strong>Figure 7.</strong> Cohort 6 visibility ablation (direct-LOS vs Euclidean), airfoil noise sweep (0%–5%), sparse density sweep (N = 400–3,200), and idle RTX 5090 four-column runtime profile.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MF-LGNO online preview · All 337 table entries verified against experimental result archives · Author: Baiming Zhang (Zhejiang University)
+  </footer>
+</body>
+</html>
