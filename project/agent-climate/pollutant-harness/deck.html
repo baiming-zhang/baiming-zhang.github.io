@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PollutantBench v1 — Presentation Deck</title>
+  <style>
+    :root {
+      --navy: #002145;
+      --blue: #0055B7;
+      --cyan: #00A7E1;
+      --slate: #34536D;
+      --ice: #97D4E9;
+      --hairline: #CCDBE8;
+      --pale: #EEF4FA;
+      --bg: #F6F9FC;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--navy);
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--cyan);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: #22b8eb;
+    }
+
+    .btn-secondary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: #0a65ce;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(151, 212, 233, 0.45);
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ice);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 24px 40px;
+    }
+
+    .stage-card {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0, 33, 69, 0.08);
+    }
+
+    .stage-wrap {
+      position: relative;
+      background: var(--navy);
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .stage-wrap a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: var(--white);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--white);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: var(--pale);
+      color: var(--navy);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #e1ecf7;
+      border-color: var(--blue);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .slide-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .slide-counter {
+      font-weight: 700;
+      color: var(--blue);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .slide-title {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .hint a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .hint a:hover {
+      text-decoration: underline;
+    }
+
+    .thumbs-header {
+      margin: 24px 0 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .thumbs-header h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .thumbs-header span {
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 14px 16px;
+      }
+      .main {
+        padding: 16px 16px 28px;
+      }
+      .thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .thumb {
+      appearance: none;
+      text-align: left;
+      padding: 0;
+      background: var(--white);
+      border: 2px solid var(--hairline);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .thumb:hover {
+      border-color: var(--blue);
+    }
+
+    .thumb.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 85, 183, 0.18);
+    }
+
+    .thumb img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--white);
+    }
+
+    .thumb-label {
+      padding: 7px 10px;
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-num {
+      color: var(--blue);
+      font-weight: 700;
+      margin-right: 5px;
+    }
+
+    .footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-eyebrow">PollutantBench v1 &middot; 8 Slides &middot; 16:9</span>
+        <h1 class="brand-title">Building Atmospheric Dispersion Simulators</h1>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="PollutantBench_v1_Deck.pptx" download>Download PPTX (2.37 MB)</a>
+        <a class="btn btn-secondary" href="PollutantBench_v1_Deck.pdf" download>Download PDF (0.87 MB)</a>
+        <a class="btn btn-ghost" href="index.html">Report</a>
+        <a class="btn btn-ghost" href="showcase.html">3D Showcase</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="stage-card" aria-label="Slide viewer">
+      <div class="stage-wrap">
+        <a id="slideLink" href="deck_slides/slide_01.png" target="_blank" rel="noopener" title="Open full-resolution slide image">
+          <img id="slideImg" class="stage-img" src="deck_slides/slide_01.png" alt="Slide 1: Building Atmospheric Dispersion Simulators" />
+        </a>
+      </div>
+      <div class="controls">
+        <div class="nav-group">
+          <button id="prevBtn" class="nav-btn" type="button" aria-label="Previous slide">&larr; Prev</button>
+          <span id="counter" class="slide-counter">1 / 8</span>
+          <button id="nextBtn" class="nav-btn" type="button" aria-label="Next slide">Next &rarr;</button>
+        </div>
+        <div class="slide-meta">
+          <span id="slideTitle" class="slide-title">Building Atmospheric Dispersion Simulators</span>
+        </div>
+        <div class="hint">
+          Use &larr; / &rarr; keys &middot; <a id="rawLink" href="deck_slides/slide_01.png" target="_blank" rel="noopener">Full-res PNG</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="thumbs-header">
+      <h2>All Slides</h2>
+      <span>Native editable PowerPoint &middot; Arial &middot; 10 models &middot; 60 perturbed cases</span>
+    </div>
+    <div id="thumbs" class="thumbs" role="list"></div>
+  </main>
+
+  <footer class="footer">
+    <span>PollutantBench v1 &middot; Editable deck (<a href="PollutantBench_v1_Deck.pptx" download>PPTX</a>) and print-ready export (<a href="PollutantBench_v1_Deck.pdf" download>PDF</a>)</span>
+    <span><a href="index.html">Interactive Benchmark Report</a> &middot; <a href="showcase.html">3D Plume Showcase</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = [
+        { file: "deck_slides/slide_01.png", title: "Building Atmospheric Dispersion Simulators" },
+        { file: "deck_slides/slide_02.png", title: "Tracking plumes across terrain and weather" },
+        { file: "deck_slides/slide_03.png", title: "Three analytical PDEs, three real field tests" },
+        { file: "deck_slides/slide_04.png", title: "Where the 100 points come from" },
+        { file: "deck_slides/slide_05.png", title: "Results on the 0–100 gated scale" },
+        { file: "deck_slides/slide_06.png", title: "Do generated solvers generalize to 60 cases?" },
+        { file: "deck_slides/slide_07.png", title: "What matters inside the harness" },
+        { file: "deck_slides/slide_08.png", title: "Where physics still breaks" }
+      ];
+
+      let index = 0;
+      const img = document.getElementById("slideImg");
+      const slideLink = document.getElementById("slideLink");
+      const rawLink = document.getElementById("rawLink");
+      const counter = document.getElementById("counter");
+      const slideTitle = document.getElementById("slideTitle");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const thumbsEl = document.getElementById("thumbs");
+
+      const thumbButtons = slides.map((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thumb";
+        btn.setAttribute("role", "listitem");
+        btn.setAttribute("aria-label", `Go to slide ${i + 1}: ${s.title}`);
+
+        const tImg = document.createElement("img");
+        tImg.src = s.file;
+        tImg.alt = `Slide ${i + 1} thumbnail`;
+        tImg.loading = "lazy";
+
+        const label = document.createElement("div");
+        label.className = "thumb-label";
+        const num = document.createElement("span");
+        num.className = "thumb-num";
+        num.textContent = String(i + 1);
+        label.appendChild(num);
+        label.appendChild(document.createTextNode(s.title));
+
+        btn.appendChild(tImg);
+        btn.appendChild(label);
+        btn.addEventListener("click", () => show(i));
+        thumbsEl.appendChild(btn);
+        return btn;
+      });
+
+      function show(i) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        const s = slides[index];
+        img.src = s.file;
+        img.alt = `Slide ${index + 1}: ${s.title}`;
+        slideLink.href = s.file;
+        rawLink.href = s.file;
+        counter.textContent = `${index + 1} / ${slides.length}`;
+        slideTitle.textContent = s.title;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+        thumbButtons.forEach((b, bi) => {
+          b.classList.toggle("active", bi === index);
+          b.setAttribute("aria-current", bi === index ? "true" : "false");
+        });
+        if (window.location.hash !== `#${index + 1}`) {
+          history.replaceState(null, "", `#${index + 1}`);
+        }
+      }
+
+      prevBtn.addEventListener("click", () => show(index - 1));
+      nextBtn.addEventListener("click", () => show(index + 1));
+
+      window.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key === "ArrowLeft") {
+          show(index - 1);
+        } else if (e.key === "ArrowRight") {
+          show(index + 1);
+        } else if (e.key === "Home") {
+          show(0);
+        } else if (e.key === "End") {
+          show(slides.length - 1);
+        }
+      });
+
+      const match = /^#(\d+)$/.exec(window.location.hash);
+      const start = match ? Math.max(0, Math.min(slides.length - 1, Number(match[1]) - 1)) : 0;
+      show(start);
+    })();
+  </script>
+</body>
+</html>
