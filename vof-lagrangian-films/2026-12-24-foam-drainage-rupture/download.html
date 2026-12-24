@@ -11,11 +11,11 @@
 <body>
 <main>
   <h1>下载单文件离线完整版 HTML · 薄膜–液脊耦合排液与破膜拓扑演化</h1>
-  <p>独立单文件 <code>VEIL_Foam_Drainage_and_Rupture_Offline.html</code>（<strong>3.40 MB</strong>），内嵌完整演化视频、六帧三维级联序列、六联截面与三库守恒验证图及事件台账，断网直接双击即可打开。</p>
-  <a class="button" id="download" href="downloads/VEIL_Foam_Drainage_and_Rupture_Offline.html" download="VEIL_Foam_Drainage_and_Rupture_Offline.html">⬇ 下载完整离线 HTML (3.40 MB)</a>
+  <p>独立单文件 <code>VEIL_Foam_Drainage_and_Rupture_Offline.html</code>（<strong>3.63 MB</strong>），内嵌完整演化视频、六帧三维级联序列、六联截面与三库守恒验证图及事件台账，断网直接双击即可打开。</p>
+  <a class="button" id="download" href="downloads/VEIL_Foam_Drainage_and_Rupture_Offline.html" download="VEIL_Foam_Drainage_and_Rupture_Offline.html">⬇ 下载完整离线 HTML (3.63 MB)</a>
   <p id="status" role="status" aria-live="polite">正在准备自动下载……</p>
   <p class="detail">
-    精确字节数：<code>3,404,557 bytes</code> · <a href="./">← 返回在线网页</a> · <a href="../">返回 VEIL 主页</a>
+    精确字节数：<code>3,633,973 bytes</code> · <a href="./">← 返回在线网页</a> · <a href="../">返回 VEIL 主页</a>
   </p>
 </main>
 <script>
@@ -26,12 +26,12 @@
     if(event)event.preventDefault();
     if(busy)return;
     busy=true;
-    status.textContent='正在读取离线单文件 HTML（3.40 MB），请稍候……';
+    status.textContent='正在读取离线单文件 HTML（3.63 MB），请稍候……';
     try{
       const response=await fetch(button.getAttribute('href'));
       if(!response.ok)throw Error('HTTP '+response.status);
       const bytes=await response.arrayBuffer();
-      if(bytes.byteLength!==3404557)throw Error('Incomplete: '+bytes.byteLength);
+      if(bytes.byteLength!==3633973)throw Error('Incomplete: '+bytes.byteLength);
       const url=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
       const link=document.createElement('a');
       link.href=url;

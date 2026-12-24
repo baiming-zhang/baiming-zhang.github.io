@@ -128,7 +128,7 @@
     <span lang="en">VEIL · Coupled Thin-Film &amp; Plateau-Border Drainage and Rupture Evolution</span>
   </strong>
   <div class="tools">
-    <a href="../"><span lang="zh">← 返回 VEIL 主页</span><span lang="en">← VEIL Home</span></a><a href="../2026-12-24-foam-morphology/"><span lang="zh">上一步：静态几何形态</span><span lang="en">Prev: Foam Morphology</span></a><a href="#video-sec"><span lang="zh">动态排液破膜视频</span><span lang="en">Cascade Video</span></a><a href="#pde-sec"><span lang="zh">耦合排液与拓扑方程</span><span lang="en">Coupled PDEs</span></a><a href="./download.html"><span lang="zh">⬇ 离线单文件 HTML (3.40 MB)</span><span lang="en">⬇ Offline HTML (3.40 MB)</span></a>
+    <a href="../"><span lang="zh">← 返回 VEIL 主页</span><span lang="en">← VEIL Home</span></a><a href="../2026-12-24-foam-morphology/"><span lang="zh">上一步：静态几何形态</span><span lang="en">Prev: Foam Morphology</span></a><a href="#video-sec"><span lang="zh">动态排液破膜视频</span><span lang="en">Cascade Video</span></a><a href="#pde-sec"><span lang="zh">耦合排液与拓扑方程</span><span lang="en">Coupled PDEs</span></a><a href="./download.html"><span lang="zh">⬇ 离线单文件 HTML (3.63 MB)</span><span lang="en">⬇ Offline HTML (3.63 MB)</span></a>
     <button class="lang-btn" id="lang-toggle" type="button">English</button>
   </div>
 </header>
@@ -148,8 +148,8 @@
         <div class="callout" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
           <div style="flex:1;min-width:260px">
             <strong>
-              <span lang="zh">浏览器直接高清观看 + 独立单文件离线包 (3.40 MB)</span>
-              <span lang="en">Direct Browser High-Res Viewing + Standalone Offline HTML (3.40 MB)</span>
+              <span lang="zh">浏览器直接高清观看 + 独立单文件离线包 (3.63 MB)</span>
+              <span lang="en">Direct Browser High-Res Viewing + Standalone Offline HTML (3.63 MB)</span>
             </strong>
             <p style="margin:4px 0 0;font-size:14px;color:#355256">
               <span lang="zh">点击页面中任意图片可在新标签页打开全分辨率原图；亦可一键下载内嵌全部视频与图版的单文件 <code>VEIL_Foam_Drainage_and_Rupture_Offline.html</code>。</span>
@@ -157,8 +157,8 @@
             </p>
           </div>
           <a class="dl-btn" id="direct-offline-dl" href="./downloads/VEIL_Foam_Drainage_and_Rupture_Offline.html" download="VEIL_Foam_Drainage_and_Rupture_Offline.html">
-            <span lang="zh">⬇ 下载离线单文件 HTML (3.40 MB)</span>
-            <span lang="en">⬇ Download Offline HTML (3.40 MB)</span>
+            <span lang="zh">⬇ 下载离线单文件 HTML (3.63 MB)</span>
+            <span lang="en">⬇ Download Offline HTML (3.63 MB)</span>
           </a>
         </div>
         
@@ -166,11 +166,11 @@
   <div class="findings">
     <div class="finding">
       <strong>10 → 5 泡级联</strong>
-      <span lang="zh">0–470 ms 内连续触发 4 次外露泡帽破膜与 1 次内部隔膜并泡及 T1 重排</span>
-      <span lang="en">4 exterior cap bursts and 1 internal septum coalescence across 0–470 ms</span>
+      <span lang="zh">0–585 ms 内连续触发 2 次外露泡帽破膜与 3 次内部隔膜并泡及 T1 重排</span>
+      <span lang="en">2 exterior cap bursts and 3 internal septum coalescence across 0–585 ms</span>
     </div>
     <div class="finding">
-      <strong>7.06e-15</strong>
+      <strong>3.64e-15</strong>
       <span lang="zh">薄膜 + Plateau 液脊 + 液池三库总液量全程（含 5 次拓扑破膜）相对守恒误差</span>
       <span lang="en">Three-reservoir total liquid conservation error across all 5 topological ruptures</span>
     </div>
@@ -180,7 +180,7 @@
       <span lang="en">Surface-resolved thinning with physical Airy interference optics and wet-to-dry Plateau borders</span>
     </div>
     <div class="finding">
-      <strong>1.68e-15</strong>
+      <strong>8.39e-16</strong>
       <span lang="zh">存活气泡与并泡合并腔体的散度定理闭合气体体积最大相对误差，液脊二面角重回 120.0°</span>
       <span lang="en">Max enclosed gas volume relative error across bursting, coalescence, and 120.0° re-equilibration</span>
     </div>
@@ -194,8 +194,8 @@
     <video controls playsinline preload="metadata" poster="./Foam_Drainage_Rupture_Initial_Dual.png" src="./Foam_Drainage_Rupture_Evolution.mp4"></video>
   </figure>
   <p class="caption">
-    <span lang="zh"><strong>视频 1 · 10 泡多分散液面泡沫簇 0–470 ms 排液与破膜拓扑级联（1920×1040）：</strong>左栏为 Blender 4.5 Cycles RTX 5090 OptiX 渲染，泡膜高光反射率直接由二维流形 PDE 解出的局部膜厚 <math><mi>h</mi><mo>(</mo><mi mathvariant="bold">x</mi><mo>,</mo><mi>t</mi><mo>)</mo></math> 经 Airy 薄膜干涉方程驱动，同时金色三圆弧内凹 Plateau 液脊随一维网络排液真实变细；右上为 <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.26</mn><mspace width="0.2em"/><mi>mm</mi></math> 水平切片膜厚热力图；右下为薄膜、液脊与液池三库液量实时守恒曲线。</span>
-    <span lang="en"><strong>Video 1 · Coupled Drainage &amp; Multi-Mode Rupture Cascade of a 10-Bubble Liquid-Surface Foam Cluster, 0–470 ms, 1920×1040:</strong> Left shows the Blender 4.5 Cycles OptiX render with per-vertex Airy thin-film interference specular color driven by PDE thickness <math><mi>h</mi><mo>(</mo><mi mathvariant="bold">x</mi><mo>,</mo><mi>t</mi><mo>)</mo></math> alongside dynamically thinning 3D concave Plateau borders; top-right shows the horizontal cross-section at <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.26</mn><mspace width="0.2em"/><mi>mm</mi></math> colored by film thickness; bottom-right tracks the live three-reservoir liquid volume budget.</span>
+    <span lang="zh"><strong>视频 1 · 10 泡多分散液面泡沫簇 0–585 ms 排液与破膜拓扑级联（1920×1040）：</strong>左栏为 Blender 4.5 Cycles RTX 5090 OptiX 渲染，泡膜高光反射率直接由二维流形 PDE 解出的局部膜厚 <math><mi>h</mi><mo>(</mo><mi mathvariant="bold">x</mi><mo>,</mo><mi>t</mi><mo>)</mo></math> 经 Airy 薄膜干涉方程驱动，同时金色三圆弧内凹 Plateau 液脊随一维网络排液真实变细；右上为 <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.26</mn><mspace width="0.2em"/><mi>mm</mi></math> 水平切片膜厚热力图；右下为薄膜、液脊与液池三库液量实时守恒曲线。</span>
+    <span lang="en"><strong>Video 1 · Coupled Drainage &amp; Multi-Mode Rupture Cascade of a 10-Bubble Liquid-Surface Foam Cluster, 0–585 ms, 1920×1040:</strong> Left shows the Blender 4.5 Cycles OptiX render with per-vertex Airy thin-film interference specular color driven by PDE thickness <math><mi>h</mi><mo>(</mo><mi mathvariant="bold">x</mi><mo>,</mo><mi>t</mi><mo>)</mo></math> alongside dynamically thinning 3D concave Plateau borders; top-right shows the horizontal cross-section at <math><mi>y</mi><mo>=</mo><mo>+</mo><mn>0.26</mn><mspace width="0.2em"/><mi>mm</mi></math> colored by film thickness; bottom-right tracks the live three-reservoir liquid volume budget.</span>
   </p>
 
   <figure class="media">
@@ -217,8 +217,8 @@
     <div>
       <figure class="media"><a href="./Foam_Drainage_Rupture_Final_Dual.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Foam_Drainage_Rupture_Final_Dual.png" alt="Final post-cascade stabilized raft state"></a></figure>
       <p class="caption">
-        <span lang="zh"><strong>图 2b · 级联破膜与并泡后稳态泡沫筏（<math><mi>t</mi><mo>=</mo><mrow><mn>470</mn></mrow><mspace width="0.2em"/><mi>ms</mi></math>，<math><mi>N</mi><mo>=</mo><mrow><mn>5</mn></mrow></math>）：</strong>大泡破膜泄压后剩余小泡由 DLVO 分离压锁止稳泡，液脊排液至干极限平衡。</span>
-        <span lang="en"><strong>Figure 2b · Post-Cascade Stabilized Foam Raft (<math><mi>t</mi><mo>=</mo><mrow><mn>470</mn></mrow><mspace width="0.2em"/><mi>ms</mi></math>, <math><mi>N</mi><mo>=</mo><mrow><mn>5</mn></mrow></math>):</strong> Remaining low-Bond cells stabilized by DLVO disjoining pressure with drained dry-limit Plateau borders.</span>
+        <span lang="zh"><strong>图 2b · 级联破膜与并泡后稳态泡沫筏（<math><mi>t</mi><mo>=</mo><mrow><mn>585</mn></mrow><mspace width="0.2em"/><mi>ms</mi></math>，<math><mi>N</mi><mo>=</mo><mrow><mn>5</mn></mrow></math>）：</strong>大泡破膜泄压后剩余小泡由 DLVO 分离压锁止稳泡，液脊排液至干极限平衡。</span>
+        <span lang="en"><strong>Figure 2b · Post-Cascade Stabilized Foam Raft (<math><mi>t</mi><mo>=</mo><mrow><mn>585</mn></mrow><mspace width="0.2em"/><mi>ms</mi></math>, <math><mi>N</mi><mo>=</mo><mrow><mn>5</mn></mrow></math>):</strong> Remaining low-Bond cells stabilized by DLVO disjoining pressure with drained dry-limit Plateau borders.</span>
       </p>
     </div>
   </div>
@@ -279,6 +279,25 @@
     </math>
     <span class="eq-num">(3)</span>
   </div>
+  <p>
+    <span lang="zh">当中间或外围气泡发生破膜后，残余气泡同时经历三项物理重整机制：新暴露隔膜的压差由 <math><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>p</mi><msup><mi>k</mi><mo>*</mo></msup></msub></math> 突增为 <math><msub><mi>p</mi><mi>i</mi></msub></math>，在变分张力松弛下自动向外鼓起回圆；水下凹坑 <math><msub><mi>V</mi><mrow><mi>sub</mi><mo>,</mo><msup><mi>k</mi><mo>*</mo></msup></mrow></msub></math> 向上回弹产生不可压径向汇聚表层流；同时各浮泡在毛细长度 <math><msub><mi>ℓ</mi><mi>c</mi></msub><mo>=</mo><msqrt><mrow><mi>σ</mi><mo>/</mo><mo>(</mo><mi>Δ</mi><mi>ρ</mi><mi>g</mi><mo>)</mo></mrow></msqrt><mo>=</mo><mn>2.21</mn><mspace width="0.2em"/><mi>mm</mi></math> 尺度上通过修正 Bessel 函数 <math><msub><mi>K</mi><mn>1</mn></msub><mo>(</mo><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>/</mo><msub><mi>ℓ</mi><mi>c</mi></msub><mo>)</mo></math> 的 Nicolson–Cheerios 弯月面毛细吸引力相互拉拢，越过破膜留下的开阔水面缺口重新贴合为紧凑无间隙的 <math><msup><mn>120.0</mn><mo>∘</mo></msup></math> 泡沫簇：</span>
+    <span lang="en">Following a central or perimeter cap burst, surviving bubbles undergo three coupled physical reorganizations: newly exposed septa experience an immediate pressure jump to <math><msub><mi>p</mi><mi>i</mi></msub></math> and re-round into spherical arcs; the rebounding submerged cavity <math><msub><mi>V</mi><mrow><mi>sub</mi><mo>,</mo><msup><mi>k</mi><mo>*</mo></msup></mrow></msub></math> drives an incompressible radially inward surface flow; and long-range Nicolson–Cheerios capillary meniscus attraction governed by the modified Bessel function <math><msub><mi>K</mi><mn>1</mn></msub><mo>(</mo><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>/</mo><msub><mi>ℓ</mi><mi>c</mi></msub><mo>)</mo></math> over capillary length <math><msub><mi>ℓ</mi><mi>c</mi></msub><mo>=</mo><msqrt><mrow><mi>σ</mi><mo>/</mo><mo>(</mo><mi>Δ</mi><mi>ρ</mi><mi>g</mi><mo>)</mo></mrow></msqrt><mo>=</mo><mn>2.21</mn><mspace width="0.2em"/><mi>mm</mi></math> pulls separated bubbles across the open gap back into a single compact <math><msup><mn>120.0</mn><mo>∘</mo></msup></math> cluster:</span>
+  </p>
+  <div class="equation">
+    <math display="block">
+      <msub><mi mathvariant="bold">U</mi><mrow><mi>drift</mi><mo>,</mo><mi>i</mi></mrow></msub>
+      <mo>=</mo>
+      <msub><mi mathvariant="bold">U</mi><mrow><mi>crater</mi><mo>,</mo><mi>i</mi></mrow></msub>
+      <mo>+</mo>
+      <mfrac><mn>1</mn><mrow><msub><mi>C</mi><mi>D</mi></msub><mi>π</mi><msub><mi>μ</mi><mi>l</mi></msub><msub><mi>R</mi><mi>i</mi></msub></mrow></mfrac>
+      <munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder>
+      <mn>2</mn><mi>π</mi><mi>σ</mi>
+      <mfrac><mrow><msub><mover><mi>Q</mi><mo>~</mo></mover><mi>i</mi></msub><msub><mover><mi>Q</mi><mo>~</mo></mover><mi>j</mi></msub></mrow><msub><mi>ℓ</mi><mi>c</mi></msub></mfrac>
+      <msub><mi>K</mi><mn>1</mn></msub><mrow><mo>(</mo><mfrac><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>ℓ</mi><mi>c</mi></msub></mfrac><mo>)</mo></mrow>
+      <msub><mi mathvariant="bold">e</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub>
+    </math>
+    <span class="eq-num">(4)</span>
+  </div>
 
   <h2 id="verif-sec">
     <span lang="zh">3. 六联截面膜厚分布、三库液量守恒与拓扑事件台账</span>
@@ -305,6 +324,7 @@
           <th><span lang="zh">拓扑跃迁模式与涉及气泡</span><span lang="en">Topological Transition Mode</span></th>
           <th>h<sub>rupt</sub></th>
           <th><span lang="zh">回缩入液脊液量</span><span lang="en">Retracted Liquid</span></th>
+          <th><span lang="zh">毛细吸引收拢 / 隔膜数</span><span lang="en">Cheerios Drift / Septa</span></th>
           <th><span lang="zh">重排后泡数</span><span lang="en">Post N</span></th>
           <th><span lang="zh">重排后三膜角</span><span lang="en">Post Dihedral</span></th>
           <th>max |ΔV<sub>gas</sub>|/V<sub>0</sub></th>
@@ -312,11 +332,11 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td class='mono'>#1</td><td class='mono'>248.2 ms</td><td><span class="status-ok"><span lang="zh">模式 II · 内部隔膜并泡（#2 + #5 合并）</span><span lang="en">Mode II · Internal Septum Coalescence (#2 + #5)</span></span></td><td class='mono'>139.4 nm</td><td class='mono'>0.35 nL</td><td class='mono'>9</td><td class='mono'>120.0°</td><td class='mono'>9.87e-16</td><td class='mono'>+5.56e-15</td></tr>
-<tr><td class='mono'>#2</td><td class='mono'>348.4 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#2 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#2 → Air)</span></span></td><td class='mono'>138.7 nm</td><td class='mono'>3.22 nL</td><td class='mono'>8</td><td class='mono'>120.0°</td><td class='mono'>3.95e-16</td><td class='mono'>+3.42e-15</td></tr>
-<tr><td class='mono'>#3</td><td class='mono'>414.6 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#6 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#6 → Air)</span></span></td><td class='mono'>139.7 nm</td><td class='mono'>3.54 nL</td><td class='mono'>7</td><td class='mono'>120.0°</td><td class='mono'>1.05e-15</td><td class='mono'>+5.77e-15</td></tr>
-<tr><td class='mono'>#4</td><td class='mono'>418.8 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#4 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#4 → Air)</span></span></td><td class='mono'>137.6 nm</td><td class='mono'>1.37 nL</td><td class='mono'>6</td><td class='mono'>120.0°</td><td class='mono'>1.68e-15</td><td class='mono'>+5.77e-15</td></tr>
-<tr><td class='mono'>#5</td><td class='mono'>425.0 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#3 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#3 → Air)</span></span></td><td class='mono'>136.6 nm</td><td class='mono'>5.38 nL</td><td class='mono'>5</td><td class='mono'>120.0°</td><td class='mono'>7.90e-16</td><td class='mono'>+5.35e-15</td></tr>
+        <tr><td class='mono'>#1</td><td class='mono'>278.0 ms</td><td><span class="status-ok"><span lang="zh">模式 II · 内部隔膜并泡（#2 + #5 合并）</span><span lang="en">Mode II · Internal Septum Coalescence (#2 + #5)</span></span></td><td class='mono'>139.7 nm</td><td class='mono'>0.35 nL</td><td class='mono'>1.46 mm (15 septa)</td><td class='mono'>9</td><td class='mono'>120.0°</td><td class='mono'>5.27e-16</td><td class='mono'>+4.28e-16</td></tr>
+<tr><td class='mono'>#2</td><td class='mono'>312.0 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#1 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#1 → Air)</span></span></td><td class='mono'>126.5 nm</td><td class='mono'>5.87 nL</td><td class='mono'>1.46 mm (12 septa)</td><td class='mono'>8</td><td class='mono'>120.0°</td><td class='mono'>4.20e-16</td><td class='mono'>+2.14e-16</td></tr>
+<tr><td class='mono'>#3</td><td class='mono'>346.0 ms</td><td><span class="status-ok"><span lang="zh">模式 II · 内部隔膜并泡（#2 + #6 合并）</span><span lang="en">Mode II · Internal Septum Coalescence (#2 + #6)</span></span></td><td class='mono'>107.2 nm</td><td class='mono'>1.26 nL</td><td class='mono'>1.46 mm (11 septa)</td><td class='mono'>7</td><td class='mono'>120.0°</td><td class='mono'>8.39e-16</td><td class='mono'>+8.56e-16</td></tr>
+<tr><td class='mono'>#4</td><td class='mono'>506.0 ms</td><td><span class="status-warn"><span lang="zh">模式 I · 外露泡帽破膜（#2 → 大气）</span><span lang="en">Mode I · Exterior Cap Burst (#2 → Air)</span></span></td><td class='mono'>139.7 nm</td><td class='mono'>7.36 nL</td><td class='mono'>1.46 mm (7 septa)</td><td class='mono'>6</td><td class='mono'>120.0°</td><td class='mono'>4.20e-16</td><td class='mono'>-3.00e-15</td></tr>
+<tr><td class='mono'>#5</td><td class='mono'>540.0 ms</td><td><span class="status-ok"><span lang="zh">模式 II · 内部隔膜并泡（#3 + #4 合并）</span><span lang="en">Mode II · Internal Septum Coalescence (#3 + #4)</span></span></td><td class='mono'>122.9 nm</td><td class='mono'>1.00 nL</td><td class='mono'>1.46 mm (6 septa)</td><td class='mono'>5</td><td class='mono'>120.0°</td><td class='mono'>3.61e-16</td><td class='mono'>-2.78e-15</td></tr>
       </tbody>
     </table>
   </div>
@@ -341,24 +361,24 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td class='mono'>0.0 ms</td><td class='mono'>10</td><td class='mono'>2074.7 / 2150.6 nm</td><td class='mono'>200.5 µm</td><td class='mono'>229.14 nL</td><td class='mono'>254.37 nL</td><td class='mono'>0.00 nL</td><td class='mono'>+0.00e+00</td><td>Initial Wet Surface Foam</td></tr>
-<tr><td class='mono'>180.2 ms</td><td class='mono'>10</td><td class='mono'>286.2 / 204.9 nm</td><td class='mono'>174.6 µm</td><td class='mono'>73.19 nL</td><td class='mono'>222.37 nL</td><td class='mono'>187.96 nL</td><td class='mono'>+2.14e-15</td><td>Coupled Film-PB Drainage</td></tr>
-<tr><td class='mono'>246.0 ms</td><td class='mono'>10</td><td class='mono'>223.1 / 139.4 nm</td><td class='mono'>168.6 µm</td><td class='mono'>55.11 nL</td><td class='mono'>208.60 nL</td><td class='mono'>219.81 nL</td><td class='mono'>+5.56e-15</td><td>Pre-Coalescence Septum (#2-#5 h=139 nm)</td></tr>
-<tr><td class='mono'>246.7 ms</td><td class='mono'>9</td><td class='mono'>223.1 / 139.4 nm</td><td class='mono'>168.6 µm</td><td class='mono'>54.76 nL</td><td class='mono'>208.85 nL</td><td class='mono'>219.91 nL</td><td class='mono'>+5.56e-15</td><td>Capillary Recoil & T1 Rearrangement (1/2)</td></tr>
-<tr><td class='mono'>248.2 ms</td><td class='mono'>9</td><td class='mono'>209.4 / 346.0 nm</td><td class='mono'>169.0 µm</td><td class='mono'>54.76 nL</td><td class='mono'>185.42 nL</td><td class='mono'>243.33 nL</td><td class='mono'>+5.56e-15</td><td>Post-Coalescence Equilibrium (N=9, Merged #2+#5)</td></tr>
-<tr><td class='mono'>338.3 ms</td><td class='mono'>9</td><td class='mono'>145.7 / 258.3 nm</td><td class='mono'>161.5 µm</td><td class='mono'>38.90 nL</td><td class='mono'>169.36 nL</td><td class='mono'>275.26 nL</td><td class='mono'>+2.78e-15</td><td>Coupled Film-PB Drainage</td></tr>
-<tr><td class='mono'>346.2 ms</td><td class='mono'>9</td><td class='mono'>138.7 / 250.4 nm</td><td class='mono'>160.9 µm</td><td class='mono'>37.86 nL</td><td class='mono'>167.97 nL</td><td class='mono'>277.68 nL</td><td class='mono'>+3.64e-15</td><td>Pre-Burst Critical Film (Bubble #2 Cap h=139 nm)</td></tr>
-<tr><td class='mono'>347.6 ms</td><td class='mono'>8</td><td class='mono'>138.7 / 250.4 nm</td><td class='mono'>160.9 µm</td><td class='mono'>34.65 nL</td><td class='mono'>138.59 nL</td><td class='mono'>310.28 nL</td><td class='mono'>+3.42e-15</td><td>Capillary Recoil & T1 Rearrangement (2/2)</td></tr>
-<tr><td class='mono'>348.4 ms</td><td class='mono'>8</td><td class='mono'>161.4 / 237.9 nm</td><td class='mono'>162.5 µm</td><td class='mono'>34.65 nL</td><td class='mono'>123.61 nL</td><td class='mono'>325.25 nL</td><td class='mono'>+3.42e-15</td><td>Post-Burst Equilibrium (N=8, Crater Rebound & T1)</td></tr>
-<tr><td class='mono'>412.4 ms</td><td class='mono'>8</td><td class='mono'>139.7 / 210.6 nm</td><td class='mono'>155.3 µm</td><td class='mono'>27.93 nL</td><td class='mono'>113.79 nL</td><td class='mono'>341.80 nL</td><td class='mono'>+5.99e-15</td><td>Pre-Burst Critical Film (Bubble #6 Cap h=140 nm)</td></tr>
-<tr><td class='mono'>413.1 ms</td><td class='mono'>7</td><td class='mono'>139.7 / 210.6 nm</td><td class='mono'>155.3 µm</td><td class='mono'>24.39 nL</td><td class='mono'>97.33 nL</td><td class='mono'>361.80 nL</td><td class='mono'>+5.77e-15</td><td>Capillary Recoil & T1 Rearrangement (1/2)</td></tr>
-<tr><td class='mono'>414.6 ms</td><td class='mono'>7</td><td class='mono'>140.9 / 205.5 nm</td><td class='mono'>155.9 µm</td><td class='mono'>24.39 nL</td><td class='mono'>81.44 nL</td><td class='mono'>377.69 nL</td><td class='mono'>+5.77e-15</td><td>Post-Burst Equilibrium (N=7, Crater Rebound & T1)</td></tr>
-<tr><td class='mono'>416.6 ms</td><td class='mono'>7</td><td class='mono'>137.6 / 205.6 nm</td><td class='mono'>154.8 µm</td><td class='mono'>24.18 nL</td><td class='mono'>80.90 nL</td><td class='mono'>378.44 nL</td><td class='mono'>+5.77e-15</td><td>Pre-Burst Critical Film (Bubble #4 Cap h=138 nm)</td></tr>
-<tr><td class='mono'>417.3 ms</td><td class='mono'>6</td><td class='mono'>137.6 / 205.6 nm</td><td class='mono'>154.8 µm</td><td class='mono'>22.81 nL</td><td class='mono'>68.88 nL</td><td class='mono'>391.82 nL</td><td class='mono'>+5.77e-15</td><td>Capillary Recoil & T1 Rearrangement (1/2)</td></tr>
-<tr><td class='mono'>418.8 ms</td><td class='mono'>6</td><td class='mono'>142.8 / 163.0 nm</td><td class='mono'>158.0 µm</td><td class='mono'>22.81 nL</td><td class='mono'>56.14 nL</td><td class='mono'>404.56 nL</td><td class='mono'>+5.77e-15</td><td>Post-Burst Equilibrium (N=6, Crater Rebound & T1)</td></tr>
-<tr><td class='mono'>422.8 ms</td><td class='mono'>6</td><td class='mono'>136.6 / 154.4 nm</td><td class='mono'>155.9 µm</td><td class='mono'>22.38 nL</td><td class='mono'>55.31 nL</td><td class='mono'>405.83 nL</td><td class='mono'>+5.56e-15</td><td>Pre-Burst Critical Film (Bubble #3 Cap h=137 nm)</td></tr>
-<tr><td class='mono'>425.0 ms</td><td class='mono'>5</td><td class='mono'>193.3 / 172.9 nm</td><td class='mono'>160.5 µm</td><td class='mono'>17.00 nL</td><td class='mono'>27.65 nL</td><td class='mono'>438.87 nL</td><td class='mono'>+5.35e-15</td><td>Post-Burst Equilibrium (N=5, Crater Rebound & T1)</td></tr>
-<tr><td class='mono'>470.0 ms</td><td class='mono'>5</td><td class='mono'>155.9 / 161.4 nm</td><td class='mono'>135.7 µm</td><td class='mono'>14.40 nL</td><td class='mono'>20.38 nL</td><td class='mono'>448.74 nL</td><td class='mono'>+7.06e-15</td><td>Coupled Film-PB Drainage</td></tr>
+        <tr><td class='mono'>0.0 ms</td><td class='mono'>10</td><td class='mono'>2074.7 / 2150.6 nm</td><td class='mono'>200.4 µm</td><td class='mono'>229.16 nL</td><td class='mono'>254.14 nL</td><td class='mono'>0.00 nL</td><td class='mono'>+0.00e+00</td><td>Initial Wet Surface Foam</td></tr>
+<tr><td class='mono'>180.2 ms</td><td class='mono'>10</td><td class='mono'>190.6 / 204.9 nm</td><td class='mono'>175.3 µm</td><td class='mono'>67.25 nL</td><td class='mono'>223.74 nL</td><td class='mono'>192.31 nL</td><td class='mono'>+1.07e-15</td><td>Coupled Film-PB Drainage</td></tr>
+<tr><td class='mono'>246.0 ms</td><td class='mono'>10</td><td class='mono'>157.9 / 139.7 nm</td><td class='mono'>169.0 µm</td><td class='mono'>49.74 nL</td><td class='mono'>209.07 nL</td><td class='mono'>224.49 nL</td><td class='mono'>+4.28e-16</td><td>Pre-Coalescence Septum (#2-#5 h=140 nm)</td></tr>
+<tr><td class='mono'>262.0 ms</td><td class='mono'>9</td><td class='mono'>157.9 / 139.7 nm</td><td class='mono'>169.0 µm</td><td class='mono'>49.38 nL</td><td class='mono'>209.32 nL</td><td class='mono'>224.60 nL</td><td class='mono'>+4.28e-16</td><td>Re-Rounding & Cheerios Meniscus Attraction (2/3)</td></tr>
+<tr><td class='mono'>278.0 ms</td><td class='mono'>9</td><td class='mono'>131.8 / 129.4 nm</td><td class='mono'>167.0 µm</td><td class='mono'>49.38 nL</td><td class='mono'>209.32 nL</td><td class='mono'>224.60 nL</td><td class='mono'>+4.28e-16</td><td>Post-Coalescence Equilibrium (N=9, Merged #2+#5)</td></tr>
+<tr><td class='mono'>280.0 ms</td><td class='mono'>9</td><td class='mono'>126.5 / 218.5 nm</td><td class='mono'>166.5 µm</td><td class='mono'>48.70 nL</td><td class='mono'>208.92 nL</td><td class='mono'>225.68 nL</td><td class='mono'>+2.14e-16</td><td>Pre-Burst Critical Film (Bubble #1 Cap h=126 nm)</td></tr>
+<tr><td class='mono'>288.0 ms</td><td class='mono'>8</td><td class='mono'>126.5 / 218.5 nm</td><td class='mono'>166.5 µm</td><td class='mono'>42.83 nL</td><td class='mono'>184.29 nL</td><td class='mono'>256.18 nL</td><td class='mono'>+2.14e-16</td><td>Re-Rounding & Cheerios Meniscus Attraction (1/3)</td></tr>
+<tr><td class='mono'>312.0 ms</td><td class='mono'>8</td><td class='mono'>159.3 / 73.6 nm</td><td class='mono'>168.0 µm</td><td class='mono'>50.07 nL</td><td class='mono'>158.13 nL</td><td class='mono'>275.10 nL</td><td class='mono'>+2.14e-16</td><td>Post-Burst Equilibrium (N=8, Crater Rebound & T1)</td></tr>
+<tr><td class='mono'>314.0 ms</td><td class='mono'>8</td><td class='mono'>189.8 / 107.2 nm</td><td class='mono'>167.2 µm</td><td class='mono'>48.82 nL</td><td class='mono'>157.70 nL</td><td class='mono'>276.79 nL</td><td class='mono'>+6.42e-16</td><td>Pre-Coalescence Septum (#2-#6 h=107 nm)</td></tr>
+<tr><td class='mono'>346.0 ms</td><td class='mono'>7</td><td class='mono'>223.9 / 189.9 nm</td><td class='mono'>166.2 µm</td><td class='mono'>48.67 nL</td><td class='mono'>135.75 nL</td><td class='mono'>298.88 nL</td><td class='mono'>+8.56e-16</td><td>Post-Coalescence Equilibrium (N=7, Merged #2+#6)</td></tr>
+<tr><td class='mono'>391.0 ms</td><td class='mono'>7</td><td class='mono'>188.1 / 182.2 nm</td><td class='mono'>162.9 µm</td><td class='mono'>37.21 nL</td><td class='mono'>130.17 nL</td><td class='mono'>315.93 nL</td><td class='mono'>-1.07e-15</td><td>Coupled Film-PB Drainage</td></tr>
+<tr><td class='mono'>474.0 ms</td><td class='mono'>7</td><td class='mono'>139.7 / 171.6 nm</td><td class='mono'>155.9 µm</td><td class='mono'>26.58 nL</td><td class='mono'>118.99 nL</td><td class='mono'>337.73 nL</td><td class='mono'>-3.00e-15</td><td>Pre-Burst Critical Film (Bubble #2 Cap h=140 nm)</td></tr>
+<tr><td class='mono'>490.0 ms</td><td class='mono'>6</td><td class='mono'>139.7 / 171.6 nm</td><td class='mono'>155.9 µm</td><td class='mono'>19.75 nL</td><td class='mono'>98.19 nL</td><td class='mono'>365.37 nL</td><td class='mono'>-3.00e-15</td><td>Re-Rounding & Cheerios Meniscus Attraction (2/3)</td></tr>
+<tr><td class='mono'>506.0 ms</td><td class='mono'>6</td><td class='mono'>194.8 / 107.3 nm</td><td class='mono'>162.1 µm</td><td class='mono'>21.83 nL</td><td class='mono'>80.86 nL</td><td class='mono'>380.61 nL</td><td class='mono'>-3.00e-15</td><td>Post-Burst Equilibrium (N=6, Crater Rebound & T1)</td></tr>
+<tr><td class='mono'>508.0 ms</td><td class='mono'>6</td><td class='mono'>206.2 / 122.9 nm</td><td class='mono'>159.8 µm</td><td class='mono'>21.40 nL</td><td class='mono'>79.80 nL</td><td class='mono'>382.11 nL</td><td class='mono'>-2.78e-15</td><td>Pre-Coalescence Septum (#3-#4 h=123 nm)</td></tr>
+<tr><td class='mono'>516.0 ms</td><td class='mono'>5</td><td class='mono'>206.2 / 122.9 nm</td><td class='mono'>159.8 µm</td><td class='mono'>20.39 nL</td><td class='mono'>70.82 nL</td><td class='mono'>392.09 nL</td><td class='mono'>-2.78e-15</td><td>Re-Rounding & Cheerios Meniscus Attraction (1/3)</td></tr>
+<tr><td class='mono'>540.0 ms</td><td class='mono'>5</td><td class='mono'>217.3 / 119.7 nm</td><td class='mono'>161.5 µm</td><td class='mono'>21.74 nL</td><td class='mono'>62.40 nL</td><td class='mono'>399.17 nL</td><td class='mono'>-2.78e-15</td><td>Post-Coalescence Equilibrium (N=5, Merged #3+#4)</td></tr>
+<tr><td class='mono'>585.0 ms</td><td class='mono'>5</td><td class='mono'>144.5 / 106.0 nm</td><td class='mono'>148.1 µm</td><td class='mono'>16.88 nL</td><td class='mono'>55.28 nL</td><td class='mono'>411.14 nL</td><td class='mono'>-1.07e-15</td><td>Coupled Film-PB Drainage</td></tr>
       </tbody>
     </table>
   </div>
@@ -392,7 +412,7 @@
               const resp = await fetch(btn.getAttribute('href'));
               if (!resp.ok) throw new Error('HTTP ' + resp.status);
               const buf = await resp.arrayBuffer();
-              if (3404557 > 0 && buf.byteLength !== 3404557) throw new Error('Size mismatch');
+              if (3633973 > 0 && buf.byteLength !== 3633973) throw new Error('Size mismatch');
               const blobUrl = URL.createObjectURL(new Blob([buf], { type: 'text/html;charset=utf-8' }));
               const a = document.createElement('a');
               a.href = blobUrl;
