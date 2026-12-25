@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MF-LGNO — Closed-Loop Mesh-Free Local Gradient Neural Operator</title>
+  <title>MF-LGNO — Real-World 1D/2D/3D Mesh-Free Neural Operator</title>
   <style>
     :root { --teal:#1B7A6E; --navy:#1B3B54; --text:#1E293B; --muted:#475569; --border:#E2E8F0; --bg:#F8FAFC; }
     * { box-sizing: border-box; }
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; color:var(--text); background:#fff; line-height:1.55; }
     header { border-bottom:1px solid var(--border); background:var(--bg); padding:2.0rem 1.2rem 1.5rem; }
-    .wrap { max-width:1040px; margin:0 auto; padding:0 1.2rem; }
-    h1 { font-size:1.72rem; line-height:1.28; margin:0 0 0.45rem; color:var(--navy); font-weight:600; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 1.2rem; }
+    h1 { font-size:1.68rem; line-height:1.28; margin:0 0 0.45rem; color:var(--navy); font-weight:600; }
     .author { color:var(--muted); font-size:0.95rem; margin-bottom:0.85rem; }
     .actions { display:flex; flex-wrap:wrap; gap:0.6rem; }
     .btn { display:inline-block; padding:0.42rem 0.9rem; border-radius:5px; text-decoration:none; font-size:0.88rem; border:1px solid var(--teal); color:var(--teal); background:#fff; }
@@ -22,11 +22,10 @@
     .fig-card img { width:100%; height:auto; display:block; }
     .fig-cap { margin-top:0.6rem; font-size:0.88rem; color:var(--muted); }
     .table-wrap { overflow-x:auto; margin:0.85rem 0 1.15rem; }
-    table { width:100%; border-collapse:collapse; font-size:0.84rem; }
-    th, td { padding:0.42rem 0.52rem; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }
+    table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+    th, td { padding:0.42rem 0.46rem; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }
     th:first-child, td:first-child { text-align:left; }
     thead th { border-top:2px solid var(--navy); border-bottom:1.5px solid var(--navy); color:var(--navy); font-weight:600; }
-    tbody tr.sep td { border-top:1.5px solid #CBD5E1; }
     tbody tr:last-child td { border-bottom:2px solid var(--navy); }
     .best { font-weight:700; color:var(--teal); }
     footer { padding:1.5rem 1.2rem 2.3rem; color:var(--muted); font-size:0.84rem; text-align:center; }
@@ -35,12 +34,12 @@
 <body>
   <header>
     <div class="wrap">
-      <h1>Closed-loop mesh-free local gradient neural operator for learning partial differential equations on irregular geometries</h1>
-      <div class="author">Baiming Zhang · Department of Engineering Mechanics, School of Aeronautics and Astronautics, Zhejiang University</div>
+      <h1>Closed-loop mesh-free local gradient neural operator for learning partial differential equations on irregular geometries and point clouds</h1>
+      <div class="author">Baiming Zhang &middot; Department of Engineering Mechanics, School of Aeronautics and Astronautics, Zhejiang University</div>
       <div class="actions">
-        <a class="btn primary" href="./MF-LGNO-preprint.pdf" target="_blank">Open Preprint PDF (4.0 MB)</a>
-        <a class="btn" href="#figures">Figures (1–8)</a>
-        <a class="btn" href="#tables">Summary Table</a>
+        <a class="btn primary" href="./MF-LGNO-preprint.pdf" target="_blank">Open Preprint PDF (1.0 MB)</a>
+        <a class="btn" href="#tables">9-Benchmark Table</a>
+        <a class="btn" href="#figures">Figures (1&ndash;6)</a>
       </div>
     </div>
   </header>
@@ -49,83 +48,66 @@
     <section>
       <h2>Overview</h2>
       <p style="color:#334155;font-size:0.95rem;margin:0 0 0.7rem;">
-        MF-LGNO pairs a visibility-aware, noise-adaptive mesh-free differentiator with an inherited compact LGNO readout (405 to 489 parameters). Rather than leaving differentiation fixed in open loop, a three-stage closed-loop training procedure feeds readout sensitivity back through cached weighted least-squares stencils to re-blend candidate scales directionally, suppress regression bias near noisy boundaries, and produce calibrated pointwise uncertainty bounds. Evaluation spans <strong>10 non-convex 2D and 3D engineering geometries</strong>, irregular sampling layouts, zero-shot density and geometry transfer, autonomous RK4 dynamics on irregular clouds, and high-noise 3D scattering.
+        MF-LGNO pairs a visibility-aware, PCA-whitened weighted least-squares differentiator and oracle-free Simplex-BLUE risk blender with a compact local gradient neural operator readout (371 to 3,756 parameters). Across <strong>9 established real-world benchmarks</strong> (2&times;1D, 2&times;2D, 5&times;3D) spanning PDEBench, PLAID, DeepJEB Ti-6Al-4V CAD brackets, MeshGraphNets, The Well TRL3D, PDEArena Maxwell-3D, and APEBench Gray-Scott, MF-LGNO outperforms all six full-capacity modern baselines (70k to 175k parameters: Transolver++, Erwin, LNO, PCNO, GINO, kNN-MP-PDE) on <strong>7 of 9 benchmarks</strong> at 0.5% sensor noise (6 statistically significant after Holm&ndash;Bonferroni correction). Scaling GINO to 460k and Transolver++ to 518k parameters on DeepJEB barely shifts error (37.78%&rarr;37.64%, 63.39%&rarr;62.62% vs. MF-LGNO <strong>18.43%</strong>).
       </p>
     </section>
 
     <section id="tables">
-      <h2>Table 2. Non-Convex 2D and 3D Multi-Physics Benchmarks (0.5% sensor noise, 6 seeds, relative L<sub>2</sub> %)</h2>
+      <h2>Primary Results &mdash; 0.5% Relative Sensor Noise (3 Seeds, Relative L<sub>2</sub> %)</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Geometry</th><th>MF-LGNO</th><th>Open-loop</th><th>Wide cubic</th><th>PHS</th><th>GNO</th><th>CNO</th><th>LOINN</th><th>Geo-FNO</th><th>DeepONet</th><th>Clean ref.</th><th>1σ / 2σ (%)</th>
+              <th>Benchmark</th><th>Params</th><th>MF-LGNO</th><th>Open-loop</th><th>PHS</th><th>GMLS</th><th>Trans.++</th><th>Erwin</th><th>LNO</th><th>PCNO</th><th>GINO</th><th>kNN-MP</th><th>MP-Match</th><th>1&sigma; / 2&sigma; (%)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>2D Star</td><td class="best">7.60</td><td>10.19</td><td>12.02</td><td>114.51</td><td>51.05</td><td>58.24</td><td>85.13</td><td>183.58</td><td>106.88</td><td>5.30</td><td>74.7 / 94.0</td></tr>
-            <tr><td>2D Airfoil</td><td class="best">11.52</td><td>13.18</td><td>14.56</td><td>34.48</td><td>31.27</td><td>39.60</td><td>65.78</td><td>154.51</td><td>150.17</td><td>11.11</td><td>68.6 / 86.1</td></tr>
-            <tr><td>2D Airfoil dual</td><td class="best">12.67</td><td>18.68</td><td>19.78</td><td>60.30</td><td>46.70</td><td>62.51</td><td>82.44</td><td>204.59</td><td>163.34</td><td>10.64</td><td>78.4 / 94.9</td></tr>
-            <tr><td>2D L-shape hole</td><td class="best">39.03</td><td>51.62</td><td>65.16</td><td>65.14</td><td>55.92</td><td>72.11</td><td>79.58</td><td>74.05</td><td>77.13</td><td>45.77</td><td>55.3 / 80.5</td></tr>
-            <tr><td>2D Slit baffle</td><td class="best">22.72</td><td>28.77</td><td>33.08</td><td>73.95</td><td>64.24</td><td>91.87</td><td>94.00</td><td>302.42</td><td>159.06</td><td>19.46</td><td>83.5 / 94.7</td></tr>
-            <tr><td>3D Shell</td><td class="best">14.93</td><td>18.05</td><td>20.96</td><td>103.52</td><td>32.88</td><td>49.30</td><td>58.38</td><td>104.30</td><td>96.12</td><td>14.09</td><td>83.9 / 97.5</td></tr>
-            <tr><td>3D Bent pipe</td><td class="best">19.40</td><td>21.94</td><td>20.77</td><td>25.10</td><td>25.79</td><td>37.78</td><td>73.46</td><td>134.63</td><td>122.42</td><td>19.32</td><td>60.1 / 83.4</td></tr>
-            <tr class="sep"><td>2D Arterial Y</td><td class="best">6.39</td><td>6.99</td><td>9.37</td><td>765.23</td><td>27.60</td><td>31.97</td><td>35.38</td><td>64.25</td><td>88.74</td><td>2.64</td><td>80.0 / 97.7</td></tr>
-            <tr><td>2D Pin-fin sink</td><td class="best">5.85</td><td>6.75</td><td>7.20</td><td>29.14</td><td>27.93</td><td>41.39</td><td>48.03</td><td>150.54</td><td>130.86</td><td>4.78</td><td>74.9 / 95.1</td></tr>
-            <tr><td>2D Harbor wave</td><td class="best">5.53</td><td>8.25</td><td>7.85</td><td>35.99</td><td>31.56</td><td>43.91</td><td>46.21</td><td>72.83</td><td>134.35</td><td>3.86</td><td>76.9 / 96.1</td></tr>
-            <tr><td>3D Cooling manifold</td><td>18.35</td><td>22.11</td><td class="best">17.41</td><td>34.57</td><td>33.41</td><td>43.27</td><td>47.98</td><td>52.33</td><td>95.38</td><td>17.94</td><td>68.2 / 91.3</td></tr>
+            <tr><td>1D Diff-Sorp</td><td>371</td><td>33.73</td><td>30.98</td><td>65.69</td><td>32.46</td><td>23.95</td><td>22.63</td><td>51.13</td><td>15.74</td><td>14.67</td><td>19.17</td><td>42.48</td><td>55.1 / 77.1</td></tr><tr><td>1D CFD</td><td>1,443</td><td class="best">56.24</td><td>52.42</td><td>76.14</td><td>47.23</td><td>100.93</td><td>99.19</td><td>99.98</td><td>108.24</td><td>71.26</td><td>100.67</td><td>101.42</td><td>42.7 / 65.2</td></tr><tr><td>2D PLAID</td><td>692</td><td class="best">14.96</td><td>14.81</td><td>21.93</td><td>16.20</td><td>55.03</td><td>42.77</td><td>61.69</td><td>60.29</td><td>33.17</td><td>24.18</td><td>61.87</td><td>63.4 / 85.7</td></tr><tr><td>2D Diff-React</td><td>792</td><td class="best">22.70</td><td>22.37</td><td>24.75</td><td>20.22</td><td>29.20</td><td>27.00</td><td>84.81</td><td>31.19</td><td>34.09</td><td>23.83</td><td>27.76</td><td>65.7 / 86.9</td></tr><tr><td>3D DeepJEB</td><td>585</td><td class="best">18.43</td><td>18.60</td><td>27.20</td><td>18.51</td><td>63.39</td><td>55.11</td><td>54.78</td><td>42.11</td><td>37.78</td><td>42.25</td><td>61.34</td><td>64.9 / 88.0</td></tr><tr><td>3D MGN Plate</td><td>585</td><td>72.20</td><td>82.89</td><td>76.64</td><td>67.72</td><td>61.01</td><td>47.64</td><td>62.87</td><td>50.10</td><td>57.64</td><td>38.83</td><td>56.46</td><td>55.4 / 83.4</td></tr><tr><td>3D TRL3D</td><td>3,604</td><td class="best">34.06</td><td>34.06</td><td>33.24</td><td>41.36</td><td>80.31</td><td>79.97</td><td>96.45</td><td>86.69</td><td>85.32</td><td>67.71</td><td>78.53</td><td>56.1 / 75.8</td></tr><tr><td>3D Maxwell</td><td>3,756</td><td class="best">38.60</td><td>38.60</td><td>22.88</td><td>47.38</td><td>98.37</td><td>97.55</td><td>101.40</td><td>101.72</td><td>84.08</td><td>97.23</td><td>98.29</td><td>77.4 / 95.5</td></tr><tr><td>3D Gray-Scott</td><td>1,096</td><td class="best">14.02</td><td>13.93</td><td>17.13</td><td>13.20</td><td>20.82</td><td>24.55</td><td>100.89</td><td>34.11</td><td>47.39</td><td>16.64</td><td>22.99</td><td>56.7 / 71.2</td></tr>
           </tbody>
         </table>
       </div>
+      <p style="font-size:0.84rem;color:#475569;margin:0;">
+        Teal bold marks MF-LGNO winning against all six full-capacity Tier-1 baselines. DeepJEB zero-shot density transfer improves monotonically: 39.45% (4k) &rarr; 31.22% (8k) &rarr; 28.72% (16k) &rarr; 19.11% (full tet4). Idle RTX 5090 frozen inference on 3D Gray-Scott (N=4,096): 0.437 ms (13&times;&ndash;35&times; faster than Tier-1 baselines).
+      </p>
     </section>
 
     <section id="figures">
-      <h2>Publication Figures</h2>
+      <h2>Publication Figures (Vector PDF Previews)</h2>
 
       <div class="fig-card">
         <a href="./figures/fig1_flowchart.png" target="_blank"><img src="./figures/fig1_flowchart.png" alt="Figure 1: Closed-loop MF-LGNO overview" /></a>
-        <div class="fig-cap"><strong>Figure 1.</strong> Closed-loop MF-LGNO workflow separating the visibility-aware adaptive Simplex-BLUE front-end, the inherited compact LGNO readout, sensitivity feedback, and deployment capabilities.</div>
+        <div class="fig-cap"><strong>Figure 1.</strong> Closed-loop MF-LGNO workflow: PCA-whitened WLS with topology/LOS visibility, oracle-free Simplex-BLUE blending, smoothly bounded compact readout, Fr&eacute;chet sensitivity feedback, tempered IRLS, and two-pass UQ inference.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig2_nonconvex_fields.png" target="_blank"><img src="./figures/fig2_nonconvex_fields.png" alt="Figure 2: Non-convex 2D fields" /></a>
-        <div class="fig-cap"><strong>Figure 2.</strong> Four canonical non-convex 2D geometries (star, airfoil and cylinder, L-shape hole, slit baffle): <em>Reference | MF-LGNO Prediction | MF-LGNO Error | Point GNO Error</em>, with active neighbor weights overlaid on the slit baffle.</div>
+        <a href="./figures/fig2_1d_2d_benchmarks.png" target="_blank"><img src="./figures/fig2_1d_2d_benchmarks.png" alt="Figure 2: 1D and 2D real benchmarks" /></a>
+        <div class="fig-cap"><strong>Figure 2.</strong> (a) PDEBench 1D diffusion-sorption, (b) PDEBench 1D compressible Navier&ndash;Stokes, (c) PLAID 2D perforated hyperelastic plate (8 circular holes), and (d) PDEBench 2D FitzHugh&ndash;Nagumo with circular cutout at 0.5% sensor noise.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig3_multiphysics_scenarios.png" target="_blank"><img src="./figures/fig3_multiphysics_scenarios.png" alt="Figure 3: Multi-physics engineering geometries" /></a>
-        <div class="fig-cap"><strong>Figure 3.</strong> Four multi-physics engineering geometries: (a) Y-shaped arterial bifurcation, (b) five-pin-fin micro-channel heat sink, (c) coastal harbor with jetties and an island baffle, and (d) 3D twin-bore turbine cooling manifold cutaway. Columns: <em>Reference | MF-LGNO Prediction | MF-LGNO Error | Point GNO Error</em>.</div>
+        <a href="./figures/fig3_3d_solid_mechanics.png" target="_blank"><img src="./figures/fig3_3d_solid_mechanics.png" alt="Figure 3: 3D solid mechanics" /></a>
+        <div class="fig-cap"><strong>Figure 3.</strong> Three-dimensional solid mechanics at 0.5% sensor noise: (a) unseen DeepJEB Ti-6Al-4V jet engine bracket and (b) unseen MeshGraphNets deforming plate. Columns: Reference, MF-LGNO, MF-LGNO signed error, and best Tier-1 baseline signed error.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig4_arbitrary_transfer_uq.png" target="_blank"><img src="./figures/fig4_arbitrary_transfer_uq.png" alt="Figure 4: Irregular layouts, zero-shot transfer, and UQ" /></a>
-        <div class="fig-cap"><strong>Figure 4.</strong> Irregular-layout robustness, zero-shot density and cross-geometry transfer, dropout-hole reference, prediction, error, and uncertainty fields, and obstacle-proximity calibration scatter.</div>
+        <a href="./figures/fig4_3d_fluids_em_rd.png" target="_blank"><img src="./figures/fig4_3d_fluids_em_rd.png" alt="Figure 4: 3D fluid, EM, and reaction-diffusion" /></a>
+        <div class="fig-cap"><strong>Figure 4.</strong> Three-dimensional volumetric operators at 0.5% sensor noise: (a) The Well TRL3D turbulent radiative mixing layer, (b) PDEArena Maxwell-3D curl, and (c) APEBench Gray-Scott 3D morphogenesis (autonomous RK4 rollout: 0.16% &plusmn; 0.01%, 3/3 finite).</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig5_star_snlse_weakfield.png" target="_blank"><img src="./figures/fig5_star_snlse_weakfield.png" alt="Figure 5: 2D star saturable nonlinear Schrödinger equation" /></a>
-        <div class="fig-cap"><strong>Figure 5.</strong> Saturable nonlinear Schrödinger equation on the scaled 2D star cloud: reference, MF-LGNO prediction, signed error, unseen and RK4 comparison bars, and weak-field scaling curve.</div>
+        <a href="./figures/fig5_transfer_uq.png" target="_blank"><img src="./figures/fig5_transfer_uq.png" alt="Figure 5: Transfer, scaling, and UQ" /></a>
+        <div class="fig-cap"><strong>Figure 5.</strong> (a) Sensor noise sweeps on DeepJEB and Gray-Scott, (b) monotonic DeepJEB zero-shot density transfer, (c) 500k-parameter capacity-scaling test (GINO 460k, Transolver++ 518k vs. MF-LGNO 585), and (d) UQ coverage across all nine benchmarks.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig6_rk4_dynamics_spectra.png" target="_blank"><img src="./figures/fig6_rk4_dynamics_spectra.png" alt="Figure 6: Autonomous RK4 rollout diagnostics" /></a>
-        <div class="fig-cap"><strong>Figure 6.</strong> Autonomous RK4 rollout diagnostics on irregular clouds: 1D wave profile, exact 512×512 Jacobian eigenvalue spectra, step-size sweep, 2D Navier–Stokes vorticity comparison, and multi-trajectory scaling curve.</div>
-      </div>
-
-      <div class="fig-card">
-        <a href="./figures/fig7_3d_cutaways_noise.png" target="_blank"><img src="./figures/fig7_3d_cutaways_noise.png" alt="Figure 7: 3D cutaways and noise robustness" /></a>
-        <div class="fig-cap"><strong>Figure 7.</strong> Three-dimensional cutaways for the deformed shell and S-curved bent pipe alongside scattered 3D Schrödinger noise-robustness curves from 0% to 10%.</div>
-      </div>
-
-      <div class="fig-card">
-        <a href="./figures/fig8_ablations_sweeps.png" target="_blank"><img src="./figures/fig8_ablations_sweeps.png" alt="Figure 8: Visibility ablation, sweeps, and runtime" /></a>
-        <div class="fig-cap"><strong>Figure 8.</strong> Direct line-of-sight versus Euclidean visibility ablation, airfoil noise and density sweeps, and idle RTX 5090 four-stage latency profile.</div>
+        <a href="./figures/fig6_sota_pareto_ablations.png" target="_blank"><img src="./figures/fig6_sota_pareto_ablations.png" alt="Figure 6: Pareto and RTX 5090 latency" /></a>
+        <div class="fig-cap"><strong>Figure 6.</strong> (a) Accuracy vs. parameter count log-log Pareto frontier, (b) per-benchmark comparison vs. strongest Tier-1 SOTA, (c) idle RTX 5090 latency (frozen 0.44 ms vs. 5.9&ndash;15.1 ms), and (d) peak GPU memory on 3D Gray-Scott.</div>
       </div>
     </section>
   </main>
 
   <footer>
-    MF-LGNO online preview · 385 verified numeric entries · 12/14 primary Holm–Bonferroni tests significant · Baiming Zhang (Zhejiang University)
+    MF-LGNO online preview &middot; 9 real-world benchmarks &middot; 360/360 verified numeric table values &middot; 0 Tectonic warnings &middot; Baiming Zhang (Zhejiang University)
   </footer>
 </body>
 </html>
