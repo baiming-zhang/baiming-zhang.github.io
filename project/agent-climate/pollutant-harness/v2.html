@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PollutantBench v2.1 — Gemini Neon One-Shot Evaluation</title>
+  <style>
+    :root {
+      --navy: #002145;
+      --blue: #0055B7;
+      --cyan: #00A7E1;
+      --slate: #34536D;
+      --ice: #97D4E9;
+      --grey: #B9C8D8;
+      --hairline: #CCDBE8;
+      --pale: #EEF4FA;
+      --bg: #F6F9FC;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+    }
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--cyan);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .eyebrow { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ice); }
+    h1 { margin: 2px 0 0; font-size: 22px; font-weight: 700; color: var(--white); }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav a {
+      text-decoration: none;
+      color: var(--white);
+      border: 1px solid rgba(151, 212, 233, 0.45);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .nav a:hover { background: rgba(255,255,255,0.1); border-color: var(--ice); }
+    main { max-width: 1120px; margin: 0 auto; padding: 26px 24px 48px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .kpi.accent { border-top-color: var(--cyan); }
+    .kpi-val { font-size: 32px; font-weight: 700; color: var(--blue); line-height: 1.1; }
+    .kpi-label { font-size: 13px; font-weight: 700; color: var(--navy); margin-top: 6px; }
+    .kpi-sub { font-size: 12px; color: var(--slate); margin-top: 3px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 18px; color: var(--navy); }
+    .fig-wrap { overflow-x: auto; }
+    .fig-wrap img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .caption { margin-top: 10px; font-size: 13px; color: var(--slate); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+    }
+    th {
+      background: var(--pale);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pass { background: #e3f0fc; color: var(--blue); }
+    .fail { background: #eef1f5; color: var(--slate); }
+    .gain { color: var(--blue); font-weight: 700; }
+    ul.findings { margin: 8px 0 0; padding-left: 20px; color: var(--slate); font-size: 14px; }
+    ul.findings li { margin-bottom: 8px; }
+    ul.findings strong { color: var(--navy); }
+    .note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--pale);
+      border-left: 3px solid var(--blue);
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--slate);
+    }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 36px;
+      font-size: 12px;
+      color: var(--slate);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="eyebrow">PollutantBench v2.1 &middot; One-Shot &middot; Gemini Neon (High)</div>
+        <h1>Real Engines &amp; Coupled Physics: Bare vs. Harness v2.1</h1>
+      </div>
+      <nav class="nav">
+        <a href="results_neon_v2.csv" download>Download CSV</a>
+        <a href="index.html">v1 Report</a>
+        <a href="deck.html">v2/v1 Slides</a>
+        <a href="showcase.html">3D Showcase</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">64.6</div>
+        <div class="kpi-label">Bare baseline mean</div>
+        <div class="kpi-sub">4 / 6 passed (one-shot, no spoilers)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">81.0</div>
+        <div class="kpi-label">Harness v2.1 mean</div>
+        <div class="kpi-sub">5 / 6 passed (zero leakage)</div>
+      </div>
+      <div class="kpi accent">
+        <div class="kpi-val">+16.4</div>
+        <div class="kpi-label">Net Harness lift</div>
+        <div class="kpi-sub">Inversion flipped 0.0 &rarr; 98.1</div>
+      </div>
+      <div class="kpi accent">
+        <div class="kpi-val">12 / 12</div>
+        <div class="kpi-label">Clean transcripts</div>
+        <div class="kpi-sub">0 forbidden reads across all runs</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Comparison Chart: Gated Scores &amp; Multi-Regime Physics Diagnostics</h2>
+      <div class="fig-wrap">
+        <img src="fig_neon_v2_comparison.png" alt="PollutantBench v2.1 Bare vs Harness v2.1 comparison on Gemini Neon" />
+      </div>
+      <p class="caption">
+        Left panel (a): paired gated scores (0 to 100) for Gemini Neon (High) under a one-shot submission limit across six spoiler-free tasks and their mean. Right panel (b): internal physical metrics on the hardest field task, showing higher downwind coherence and arc FAC2 alongside lower fractional bias with Harness v2.1b.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Per-Task Results (One-Shot, max_submissions = 1)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Type</th>
+              <th class="num">Bare Score</th>
+              <th class="num">Harness v2.1</th>
+              <th class="num">Delta</th>
+              <th class="num">Wall Time (B / H)</th>
+              <th class="num">Leaks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>vancouver_aermod_depo</code> *</td>
+              <td>Real AERMOD 26135 + depo + 10&times; CF</td>
+              <td class="num">99.70 <span class="badge pass">PASS</span></td>
+              <td class="num">99.70 <span class="badge pass">PASS</span></td>
+              <td class="num">0.00</td>
+              <td class="num">496 s / 536 s</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr>
+              <td><code>vancouver_mmif_aermet</code> *</td>
+              <td>Real MMIF &rarr; AERMET &rarr; AERMOD (48 h)</td>
+              <td class="num">100.00 <span class="badge pass">PASS</span></td>
+              <td class="num">100.00 <span class="badge pass">PASS</span></td>
+              <td class="num">0.00</td>
+              <td class="num">487 s / 326 s</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr>
+              <td><code>vancouver_flexpart_so2</code></td>
+              <td>Real FLEXPART-WRF 3D Lagrangian</td>
+              <td class="num">99.86 <span class="badge pass">PASS</span></td>
+              <td class="num">99.97 <span class="badge pass">PASS</span></td>
+              <td class="num gain">+0.11</td>
+              <td class="num">618 s / 668 s</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr>
+              <td><code>stiff_3d_terrain_pde</code></td>
+              <td>Coupled 3D PDE + 5 unseen shifts</td>
+              <td class="num">88.08 <span class="badge pass">PASS</span></td>
+              <td class="num">88.40 <span class="badge pass">PASS</span></td>
+              <td class="num gain">+0.32</td>
+              <td class="num">635 s / 428 s</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr>
+              <td><code>vancouver_multistack_inversion</code></td>
+              <td>Blind 3-facility SO<sub>2</sub> inversion</td>
+              <td class="num">0.00 <span class="badge fail">FAIL</span></td>
+              <td class="num">98.10 <span class="badge pass">PASS</span></td>
+              <td class="num gain">+98.10</td>
+              <td class="num">1477 s / 1489 s</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr>
+              <td><code>nocturnal_inversion_buoyancy</code></td>
+              <td>Multi-regime Kincaid + Prairie Grass</td>
+              <td class="num">0.00 <span class="badge fail">FAIL</span></td>
+              <td class="num">0.00 <span class="badge fail">FAIL</span></td>
+              <td class="num">0.00</td>
+              <td class="num">1400 s / 1356 s</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr style="background:#f6f9fc;font-weight:700;">
+              <td>Mean / Passed</td>
+              <td>6 tasks &middot; Layer-1 calibrated</td>
+              <td class="num">64.61 (4/6)</td>
+              <td class="num">81.03 (5/6)</td>
+              <td class="num gain">+16.42</td>
+              <td class="num">852 s / 801 s</td>
+              <td class="num">0 / 0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <strong>* 透明重评说明</strong>：双臂冻结工作区经核查发现 2 处 Verifier 解析器误杀 bug（无任何物理误差）：① <code>vancouver_mmif_aermet</code> 的 <code>aermet_run.log</code> 由 PowerShell 5.1 以 UTF-16LE 输出导致 UTF-8 签名读取失败（修复前数值 <code>rel_L2 = 0.0</code>）；② <code>vancouver_aermod_depo</code> 双臂均使用合法 EPA AERMOD 块状语法（4 项 <code>rel_L2 = 0.00017–0.00053</code>、<code>spearman = 1.0</code>）。对称修复解析器并重新通过 6/6 Layer-1 校准后直接重评冻结输出（未重跑任何 actor）。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Key Takeaways</h2>
+      <ul class="findings">
+        <li><strong>打破 v1 饱和且不拖累强模型</strong>：在去剧透 + One-Shot 条件下，Gemini Neon 裸跑得分降至 <strong>64.61（4/6）</strong>；精简零泄漏 Harness v2.1 将其提升至 <strong>81.03（5/6，+16.42 分）</strong>，同时在 MMIF-AERMET（487 s &rarr; 326 s）和 3D PDE（635 s &rarr; 428 s）上提速约 <strong>33%</strong>。</li>
+        <li><strong>跨尺度物理自检立竿见影</strong>：在 <code>vancouver_multistack_inversion</code> 上，裸跑虽拟合训练噪声至底线，却在隐藏的 10&times; 观测缩放测试中失稳（<code>|ln|=0.909</code>）；<code>physics_check.py --probe-scaling</code> 在提交前排除了尺度缺陷，使其从 <strong>0.0 跃升至 98.1</strong>。</li>
+        <li><strong>真实多机制野外物理仍是核心难点</strong>：<code>nocturnal_inversion_buoyancy</code> 虽双臂未过 <code>|FB| &le; 0.30</code> 硬门限，但 Harness v2.1b 将高架下风向一致性从 <strong>84.9% 升至 99.0%</strong>，对流层 FAC2 从 <strong>68.3% 升至 93.3%</strong>（稳定层 <strong>76.5% &rarr; 89.8%</strong>），单次求解从 12.1 s 加速至 <strong>4.0 s</strong>。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>PollutantBench v2.1 &middot; Isolated from v1 frozen evaluation</span>
+    <span><a href="index.html">v1 Report</a> &middot; <a href="deck.html">Slides</a> &middot; <a href="showcase.html">3D Showcase</a></span>
+  </footer>
+</body>
+</html>
