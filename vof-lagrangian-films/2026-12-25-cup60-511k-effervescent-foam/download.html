@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下载离线单文件 HTML · 511,000 气泡微腔成核连续生长与多层非流形多面体泡沫</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1f363d;font:16px/1.8 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:700px;margin:9vh auto;padding:28px}h1{font-size:clamp(24px,4vw,32px);line-height:1.35;margin:16px 0;color:#123b3e}p{color:#4c6568}a{color:#087b72;text-underline-offset:4px}.button{display:inline-block;background:#0b7a6f;color:#fff;border-radius:6px;padding:12px 24px;text-decoration:none;font-weight:650}#status{min-height:48px;font-size:15px;color:#0b5e55;font-weight:500}.detail{border-top:1px solid #d9e6e3;margin-top:24px;padding-top:16px;font-size:14px}code{background:#edf3f2;padding:2px 6px;border-radius:4px;font-size:.93em}
+</style>
+</head>
+<body>
+<main>
+  <h1>下载单文件离线完整版 HTML · 511,000 气泡微腔成核生长与多层非流形泡沫层</h1>
+  <p>独立单文件 <code>VEIL_Cup60_511k_Effervescent_Foam_Offline.html</code>（<strong>23.11 MB</strong>），内嵌 0–2.0 s 全杯与杯口双视角演化视频、148 mm 微距多面体液膜特写、杯口六帧序列及水下连续生长与显式通量守恒六联验证图，断网双击直接播放。</p>
+  <a class="button" id="download" href="downloads/VEIL_Cup60_511k_Effervescent_Foam_Offline.html" download="VEIL_Cup60_511k_Effervescent_Foam_Offline.html">⬇ 下载完整离线 HTML (23.11 MB)</a>
+  <p id="status" role="status" aria-live="polite">正在准备自动下载……</p>
+  <p class="detail">
+    精确字节数：<code>24,227,933 bytes</code> · <a href="./">← 返回在线网页</a> · <a href="../">返回 VEIL 主页</a>
+  </p>
+</main>
+<script>
+(()=>{
+  const button=document.getElementById('download'),status=document.getElementById('status');
+  let busy=false;
+  async function download(event){
+    if(event)event.preventDefault();
+    if(busy)return;
+    busy=true;
+    status.textContent='正在读取离线单文件 HTML（23.11 MB），请稍候……';
+    try{
+      const response=await fetch(button.getAttribute('href'));
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const bytes=await response.arrayBuffer();
+      if(bytes.byteLength!==24227933)throw Error('Incomplete: '+bytes.byteLength);
+      const url=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='VEIL_Cup60_511k_Effervescent_Foam_Offline.html';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      status.textContent='✓ 已交给浏览器保存（VEIL_Cup60_511k_Effervescent_Foam_Offline.html）！';
+    }catch(error){
+      status.textContent='请点击上方按钮直接下载。';
+    }finally{
+      busy=false;
+    }
+  }
+  button.addEventListener('click',download);
+  download();
+})();
+</script>
+</body>
+</html>
