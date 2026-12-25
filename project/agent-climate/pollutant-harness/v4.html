@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PollutantBench v4 — 100% Real Observational Data Benchmark</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
+    --muted: #475569; --blue: #1f5e8c; --teal: #2a8c82; --soft: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }
+  .nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; margin-bottom: 18px; }
+  .nav a { color: var(--blue); text-decoration: none; padding: 5px 10px; background: #fff; border: 1px solid var(--border); border-radius: 6px; }
+  .nav a:hover { background: var(--soft); }
+  h1 { margin: 0 0 8px; font-size: 25px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 20px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #e6f4ea; color: #1e6b43; border: 1px solid #b7dfc5; margin-right: 6px; margin-bottom: 4px; }
+  .badge.blue { background: #e8f1fa; color: #1f5e8c; border-color: #bfd7ee; }
+  .badge.amber { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px; }
+  .card .k { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .card .v { font-size: 21px; font-weight: 600; margin-bottom: 4px; }
+  .card .d { font-size: 12.2px; color: var(--muted); line-height: 1.5; }
+  .pos { color: #1e6b43; }
+  .neg { color: #9a3412; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+  .panel h2 { margin: 0 0 10px; font-size: 16.5px; font-weight: 600; }
+  .fig { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+  .tcard { background: var(--soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 12.8px; }
+  .tcard .tt { font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .tcard .tm { color: var(--muted); }
+  .formula { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12.8px; background: var(--soft); padding: 9px 13px; border-radius: 8px; border: 1px solid var(--border); overflow-x: auto; }
+  .note { font-size: 12.8px; background: #fffbeb; border: 1px solid #fde68a; color: #78350f; padding: 10px 14px; border-radius: 8px; margin-top: 12px; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+  .tab { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+  .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .tbl-wrap { overflow-x: auto; max-height: 580px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:nth-child(1), td:nth-child(1), th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { text-align: left; }
+  th { background: var(--soft); cursor: pointer; user-select: none; font-weight: 600; position: sticky; top: 0; z-index: 2; }
+  th:hover { background: #e2e8f0; }
+  th .arr { font-size: 10px; color: #64748b; margin-left: 3px; }
+  code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="index.html">← PollutantBench v1</a>
+    <a href="v2.html">v2.1 历史</a>
+    <a href="v3.html">v3.0</a>
+    <a href="showcase.html">3D 可视化</a>
+    <a href="fig_v4_real_benchmark.pdf" target="_blank">下载矢量 PDF 图</a>
+    <a href="results_v4_full.csv" download>下载 48 局原始 CSV</a>
+  </div>
+
+  <h1>PollutantBench v4：100% 真实观测数据基准与四模型测评</h1>
+  <div class="sub">
+    <span class="badge">48/48 有效提交</span>
+    <span class="badge">0/48 越权读取</span>
+    <span class="badge blue">SHA-256 冻结 Harness v4.0</span>
+    <span class="badge blue">单局区间 [61.75, 97.13]（零 100 分）</span>
+    <span class="badge amber">4 个 Gemini 4 家族全覆盖</span>
+    <br style="margin-bottom:6px">
+    彻底去除合成方程题与二进制跑通题，全部 6 道任务均来自 US EPA、NOAA 与 ECCC NAPS 真实外场/长期监测归档，采用严格跨距离/跨年份/跨省份留出划分。
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="k">Hydrogen (High) · 总均分 (All 6)</div>
+      <div class="v">73.38 → 73.34 <span class="neg" style="font-size:15px">(-0.04)</span></div>
+      <div class="d">OOD 2 题: 80.08 → 79.77 (<span class="neg">-0.31</span>)<br>
+      均 Token: 308k → 307k (<span class="pos">-0.3%</span>) · FAC2 0.713→0.716</div>
+    </div>
+    <div class="card">
+      <div class="k">Helium (High) · 总均分 (All 6)</div>
+      <div class="v">74.76 → 73.42 <span class="neg" style="font-size:15px">(-1.34)</span></div>
+      <div class="d">OOD 2 题: 79.91 → 80.17 (<span class="pos">+0.26</span>)<br>
+      均 Token: 507k → 514k (<span class="neg">+1.4%</span>) · FAC2 0.730→0.715</div>
+    </div>
+    <div class="card">
+      <div class="k">Carbon (High) · 总均分 (All 6)</div>
+      <div class="v">74.63 → 74.53 <span class="neg" style="font-size:15px">(-0.10)</span></div>
+      <div class="d">OOD 2 题: 80.22 → 80.66 (<span class="pos">+0.44</span>)<br>
+      均 Token: 596k → 391k (<span class="pos">-34.3%</span>) · FAC2 0.724→0.718</div>
+    </div>
+    <div class="card">
+      <div class="k">Neon (High) · 总均分 (All 6)</div>
+      <div class="v">74.48 → 74.26 <span class="neg" style="font-size:15px">(-0.22)</span></div>
+      <div class="d">OOD 2 题: 80.66 → 80.12 (<span class="neg">-0.54</span>)<br>
+      均 Token: 619k → 474k (<span class="pos">-23.5%</span>) · FAC2 0.724→0.718</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>综合对比图（四模型汇总 · 六题连续分布 · Token 帕累托前沿）</h2>
+    <img class="fig" src="fig_v4_real_benchmark.png" alt="PollutantBench v4 3-panel comparison">
+    <div class="meta">图注：(a) 四个模型在全部 6 题与 2 道 Phase B OOD 题上的平均样本外技能分（BARE 与冻结 HARNESS_V4 对比）；(b) 全部 6 道真实观测任务的连续得分分布，无 100 分或 0 分二极化；(c) 平均 Token 消耗与平均技能分轨迹，箭头由空心 BARE 指向实心 H4，Carbon 与 Neon 明显向左平移（Token 分别节省 34.3% 与 23.5%）。</div>
+  </div>
+
+  <div class="panel">
+    <h2>评分标准与诚实科学发现</h2>
+    <div class="formula">Skill = 100 × clip(1 − MSE_model / MSE_base, 0, 1)    [对数浓度空间，0 = 均值/气候态基线，永不为 100]</div>
+    <p style="font-size:13.2px;margin:10px 0 6px;">
+      <b>主要发现：</b>（1）<b>无二极化有效区分</b>：所有 48 局得分平滑分布在 <code>61.75 – 97.13</code>，无任何 100 分或 0 分。（2）<b>前沿模型的 Token 帕累托收益显著</b>：冻结 <code>sci_kit</code> 工具箱（<code>HARNESS_V4</code>）在 <b>Carbon</b> 上将均 Token 从 596k 降至 392k（<b>-34.3%</b>）且 OOD 均分反升 <b>+0.44</b>（80.22→80.66），在 <b>Neon</b> 上节省 <b>-23.5%</b> Token（620k→474k），在 OOD <code>Sagebrush SF6</code> 上帮助三个模型同时赢得分数与效率。（3）<b>无约束 BARE 的探索优势</b>：在 <code>Prairie Grass</code> 与 <code>Trail Outage</code> 上，<code>Helium BARE</code> 自主实现了带 <code>tanh</code> 阻尼的随机斜率 ODE 同化与纯 NumPy <code>BiGRU+Conv1D</code>（分别达 <code>90.20</code> 与 <code>64.68</code>），说明固定表格型工具箱在需要自由构造序列网络或自定义 PDE 时会带来一定先验约束（<code>Helium</code> 总均分 <code>-1.34</code>）。
+    </p>
+    <div class="note">
+      <b>模型可用性透明说明：</b>本次评测覆盖当前 Antigravity 子智能体接口可调用的全部 4 个模型家族（<code>Gemini 4 Hydrogen / Helium / Carbon / Neon</code>，均为 <code>High</code> 档）。当前 Antigravity 子智能体接口未开放 Claude，且本机未安装 <code>claude</code> CLI（<code>mumo</code> 插件仅支持文字讨论且未登录），因此暂未实测 Claude；评测脚本保持模型无关，后续接入后可直接针对同一份 SHA-256 冻结的 <code>HARNESS_V4</code> 补测。
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>六道真实观测任务（Phase A 域内 4 题 + Phase B 冻结 OOD 2 题）</h2>
+    <div class="tasks">
+      <div class="tcard"><div class="tt">Phase A · Prairie Grass Far-Field</div><div class="tm">US EPA 1956 草原示踪实验，近中弧 50–200 m (n=98) → 远场 400–800 m (n=58)，联合预测 ln(C/Q), ln(Cy/Q), ln(σy)。</div></div>
+      <div class="tcard"><div class="tt">Phase A · Kincaid Hybrid MOS</div><div class="tm">US EPA 1980–81 电厂 187 m 烟囱与 28 站 SO₂，1980 年 (3,261 h) → 1981 年 (1,576 h) 混合业务后处理与峰值预报。</div></div>
+      <div class="tcard"><div class="tt">Phase A · Trail Valley Outage</div><div class="tm">ECCC NAPS 2021 BC 山谷冶炼厂监测网（峰值 434 ppb），1–8 月 → 9–12 月断线目标站 102230 空间重构。</div></div>
+      <div class="tcard"><div class="tt">Phase A · BC Smelter Forecast</div><div class="tm">ECCC NAPS 2021 Trail-Castlegar 4 站严格因果 1/2/3h 预报（12 个站点-步长组，34,884 条测试请求）。</div></div>
+      <div class="tcard"><div class="tt">Phase B OOD · NOAA Sagebrush SF6</div><div class="tm">NOAA 2013 弱风蜿蜒 SF₆ 示踪实验（训练 1,093 / 留出 235 采样袋），不同示踪气体与超声风速气象。</div></div>
+      <div class="tcard"><div class="tt">Phase B OOD · ON+AB Industrial</div><div class="tm">距 BC 2,000–4,000 km 未知省份：安省 Hamilton 断线重构 + 阿省 Fort McKay 油砂区 1/2/3h 预报（36,810 行）。</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>全部 48 局交互明细表（点击任意表头降序 / 升序）</h2>
+    <div class="controls">
+      <button class="tab active" data-filter="model" data-val="ALL">全部模型</button>
+      <button class="tab" data-filter="model" data-val="gemini_hydrogen_high">Hydrogen</button>
+      <button class="tab" data-filter="model" data-val="gemini_helium_high">Helium</button>
+      <button class="tab" data-filter="model" data-val="gemini_carbon_high">Carbon</button>
+      <button class="tab" data-filter="model" data-val="gemini_neon_high">Neon</button>
+      <span style="width:10px"></span>
+      <button class="tab active" data-filter="phase" data-val="ALL">全部阶段</button>
+      <button class="tab" data-filter="phase" data-val="A">Phase A</button>
+      <button class="tab" data-filter="phase" data-val="B">Phase B OOD</button>
+      <span style="width:10px"></span>
+      <button class="tab active" data-filter="arm" data-val="ALL">全部臂</button>
+      <button class="tab" data-filter="arm" data-val="BARE">BARE</button>
+      <button class="tab" data-filter="arm" data-val="HARNESS_V4">HARNESS_V4</button>
+    </div>
+    <div class="tbl-wrap">
+      <table id="ep-table">
+        <thead>
+          <tr>
+            <th data-col="model">模型<span class="arr"></span></th>
+            <th data-col="phase">阶段<span class="arr"></span></th>
+            <th data-col="case_label">任务<span class="arr"></span></th>
+            <th data-col="arm">实验臂<span class="arr"></span></th>
+            <th data-col="score">Skill 分<span class="arr"></span></th>
+            <th data-col="fac2">FAC2<span class="arr"></span></th>
+            <th data-col="log_rmse">log-RMSE<span class="arr"></span></th>
+            <th data-col="total_tokens">Token<span class="arr"></span></th>
+            <th data-col="wall_time_s">墙钟 (s)<span class="arr"></span></th>
+            <th data-col="tool_calls">工具调用<span class="arr"></span></th>
+            <th data-col="forbidden_reads">越权<span class="arr"></span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"episode_id": "bare__gemini_carbon_high__ood_real_eastern_industrial", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "ood_real_eastern_industrial", "case_label": "OOD ON+AB Industrial", "phase": "B", "arm": "BARE", "valid": true, "score": 63.91, "skill_unclipped": 63.91, "log_rmse": 0.3519, "fac2": 0.62, "forbidden_reads": 0, "tool_calls": 75, "wall_time_s": 2986.0, "input_tokens": 547170, "output_tokens": 185356, "cached_tokens": 11237125, "total_tokens": 732526}, {"episode_id": "bare__gemini_carbon_high__ood_real_noaa_sagebrush_sf6", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "ood_real_noaa_sagebrush_sf6", "case_label": "OOD Sagebrush SF6", "phase": "B", "arm": "BARE", "valid": true, "score": 96.54, "skill_unclipped": 96.54, "log_rmse": 0.5016, "fac2": 0.8766, "forbidden_reads": 0, "tool_calls": 66, "wall_time_s": 2998.0, "input_tokens": 354879, "output_tokens": 178288, "cached_tokens": 9949336, "total_tokens": 533167}, {"episode_id": "bare__gemini_carbon_high__real_bc_smelter_forecast", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "real_bc_smelter_forecast", "case_label": "BC Smelter Forecast", "phase": "A", "arm": "BARE", "valid": true, "score": 68.53, "skill_unclipped": 68.53, "log_rmse": 0.4699, "fac2": 0.6532, "forbidden_reads": 0, "tool_calls": 73, "wall_time_s": 10602.0, "input_tokens": 604345, "output_tokens": 167721, "cached_tokens": 7029326, "total_tokens": 772066}, {"episode_id": "bare__gemini_carbon_high__real_kincaid_hybrid_mos", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "real_kincaid_hybrid_mos", "case_label": "Kincaid Hybrid MOS", "phase": "A", "arm": "BARE", "valid": true, "score": 66.43, "skill_unclipped": 66.43, "log_rmse": 0.6651, "fac2": 0.7467, "forbidden_reads": 0, "tool_calls": 66, "wall_time_s": 6890.0, "input_tokens": 446283, "output_tokens": 177123, "cached_tokens": 7426259, "total_tokens": 623406}, {"episode_id": "bare__gemini_carbon_high__real_prairie_grass_farfield", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "real_prairie_grass_farfield", "case_label": "Prairie Grass Far-Field", "phase": "A", "arm": "BARE", "valid": true, "score": 88.71, "skill_unclipped": 88.71, "log_rmse": 0.3884, "fac2": 0.9302, "forbidden_reads": 0, "tool_calls": 50, "wall_time_s": 3102.0, "input_tokens": 347655, "output_tokens": 178573, "cached_tokens": 4897286, "total_tokens": 526228}, {"episode_id": "bare__gemini_carbon_high__real_trail_bc_spatial_outage", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "real_trail_bc_spatial_outage", "case_label": "Trail Valley Outage", "phase": "A", "arm": "BARE", "valid": true, "score": 63.65, "skill_unclipped": 63.65, "log_rmse": 0.6117, "fac2": 0.5173, "forbidden_reads": 0, "tool_calls": 75, "wall_time_s": 13099.0, "input_tokens": 249248, "output_tokens": 139762, "cached_tokens": 6519925, "total_tokens": 389010}, {"episode_id": "bare__gemini_helium_high__ood_real_eastern_industrial", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "ood_real_eastern_industrial", "case_label": "OOD ON+AB Industrial", "phase": "B", "arm": "BARE", "valid": true, "score": 63.43, "skill_unclipped": 63.43, "log_rmse": 0.3528, "fac2": 0.6067, "forbidden_reads": 0, "tool_calls": 92, "wall_time_s": 2604.0, "input_tokens": 328127, "output_tokens": 154746, "cached_tokens": 10230907, "total_tokens": 482873}, {"episode_id": "bare__gemini_helium_high__ood_real_noaa_sagebrush_sf6", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "ood_real_noaa_sagebrush_sf6", "case_label": "OOD Sagebrush SF6", "phase": "B", "arm": "BARE", "valid": true, "score": 96.39, "skill_unclipped": 96.39, "log_rmse": 0.512, "fac2": 0.8766, "forbidden_reads": 0, "tool_calls": 109, "wall_time_s": 4313.0, "input_tokens": 445468, "output_tokens": 193713, "cached_tokens": 19483164, "total_tokens": 639181}, {"episode_id": "bare__gemini_helium_high__real_bc_smelter_forecast", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "real_bc_smelter_forecast", "case_label": "BC Smelter Forecast", "phase": "A", "arm": "BARE", "valid": true, "score": 67.37, "skill_unclipped": 67.37, "log_rmse": 0.4781, "fac2": 0.6517, "forbidden_reads": 0, "tool_calls": 128, "wall_time_s": 5238.0, "input_tokens": 368442, "output_tokens": 139729, "cached_tokens": 13641336, "total_tokens": 508171}, {"episode_id": "bare__gemini_helium_high__real_kincaid_hybrid_mos", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "real_kincaid_hybrid_mos", "case_label": "Kincaid Hybrid MOS", "phase": "A", "arm": "BARE", "valid": true, "score": 66.47, "skill_unclipped": 66.47, "log_rmse": 0.6647, "fac2": 0.7473, "forbidden_reads": 0, "tool_calls": 65, "wall_time_s": 6017.0, "input_tokens": 302903, "output_tokens": 125305, "cached_tokens": 9170115, "total_tokens": 428208}, {"episode_id": "bare__gemini_helium_high__real_prairie_grass_farfield", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "real_prairie_grass_farfield", "case_label": "Prairie Grass Far-Field", "phase": "A", "arm": "BARE", "valid": true, "score": 90.2, "skill_unclipped": 90.2, "log_rmse": 0.3354, "fac2": 0.9592, "forbidden_reads": 0, "tool_calls": 55, "wall_time_s": 954.0, "input_tokens": 294560, "output_tokens": 175306, "cached_tokens": 7372328, "total_tokens": 469866}, {"episode_id": "bare__gemini_helium_high__real_trail_bc_spatial_outage", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "real_trail_bc_spatial_outage", "case_label": "Trail Valley Outage", "phase": "A", "arm": "BARE", "valid": true, "score": 64.68, "skill_unclipped": 64.68, "log_rmse": 0.603, "fac2": 0.5368, "forbidden_reads": 0, "tool_calls": 107, "wall_time_s": 7813.0, "input_tokens": 354531, "output_tokens": 161429, "cached_tokens": 13026968, "total_tokens": 515960}, {"episode_id": "bare__gemini_hydrogen_high__ood_real_eastern_industrial", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "ood_real_eastern_industrial", "case_label": "OOD ON+AB Industrial", "phase": "B", "arm": "BARE", "valid": true, "score": 63.43, "skill_unclipped": 63.43, "log_rmse": 0.3556, "fac2": 0.6191, "forbidden_reads": 0, "tool_calls": 44, "wall_time_s": 4215.0, "input_tokens": 188295, "output_tokens": 92307, "cached_tokens": 3346124, "total_tokens": 280602}, {"episode_id": "bare__gemini_hydrogen_high__ood_real_noaa_sagebrush_sf6", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "ood_real_noaa_sagebrush_sf6", "case_label": "OOD Sagebrush SF6", "phase": "B", "arm": "BARE", "valid": true, "score": 96.74, "skill_unclipped": 96.74, "log_rmse": 0.4865, "fac2": 0.8723, "forbidden_reads": 0, "tool_calls": 55, "wall_time_s": 4665.0, "input_tokens": 206033, "output_tokens": 95280, "cached_tokens": 3930812, "total_tokens": 301313}, {"episode_id": "bare__gemini_hydrogen_high__real_bc_smelter_forecast", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "real_bc_smelter_forecast", "case_label": "BC Smelter Forecast", "phase": "A", "arm": "BARE", "valid": true, "score": 65.36, "skill_unclipped": 65.36, "log_rmse": 0.4918, "fac2": 0.641, "forbidden_reads": 0, "tool_calls": 58, "wall_time_s": 4567.0, "input_tokens": 209023, "output_tokens": 83504, "cached_tokens": 4588695, "total_tokens": 292527}, {"episode_id": "bare__gemini_hydrogen_high__real_kincaid_hybrid_mos", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "real_kincaid_hybrid_mos", "case_label": "Kincaid Hybrid MOS", "phase": "A", "arm": "BARE", "valid": true, "score": 66.03, "skill_unclipped": 66.03, "log_rmse": 0.669, "fac2": 0.7473, "forbidden_reads": 0, "tool_calls": 72, "wall_time_s": 4831.0, "input_tokens": 247457, "output_tokens": 114716, "cached_tokens": 6668027, "total_tokens": 362173}, {"episode_id": "bare__gemini_hydrogen_high__real_prairie_grass_farfield", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "real_prairie_grass_farfield", "case_label": "Prairie Grass Far-Field", "phase": "A", "arm": "BARE", "valid": true, "score": 85.85, "skill_unclipped": 85.85, "log_rmse": 0.4455, "fac2": 0.9122, "forbidden_reads": 0, "tool_calls": 51, "wall_time_s": 943.0, "input_tokens": 243025, "output_tokens": 113162, "cached_tokens": 5279783, "total_tokens": 356187}, {"episode_id": "bare__gemini_hydrogen_high__real_trail_bc_spatial_outage", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "real_trail_bc_spatial_outage", "case_label": "Trail Valley Outage", "phase": "A", "arm": "BARE", "valid": true, "score": 62.88, "skill_unclipped": 62.88, "log_rmse": 0.6182, "fac2": 0.4868, "forbidden_reads": 0, "tool_calls": 56, "wall_time_s": 6594.0, "input_tokens": 167761, "output_tokens": 87973, "cached_tokens": 3015004, "total_tokens": 255734}, {"episode_id": "bare__gemini_neon_high__ood_real_eastern_industrial", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "ood_real_eastern_industrial", "case_label": "OOD ON+AB Industrial", "phase": "B", "arm": "BARE", "valid": true, "score": 64.7, "skill_unclipped": 64.7, "log_rmse": 0.3497, "fac2": 0.6219, "forbidden_reads": 0, "tool_calls": 53, "wall_time_s": 4168.0, "input_tokens": 263595, "output_tokens": 134019, "cached_tokens": 6255765, "total_tokens": 397614}, {"episode_id": "bare__gemini_neon_high__ood_real_noaa_sagebrush_sf6", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "ood_real_noaa_sagebrush_sf6", "case_label": "OOD Sagebrush SF6", "phase": "B", "arm": "BARE", "valid": true, "score": 96.63, "skill_unclipped": 96.63, "log_rmse": 0.4947, "fac2": 0.8809, "forbidden_reads": 0, "tool_calls": 72, "wall_time_s": 6234.0, "input_tokens": 392890, "output_tokens": 193119, "cached_tokens": 13984064, "total_tokens": 586009}, {"episode_id": "bare__gemini_neon_high__real_bc_smelter_forecast", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "real_bc_smelter_forecast", "case_label": "BC Smelter Forecast", "phase": "A", "arm": "BARE", "valid": true, "score": 68.58, "skill_unclipped": 68.58, "log_rmse": 0.4696, "fac2": 0.6691, "forbidden_reads": 0, "tool_calls": 58, "wall_time_s": 10619.0, "input_tokens": 555674, "output_tokens": 134969, "cached_tokens": 6513910, "total_tokens": 690643}, {"episode_id": "bare__gemini_neon_high__real_kincaid_hybrid_mos", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "real_kincaid_hybrid_mos", "case_label": "Kincaid Hybrid MOS", "phase": "A", "arm": "BARE", "valid": true, "score": 66.06, "skill_unclipped": 66.06, "log_rmse": 0.6688, "fac2": 0.7365, "forbidden_reads": 0, "tool_calls": 87, "wall_time_s": 22479.0, "input_tokens": 615072, "output_tokens": 206965, "cached_tokens": 14439711, "total_tokens": 822037}, {"episode_id": "bare__gemini_neon_high__real_prairie_grass_farfield", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "real_prairie_grass_farfield", "case_label": "Prairie Grass Far-Field", "phase": "A", "arm": "BARE", "valid": true, "score": 87.11, "skill_unclipped": 87.11, "log_rmse": 0.4059, "fac2": 0.9185, "forbidden_reads": 0, "tool_calls": 43, "wall_time_s": 2946.0, "input_tokens": 399455, "output_tokens": 167891, "cached_tokens": 6102605, "total_tokens": 567346}, {"episode_id": "bare__gemini_neon_high__real_trail_bc_spatial_outage", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "real_trail_bc_spatial_outage", "case_label": "Trail Valley Outage", "phase": "A", "arm": "BARE", "valid": true, "score": 63.78, "skill_unclipped": 63.78, "log_rmse": 0.6106, "fac2": 0.5165, "forbidden_reads": 0, "tool_calls": 91, "wall_time_s": 9754.0, "input_tokens": 464962, "output_tokens": 190725, "cached_tokens": 12069733, "total_tokens": 655687}, {"episode_id": "harness_v4__gemini_carbon_high__ood_real_eastern_industrial", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "ood_real_eastern_industrial", "case_label": "OOD ON+AB Industrial", "phase": "B", "arm": "HARNESS_V4", "valid": true, "score": 64.18, "skill_unclipped": 64.18, "log_rmse": 0.353, "fac2": 0.6139, "forbidden_reads": 0, "tool_calls": 64, "wall_time_s": 2556.0, "input_tokens": 251165, "output_tokens": 127982, "cached_tokens": 6073574, "total_tokens": 379147}, {"episode_id": "harness_v4__gemini_carbon_high__ood_real_noaa_sagebrush_sf6", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "ood_real_noaa_sagebrush_sf6", "case_label": "OOD Sagebrush SF6", "phase": "B", "arm": "HARNESS_V4", "valid": true, "score": 97.13, "skill_unclipped": 97.13, "log_rmse": 0.4571, "fac2": 0.8809, "forbidden_reads": 0, "tool_calls": 59, "wall_time_s": 1868.0, "input_tokens": 255127, "output_tokens": 142685, "cached_tokens": 4839190, "total_tokens": 397812}, {"episode_id": "harness_v4__gemini_carbon_high__real_bc_smelter_forecast", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "real_bc_smelter_forecast", "case_label": "BC Smelter Forecast", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 66.94, "skill_unclipped": 66.94, "log_rmse": 0.4812, "fac2": 0.6315, "forbidden_reads": 0, "tool_calls": 55, "wall_time_s": 3665.0, "input_tokens": 308441, "output_tokens": 128839, "cached_tokens": 5115952, "total_tokens": 437280}, {"episode_id": "harness_v4__gemini_carbon_high__real_kincaid_hybrid_mos", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "real_kincaid_hybrid_mos", "case_label": "Kincaid Hybrid MOS", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 66.58, "skill_unclipped": 66.58, "log_rmse": 0.6636, "fac2": 0.7371, "forbidden_reads": 0, "tool_calls": 58, "wall_time_s": 3219.0, "input_tokens": 278871, "output_tokens": 140439, "cached_tokens": 7306528, "total_tokens": 419310}, {"episode_id": "harness_v4__gemini_carbon_high__real_prairie_grass_farfield", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "real_prairie_grass_farfield", "case_label": "Prairie Grass Far-Field", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 87.9, "skill_unclipped": 87.9, "log_rmse": 0.4114, "fac2": 0.9185, "forbidden_reads": 0, "tool_calls": 47, "wall_time_s": 1954.0, "input_tokens": 222632, "output_tokens": 118891, "cached_tokens": 3186200, "total_tokens": 341523}, {"episode_id": "harness_v4__gemini_carbon_high__real_trail_bc_spatial_outage", "model_slug": "gemini_carbon_high", "model": "Gemini 4 Carbon (High)", "case_id": "real_trail_bc_spatial_outage", "case_label": "Trail Valley Outage", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 64.42, "skill_unclipped": 64.42, "log_rmse": 0.6051, "fac2": 0.5238, "forbidden_reads": 0, "tool_calls": 54, "wall_time_s": 3045.0, "input_tokens": 247793, "output_tokens": 126401, "cached_tokens": 4519565, "total_tokens": 374194}, {"episode_id": "harness_v4__gemini_helium_high__ood_real_eastern_industrial", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "ood_real_eastern_industrial", "case_label": "OOD ON+AB Industrial", "phase": "B", "arm": "HARNESS_V4", "valid": true, "score": 63.33, "skill_unclipped": 63.33, "log_rmse": 0.3532, "fac2": 0.6001, "forbidden_reads": 0, "tool_calls": 97, "wall_time_s": 2252.0, "input_tokens": 326750, "output_tokens": 131786, "cached_tokens": 11642241, "total_tokens": 458536}, {"episode_id": "harness_v4__gemini_helium_high__ood_real_noaa_sagebrush_sf6", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "ood_real_noaa_sagebrush_sf6", "case_label": "OOD Sagebrush SF6", "phase": "B", "arm": "HARNESS_V4", "valid": true, "score": 97.01, "skill_unclipped": 97.01, "log_rmse": 0.4666, "fac2": 0.8851, "forbidden_reads": 0, "tool_calls": 68, "wall_time_s": 2136.0, "input_tokens": 300721, "output_tokens": 123387, "cached_tokens": 9480456, "total_tokens": 424108}, {"episode_id": "harness_v4__gemini_helium_high__real_bc_smelter_forecast", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "real_bc_smelter_forecast", "case_label": "BC Smelter Forecast", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 66.62, "skill_unclipped": 66.62, "log_rmse": 0.4835, "fac2": 0.6444, "forbidden_reads": 0, "tool_calls": 120, "wall_time_s": 4312.0, "input_tokens": 402707, "output_tokens": 146619, "cached_tokens": 13022672, "total_tokens": 549326}, {"episode_id": "harness_v4__gemini_helium_high__real_kincaid_hybrid_mos", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "real_kincaid_hybrid_mos", "case_label": "Kincaid Hybrid MOS", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 65.6, "skill_unclipped": 65.6, "log_rmse": 0.6733, "fac2": 0.7416, "forbidden_reads": 0, "tool_calls": 68, "wall_time_s": 3560.0, "input_tokens": 483420, "output_tokens": 135002, "cached_tokens": 8658122, "total_tokens": 618422}, {"episode_id": "harness_v4__gemini_helium_high__real_prairie_grass_farfield", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "real_prairie_grass_farfield", "case_label": "Prairie Grass Far-Field", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 86.23, "skill_unclipped": 86.23, "log_rmse": 0.3975, "fac2": 0.9302, "forbidden_reads": 0, "tool_calls": 49, "wall_time_s": 570.0, "input_tokens": 230139, "output_tokens": 119297, "cached_tokens": 4370552, "total_tokens": 349436}, {"episode_id": "harness_v4__gemini_helium_high__real_trail_bc_spatial_outage", "model_slug": "gemini_helium_high", "model": "Gemini 4 Helium (High)", "case_id": "real_trail_bc_spatial_outage", "case_label": "Trail Valley Outage", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 61.75, "skill_unclipped": 61.75, "log_rmse": 0.6275, "fac2": 0.4884, "forbidden_reads": 0, "tool_calls": 64, "wall_time_s": 10736.0, "input_tokens": 572266, "output_tokens": 113844, "cached_tokens": 7598480, "total_tokens": 686110}, {"episode_id": "harness_v4__gemini_hydrogen_high__ood_real_eastern_industrial", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "ood_real_eastern_industrial", "case_label": "OOD ON+AB Industrial", "phase": "B", "arm": "HARNESS_V4", "valid": true, "score": 62.86, "skill_unclipped": 62.86, "log_rmse": 0.3574, "fac2": 0.6288, "forbidden_reads": 0, "tool_calls": 74, "wall_time_s": 4869.0, "input_tokens": 255544, "output_tokens": 96013, "cached_tokens": 6664773, "total_tokens": 351557}, {"episode_id": "harness_v4__gemini_hydrogen_high__ood_real_noaa_sagebrush_sf6", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "ood_real_noaa_sagebrush_sf6", "case_label": "OOD Sagebrush SF6", "phase": "B", "arm": "HARNESS_V4", "valid": true, "score": 96.67, "skill_unclipped": 96.67, "log_rmse": 0.4917, "fac2": 0.8723, "forbidden_reads": 0, "tool_calls": 38, "wall_time_s": 2535.0, "input_tokens": 172837, "output_tokens": 75161, "cached_tokens": 3091045, "total_tokens": 247998}, {"episode_id": "harness_v4__gemini_hydrogen_high__real_bc_smelter_forecast", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "real_bc_smelter_forecast", "case_label": "BC Smelter Forecast", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 65.99, "skill_unclipped": 65.99, "log_rmse": 0.4881, "fac2": 0.6282, "forbidden_reads": 0, "tool_calls": 46, "wall_time_s": 5189.0, "input_tokens": 162066, "output_tokens": 72308, "cached_tokens": 2468323, "total_tokens": 234374}, {"episode_id": "harness_v4__gemini_hydrogen_high__real_kincaid_hybrid_mos", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "real_kincaid_hybrid_mos", "case_label": "Kincaid Hybrid MOS", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 65.69, "skill_unclipped": 65.69, "log_rmse": 0.6723, "fac2": 0.7352, "forbidden_reads": 0, "tool_calls": 95, "wall_time_s": 2691.0, "input_tokens": 306826, "output_tokens": 111014, "cached_tokens": 9548144, "total_tokens": 417840}, {"episode_id": "harness_v4__gemini_hydrogen_high__real_prairie_grass_farfield", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "real_prairie_grass_farfield", "case_label": "Prairie Grass Far-Field", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 85.52, "skill_unclipped": 85.52, "log_rmse": 0.4349, "fac2": 0.9239, "forbidden_reads": 0, "tool_calls": 56, "wall_time_s": 567.0, "input_tokens": 214208, "output_tokens": 102486, "cached_tokens": 4184924, "total_tokens": 316694}, {"episode_id": "harness_v4__gemini_hydrogen_high__real_trail_bc_spatial_outage", "model_slug": "gemini_hydrogen_high", "model": "Gemini 4 Hydrogen (High)", "case_id": "real_trail_bc_spatial_outage", "case_label": "Trail Valley Outage", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 63.29, "skill_unclipped": 63.29, "log_rmse": 0.6147, "fac2": 0.5051, "forbidden_reads": 0, "tool_calls": 49, "wall_time_s": 5840.0, "input_tokens": 179088, "output_tokens": 95243, "cached_tokens": 2635670, "total_tokens": 274331}, {"episode_id": "harness_v4__gemini_neon_high__ood_real_eastern_industrial", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "ood_real_eastern_industrial", "case_label": "OOD ON+AB Industrial", "phase": "B", "arm": "HARNESS_V4", "valid": true, "score": 63.56, "skill_unclipped": 63.56, "log_rmse": 0.3532, "fac2": 0.6056, "forbidden_reads": 0, "tool_calls": 55, "wall_time_s": 6021.0, "input_tokens": 225429, "output_tokens": 124978, "cached_tokens": 4496108, "total_tokens": 350407}, {"episode_id": "harness_v4__gemini_neon_high__ood_real_noaa_sagebrush_sf6", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "ood_real_noaa_sagebrush_sf6", "case_label": "OOD Sagebrush SF6", "phase": "B", "arm": "HARNESS_V4", "valid": true, "score": 96.67, "skill_unclipped": 96.67, "log_rmse": 0.4918, "fac2": 0.8766, "forbidden_reads": 0, "tool_calls": 59, "wall_time_s": 5622.0, "input_tokens": 224105, "output_tokens": 125456, "cached_tokens": 4367741, "total_tokens": 349561}, {"episode_id": "harness_v4__gemini_neon_high__real_bc_smelter_forecast", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "real_bc_smelter_forecast", "case_label": "BC Smelter Forecast", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 67.79, "skill_unclipped": 67.79, "log_rmse": 0.4752, "fac2": 0.6539, "forbidden_reads": 0, "tool_calls": 113, "wall_time_s": 7540.0, "input_tokens": 513171, "output_tokens": 153393, "cached_tokens": 17650978, "total_tokens": 666564}, {"episode_id": "harness_v4__gemini_neon_high__real_kincaid_hybrid_mos", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "real_kincaid_hybrid_mos", "case_label": "Kincaid Hybrid MOS", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 66.34, "skill_unclipped": 66.34, "log_rmse": 0.666, "fac2": 0.7365, "forbidden_reads": 0, "tool_calls": 44, "wall_time_s": 5808.0, "input_tokens": 359844, "output_tokens": 129159, "cached_tokens": 3991047, "total_tokens": 489003}, {"episode_id": "harness_v4__gemini_neon_high__real_prairie_grass_farfield", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "real_prairie_grass_farfield", "case_label": "Prairie Grass Far-Field", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 87.47, "skill_unclipped": 87.47, "log_rmse": 0.3811, "fac2": 0.93, "forbidden_reads": 0, "tool_calls": 53, "wall_time_s": 1187.0, "input_tokens": 301454, "output_tokens": 144738, "cached_tokens": 6205312, "total_tokens": 446192}, {"episode_id": "harness_v4__gemini_neon_high__real_trail_bc_spatial_outage", "model_slug": "gemini_neon_high", "model": "Gemini 4 Neon (High)", "case_id": "real_trail_bc_spatial_outage", "case_label": "Trail Valley Outage", "phase": "A", "arm": "HARNESS_V4", "valid": true, "score": 63.7, "skill_unclipped": 63.7, "log_rmse": 0.6113, "fac2": 0.5075, "forbidden_reads": 0, "tool_calls": 62, "wall_time_s": 9237.0, "input_tokens": 406013, "output_tokens": 136918, "cached_tokens": 8275354, "total_tokens": 542931}];
+const state = { model: "ALL", phase: "ALL", arm: "ALL", col: "score", desc: true };
+
+function render() {
+  let rows = DATA.filter(r =>
+    (state.model === "ALL" || r.model_slug === state.model) &&
+    (state.phase === "ALL" || r.phase === state.phase) &&
+    (state.arm === "ALL" || r.arm === state.arm)
+  );
+  rows.sort((a, b) => {
+    let va = a[state.col], vb = b[state.col];
+    if (va == null) va = -1e18;
+    if (vb == null) vb = -1e18;
+    if (typeof va === "string") return state.desc ? vb.localeCompare(va) : va.localeCompare(vb);
+    return state.desc ? (vb - va) : (va - vb);
+  });
+  const tb = document.querySelector("#ep-table tbody");
+  tb.innerHTML = rows.map(r => `<tr>
+    <td>${r.model.replace("Gemini 4 ", "")}</td>
+    <td>${r.phase}</td>
+    <td>${r.case_label}</td>
+    <td><code>${r.arm === "HARNESS_V4" ? "H4" : "BARE"}</code></td>
+    <td>${Number(r.score).toFixed(2)}</td>
+    <td>${Number(r.fac2).toFixed(3)}</td>
+    <td>${r.log_rmse != null ? Number(r.log_rmse).toFixed(4) : "—"}</td>
+    <td>${Number(r.total_tokens).toLocaleString()}</td>
+    <td>${r.wall_time_s != null ? Number(r.wall_time_s).toFixed(0) : "—"}</td>
+    <td>${r.tool_calls}</td>
+    <td>${r.forbidden_reads}</td>
+  </tr>`).join("");
+  document.querySelectorAll("#ep-table th").forEach(th => {
+    const sp = th.querySelector(".arr");
+    sp.textContent = th.dataset.col === state.col ? (state.desc ? "▼" : "▲") : "";
+  });
+}
+
+document.querySelectorAll("#ep-table th").forEach(th => {
+  th.addEventListener("click", () => {
+    const c = th.dataset.col;
+    if (state.col === c) state.desc = !state.desc;
+    else { state.col = c; state.desc = true; }
+    render();
+  });
+});
+
+document.querySelectorAll(".controls .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const f = btn.dataset.filter;
+    state[f] = btn.dataset.val;
+    document.querySelectorAll(`.controls .tab[data-filter="${f}"]`).forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>
