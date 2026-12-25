@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MF-LGNO — Risk-Adaptive Mesh-Free Local Gradient Neural Operator</title>
+  <title>MF-LGNO — Closed-Loop Mesh-Free Local Gradient Neural Operator</title>
   <style>
     :root { --teal:#1B7A6E; --navy:#1B3B54; --text:#1E293B; --muted:#475569; --border:#E2E8F0; --bg:#F8FAFC; }
     * { box-sizing: border-box; }
@@ -35,12 +35,12 @@
 <body>
   <header>
     <div class="wrap">
-      <h1>Risk-Adaptive Mesh-Free Local Gradient Neural Operator for Irregular Geometries and Arbitrary Observations</h1>
+      <h1>Closed-loop mesh-free local gradient neural operator for learning partial differential equations on irregular geometries</h1>
       <div class="author">Baiming Zhang · Department of Engineering Mechanics, School of Aeronautics and Astronautics, Zhejiang University</div>
       <div class="actions">
         <a class="btn primary" href="./MF-LGNO-preprint.pdf" target="_blank">Open Preprint PDF (4.0 MB)</a>
         <a class="btn" href="#figures">Figures (1–8)</a>
-        <a class="btn" href="#tables">Summary Tables</a>
+        <a class="btn" href="#tables">Summary Table</a>
       </div>
     </div>
   </header>
@@ -49,17 +49,17 @@
     <section>
       <h2>Overview</h2>
       <p style="color:#334155;font-size:0.95rem;margin:0 0 0.7rem;">
-        MF-LGNO combines direct line-of-sight neighbor filtering, cached cubic-exact Simplex-BLUE differentiation, three-stage closed-loop sensitivity feedback, and compact structure-preserving operator readouts (405 to 489 parameters). Expanded evaluation now covers <strong>10 non-convex 2D and 3D engineering geometries</strong>—including arterial bifurcation blood flow, a five-pin-fin micro-channel heat sink, a coastal breakwater harbor, and a 3D twin-bore turbine cooling manifold—with every spatial figure showing <strong>Reference, MF-LGNO Prediction, and Signed Error</strong> side-by-side.
+        MF-LGNO pairs a visibility-aware, noise-adaptive mesh-free differentiator with an inherited compact LGNO readout (405 to 489 parameters). Rather than leaving differentiation fixed in open loop, a three-stage closed-loop training procedure feeds readout sensitivity back through cached weighted least-squares stencils to re-blend candidate scales directionally, suppress regression bias near noisy boundaries, and produce calibrated pointwise uncertainty bounds. Evaluation spans <strong>10 non-convex 2D and 3D engineering geometries</strong>, irregular sampling layouts, zero-shot density and geometry transfer, autonomous RK4 dynamics on irregular clouds, and high-noise 3D scattering.
       </p>
     </section>
 
     <section id="tables">
-      <h2>Table 1. Cohorts 1 &amp; 1b — 11 Non-Convex Multi-Physics Cases (10 Geometries, 0.5% noise, 6 seeds, rel. L<sub>2</sub> %)</h2>
+      <h2>Table 2. Non-Convex 2D and 3D Multi-Physics Benchmarks (0.5% sensor noise, 6 seeds, relative L<sub>2</sub> %)</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Geometry / Scenario</th><th>MF-LGNO</th><th>OpenLoop</th><th>Wide-C</th><th>PHS-RBF-FD</th><th>PointGNO</th><th>PointConvNO</th><th>LOINNPC</th><th>GeoFNO</th><th>DeepONet</th><th>Clean op.</th><th>1σ / 2σ (%)</th>
+              <th>Geometry</th><th>MF-LGNO</th><th>Open-loop</th><th>Wide cubic</th><th>PHS</th><th>GNO</th><th>CNO</th><th>LOINN</th><th>Geo-FNO</th><th>DeepONet</th><th>Clean ref.</th><th>1σ / 2σ (%)</th>
             </tr>
           </thead>
           <tbody>
@@ -70,56 +70,56 @@
             <tr><td>2D Slit baffle</td><td class="best">22.72</td><td>28.77</td><td>33.08</td><td>73.95</td><td>64.24</td><td>91.87</td><td>94.00</td><td>302.42</td><td>159.06</td><td>19.46</td><td>83.5 / 94.7</td></tr>
             <tr><td>3D Shell</td><td class="best">14.93</td><td>18.05</td><td>20.96</td><td>103.52</td><td>32.88</td><td>49.30</td><td>58.38</td><td>104.30</td><td>96.12</td><td>14.09</td><td>83.9 / 97.5</td></tr>
             <tr><td>3D Bent pipe</td><td class="best">19.40</td><td>21.94</td><td>20.77</td><td>25.10</td><td>25.79</td><td>37.78</td><td>73.46</td><td>134.63</td><td>122.42</td><td>19.32</td><td>60.1 / 83.4</td></tr>
-            <tr class="sep"><td>2D Arterial Y (Carreau–Yasuda)</td><td class="best">6.39</td><td>6.99</td><td>9.37</td><td>765.23</td><td>27.60</td><td>31.97</td><td>35.38</td><td>64.25</td><td>88.74</td><td>2.64</td><td>80.0 / 97.7</td></tr>
-            <tr><td>2D Pin-fin sink (thermal)</td><td class="best">5.85</td><td>6.75</td><td>7.20</td><td>29.14</td><td>27.93</td><td>41.39</td><td>48.03</td><td>150.54</td><td>130.86</td><td>4.78</td><td>74.9 / 95.1</td></tr>
-            <tr><td>2D Harbor wave (shoaling)</td><td class="best">5.53</td><td>8.25</td><td>7.85</td><td>35.99</td><td>31.56</td><td>43.91</td><td>46.21</td><td>72.83</td><td>134.35</td><td>3.86</td><td>76.9 / 96.1</td></tr>
-            <tr><td>3D Cooling manifold (thermal)</td><td>18.35</td><td>22.11</td><td class="best">17.41</td><td>34.57</td><td>33.41</td><td>43.27</td><td>47.98</td><td>52.33</td><td>95.38</td><td>17.94</td><td>68.2 / 91.3</td></tr>
+            <tr class="sep"><td>2D Arterial Y</td><td class="best">6.39</td><td>6.99</td><td>9.37</td><td>765.23</td><td>27.60</td><td>31.97</td><td>35.38</td><td>64.25</td><td>88.74</td><td>2.64</td><td>80.0 / 97.7</td></tr>
+            <tr><td>2D Pin-fin sink</td><td class="best">5.85</td><td>6.75</td><td>7.20</td><td>29.14</td><td>27.93</td><td>41.39</td><td>48.03</td><td>150.54</td><td>130.86</td><td>4.78</td><td>74.9 / 95.1</td></tr>
+            <tr><td>2D Harbor wave</td><td class="best">5.53</td><td>8.25</td><td>7.85</td><td>35.99</td><td>31.56</td><td>43.91</td><td>46.21</td><td>72.83</td><td>134.35</td><td>3.86</td><td>76.9 / 96.1</td></tr>
+            <tr><td>3D Cooling manifold</td><td>18.35</td><td>22.11</td><td class="best">17.41</td><td>34.57</td><td>33.41</td><td>43.27</td><td>47.98</td><td>52.33</td><td>95.38</td><td>17.94</td><td>68.2 / 91.3</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section id="figures">
-      <h2>Publication Figures (Reference · MF-LGNO Prediction · Signed Error)</h2>
+      <h2>Publication Figures</h2>
 
       <div class="fig-card">
-        <a href="./figures/fig1_flowchart.png" target="_blank"><img src="./figures/fig1_flowchart.png" alt="Figure 1: MF-LGNO overview" /></a>
-        <div class="fig-cap"><strong>Figure 1.</strong> Overview of MF-LGNO: 10 irregular geometries with direct line-of-sight filtering, cubic-exact Simplex-BLUE front-end, three-stage closed-loop coupling, and deployment capabilities.</div>
+        <a href="./figures/fig1_flowchart.png" target="_blank"><img src="./figures/fig1_flowchart.png" alt="Figure 1: Closed-loop MF-LGNO overview" /></a>
+        <div class="fig-cap"><strong>Figure 1.</strong> Closed-loop MF-LGNO workflow separating the visibility-aware adaptive Simplex-BLUE front-end, the inherited compact LGNO readout, sensitivity feedback, and deployment capabilities.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig2_nonconvex_fields.png" target="_blank"><img src="./figures/fig2_nonconvex_fields.png" alt="Figure 2: Cohort 1 non-convex 2D fields" /></a>
-        <div class="fig-cap"><strong>Figure 2.</strong> Cohort 1 non-convex 2D domains (star, airfoil + cylinder, L-shape hole, slit baffle): <em>Reference | MF-LGNO Prediction | MF-LGNO Error | PointGNO Error</em> with learned physical stencil weights overlaid on the slit baffle.</div>
+        <a href="./figures/fig2_nonconvex_fields.png" target="_blank"><img src="./figures/fig2_nonconvex_fields.png" alt="Figure 2: Non-convex 2D fields" /></a>
+        <div class="fig-cap"><strong>Figure 2.</strong> Four canonical non-convex 2D geometries (star, airfoil and cylinder, L-shape hole, slit baffle): <em>Reference | MF-LGNO Prediction | MF-LGNO Error | Point GNO Error</em>, with active neighbor weights overlaid on the slit baffle.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig3_multiphysics_scenarios.png" target="_blank"><img src="./figures/fig3_multiphysics_scenarios.png" alt="Figure 3: Cohort 1b real-world multi-physics geometries" /></a>
-        <div class="fig-cap"><strong>Figure 3.</strong> Cohort 1b real-world multi-physics scenarios: (a) Y-shaped arterial bifurcation (Carreau–Yasuda blood rheology), (b) five-pin-fin micro-channel heat sink (nonlinear radiative conduction), (c) coastal harbor breakwater jetties and island baffle (wave shoaling), and (d) 3D twin-bore turbine cooling manifold cutaway. Columns: <em>Reference | MF-LGNO Prediction | MF-LGNO Error | PointGNO Error</em>.</div>
+        <a href="./figures/fig3_multiphysics_scenarios.png" target="_blank"><img src="./figures/fig3_multiphysics_scenarios.png" alt="Figure 3: Multi-physics engineering geometries" /></a>
+        <div class="fig-cap"><strong>Figure 3.</strong> Four multi-physics engineering geometries: (a) Y-shaped arterial bifurcation, (b) five-pin-fin micro-channel heat sink, (c) coastal harbor with jetties and an island baffle, and (d) 3D twin-bore turbine cooling manifold cutaway. Columns: <em>Reference | MF-LGNO Prediction | MF-LGNO Error | Point GNO Error</em>.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig4_arbitrary_transfer_uq.png" target="_blank"><img src="./figures/fig4_arbitrary_transfer_uq.png" alt="Figure 4: Cohort 2 layouts, transfer, and UQ" /></a>
-        <div class="fig-cap"><strong>Figure 4.</strong> Cohort 2 arbitrary layouts, zero-shot density and cross-geometry transfer, dropout-hole <em>Reference / Prediction / Error / UQ</em>, and dual-grade uncertainty calibration scatter.</div>
+        <a href="./figures/fig4_arbitrary_transfer_uq.png" target="_blank"><img src="./figures/fig4_arbitrary_transfer_uq.png" alt="Figure 4: Irregular layouts, zero-shot transfer, and UQ" /></a>
+        <div class="fig-cap"><strong>Figure 4.</strong> Irregular-layout robustness, zero-shot density and cross-geometry transfer, dropout-hole reference, prediction, error, and uncertainty fields, and obstacle-proximity calibration scatter.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig5_star_snlse_weakfield.png" target="_blank"><img src="./figures/fig5_star_snlse_weakfield.png" alt="Figure 5: Cohort 3 2D star wave equation" /></a>
-        <div class="fig-cap"><strong>Figure 5.</strong> Cohort 3 saturable nonlinear Schrödinger equation on the scaled 2D star: (a) Reference, (b) MF-LGNO Prediction, (c) Signed Error, (d) unseen and RK4 error comparison, and (e) weak-field scaling curve.</div>
+        <a href="./figures/fig5_star_snlse_weakfield.png" target="_blank"><img src="./figures/fig5_star_snlse_weakfield.png" alt="Figure 5: 2D star saturable nonlinear Schrödinger equation" /></a>
+        <div class="fig-cap"><strong>Figure 5.</strong> Saturable nonlinear Schrödinger equation on the scaled 2D star cloud: reference, MF-LGNO prediction, signed error, unseen and RK4 comparison bars, and weak-field scaling curve.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig6_rk4_dynamics_spectra.png" target="_blank"><img src="./figures/fig6_rk4_dynamics_spectra.png" alt="Figure 6: Cohort 4 autonomous RK4 dynamics" /></a>
-        <div class="fig-cap"><strong>Figure 6.</strong> Cohort 4 autonomous RK4 rollouts: 1D irregular wave profile, exact 512×512 spectra, step-size sweep, 2D irregular Navier–Stokes <em>Reference | MF-LGNO Prediction | MF-LGNO Error | PointGNO Error</em>, and multi-trajectory resampling curve.</div>
+        <a href="./figures/fig6_rk4_dynamics_spectra.png" target="_blank"><img src="./figures/fig6_rk4_dynamics_spectra.png" alt="Figure 6: Autonomous RK4 rollout diagnostics" /></a>
+        <div class="fig-cap"><strong>Figure 6.</strong> Autonomous RK4 rollout diagnostics on irregular clouds: 1D wave profile, exact 512×512 Jacobian eigenvalue spectra, step-size sweep, 2D Navier–Stokes vorticity comparison, and multi-trajectory scaling curve.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig7_3d_cutaways_noise.png" target="_blank"><img src="./figures/fig7_3d_cutaways_noise.png" alt="Figure 7: 3D cutaways and Cohort 5 noise curves" /></a>
-        <div class="fig-cap"><strong>Figure 7.</strong> Genuine 3D cutaways for the deformed shell and S-curved bent pipe showing <em>Reference | MF-LGNO Prediction | Signed Error</em> alongside Cohort 5 high-noise curves (0% to 10%) for Protocols A, B1, and B2.</div>
+        <a href="./figures/fig7_3d_cutaways_noise.png" target="_blank"><img src="./figures/fig7_3d_cutaways_noise.png" alt="Figure 7: 3D cutaways and noise robustness" /></a>
+        <div class="fig-cap"><strong>Figure 7.</strong> Three-dimensional cutaways for the deformed shell and S-curved bent pipe alongside scattered 3D Schrödinger noise-robustness curves from 0% to 10%.</div>
       </div>
 
       <div class="fig-card">
-        <a href="./figures/fig8_ablations_sweeps.png" target="_blank"><img src="./figures/fig8_ablations_sweeps.png" alt="Figure 8: Cohort 6 ablations and latency" /></a>
-        <div class="fig-cap"><strong>Figure 8.</strong> Cohort 6 visibility ablation (direct-LOS vs Euclidean), airfoil noise sweep (0%–5%), sparse density sweep (N = 400–3,200), and idle RTX 5090 four-column latency profile.</div>
+        <a href="./figures/fig8_ablations_sweeps.png" target="_blank"><img src="./figures/fig8_ablations_sweeps.png" alt="Figure 8: Visibility ablation, sweeps, and runtime" /></a>
+        <div class="fig-cap"><strong>Figure 8.</strong> Direct line-of-sight versus Euclidean visibility ablation, airfoil noise and density sweeps, and idle RTX 5090 four-stage latency profile.</div>
       </div>
     </section>
   </main>
