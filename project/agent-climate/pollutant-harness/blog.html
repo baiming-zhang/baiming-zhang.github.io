@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Atmospheric Pollutant Simulation — Benchmarks, Zero-Leakage Harnesses &amp; Verification</title>
+<style>
+  :root {
+    --bg: #fafbfc;
+    --surface: #ffffff;
+    --border: #e5e9f0;
+    --text: #102a43;
+    --muted: #486581;
+    --subtle: #627d98;
+    --blue: #1f5e8c;
+    --teal: #2a7f62;
+    --soft: #f0f4f8;
+    --code-bg: #f4f6f8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    font-size: 15.5px;
+  }
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .topbar-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 11px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .brand { font-weight: 600; color: var(--text); letter-spacing: 0.01em; }
+  .nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  .nav a { color: var(--blue); text-decoration: none; }
+  .nav a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 22px 72px; }
+  .kicker {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 32px;
+    line-height: 1.24;
+    margin: 0 0 12px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .byline {
+    font-size: 13.5px;
+    color: var(--subtle);
+    margin-bottom: 24px;
+  }
+  .lead {
+    font-size: 17px;
+    color: var(--muted);
+    margin: 0 0 28px;
+    line-height: 1.65;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 0 0 36px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .kpi .num { font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .kpi .lbl { font-size: 12.2px; color: var(--subtle); line-height: 1.45; }
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 42px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 16.5px; font-weight: 600; margin: 24px 0 8px; color: var(--text); }
+  p { margin: 0 0 14px; color: #243b53; }
+  .video-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 18px 0 16px;
+  }
+  video {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+    background: #0f172a;
+  }
+  .caption {
+    font-size: 12.8px;
+    color: var(--subtle);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0 24px;
+  }
+  .thumb {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .thumb img { width: 100%; height: 128px; object-fit: cover; display: block; }
+  .thumb .tc { padding: 8px 10px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .fig-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 18px 0 22px;
+  }
+  .fig-box img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .tbl-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 16px 0 22px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  tr:last-child td { border-bottom: none; }
+  th { background: var(--soft); font-weight: 600; color: var(--text); }
+  .pos { color: #1e6b43; font-weight: 500; }
+  .neg { color: #9a3412; }
+  .callout {
+    background: #f0f6fb;
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 18px 0 22px;
+    font-size: 14.3px;
+    color: #243b53;
+  }
+  .formula {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12.8px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    overflow-x: auto;
+    margin: 12px 0 18px;
+    color: var(--text);
+  }
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .link-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 15px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .link-card:hover { border-color: var(--blue); background: #f8fbfe; }
+  .link-card .lt { font-weight: 600; font-size: 13.8px; color: var(--blue); margin-bottom: 3px; }
+  .link-card .ld { font-size: 12.2px; color: var(--subtle); line-height: 1.45; }
+  code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12.5px;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--subtle);
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Agentic Physical Worlds · Atmospheric Pollutant Track</div>
+    <nav class="nav">
+      <a href="v3.html">v3.0 Dashboard</a>
+      <a href="index.html">v1 60-Case</a>
+      <a href="showcase.html">3D Viewer</a>
+      <a href="deck.html">Slides</a>
+      <a href="BLOG_AGENTIC_POLLUTANT.md">Markdown Draft</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="kicker">Research Blog Summary · December 2026</div>
+  <h1>Agentic Atmospheric Pollutant Simulation: Benchmarks, Zero-Leakage Domain Harnesses, and Physical Verification</h1>
+  <div class="byline">Baiming Zhang · Atmospheric Dispersion &amp; Environmental Modeling Track · <code>Agentic-Physical-Worlds</code></div>
+  <p class="lead">
+    Atmospheric pollutant modeling combines stiff advection-diffusion PDEs, legacy regulatory binaries such as AERMOD, MMIF/AERMET, and FLEXPART-WRF, multi-stack inverse source attribution, and noisy field tracer campaigns. Across two benchmark generations, we adapted the interactive User-Agent + five-stage Harness + blind Verifier architecture to this domain and measured where structured physics harnesses deliver genuine out-of-distribution accuracy and efficiency gains.
+  </p>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="num">10 LLMs × 60 Cases</div>
+      <div class="lbl">PollutantBench v1 parametric stress replay; up to +23.94 pts on mid-tier models</div>
+    </div>
+    <div class="kpi">
+      <div class="num">9 Hardened Tasks</div>
+      <div class="lbl">PollutantBench v3.0: 6 in-domain + 3 held-out OOD spanning EPA engines, stiff PDEs &amp; inversions</div>
+    </div>
+    <div class="kpi">
+      <div class="num">+8.08 / +5.39</div>
+      <div class="lbl">v3.0 overall MSE×Efficiency gain on Neon &amp; Carbon; +11.45 In-Domain Neon, +11.98 OOD Carbon</div>
+    </div>
+    <div class="kpi">
+      <div class="num">0 / 36 Violations</div>
+      <div class="lbl">SHA-256 frozen harness, single-shot blind submission, max score 89.82 (never 100)</div>
+    </div>
+  </div>
+
+  <h2>Visual Showcase: 3D Plume Physics &amp; Field Campaigns</h2>
+  <p>
+    Our showcase reel and interactive WebGL viewer visualize representative analytical and real-world atmospheric dispersion scenes rendered from actual plume geometry and field-campaign meteorology.
+  </p>
+  <div class="video-card">
+    <video controls playsinline preload="metadata" poster="plots/blender_04_kincaid_so2.jpg">
+      <source src="videos/PollutantBench_v1_Showcase_Reel.mp4" type="video/mp4">
+    </video>
+    <div class="caption">
+      Combined showcase reel of 3D analytical dispersion and real US EPA/NOAA field campaigns.
+      Explore interactively in the <a href="showcase.html">Three.js 3D WebGL viewer</a> or <a href="videos/PollutantBench_v1_Showcase_Reel.mp4" download>download MP4</a>.
+    </div>
+  </div>
+  <div class="thumbs">
+    <div class="thumb">
+      <img src="plots/blender_01_analytic_hill.jpg" alt="Analytic terrain hill plume">
+      <div class="tc">Analytic 3D terrain hill deflection and lee-side surface impingement</div>
+    </div>
+    <div class="thumb">
+      <img src="plots/blender_02_analytic_point3d.jpg" alt="3D elevated point source plume">
+      <div class="tc">Elevated 3D buoyant point-source Gaussian dispersion field</div>
+    </div>
+    <div class="thumb">
+      <img src="plots/blender_03_sagebrush_iop5.jpg" alt="NOAA Sagebrush IOP5 SF6 plume">
+      <div class="tc">NOAA Sagebrush IOP5 weak-wind meandering SF<sub>6</sub> tracer arcs</div>
+    </div>
+    <div class="thumb">
+      <img src="plots/blender_04_kincaid_so2.jpg" alt="EPA Kincaid 187 m SO2 stack plume">
+      <div class="tc">US EPA Kincaid 187 m buoyant SO<sub>2</sub> stack and 28-monitor network</div>
+    </div>
+  </div>
+
+  <h2>1. Interactive Harness &amp; 60-Case Generalization (PollutantBench v1)</h2>
+  <p>
+    In <code>PollutantBench v1</code>, we adapted the five-stage interactive harness architecture—Interpret &amp; Clarify, Design &amp; Construct, Review &amp; Admit, Execute &amp; Check, and Diagnose &amp; Revise—to six core dispersion tasks: three analytical 3D transport/PDE problems and three real field campaigns (US EPA Prairie Grass 1956, US EPA Kincaid SO<sub>2</sub> 1980–81, and NOAA Sagebrush IOP5 2013). To test parametric robustness at zero extra inference cost, each baseline program was replayed across 10× scaled initial conditions and forcing perturbations, producing a 60-case evaluation matrix across 10 language models.
+  </p>
+  <div class="fig-box">
+    <img src="plots/fig0_architecture_ablation.png" alt="PollutantBench v1 architecture and ablation schematic">
+    <div class="caption">Figure 1. User-Agent, five-stage domain harness, and blind verifier architecture adapted to atmospheric pollutant simulation, with single-component ablation tags.</div>
+  </div>
+  <div class="fig-box">
+    <img src="plots/fig9_generalization_60x.png" alt="60-case parametric generalization across 10 models">
+    <div class="caption">Figure 2. 60-case parametric generalization results across 10 models comparing unassisted baseline (<code>F_off_I_off</code>) against the full interactive harness (<code>FULL</code>).</div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Tier</th>
+          <th>60-Case BARE (<code>F_off_I_off</code>)</th>
+          <th>60-Case <code>FULL</code></th>
+          <th>Pass / 60 (B → F)</th>
+          <th>Δ Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>GPT-6.1 Terra</td><td>Mid</td><td>29.51</td><td>53.45</td><td>20 → 40</td><td class="pos">+23.94</td></tr>
+        <tr><td>Claude Sonnet 5.5</td><td>Strong</td><td>38.56</td><td>56.57</td><td>30 → 47</td><td class="pos">+18.01</td></tr>
+        <tr><td>GPT-6 Luna</td><td>Light</td><td>9.06</td><td>19.23</td><td>10 → 20</td><td class="pos">+10.17</td></tr>
+        <tr><td>Gemini 4 Neon</td><td>Frontier</td><td>74.67</td><td>81.31</td><td>57 → 58</td><td class="pos">+6.64</td></tr>
+        <tr><td>Gemini 4 Hydrogen</td><td>Mid</td><td>80.31</td><td>83.06</td><td>60 → 60</td><td class="pos">+2.75</td></tr>
+        <tr><td>GPT-6.2 Astra</td><td>Frontier</td><td>64.63</td><td>66.06</td><td>50 → 50</td><td class="pos">+1.43</td></tr>
+        <tr><td>GPT-6.2 Sol</td><td>Strong</td><td>69.12</td><td>68.04</td><td>50 → 46</td><td class="neg">-1.08</td></tr>
+        <tr><td>Claude Opus 5.5</td><td>Strong</td><td>84.15</td><td>81.16</td><td>60 → 59</td><td class="neg">-2.99</td></tr>
+        <tr><td>GPT-6.3 Astra</td><td>Frontier</td><td>83.57</td><td>75.82</td><td>59 → 49</td><td class="neg">-7.75</td></tr>
+        <tr><td>Gemini 4 Carbon</td><td>Frontier</td><td>76.17</td><td>67.93</td><td>55 → 51</td><td class="neg">-8.24</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Two patterns stood out in v1. First, mid-tier and smaller models gained substantially from the interactive harness (<code>+10.2</code> to <code>+23.9</code> points), driven by fewer silent setup errors and stronger unit/physics checks. Second, several frontier models regressed slightly under the early unconstrained prompt/tool bundle, motivating a strictly purified, SHA-256 frozen harness with continuous error-and-efficiency scoring in v3.0.
+  </p>
+
+  <h2>2. Zero-Leakage Frozen Harness &amp; Held-Out OOD (PollutantBench v3.0)</h2>
+  <p>
+    <code>PollutantBench v3.0</code> eliminates leakage and binary scoring saturation. We built a purified, domain-general toolkit (<code>harness_v3/tools/</code>: <code>atmo_kit</code>, <code>engine_preflight.py</code>, <code>physics_check.py</code>, and <code>handbook.py</code>), verified zero task or answer tokens via recursive static scanning, and froze its SHA-256 manifest before evaluating three unseen held-out out-of-distribution (OOD) tasks. Every episode enforces single-shot blind submission (<code>max_submissions = 1</code>) and transcript isolation auditing (<code>0 / 36</code> forbidden reads).
+  </p>
+  <div class="formula">S_total = V · [100 / (1 + (e / tau_c)^2)] · [0.65 + 0.20 / (1 + T_eff / 400k) + 0.15 / (1 + t_wall / 600s)]</div>
+  <p>
+    The nine tasks span six in-domain problems—<code>vancouver_aermod_depo</code>, <code>vancouver_mmif_aermet</code>, <code>vancouver_flexpart_so2</code>, <code>stiff_3d_terrain_pde</code>, <code>vancouver_multistack_inversion</code>, and <code>nocturnal_inversion_buoyancy</code>—plus three held-out OOD problems: <code>ood_aermod_area_urban_pm25</code>, <code>ood_2d_reactive_photochem_plume</code>, and <code>ood_timevarying_puff_source_localization</code>.
+  </p>
+  <div class="fig-box">
+    <img src="fig_v3_ab_comparison.png" alt="PollutantBench v3.0 Phase A and Phase B OOD comparison">
+    <div class="caption">Figure 3. PollutantBench v3.0 comparison of unassisted <code>BARE</code> versus SHA-256 frozen <code>HARNESS_V3</code> across Phase A in-domain (6 tasks), Phase B held-out OOD (3 tasks), and combined means. Download <a href="fig_v3_ab_comparison.pdf" target="_blank">vector PDF</a> or <a href="results_v3_full.csv" download>raw 36-episode CSV</a>.</div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Split</th>
+          <th>Model</th>
+          <th><code>BARE</code></th>
+          <th><code>HARNESS_V3</code></th>
+          <th>Net Δ</th>
+          <th>Accuracy (B → V3)</th>
+          <th>Wall Time Δ</th>
+          <th>Eff. Token Δ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Phase A · In-Domain (6)</td><td>Gemini 4 Neon (High)</td><td>59.13</td><td>70.58</td><td class="pos">+11.45</td><td>72.2 → 86.5</td><td>-17.1%</td><td>-20.7%</td></tr>
+        <tr><td>Phase A · In-Domain (6)</td><td>Gemini 4 Carbon (High)</td><td>62.45</td><td>64.53</td><td class="pos">+2.09</td><td>80.5 → 82.5</td><td>-14.2%</td><td>-4.6%</td></tr>
+        <tr><td>Phase B · Held-Out OOD (3)</td><td>Gemini 4 Neon (High)</td><td>84.39</td><td>85.73</td><td class="pos">+1.34</td><td>99.1 → 99.8</td><td>-9.0%</td><td>-5.9%</td></tr>
+        <tr><td>Phase B · Held-Out OOD (3)</td><td>Gemini 4 Carbon (High)</td><td>69.74</td><td>81.72</td><td class="pos">+11.98</td><td>85.5 → 99.8</td><td>+0.0%</td><td>-7.9%</td></tr>
+        <tr><td>All 9 Tasks Combined</td><td>Gemini 4 Neon (High)</td><td>67.55</td><td>75.63</td><td class="pos">+8.08</td><td>81.2 → 91.0</td><td>-15.5%</td><td>-17.8%</td></tr>
+        <tr><td>All 9 Tasks Combined</td><td>Gemini 4 Carbon (High)</td><td>64.88</td><td>70.26</td><td class="pos">+5.39</td><td>82.2 → 88.3</td><td>-11.6%</td><td>-5.4%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    All four model-by-split groups show positive net gains under the frozen harness, with the largest breakthroughs occurring on ill-posed inverse attribution (<code>vancouver_multistack_inversion</code> on Neon: <code>8.93 → 74.91</code>, <code>+65.98</code>) and unseen coupled reactive transport (<code>ood_2d_reactive_photochem_plume</code> on Carbon: <code>45.20 → 80.82</code>, <code>+35.63</code>).
+  </p>
+
+  <h2>3. Key Lesson for Cross-Domain Agentic Simulation</h2>
+  <div class="callout">
+    <strong>Where do domain harnesses actually help?</strong> Comparing <code>v1</code>/<code>v3.0</code> against a 48-episode real-observational tabular diagnostic (<code>v4</code>, 4 Gemini 4 families with unlimited compute on labeled EPA/NOAA/NAPS CSVs) reveals a sharp scientific boundary. When agents must drive legacy regulatory engines, integrate stiff or reactive PDEs, solve inverse source localization, or predict field concentrations without training labels, structured physics harnesses produce large accuracy and runtime gains (<code>+5.39</code> to <code>+23.94</code> points, <code>-11.6%</code> to <code>-15.5%</code> wall time). By contrast, when labeled <code>train.csv</code> tables and unlimited local CV compute are provided, unassisted frontier models saturate the irreducible atmospheric noise floor via brute-force search (<code>ΔSkill ≈ 0</code>), though the frozen harness still reduces token usage by <code>23.5%–34.3%</code> on Carbon and Neon.
+  </div>
+
+  <h2>4. Interactive Resources &amp; Sync Package</h2>
+  <div class="links-grid">
+    <a class="link-card" href="v3.html">
+      <div class="lt">PollutantBench v3.0 Dashboard</div>
+      <div class="ld">Sortable 36-episode table, Phase A vs Held-out OOD breakdown, and freeze verification.</div>
+    </a>
+    <a class="link-card" href="index.html">
+      <div class="lt">PollutantBench v1 (60-Case)</div>
+      <div class="ld">10-model leaderboard, 9-arm ablation matrix, and 10× parametric stress replay.</div>
+    </a>
+    <a class="link-card" href="showcase.html">
+      <div class="lt">Interactive 3D Plume Viewer</div>
+      <div class="ld">Three.js WebGL inspection of all four dispersion scenes plus Cycles renders and MP4 reels.</div>
+    </a>
+    <a class="link-card" href="PollutantBench_v1_Deck.pdf" target="_blank">
+      <div class="lt">Presentation Deck (PDF)</div>
+      <div class="ld">Group-meeting slide deck summarizing the pollutant benchmark and dispersion physics.</div>
+    </a>
+    <a class="link-card" href="fig_v3_ab_comparison.pdf" target="_blank">
+      <div class="lt">v3.0 Vector Figure (PDF)</div>
+      <div class="ld">Publication-ready vector comparison figure suitable for the joint blog post or paper.</div>
+    </a>
+    <a class="link-card" href="BLOG_AGENTIC_POLLUTANT.md">
+      <div class="lt">Portable Markdown Draft</div>
+      <div class="ld">Ready-to-paste Markdown summary for syncing directly to the shared lab repo and OneDrive.</div>
+    </a>
+  </div>
+
+  <div class="footer">
+    Atmospheric Pollutant Track · Prepared for the cross-domain <em>Agentic Physical Worlds</em> synthesis blog post · Data verified against <code>data/summary_60x.csv</code> and <code>results_v3_full.csv</code>.
+  </div>
+</main>
+</body>
+</html>
