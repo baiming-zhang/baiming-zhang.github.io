@@ -49,6 +49,14 @@
   ul, ol { margin: 3px 0 6px 16px; padding: 0; color: #243b53; }
   li { margin-bottom: 2.5px; }
   .svg-full { max-height: 82mm; width: auto; max-width: 100%; display: block; margin: 4px auto 6px; border-radius: 8px; }
+  .svg-arch { max-height: 62mm; width: auto; max-width: 100%; display: block; margin: 3px auto 3px; }
+  .p2-tight h2 { margin: 8px 0 4px; }
+  .p2-tight li { margin-bottom: 1.5px; }
+  .p2-tight td, .p2-tight th { padding: 2px 5px; }
+  .p2-tight .card { padding: 6px 9px; }
+  .steps td:last-child, .steps th:last-child { white-space: nowrap; }
+  .checklist { list-style: none; margin-left: 2px; }
+  .checklist li { margin-bottom: 3.5px; }
   .fig-img { max-height: 73mm; width: auto; max-width: 100%; display: block; margin: 3px auto 3px; border: 1px solid #e5e9f0; border-radius: 5px; }
   .caption { font-size: 7.7pt; color: #627d98; margin: 2px 0 6px; line-height: 1.32; }
   table { width: 100%; border-collapse: collapse; font-size: 7.9pt; margin: 4px 0 6px; }
@@ -128,7 +136,7 @@
     <p class="caption">Figure 1. Dispersion simulation lifecycle with two return paths: clarifying missing physics/meteorology inputs, and diagnosing numerical stiffness, units, positivity, or mass-balance defects before single-shot blind evaluation.</p>
 
     <h2>2. The Workflow in Eight Steps</h2>
-    <table>
+    <table class="steps">
       <thead>
         <tr><th>Step</th><th>Action</th><th>Verification artifact</th></tr>
       </thead>
@@ -140,7 +148,7 @@
         <tr><td>5</td><td>Execute simulation with CFL-limited substeps or positivity-preserving stiff chemistry updates.</td><td>Solver logs &amp; runtime receipt</td></tr>
         <tr><td>6</td><td>Audit output finiteness, non-negativity, mass conservation, and boundary-layer physical bounds.</td><td><code>physics_check.py</code></td></tr>
         <tr><td>7</td><td>Diagnose regime errors (nocturnal inversion, morning fumigation, ill-conditioning); apply one justified revision.</td><td>Residual &amp; log report</td></tr>
-        <tr><td>8</td><td>Submit once to the blind evaluator using continuous MSE × efficiency scoring against a private reference.</td><td>Private ledger score (never 100)</td></tr>
+        <tr><td>8</td><td>Submit once to the blind evaluator using continuous MSE × efficiency scoring against a private reference.</td><td>Continuous score (&lt; 100)</td></tr>
       </tbody>
     </table>
 
@@ -155,7 +163,7 @@
 </section>
 
 <!-- PAGE 2 -->
-<section class="page">
+<section class="page p2-tight">
   <div>
     <h2>3. Benchmark Generations &amp; Zero-Leakage Design</h2>
     <p>
@@ -173,8 +181,8 @@
       </div>
     </div>
 
-    <img class="fig-img" src="../../docs/images/fig0_architecture_ablation.png" alt="Architecture and ablation schematic">
-    <p class="caption">Figure 2. User-Agent, five-stage harness, and blind verifier architecture with component-level ablation markers.</p>
+    <img class="svg-arch" src="../../docs/images/harness-architecture.svg" alt="Architecture of User, five-layer Harness, and Blind Verifier">
+    <p class="caption">Figure 2. User-Agent, five-layer harness, frozen toolkit, and independent blind verifier with a clean sealed-output corridor and pass/fail-only feedback loop.</p>
 
     <h2>4. Scoring Formula &amp; Frozen Harness Rules (<code>v3.0</code>)</h2>
     <p>
@@ -182,6 +190,7 @@
       accuracy-and-efficiency scale that rewards lower field error alongside faster, cheaper inference:
     </p>
     <div class="formula">S_total = V · [100 / (1 + (e / tau_c)^2)] · [0.65 + 0.20 / (1 + T_eff / 400k) + 0.15 / (1 + t_wall / 600s)]</div>
+    <p style="font-size:8.0pt;color:#486581;margin:-2px 0 6px;">Here <code>V</code> is the validity gate (<code>0</code> or <code>1</code>), <code>e / tau_c</code> is field error relative to task tolerance, <code>T_eff</code> is effective token usage, and <code>t_wall</code> is wall-clock time in seconds.</p>
     <ul>
       <li><strong>Single-shot blind submission:</strong> <code>max_submissions = 1</code>; the broker prints only <code>PASS/FAIL</code> and never leaks numeric errors or thresholds into the workspace.</li>
       <li><strong>SHA-256 frozen toolkit:</strong> All 8 Python files inside <code>pollutant-harness/tools/</code> (<code>handbook.py</code>, <code>engine_preflight.py</code>, <code>physics_check.py</code>, and 26 textbook functions in <code>atmo_kit</code>) passed recursive anti-leakage scanning (<code>0</code> task/site/answer tokens) and remained byte-identical across Phase A and Phase B OOD runs.</li>
@@ -352,7 +361,7 @@
     </table>
 
     <h2>14. Pre-Release Verification Checklist</h2>
-    <ul>
+    <ul class="checklist">
       <li>&#9745; Zero private ground truth, scoring tolerances, or unreleased prompts stored in the repository.</li>
       <li>&#9745; <code>FROZEN_V3_SHA256.json</code> verified byte-identical across all 8 files in <code>pollutant-harness/tools/</code>.</li>
       <li>&#9745; All 36 <code>v3.0</code> and 48 <code>v4</code> episode transcripts audited (<code>0/36</code> and <code>0/48</code> forbidden reads).</li>

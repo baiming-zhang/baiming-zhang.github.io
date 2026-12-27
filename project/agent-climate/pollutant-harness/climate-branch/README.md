@@ -18,7 +18,7 @@ On this branch, `Climate(Baiming)`, an AI agent receives a request such as "simu
 
 **New here?** Read the [walkthrough](walkthrough/walkthrough.pdf): 6 pages with the workflow in eight steps, two worked runs, honest caveats, a domain-transfer checklist, and a Chinese summary on the last page.
 
-![The User issues a request and answers missing physical details. The harness works in five layers: interpret and clarify, design and construct, review and admit, execute and check, diagnose and revise. The verifier scores the sealed output independently.](docs/images/fig0_architecture_ablation.png)
+![The User issues a request and answers missing physical details. The harness works in five layers: interpret and clarify, design and construct, review and admit, execute and check, diagnose and revise. Sealed output passes through an open corridor to the independent blind verifier.](docs/images/harness-architecture.svg)
 
 <a id="results"></a>
 

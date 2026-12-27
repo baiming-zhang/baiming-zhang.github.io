@@ -1,78 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 490" role="img" aria-labelledby="title desc">
-  <title id="title">From an atmospheric dispersion request to a verified simulation</title>
-  <desc id="desc">Two return paths. An unresolved physical or emission choice returns to task definition with an attributed answer. Numerical instability, solver errors, or failed conservation checks return to diagnosis and revision. Sealed concentration fields proceed to blind independent evaluation.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 468" role="img" aria-labelledby="proc-title proc-desc">
+  <title id="proc-title">How a dispersion simulation moves forward</title>
+  <desc id="proc-desc">Symmetric three-column workflow with two clean return paths: clarify missing physics with the handbook, and diagnose numerical or conservation failures before single-shot blind evaluation.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0L10 5L0 10z" fill="#355667"/>
+    <filter id="card-shadow" x="-3%" y="-4%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#355667"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2b7a73"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#b46927"/>
     </marker>
   </defs>
-  <rect width="1080" height="490" rx="24" fill="#fffaf1"/>
-  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#223849">
-    <text x="36" y="47" font-size="28" font-weight="bold">How a dispersion simulation moves forward</text>
-    <text x="37" y="79" font-size="17">Each frozen tool returns physical evidence for the agent's next step.</text>
 
-    <!-- Box 1: Define and admit -->
-    <rect x="36" y="122" width="252" height="148" rx="18" fill="#def4ef" stroke="#355667" stroke-width="2"/>
-    <g transform="translate(50 131) scale(.54)" stroke="#24394a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <rect x="1" y="1" width="1078" height="466" rx="18" fill="#fcfdff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <g font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif" fill="#102a43">
+    <text x="36" y="46" font-size="23" font-weight="600" letter-spacing="-0.01em">How a dispersion simulation moves forward</text>
+    <text x="36" y="74" font-size="14.5" fill="#486581">Each frozen tool returns concrete physical evidence before the agent commits to a single blind submission.</text>
+
+    <!-- Column 1: Define and admit (x=36..332, w=296) -->
+    <rect x="36" y="108" width="296" height="146" rx="14" fill="#edf7f5" stroke="#2b7a73" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <g transform="translate(54 122) scale(.50)" stroke="#1f4d49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
       <path d="M40 16v-9m-5 0h10"/>
-      <rect x="10" y="20" width="60" height="45" rx="15" fill="#b7e8e3"/>
+      <rect x="10" y="20" width="60" height="45" rx="15" fill="#c7ebe5"/>
       <path d="M10 36H4v17h6m60-17h6v17h-6"/>
-      <circle cx="28" cy="40" r="4" fill="#24394a"/>
-      <circle cx="52" cy="40" r="4" fill="#24394a"/>
+      <circle cx="28" cy="40" r="4" fill="#1f4d49"/>
+      <circle cx="52" cy="40" r="4" fill="#1f4d49"/>
       <path d="M29 53q11 9 22 0"/>
     </g>
-    <text x="51" y="204" font-size="20" font-weight="bold">Define and admit</text>
-    <text x="51" y="232" font-size="14.5">Interpret request, units &amp; PBL.</text>
-    <text x="51" y="253" font-size="14.5">Run engine preflight checks.</text>
+    <text x="106" y="148" font-size="12" font-weight="600" fill="#2b7a73" letter-spacing="0.06em">STAGE 1</text>
+    <text x="56" y="185" font-size="18.5" font-weight="600" fill="#102a43">Define and admit</text>
+    <text x="56" y="212" font-size="13.5" fill="#334e68">Interpret request, units &amp; PBL.</text>
+    <text x="56" y="233" font-size="13.5" fill="#334e68">Run static engine preflight checks.</text>
 
-    <!-- Box 2: Run and observe -->
-    <rect x="404" y="122" width="252" height="148" rx="18" fill="#fde7cc" stroke="#355667" stroke-width="2"/>
-    <g transform="translate(418 131) scale(.54)" stroke="#24394a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <rect x="8" y="10" width="64" height="55" rx="7" fill="#dce8ff"/>
-      <path d="M22 65 V42 H32 V65" fill="#8ea6b8"/>
-      <path d="M28 40 C38 26, 52 24, 65 20 C60 32, 48 38, 32 42 Z" fill="#2a8c82" opacity="0.85"/>
+    <!-- Column 2: Run and observe (x=392..688, w=296) -->
+    <rect x="392" y="108" width="296" height="146" rx="14" fill="#fff7ec" stroke="#b46927" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <g transform="translate(410 122) scale(.50)" stroke="#7c4a1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="8" y="10" width="64" height="55" rx="8" fill="#fdecd2"/>
+      <path d="M22 65 V42 H32 V65" fill="#94a3b8"/>
+      <path d="M28 40 C38 26, 52 24, 65 20 C60 32, 48 38, 32 42 Z" fill="#2b7a73" opacity="0.88"/>
     </g>
-    <text x="419" y="204" font-size="20" font-weight="bold">Run and observe</text>
-    <text x="419" y="232" font-size="14.5">Run AERMOD, FLEXPART, PDE.</text>
-    <text x="419" y="253" font-size="14.5">Check logs, mass &amp; positivity.</text>
+    <text x="462" y="148" font-size="12" font-weight="600" fill="#b46927" letter-spacing="0.06em">STAGE 2</text>
+    <text x="412" y="185" font-size="18.5" font-weight="600" fill="#102a43">Run and observe</text>
+    <text x="412" y="212" font-size="13.5" fill="#334e68">Run AERMOD, FLEXPART, or PDE.</text>
+    <text x="412" y="233" font-size="13.5" fill="#334e68">Check logs, mass &amp; positivity.</text>
 
-    <!-- Box 3: Freeze and evaluate -->
-    <rect x="772" y="122" width="272" height="148" rx="18" fill="#e8e7fa" stroke="#355667" stroke-width="2"/>
-    <g transform="translate(786 131) scale(.54)" stroke="#24394a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <rect x="10" y="8" width="47" height="62" rx="7" fill="#fff"/>
-      <rect x="23" y="3" width="22" height="12" rx="4" fill="#b7e8e3"/>
+    <!-- Column 3: Freeze and evaluate (x=748..1044, w=296) -->
+    <rect x="748" y="108" width="296" height="146" rx="14" fill="#f1f2fc" stroke="#55589b" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <g transform="translate(766 122) scale(.50)" stroke="#3d4078" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="10" y="8" width="47" height="62" rx="7" fill="#ffffff"/>
+      <rect x="23" y="3" width="22" height="12" rx="4" fill="#c7ebe5"/>
       <path d="M20 29h20m-20 11h12m-12 11h8"/>
-      <circle cx="52" cy="48" r="17" fill="#ffe49a"/>
+      <circle cx="52" cy="48" r="17" fill="#fde68a"/>
       <path d="M64 61l12 13M44 48l5 5 10-12"/>
     </g>
-    <text x="787" y="204" font-size="20" font-weight="bold">Freeze and evaluate</text>
-    <text x="787" y="232" font-size="14.5">Single-shot blind submission.</text>
-    <text x="787" y="253" font-size="14.5">MSE × efficiency score.</text>
+    <text x="818" y="148" font-size="12" font-weight="600" fill="#55589b" letter-spacing="0.06em">STAGE 3</text>
+    <text x="768" y="185" font-size="18.5" font-weight="600" fill="#102a43">Freeze and evaluate</text>
+    <text x="768" y="212" font-size="13.5" fill="#334e68">Single-shot blind submission.</text>
+    <text x="768" y="233" font-size="13.5" fill="#334e68">Continuous MSE × efficiency score.</text>
 
-    <!-- Forward arrows -->
-    <path d="M290 185 H399" fill="none" stroke="#355667" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <path d="M658 185 H767" fill="none" stroke="#355667" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <!-- Forward connectors between columns (gap = 60px) -->
+    <path d="M334 181 H388" fill="none" stroke="#355667" stroke-width="2" marker-end="url(#arr-slate)"/>
+    <path d="M690 181 H744" fill="none" stroke="#355667" stroke-width="2" marker-end="url(#arr-slate)"/>
 
+    <!-- Bottom Row: Strictly symmetric 3-column grid (w=296, h=106, y=328..434) -->
     <!-- Bottom Left Loop: Clarify the physics -->
-    <rect x="36" y="343" width="305" height="108" rx="16" fill="#def4ef"/>
-    <text x="51" y="374" font-size="20" font-weight="bold">Clarify the physics</text>
-    <text x="51" y="406" font-size="16">Check missing meteorology, stack</text>
-    <text x="51" y="429" font-size="16">or deposition inputs with handbook.</text>
-    <path d="M101 271 V339" fill="none" stroke="#355667" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <path d="M261 342 V274" fill="none" stroke="#355667" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="36" y="328" width="296" height="106" rx="14" fill="#edf7f5" stroke="#a6d6cc" stroke-width="1.2"/>
+    <text x="56" y="361" font-size="16.5" font-weight="600" fill="#1d5c45">Clarify the physics</text>
+    <text x="56" y="388" font-size="13" fill="#334e68">Ask about missing meteorology, stack</text>
+    <text x="56" y="409" font-size="13" fill="#334e68">or deposition inputs via handbook.</text>
+
+    <path d="M114 256 V324" fill="none" stroke="#2b7a73" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <text x="106" y="294" text-anchor="end" font-size="11" fill="#2b7a73">missing info</text>
+    <path d="M254 326 V258" fill="none" stroke="#2b7a73" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <text x="262" y="294" text-anchor="start" font-size="11" fill="#2b7a73">clarified</text>
 
     <!-- Bottom Middle Loop: Diagnose the failure -->
-    <rect x="404" y="343" width="305" height="108" rx="16" fill="#fde7cc"/>
-    <text x="419" y="374" font-size="20" font-weight="bold">Diagnose the failure</text>
-    <text x="419" y="406" font-size="16">Inspect Courant/stiffness, units,</text>
-    <text x="419" y="429" font-size="16">negatives &amp; mass-balance residuals.</text>
-    <path d="M469 271 V339" fill="none" stroke="#355667" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <path d="M629 342 V274" fill="none" stroke="#355667" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="392" y="328" width="296" height="106" rx="14" fill="#fff7ec" stroke="#e9c89f" stroke-width="1.2"/>
+    <text x="412" y="361" font-size="16.5" font-weight="600" fill="#8b4f1a">Diagnose the failure</text>
+    <text x="412" y="388" font-size="13" fill="#334e68">Inspect stiffness, units, negatives</text>
+    <text x="412" y="409" font-size="13" fill="#334e68">&amp; mass residuals; revise once cleanly.</text>
 
-    <!-- Bottom Right Badge: Zero leakage guarantee -->
-    <rect x="772" y="343" width="272" height="108" rx="16" fill="#e8e7fa"/>
-    <text x="787" y="374" font-size="19" font-weight="bold">Zero-leakage guarantee</text>
-    <text x="787" y="406" font-size="14.5">SHA-256 frozen (0/36 reads).</text>
-    <text x="787" y="429" font-size="14.5">Truth stays outside workspace.</text>
+    <path d="M470 256 V324" fill="none" stroke="#b46927" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+    <text x="462" y="294" text-anchor="end" font-size="11" fill="#b46927">check fails</text>
+    <path d="M610 326 V258" fill="none" stroke="#b46927" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+    <text x="618" y="294" text-anchor="start" font-size="11" fill="#b46927">revised</text>
+
+    <!-- Bottom Right Badge: Zero-leakage guarantee -->
+    <rect x="748" y="328" width="296" height="106" rx="14" fill="#f1f2fc" stroke="#c3c5e6" stroke-width="1.2"/>
+    <text x="768" y="361" font-size="16.5" font-weight="600" fill="#3d4078">Zero-leakage guarantee</text>
+    <text x="768" y="388" font-size="13" fill="#334e68">SHA-256 frozen (0/36 reads outside).</text>
+    <text x="768" y="409" font-size="13" fill="#334e68">Truth &amp; tolerances stay isolated.</text>
+
+    <!-- Subtle vertical anchor under Stage 3 -->
+    <line x1="896" y1="256" x2="896" y2="326" stroke="#9fa3cf" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <rect x="854" y="280" width="84" height="20" rx="10" fill="#fcfdff"/>
+    <text x="896" y="294" text-anchor="middle" font-size="10.8" fill="#55589b">audited</text>
   </g>
 </svg>
