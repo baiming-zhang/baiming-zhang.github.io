@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>511,000 气泡微泡成核连续体积生长与两阶段多尺度 120° 非流形多面体泡沫模拟 · VEIL 511k Effervescent Foam</title>
+<title>v9.5/v9.6 严格对齐 · 511,000 气泡微泡成核连续体积生长与三维 120° 非流形多面体泡沫模拟 · VEIL</title>
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -115,145 +115,154 @@
 
 <header>
   <strong>
-    <span lang="zh">VEIL · 511,000 气泡微腔成核连续生长与两阶段多尺度 120° 非流形多面体泡沫模拟</span>
-    <span lang="en">VEIL · 511,000-Bubble Micro-Cavity Nucleation, Convective Growth &amp; Two-Stage 120° Non-Manifold Foam</span>
+    <span lang="zh">VEIL · v9.5/v9.6 原版基线严格对齐 · 511,000 气泡微腔成核生长与 120° 非流形多面体泡沫</span>
+    <span lang="en">VEIL · Strict v9.5/v9.6 Baseline Alignment · 511,000-Bubble Nucleation, Growth &amp; 120° Non-Manifold Foam</span>
   </strong>
   <div class="tools">
     <a href="../"><span lang="zh">← 返回 VEIL 主页</span><span lang="en">← VEIL Home</span></a>
-    <a href="#video-sec"><span lang="zh">0–7.2 s 柔顺缓升视频</span><span lang="en">0–7.2 s Calm-Ascent Video</span></a>
+    <a href="#video-sec"><span lang="zh">0–2.0 s (15 fps) 双视角视频</span><span lang="en">0–2.0 s (15 fps) Video</span></a>
     <a href="#closeup-sec"><span lang="zh">148 mm 微距多面体液膜</span><span lang="en">148 mm Macro Septa</span></a>
-    <a href="#method-sec"><span lang="zh">成核生长与两阶段耦合机理</span><span lang="en">Nucleation &amp; Two-Stage Theory</span></a>
-    <a href="./download.html"><span lang="zh">⬇ 离线单文件 HTML (30.00 MB)</span><span lang="en">⬇ Offline HTML (30.00 MB)</span></a>
+    <a href="#method-sec"><span lang="zh">v9.5/v9.6 对齐与两阶段机理</span><span lang="en">v9.5/v9.6 Alignment &amp; Theory</span></a>
+    <a href="./download.html"><span lang="zh">⬇ 离线单文件 HTML (28.05 MB)</span><span lang="en">⬇ Offline HTML (28.05 MB)</span></a>
     <button class="lang-btn" id="lang-toggle" type="button">English</button>
   </div>
 </header>
 
 <main>
-  <div class="eyebrow">2026-12-25 · 511,000 Total Bubbles (1,000 Init + 10,000 Nucleated Growing Macro + 500,000 Coupled Microbubbles) · v9.6 True Scale &amp; Liquid Optics</div>
+  <div class="eyebrow">2026-12-25 · Strictly Aligned to Locked v9.5 / v9.6 Hydrodynamics &amp; Liquid Optics · 511,000 Total Bubbles (1k PLIC-VOF + 10k Growing Macro + 500k Coupled Micro)</div>
   <h1>
-    <span lang="zh">60 mm 啤酒杯 511,000 气泡持续成核与上浮体积连续生长：微泡晶核对流传质膨胀、两阶段单向/双向多尺度耦合与多层 120° 非流形泡沫层</span>
-    <span lang="en">511,000-Bubble Continuous Effervescent Nucleation &amp; Convective Volume Growth in a 60 mm Beer Glass: Two-Stage Scale-Separated Coupling &amp; Multi-Layer 120° Non-Manifold Foam</span>
+    <span lang="zh">严格对齐 v9.5 / v9.6 原版基线的 511,000 气泡持续成核生长与三维 120° 非流形多面体泡沫层：原版 Cirrus-PLIC 变形气泡、三维圆柱 MAC 不可压缩流场与对称 Kirchhoff 显式通量守恒排液</span>
+    <span lang="en">511,000-Bubble Continuous Nucleation, Convective Growth &amp; 3D 120° Non-Manifold Polyhedral Foam Strictly Aligned to the Locked v9.5 / v9.6 Baseline</span>
   </h1>
   <p class="lead">
-    <span lang="zh">彻底杜绝“凭空直接生成大泡泡”与“底部暴胀沸腾翻滚”两大非物理现象，在 <code>D = 60.0 mm</code>、<code>H<sub>liq</sub> = 52.0 mm</code> 啤酒杯内完成 <code>0–7,200 ms</code>（<code>7.2 s</code>，<code>144</code> 帧 @ <code>24 fps</code> 高帧率）共 <strong><code>511,000</code> 颗气泡</strong>（初始 <code>1,000</code> 颗 + 持续成核生长 <code>10,000</code> 颗 = <code>11,000</code> 颗主脉络气泡；叠加 <code>500,000</code> 颗微泡群）的全 GPU 两阶段耦合仿真。每一颗新生成的气泡均严格按 Liger-Belair 周期性微腔珠链（pearl-chain trains）在杯底与下侧杯壁微腔以微米级微泡脱离（主脉络晶核初始平均直径仅 <code>104.3 µm</code>，微泡晶核 <code>36–76 µm</code>），受麦芽蛋白表面活性剂单分子层阻滞拖曳缓缓升起（上浮速度仅 <code>4.6 → 28.1 mm/s</code>，每帧位移仅 <code>0.23–1.42 mm</code>），沿整根 <code>52 mm</code> 酒柱按“表面活性剂界面传质阻尼 + Higbie 对流传质”双阻串联机制平缓线性长大（抵面平均直径 <code>0.77 mm</code>，单泡体积连续膨胀 <strong><code>510×</code></strong>，90 分位达 <code>1,065×</code>），保持 <code>v9.6</code> 真实小气泡物理尺寸（零半径放大）在液面安静平顺地铺满全杯，形成 <strong><code>4,895</code> 个多层 <code>120.0°</code> 零间隙多面体胞腔（共享 <code>13,174</code> 张弯曲隔膜，层厚 <code>3.11 mm</code>）</strong>；第二阶段 <code>500,000</code> 颗生长微泡受大泡泡水下尾流与液面弯月面单向驱动，并完整保留微泡群自生浮力羽流、水下碰撞聚并与液面毛细吸引/堆积/聚并（累计 <code>81,752</code> 次微泡–微泡聚并，终态 <strong><code>91,700</code> 颗浮面绵密白沫</strong>）。</span>
-    <span lang="en">Eliminating both sudden big-bubble spawning and bottom boiling-like turbulence, this full-GPU two-stage simulation evolves <strong><code>511,000</code> bubbles</strong> across <code>0–7,200 ms</code> (<code>7.2 s</code>, <code>144</code> frames @ <code>24 fps</code>) inside a <code>D = 60.0 mm</code>, <code>H<sub>liq</sub> = 52.0 mm</code> beer glass (<code>1,000</code> initial + <code>10,000</code> continuously nucleated macro-lineage bubbles = <code>11,000</code>, plus <code>500,000</code> coupled <code>CO₂</code> microbubbles). Every generated bubble detaches in periodic Liger-Belair pearl-chain streams from solid glass-floor/wall micro-cavities (mean birth diameter <code>104.3 µm</code>), rises serenely at surfactant-immobilized speeds of <code>4.6 → 28.1 mm/s</code> (<code>0.23–1.42 mm/frame</code>), and grows smoothly and linearly across the entire <code>52 mm</code> column via two-resistance malt-protein monolayer + Higbie convective mass transfer (mean arrival diameter <code>0.77 mm</code>, mean volume expansion <strong><code>510×</code></strong>, 90th-percentile <code>1,065×</code>), calmly assembling a full-coverage 3D multi-layer head of <strong><code>4,895</code> true-scale <code>120.0°</code> polyhedral cells (<code>13,174</code> shared septa, <code>H<sub>foam</sub> = 3.11 mm</code>)</strong> nestled in <strong><code>91,700</code> floating creamy microbubbles</strong> with <code>81,752</code> micro–micro coalescences.</span>
+    <span lang="zh">严格遵守写入 <code>AGENTS.md</code> 的 <code>v9.5 / v9.6</code> 原版锁定铁律：水下啤酒真实物性（<code>μ<sub>L</sub> = 1.80 mPa·s</code>、<code>ρ<sub>L</sub> = 1005 kg/m³</code>、<code>ρ<sub>G</sub> = 1.96 kg/m³</code>、<code>σ = 0.048 N/m</code>）、Tomiyama (1998) 污染曳力与流体加速度附加质量力、三维圆柱交错 MAC 不可压缩 Navier-Stokes（<code>∇·u = 0</code> 压力投影）共享速度场耦合（<strong>零人造解析旋转 <code>ω = 0</code></strong>）、初始 <code>1,000</code> 颗 Cirrus-PLIC + Dual-CV + GigaVoxel 真实三维变形 VOF 气泡网格与轨迹，以及 <code>0–2,000 ms</code>（<code>2.0 s</code>，<code>101</code> 帧 @ <code>15 fps</code>）节奏与纯液体折射光线追踪光学 100% 保持原版不动。在此基线之上，仅扩展<strong>持续气泡生成</strong>与<strong>水表面多面体拓扑演化</strong>：<code>420</code> 个分布在杯底与圆柱杯壁的固体微腔持续吐出 <code>10,000</code> 颗主脉络微泡晶核（脱离均值直径 <code>116.1 µm</code>）与 <code>460,000</code> 颗新生微泡（连同初始 <code>40,000</code> 颗微泡共 <strong><code>511,000</code> 颗气泡</strong>）；气泡沿 <code>52 mm</code> 清亮琥珀色酒柱按原版 Tomiyama 曳力自然升起（<code>3.6 → 118.9 mm/s</code>）并经双阻串联对流传质连续膨胀 <strong><code>940×</code> 体积</strong>（90 分位 <code>2,232×</code>）长成 <code>1.00 mm</code> 级原尺寸大泡（<code>D<sub>max</sub> = 2.44 mm</code>，零尺寸放大）；在自由液面由真实三维 MAC 顶面无散度流场与弯月面毛细吸引自然聚拢增厚为 <strong><code>3,337</code> 个中空清透的 <code>120.0°</code> 零间隙多面体胞腔（共享 <code>9,748</code> 张弯曲隔膜，层厚 <code>3.63 mm</code>）</strong>，Plateau 液脊沟谷外围停泊 <strong><code>255,804</code> 颗暖象牙色微泡白沫</strong>（累计 <code>42,580</code> 次微泡间聚并、<code>1,916</code> 次外露顶帽破膜合拢与 <code>1,777</code> 次主泡隔膜并泡），三库显式通量守恒残差全程仅 <strong><code>1.13e-15</code></strong>。</span>
+    <span lang="en">Strictly enforcing the <code>AGENTS.md</code> ironclad lock on the <code>v9.5 / v9.6</code> baseline—preserving exact beer properties (<code>μ<sub>L</sub> = 1.80 mPa·s</code>, <code>ρ<sub>L</sub> = 1005 kg/m³</code>, <code>σ = 0.048 N/m</code>), Tomiyama (1998) surfactant drag + fluid-acceleration added-mass, two-way 3D cylindrical staggered MAC incompressible Navier-Stokes (<code>∇·u = 0</code>) shared velocity coupling (<strong>zero artificial swirl <code>ω = 0</code></strong>), verbatim 3D Marching-Tetrahedra Cirrus-PLIC VOF meshes &amp; trajectories for the initial <code>1,000</code> bubbles, the exact <code>0–2,000 ms</code> (<code>101</code> frames @ <code>15 fps</code>) cadence, and <code>v9.6</code> pure liquid refractive Cycles shaders—this run extends only continuous micro-cavity nucleation/growth and free-surface non-manifold foam topology across <strong><code>511,000</code> bubbles</strong>. Across <code>420</code> distributed floor and wall micro-cavities, <code>10,000</code> macro-lineage nuclei (mean birth diameter <code>116.1 µm</code>) rise naturally at <code>3.6 → 118.9 mm/s</code> and grow smoothly by <strong><code>940×</code> in volume</strong> (P90 <code>2,232×</code>) into true-scale macro-bubbles (<code>1.00 mm</code> mean, <code>D<sub>max</sub> = 2.44 mm</code>), assembling <strong><code>3,337</code> hollow glassy <code>120.0°</code> polyhedral cells (<code>9,748</code> shared septa, <code>H<sub>foam</sub> = 3.63 mm</code>)</strong> cradled by <strong><code>255,804</code> creamy collar microbubbles</strong> (<code>42,580</code> micro–micro merges, <code>1,916</code> Mode-I bursts, <code>1,777</code> Mode-II coalescences, flux residual <strong><code>1.13e-15</code></strong>).</span>
   </p>
 
   
         <div class="callout" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
           <div style="flex:1;min-width:260px">
             <strong>
-              <span lang="zh">浏览器直接高清观看 + 独立单文件离线包 (30.00 MB)</span>
-              <span lang="en">Direct Browser High-Res Viewing + Standalone Offline HTML (30.00 MB)</span>
+              <span lang="zh">浏览器直接高清观看 + 独立单文件离线包 (28.05 MB)</span>
+              <span lang="en">Direct Browser High-Res Viewing + Standalone Offline HTML (28.05 MB)</span>
             </strong>
             <p style="margin:4px 0 0;font-size:14px;color:#355256">
-              <span lang="zh">点击页面中任意图片可在新标签页打开全分辨率原图；亦可一键下载内嵌 0–7.2 s（144 帧 @ 24 fps）柔顺缓升双视角视频与全部高清图版的单文件 <code>VEIL_Cup60_511k_Effervescent_Foam_Offline.html</code>。</span>
-              <span lang="en">Select any figure to open the full-resolution image in a new tab, or download the self-contained <code>VEIL_Cup60_511k_Effervescent_Foam_Offline.html</code> (0–7.2 s, 144 frames @ 24 fps).</span>
+              <span lang="zh">点击页面中任意图片可在新标签页打开全分辨率原图；亦可一键下载内嵌 0–2.0 s（101 帧 @ 15 fps，100% 严格对齐 v9.5/v9.6 基线）双视角视频与全部图版的单文件 <code>VEIL_Cup60_511k_Effervescent_Foam_Offline.html</code>。</span>
+              <span lang="en">Select any figure to open the full-resolution image in a new tab, or download the self-contained <code>VEIL_Cup60_511k_Effervescent_Foam_Offline.html</code> (0–2.0 s, 101 frames @ 15 fps, strictly aligned to v9.5/v9.6).</span>
             </p>
           </div>
           <a class="dl-btn" href="./downloads/VEIL_Cup60_511k_Effervescent_Foam_Offline.html" download="VEIL_Cup60_511k_Effervescent_Foam_Offline.html">
-            <span lang="zh">⬇ 下载离线单文件 HTML (30.00 MB)</span>
-            <span lang="en">⬇ Download Offline HTML (30.00 MB)</span>
+            <span lang="zh">⬇ 下载离线单文件 HTML (28.05 MB)</span>
+            <span lang="en">⬇ Download Offline HTML (28.05 MB)</span>
           </a>
         </div>
 
   <div class="findings">
     <div class="finding">
       <strong>511,000 颗总气泡</strong>
-      <span lang="zh">1,000 初始 + 10,000 微腔成核长大主泡 + 500,000 生长耦合微泡（终态 91,700 颗浮面绵密白沫）</span>
-      <span lang="en">1,000 init + 10,000 grown macro-bubbles + 500,000 coupled CO₂ microbubbles (91,700 floating froth)</span>
+      <span lang="zh">1,000 原版 Cirrus-PLIC VOF 主泡 + 10,000 微腔成核长大主泡 + 500,000 耦合微泡（终态 255,804 颗浮面微泡白沫）</span>
+      <span lang="en">1,000 verbatim PLIC-VOF + 10,000 grown macro-bubbles + 500,000 coupled CO₂ microbubbles (255,804 floating froth)</span>
     </div>
     <div class="finding">
-      <strong>510× 连续体积生长</strong>
-      <span lang="zh">杯底微泡晶核（均值 104 µm）上浮对流传质连续长大至 0.77 mm 大泡（零凭空大泡、零尺寸放大）</span>
-      <span lang="en">Continuous ascent volume growth from 104 µm bottom micro-nuclei to 0.77 mm macro-bubbles</span>
+      <strong>940× 连续体积生长</strong>
+      <span lang="zh">锁定 v9.5/v9.6 黏度 (1.80 mPa·s) 与 Tomiyama 曳力下从 116 µm 微泡晶核连续长大至 1.00 mm 原尺寸大泡</span>
+      <span lang="en">Continuous volume growth from 116 µm micro-nuclei to 1.00 mm under locked v9.5/v9.6 Tomiyama drag</span>
     </div>
     <div class="finding">
-      <strong>4,895 泡 / 13,174 隔膜</strong>
-      <span lang="zh">原尺寸（D<sub>max</sub> = 2.47 mm）铺满 60 mm 液面形成 3.11 mm 厚多层 120° 多面体泡沫头</span>
-      <span lang="en">True v9.6 scale (D<sub>max</sub> = 2.47 mm) multi-layer 120° polyhedral head (H = 3.11 mm)</span>
+      <strong>3,337 泡 / 9,748 隔膜</strong>
+      <span lang="zh">零人造旋转（ω = 0）、零尺寸放大（D<sub>max</sub> = 2.44 mm）中空清透 120° 多面体层（H = 3.63 mm）</span>
+      <span lang="en">Zero fake rotation (ω = 0), true v9.6 scale (D<sub>max</sub> = 2.44 mm) hollow 120° polyhedral head</span>
     </div>
     <div class="finding">
-      <strong>6.05e-16</strong>
+      <strong>1.13e-15</strong>
       <span lang="zh">对称供受限制 Kirchhoff 液脊网络 + 二维流形薄膜 + 杯池零代数兜底显式通量三库守恒残差</span>
       <span lang="en">Symmetric Kirchhoff PB + 2D film + cup-pool explicit-flux conservation residual (zero fallback)</span>
     </div>
   </div>
 
   <h2 id="video-sec">
-    <span lang="zh">1. 0–7,200 ms（7.2 s，24 fps）杯底珠链微泡缓缓升起线性长大与多层 120° 多面体白沫双视角视频</span>
-    <span lang="en">1. 0–7,200 ms (7.2 s, 24 fps) Calm Pearl-Chain Ascent, Linear Volume Growth &amp; Multi-Layer 120° Foam Video</span>
+    <span lang="zh">1. 0–2,000 ms（2.0 s，101 帧 @ 15 fps）严格对齐 v9.5/v9.6 水下上浮与液面 120° 多面体白沫双视角视频</span>
+    <span lang="en">1. 0–2,000 ms (2.0 s, 101 Frames @ 15 fps) v9.5/v9.6-Aligned Effervescent Ascent &amp; 120° Polyhedral Foam Video</span>
   </h2>
   <figure class="media">
     <video controls playsinline preload="metadata" poster="./Cup60_511k_Effervescent_Foam_Final_Dual.png" src="./Cup60_511k_Effervescent_Foam_Dual.mp4"></video>
   </figure>
   <p class="caption">
-    <span lang="zh"><strong>视频 1 · 60 mm 啤酒杯 511,000 气泡珠链式缓缓升起连续线性长大与多层非流形泡沫演化（1920×960，144 帧 @ 24 fps，v9.6 纯液体折射光线追踪）：</strong>左栏全杯平视清晰展示 64 个杯底/下壁微腔有节奏地吐出柔顺珠链微泡串，沿整根 52 mm 酒柱缓缓升起并均匀线性膨胀为上层扁球形大泡泡；右栏 48° 杯口俯视展示数千颗原尺寸大泡与浮面微泡安静平顺地增厚排液，构筑通透厚实的 <code>120.0°</code> 多面体啤酒白沫层。</span>
-    <span lang="en"><strong>Video 1 · 0–7.2 s (144 frames @ 24 fps) Dual-View OptiX Render of 511,000 Serenely Rising &amp; Growing Bubbles (1920×960):</strong> Left: full-glass side view showing periodic pearl-chain microbubble trains gently ascending and linearly growing across the 52 mm column; Right: 48° open-rim macro view of the calmly thickening multi-layer 120° polyhedral foam head and creamy 500k micro-foam bed.</span>
+    <span lang="zh"><strong>视频 1 · 严格对齐 v9.5 / v9.6 的 60 mm 啤酒杯 511,000 气泡持续成核长大与 120° 非流形多面体泡沫演化（1920×960，101 帧 @ 15 fps，零人造旋转）：</strong>左栏全杯平视呈现清亮通透的琥珀色酒体中，初始 1,000 颗 Cirrus-PLIC 三维变形 VOF 气泡与 420 个底/壁微腔持续吐出的微泡晶核在三维圆柱 MAC 不可压缩流场耦合下自然蜿蜒上浮并连续长大；右栏 48° 杯口俯视展示气泡抵面后先结成与 <code>v9.6</code> 一致的树枝状中空清透 <code>120.0°</code> 多面体泡沫筏与乳白微泡围领，随后自然汇合铺展为多层泡沫头并持续发生排液、顶帽破膜向心合拢与隔膜并泡。</span>
+    <span lang="en"><strong>Video 1 · 0–2.0 s (101 frames @ 15 fps) Dual-View OptiX Render Strictly Aligned to v9.5/v9.6 (1920×960, Zero Artificial Swirl):</strong> Left: luminous amber beer column resolving verbatim Cirrus-PLIC VOF deformable bubbles alongside continuously nucleated micro-nuclei growing smoothly under Tomiyama drag &amp; 3D MAC incompressible flow; Right: 48° open-rim macro view showing organic dendritic 120° hollow polyhedral rafts and creamy micro-foam collars naturally closing and thickening with active drainage, bursting, and capillary gap-closing.</span>
   </p>
 
   <figure class="media">
-    <a href="./Cup60_511k_Effervescent_Foam_Final_Dual.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Cup60_511k_Effervescent_Foam_Final_Dual.png" alt="Final t = 7200 ms dual-view render of 511,000 calmly growing pearl-chain bubbles and multi-layer 120-deg non-manifold beer foam head"></a>
+    <a href="./Cup60_511k_Effervescent_Foam_Final_Dual.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Cup60_511k_Effervescent_Foam_Final_Dual.png" alt="Final t = 2000 ms dual-view render strictly aligned to v9.5/v9.6"></a>
   </figure>
   <p class="caption">
-    <span lang="zh"><strong>图 1 · <code>t = 7,200 ms (7.2 s)</code> 终态全杯微泡珠链缓升线性长大与顶面厚层多面体白沫双视角高清渲染：</strong>酒柱自下而上呈现柔顺清晰的“杯底微米级晶核珠链 → 中层均匀渐大圆泡串 → 上层扁球大泡 → 顶面多层多面体泡沫与绵密白沫”连续线性尺度过渡，100% 保持 <code>v9.6</code> 清澈液体折射（零漫反射 <code>Diffuse</code>）。</span>
-    <span lang="en"><strong>Figure 1 · Final <code>t = 7,200 ms (7.2 s)</code> High-Resolution Dual View:</strong> Linear vertical size progression from bottom micro-cavity pearl-chain nuclei through mid-column growing streams into upper oblate macro-bubbles feeding a multi-layer 120° polyhedral and creamy micro-foam head.</span>
+    <span lang="zh"><strong>图 1 · <code>t = 2,000 ms (2.0 s)</code> 终态全杯与杯口双视角高清光线追踪渲染：</strong>无任何人为旋涡空洞或生硬竖直算盘珠串；中空透明多面体主泡穹顶（<code>Glass BSDF IOR = 1.09</code>）清晰显露内部 <code>120.0°</code> 弯曲共享隔膜，暖象牙色微泡白沫（<code>IOR = 1.26</code>）严格环绕 Plateau 沟谷停泊而不遮盖透明主泡穹顶。</span>
+    <span lang="en"><strong>Figure 1 · Final <code>t = 2,000 ms (2.0 s)</code> High-Resolution Dual View:</strong> Zero artificial whirlpool hole and zero rigid vertical bead-rods; crystal-clear hollow 120° polyhedral Hero domes remain unburied while ~255,804 creamy microbubbles pack naturally into every Plateau-border valley and rim collar.</span>
   </p>
 
   <h2 id="closeup-sec">
-    <span lang="zh">2. 148 mm 长焦微距多层 120° 多面体共享隔膜特写与杯口六帧生长铺展序列</span>
-    <span lang="en">2. 148 mm-Lens Macro Multi-Layer 120° Polyhedral Septa Gallery &amp; Six-Keyframe Foam Buildup</span>
+    <span lang="zh">2. 148 mm 长焦微距中空 120° 多面体共享隔膜特写与 0–2,000 ms 杯口六帧演化序列</span>
+    <span lang="en">2. 148 mm-Lens Macro Hollow 120° Polyhedral Septa Gallery &amp; Six-Keyframe Meniscus Progression</span>
   </h2>
   <figure class="media">
-    <a href="./Cup60_511k_Effervescent_Foam_Closeup_Gallery.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Cup60_511k_Effervescent_Foam_Closeup_Gallery.png" alt="4-panel 148mm macro close-up of multi-layer 120-deg polyhedral cells and 500k creamy micro-foam"></a>
+    <a href="./Cup60_511k_Effervescent_Foam_Closeup_Gallery.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Cup60_511k_Effervescent_Foam_Closeup_Gallery.png" alt="4-panel 148mm macro close-up of hollow 120-deg polyhedral cells and creamy micro-foam collars"></a>
   </figure>
   <p class="caption">
-    <span lang="zh"><strong>图 2 · 148 mm 长焦微距四帧特写：</strong>原尺寸（<code>R = 0.28–1.20 mm</code>）中空透明薄液膜泡帽（<code>Glass BSDF IOR = 1.09</code>）内部可见零间隙弯曲共享隔膜与 <code>120.0°</code> 精细湿 Plateau 液脊，液脊沟谷间嵌满暖象牙色多重折射微泡白沫（<code>IOR = 1.26</code>）。</span>
-    <span lang="en"><strong>Figure 2 · Four-Panel 148 mm Macro Close-Up Gallery:</strong> True-scale hollow refractive thin-film domes revealing internal curved 120° shared septa and delicate wet Plateau-border valleys filled with creamy <code>IOR = 1.26</code> micro-foam.</span>
+    <span lang="zh"><strong>图 2 · 148 mm 长焦微距四帧特写：</strong>严格保持 <code>v9.6</code> 原始物理气泡尺寸（<code>R = 0.28–1.21 mm</code>）与纯液体折射材质（零漫反射 <code>Diffuse</code>），清晰分辨中空透明薄液膜泡帽、内部零间隙 <code>120.0°</code> 弯曲共享隔膜、动态排液湿 Plateau 液脊以及环绕在液脊沟谷外的多重折射微泡白沫。</span>
+    <span lang="en"><strong>Figure 2 · Four-Panel 148 mm Macro Close-Up Gallery:</strong> True v9.6 physical scale (<code>R = 0.28–1.21 mm</code>) hollow refractive thin-film domes, internal zero-gap curved 120° shared septa, wet Plateau borders, and exterior collar-docked creamy micro-foam.</span>
   </p>
 
   <figure class="media">
-    <a href="./Cup60_511k_Effervescent_Foam_Macro_Progression.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Cup60_511k_Effervescent_Foam_Macro_Progression.png" alt="6-keyframe 48-deg open-rim progression from 0 to 7200 ms"></a>
+    <a href="./Cup60_511k_Effervescent_Foam_Macro_Progression.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Cup60_511k_Effervescent_Foam_Macro_Progression.png" alt="6-keyframe 48-deg open-rim progression from 0 to 2000 ms"></a>
   </figure>
   <p class="caption">
-    <span lang="zh"><strong>图 3 · <code>0 → 7,200 ms (7.2 s)</code> 杯口泡沫层从单层聚拢到安静增厚铺满全杯多层白沫的六帧演化序列：</strong>前期抵面气泡受液面毛细吸引先平顺填满第一层液面，随后缓缓升起长大的后续气泡自下而上轻柔顶起上层胞腔，高保持率缓慢排液，无沸腾翻滚。</span>
-    <span lang="en"><strong>Figure 3 · Six-Keyframe 48° Open-Rim Progression (<code>0 → 7,200 ms</code>):</strong> From an initially bare golden meniscus to calm monolayer capillary clustering, full-disk spreading, and tranquil multi-layer 3D polyhedral &amp; creamy micro-foam thickening.</span>
+    <span lang="zh"><strong>图 3 · <code>0 → 2,000 ms (2.0 s)</code> 杯口泡沫层从清澈金色初场、树枝状单层多面体筏到多层厚白沫的六帧演化序列：</strong>完全由真实三维 MAC 不可压缩流场顶面无散度速度与 Young–Laplace 弯月面毛细吸引驱动（零人造旋转），自然复现从局部多面体浮筏聚拢到全杯丰厚泡沫层的过渡。</span>
+    <span lang="en"><strong>Figure 3 · Six-Keyframe 48° Open-Rim Progression (<code>0 → 2,000 ms</code>):</strong> Driven purely by 3D MAC incompressible top-surface flow and Young–Laplace meniscus capillary attraction (zero artificial rotation), evolving from bare golden beer through v9.6-like dendritic polyhedral rafts into a thick multi-layer foam head.</span>
   </p>
 
   <h2 id="method-sec">
-    <span lang="zh">3. 第一性原理微腔珠链成核、双阻串联线性对流生长方程与两阶段多尺度耦合架构</span>
-    <span lang="en">3. First-Principles Pearl-Chain Nucleation, Two-Resistance Linear Convective Growth &amp; Two-Stage Coupling</span>
+    <span lang="zh">3. v9.5 / v9.6 锁定水下流体力学基线、微腔成核连续体积生长与非流形泡沫排液/破膜方程</span>
+    <span lang="en">3. Locked v9.5 / v9.6 Underwater Hydrodynamics, Continuous Convective Volume Growth &amp; Non-Manifold Foam Equations</span>
   </h2>
   <p>
-    <span lang="zh"><strong>（1）固体壁面微腔周期珠链成核与“麦芽蛋白单分子层 + Higbie 边界层”双阻串联线性体积生长：</strong>所有持续生成的气泡均在杯底与下侧杯壁微腔以微泡晶核 <math><msub><mi>R</mi><mn>0</mn></msub><mo>∈</mo><mo>[</mo><mn>18</mn><mo>,</mo><mn>66</mn><mo>]</mo><mspace width="0.2em"/><mi>μm</mi></math> 按 Liger-Belair 周期珠链节律脱离；界面吸附的麦芽蛋白表面活性剂既赋予气泡 Marangoni 刚性滞止帽拖曳（平缓上浮速度 <math><mn>4.6</mn><mo>→</mo><mn>28.1</mn><mspace width="0.2em"/><mi>mm/s</mi></math>），又以界面传质导率 <math><msub><mi>k</mi><mi>surf</mi></msub></math> 与液相 Higbie 对流传质导率 <math><msub><mi>k</mi><mi>L</mi></msub><mo>=</mo><msub><mi>D</mi><msub><mi>CO</mi><mn>2</mn></msub></msub><mi>Sh</mi><mo>/</mo><mo>(</mo><mn>2</mn><mi>R</mi><mo>)</mo></math> 串联消除 <math><mi>R</mi><mo>→</mo><mn>0</mn></math> 底部奇异暴胀，使气泡直径 <math><mn>2</mn><mi>R</mi><mo>(</mo><mi>y</mi><mo>)</mo></math> 沿整根 <math><mn>52</mn><mspace width="0.2em"/><mi>mm</mi></math> 酒柱均匀线性长大：</span>
-    <span lang="en"><strong>(1) Periodic Micro-Cavity Pearl-Chain Nucleation &amp; Two-Resistance Surfactant + Higbie Linear Volume Growth:</strong> Every newly generated bubble detaches periodically at micro-scale <math><msub><mi>R</mi><mn>0</mn></msub><mo>∈</mo><mo>[</mo><mn>18</mn><mo>,</mo><mn>66</mn><mo>]</mo><mspace width="0.2em"/><mi>μm</mi></math>; adsorbed malt-protein surfactants both immobilize the interface into a calm rigid-cap ascent (<math><mn>4.6</mn><mo>→</mo><mn>28.1</mn><mspace width="0.2em"/><mi>mm/s</mi></math>) and couple monolayer conductance <math><msub><mi>k</mi><mi>surf</mi></msub></math> in series with Higbie liquid-side <math><msub><mi>k</mi><mi>L</mi></msub></math>, eliminating bottom <math><mn>1</mn><mo>/</mo><mi>R</mi></math> blowup and yielding smooth linear radial growth across all <math><mn>52</mn><mspace width="0.2em"/><mi>mm</mi></math>:</span>
+    <span lang="zh"><strong>（1）锁定的 v9.5 / v9.6 三维圆柱交错 MAC 不可压缩流场与 Tomiyama 气泡上浮动力学：</strong>水下液相严格采用原版啤酒物性（<math><msub><mi>ρ</mi><mi>L</mi></msub><mo>=</mo><mn>1005</mn><mspace width="0.2em"/><mi>kg</mi><mo>/</mo><msup><mi>m</mi><mn>3</mn></msup></math>、<math><msub><mi>μ</mi><mi>L</mi></msub><mo>=</mo><mn>1.80</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width="0.2em"/><mi>Pa</mi><mo>⋅</mo><mi>s</mi></math>、<math><mi>σ</mi><mo>=</mo><mn>0.048</mn><mspace width="0.2em"/><mi>N/m</mi></math>），在 <math><mn>66</mn><mo>×</mo><mn>56</mn><mo>×</mo><mn>66</mn></math> 各向同性圆柱交错 MAC 网格上求解受全部上浮气泡浮力–曳力双向动量反力驱动的不可压缩 Navier–Stokes 方程（<math><mo>∇</mo><mo>⋅</mo><mi mathvariant="bold">u</mi><mo>=</mo><mn>0</mn></math>，无任何非物理人造旋转 <math><mi>ω</mi><mo>≡</mo><mn>0</mn></math>）；初始 <code>1,000</code> 颗气泡直接采用 <code>v9.6</code> 原版 Cirrus-PLIC 三维变形 VOF 网格与轨迹，所有持续成核的主脉络气泡与 <code>500,000</code> 颗微泡均严格按 <code>veil_cup60_r1_mvof_gpu.cu</code> 原版 Tomiyama (1998) 污染曳力与流体加速度附加质量推进：</span>
+    <span lang="en"><strong>(1) Locked v9.5 / v9.6 3D Cylindrical Staggered MAC Incompressible Flow &amp; Tomiyama Ascent:</strong> Underwater beer properties are strictly locked (<math><msub><mi>ρ</mi><mi>L</mi></msub><mo>=</mo><mn>1005</mn><mspace width="0.2em"/><mi>kg</mi><mo>/</mo><msup><mi>m</mi><mn>3</mn></msup></math>, <math><msub><mi>μ</mi><mi>L</mi></msub><mo>=</mo><mn>1.80</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width="0.2em"/><mi>Pa</mi><mo>⋅</mo><mi>s</mi></math>, <math><mi>σ</mi><mo>=</mo><mn>0.048</mn><mspace width="0.2em"/><mi>N/m</mi></math>) on a <math><mn>66</mn><mo>×</mo><mn>56</mn><mo>×</mo><mn>66</mn></math> staggered cylindrical MAC Navier–Stokes grid (<math><mo>∇</mo><mo>⋅</mo><mi mathvariant="bold">u</mi><mo>=</mo><mn>0</mn></math>, <math><mi>ω</mi><mo>≡</mo><mn>0</mn></math>) coupled two-way to all rising bubbles; initial <code>1,000</code> bubbles retain verbatim <code>v9.6</code> Cirrus-PLIC VOF 3D meshes while all nucleated bubbles obey verbatim Tomiyama (1998) drag and fluid-acceleration added-mass:</span>
   </p>
   <div class="equation">
     <math display="block">
-      <mfrac><mrow><mi>d</mi><msub><mi>n</mi><mi>i</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
-      <mo>=</mo><mn>4</mn><mi>π</mi><msubsup><mi>R</mi><mi>i</mi><mn>2</mn></msubsup>
-      <mrow><mo>(</mo><mfrac><mrow><msub><mi>k</mi><mrow><mi>L</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>k</mi><mi>surf</mi></msub></mrow><mrow><msub><mi>k</mi><mrow><mi>L</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>k</mi><mi>surf</mi></msub></mrow></mfrac><mo>)</mo></mrow>
-      <mi>Δ</mi><msub><mi>C</mi><mi>i</mi></msub>
-      <mo>,</mo><mspace width="1.3em"/>
-      <msub><mi>V</mi><mi>i</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo>
-      <mo>=</mo><mfrac><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mi>ℛ</mi><mi>T</mi></mrow><mrow><msub><mi>p</mi><mi>atm</mi></msub><mo>+</mo><msub><mi>ρ</mi><mi>L</mi></msub><mi>g</mi><mo>(</mo><msub><mi>H</mi><mi>liq</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo>)</mo><mo>+</mo><mn>2</mn><mi>σ</mi><mo>/</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></mfrac>
+      <msub><mi>C</mi><mi>D</mi></msub><mo>=</mo>
+      <mi>max</mi><mspace width="-0.15em"/><mrow><mo>[</mo><mi>min</mi><mspace width="-0.15em"/><mrow><mo>(</mo><mfrac><mn>24</mn><mi>Re</mi></mfrac><mo>(</mo><mn>1</mn><mo>+</mo><mn>0.15</mn><msup><mi>Re</mi><mn>0.687</mn></msup><mo>)</mo><mo>,</mo><mfrac><mn>72</mn><mi>Re</mi></mfrac><mo>)</mo></mrow><mo>,</mo><mfrac><mn>8</mn><mn>3</mn></mfrac><mfrac><mi>Eo</mi><mrow><mi>Eo</mi><mo>+</mo><mn>4</mn></mrow></mfrac><mo>]</mo></mrow>
+      <mo>,</mo><mspace width="1.2em"/>
+      <mo>∇</mo><mo>⋅</mo><msub><mi mathvariant="bold">u</mi><mi>MAC</mi></msub><mo>=</mo><mn>0</mn>
     </math>
     <span class="eq-num">(1)</span>
   </div>
 
   <p>
-    <span lang="zh"><strong>（2）浮面泡沫层动态流变、Mode-I 外露顶帽破膜弹坑聚拢与 Mode-II 隔膜并泡 T1 重排：</strong>浮于液面的多面体主泡与微泡白沫并非静止冻结，而是同步受水下上升羽流顶面辐散外流与全杯慢旋剪切驱动，持续发生漂移碰撞与 Cheerios 毛细吸引聚团；随着二维流形薄膜排液减薄至临界黑膜厚度 <math><msub><mi>h</mi><mi>crit</mi></msub><mo>=</mo><mn>148</mn><mspace width="0.2em"/><mi>nm</mi></math>，全程共触发 <strong><code>554</code> 次外露顶帽破膜（Mode-I）</strong>与 <strong><code>824</code> 次内部共享隔膜并泡（Mode-II）</strong>，膜液按局部 Taylor-Culick 显式通量精确回缩入邻接 Plateau 液脊，并在黏弹性毛细松弛时间 <math><msub><mi>τ</mi><mi>reb</mi></msub><mo>=</mo><mn>150</mn><mspace width="0.2em"/><mi>ms</mi></math> 内拉拽周围多面体胞腔与微泡白沫向心闭合破膜空腔、触发 T1 拓扑换邻并重新圆化/多面体化。</span>
-    <span lang="en"><strong>(2) Living Surface-Foam Rheology, Mode-I Top-Cap Bursting &amp; Mode-II Coalescence T1 Rearrangement:</strong> Floating polyhedral cells and creamy micro-foam glide, shear, and cluster under coherent sub-meniscus plume outflow and gentle swirl; as curved lamellae drain to <math><msub><mi>h</mi><mi>crit</mi></msub><mo>=</mo><mn>148</mn><mspace width="0.2em"/><mi>nm</mi></math>, the foam undergoes <strong><code>554</code> exterior top-cap bursts (Mode-I)</strong> and <strong><code>824</code> internal septum coalescences (Mode-II)</strong> with local Taylor-Culick liquid retraction and multi-frame (<math><msub><mi>τ</mi><mi>reb</mi></msub><mo>=</mo><mn>150</mn><mspace width="0.2em"/><mi>ms</mi></math>) inward capillary gap-closing &amp; T1 re-faceting.</span>
+    <span lang="zh"><strong>（2）420 个底/壁微腔持续成核与全柱均匀对流传质体积生长：</strong>所有新生成的 <code>10,000</code> 颗主脉络气泡与 <code>460,000</code> 颗新生微泡均以微米级微泡晶核 <math><msub><mi>R</mi><mn>0</mn></msub><mo>∈</mo><mo>[</mo><mn>22</mn><mo>,</mo><mn>68</mn><mo>]</mo><mspace width="0.2em"/><mi>μm</mi></math> 脱离，界面吸附单分子层传质导率 <math><msub><mi>k</mi><mi>surf</mi></msub><mo>(</mo><msub><mi>u</mi><mi>rel</mi></msub><mo>)</mo></math> 与液相边界层 <math><msub><mi>k</mi><mi>L</mi></msub><mo>=</mo><msub><mi>D</mi><msub><mi>CO</mi><mn>2</mn></msub></msub><mi>Sh</mi><mo>/</mo><mo>(</mo><mn>2</mn><mi>R</mi><mo>)</mo></math> 串联消除底部 <math><mn>1</mn><mo>/</mo><mi>R</mi></math> 暴胀，使上升气泡在原版 Tomiyama 升速下沿 <math><mn>0</mn><mo>→</mo><mn>52</mn><mspace width="0.2em"/><mi>mm</mi></math> 平滑连续长大至 <code>v9.6</code> 原版半径分布（<math><mi>R</mi><mo>≤</mo><mn>1.21</mn><mspace width="0.2em"/><mi>mm</mi></math>）：</span>
+    <span lang="en"><strong>(2) Distributed 420-Cavity Nucleation &amp; Smooth Whole-Column Convective Volume Growth:</strong> Newly generated bubbles detach at micro-scale <math><msub><mi>R</mi><mn>0</mn></msub><mo>∈</mo><mo>[</mo><mn>22</mn><mo>,</mo><mn>68</mn><mo>]</mo><mspace width="0.2em"/><mi>μm</mi></math> and grow continuously via series-coupled monolayer conductance <math><msub><mi>k</mi><mi>surf</mi></msub><mo>(</mo><msub><mi>u</mi><mi>rel</mi></msub><mo>)</mo></math> and convective Sherwood <math><msub><mi>k</mi><mi>L</mi></msub></math> across all <math><mn>52</mn><mspace width="0.2em"/><mi>mm</mi></math> into true <code>v9.6</code> radii (<math><mi>R</mi><mo>≤</mo><mn>1.21</mn><mspace width="0.2em"/><mi>mm</mi></math>):</span>
   </p>
+  <div class="equation">
+    <math display="block">
+      <mfrac><mrow><mi>d</mi><msub><mi>n</mi><mi>i</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+      <mo>=</mo><mn>4</mn><mi>π</mi><msubsup><mi>R</mi><mi>i</mi><mn>2</mn></msubsup>
+      <mrow><mo>(</mo><mfrac><mrow><msub><mi>k</mi><mrow><mi>L</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>k</mi><mi>surf</mi></msub><mo>(</mo><msub><mi>u</mi><mrow><mi>rel</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow><mrow><msub><mi>k</mi><mrow><mi>L</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>k</mi><mi>surf</mi></msub><mo>(</mo><msub><mi>u</mi><mrow><mi>rel</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac><mo>)</mo></mrow>
+      <mi>Δ</mi><msub><mi>C</mi><mi>i</mi></msub>
+      <mo>,</mo><mspace width="1.3em"/>
+      <msub><mi>V</mi><mi>i</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo>
+      <mo>=</mo><mfrac><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mi>ℛ</mi><mi>T</mi></mrow><mrow><msub><mi>p</mi><mi>atm</mi></msub><mo>+</mo><msub><mi>ρ</mi><mi>L</mi></msub><mi>g</mi><mo>(</mo><msub><mi>H</mi><mi>liq</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo>)</mo><mo>+</mo><mn>2</mn><mi>σ</mi><mo>/</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></mfrac>
+    </math>
+    <span class="eq-num">(2)</span>
+  </div>
 
   <p>
-    <span lang="zh"><strong>（3）两阶段尺度分离单向耦合 + 微泡群全双向相互作用：</strong>鉴于单个微泡与大泡泡的体积比 <math><msup><mrow><mo>(</mo><msub><mi>R</mi><mi>m</mi></msub><mo>/</mo><msub><mi>R</mi><mi>H</mi></msub><mo>)</mo></mrow><mn>3</mn></msup><mo>∼</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math>，第一阶段独立解算 <code>11,000</code> 颗连续长大主泡的三维多层非流形 <code>120°</code> 多面体几何松弛及对称供受限制 Kirchhoff 薄膜–液脊–杯池显式通量守恒排液；第二阶段在 CUDA 上并行推进 <code>500,000</code> 颗生长微泡——既受第一阶段大泡泡水下尾流卷吸、液面 <code>64×64</code> 分箱 Plateau 沟谷毛细吸引与主泡破膜弹坑向心吸力的单向驱动，又通过三维 <code>48×64×48</code> 自生浮力羽流场、<code>80×96×80</code> 水下碰撞聚并哈希与液面 <code>512×512</code> 毛细吸引/排斥/破膜聚并哈希完整解析微泡与微泡之间的双向耦合。</span>
-    <span lang="en"><strong>(3) Two-Stage Scale Separation (<code>Macro → Micro</code> One-Way + <code>Micro ↔ Micro</code> Two-Way):</strong> Exploiting <math><msup><mrow><mo>(</mo><msub><mi>R</mi><mi>m</mi></msub><mo>/</mo><msub><mi>R</mi><mi>H</mi></msub><mo>)</mo></mrow><mn>3</mn></msup><mo>∼</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math>, Stage 1 solves all <code>11,000</code> growing macro-bubbles and their 3D multi-layer 120° non-manifold foam drainage &amp; rupture under strict symmetric Kirchhoff explicit-flux conservation; Stage 2 evolves <code>500,000</code> growing microbubbles on CUDA under one-way macro-wake/meniscus/crater forcing plus full two-way <code>Micro ↔ Micro</code> 3D collective plume buoyancy, <code>80×96×80</code> underwater collision coalescence, and <code>512×512</code> free-surface capillary/steric/coalescence dynamics.</span>
+    <span lang="zh"><strong>（3）自由液面非流形 120° 多面体拓扑、显式通量守恒排液、破膜合拢与两阶段多尺度耦合：</strong>浮面主泡在 GPU Top-4 Apollonius–Laguerre 非流形 MMMT 与无矩阵 Brakke Surface Evolver 松弛下形成严格水密的零间隙 <code>120.0°</code> 共享隔膜复形，在每张弯曲泡帽/隔膜与一维 Plateau 液脊网络上求解对称供受限制 Kirchhoff 显式通量排液（全程触发 <strong><code>1,916</code> 次外露顶帽破膜向心毛细合拢</strong>与 <strong><code>1,777</code> 次内部隔膜并泡重圆化</strong>，三库守恒残差 <code>1.13e-15</code>）；第二阶段 <code>500,000</code> 颗微泡受第一阶段大泡尾流/弯月面/破膜弹坑单向驱动，并通过三维 MAC 浮力反力、<code>80×96×80</code> 水下碰撞聚并哈希与液面 <code>512×512</code> 毛细吸引/排斥/聚并哈希完整解析微泡间双向耦合，严格停泊于外露多面体穹顶的 Plateau 液脊围领外侧。</span>
+    <span lang="en"><strong>(3) Free-Surface 120° Non-Manifold Topology, Kirchhoff Explicit-Flux Drainage, Rupture Gap-Closing &amp; Two-Stage Coupling:</strong> Surfacing macro-bubbles relax via GPU Top-4 MMMT and matrix-free Brakke Surface Evolver into watertight zero-gap <code>120.0°</code> polyhedral cells coupled to symmetric donor-receiver Kirchhoff film/Plateau-border drainage (executing <strong><code>1,916</code> Mode-I top-cap bursts</strong> with radial crater gap-closing and <strong><code>1,777</code> Mode-II coalescences</strong>, residual <code>1.13e-15</code>), while Stage-2 evolves <code>500,000</code> microbubbles under one-way macro forcing plus full two-way <code>Micro ↔ Micro</code> 3D MAC buoyancy, underwater collision coalescence, and <code>512×512</code> surface capillary/steric/coalescence dynamics docked cleanly around Hero collars.</span>
   </p>
 
   <h3>
-    <span lang="zh">3.1 水下 0 → 52 mm 酒柱内新生成气泡直径与体积连续生长实测剖面</span>
-    <span lang="en">3.1 Measured Underwater Continuous Diameter &amp; Volume Growth Profile Across y = 0 → 52 mm</span>
+    <span lang="zh">3.1 锁定 v9.5/v9.6 物性下 0 → 52 mm 酒柱内新生成气泡直径、升速与体积连续生长实测剖面</span>
+    <span lang="en">3.1 Measured Underwater Continuous Diameter, Tomiyama Rise Speed &amp; Volume Growth Across y = 0 → 52 mm</span>
   </h3>
   <div class="table-scroll">
     <table>
@@ -263,46 +272,46 @@
           <th><span lang="zh">拉格朗日穿越气泡数</span><span lang="en">Lagrangian Crossing Count</span></th>
           <th><span lang="zh">平均气泡直径 2R(y)</span><span lang="en">Mean Diameter 2R(y)</span></th>
           <th><span lang="zh">四分位直径区间 [Q25, Q75]</span><span lang="en">Interquartile Band [Q25, Q75]</span></th>
-          <th><span lang="zh">平缓上浮速度 v<sub>y</sub>(y)</span><span lang="en">Calm Rise Speed v<sub>y</sub>(y)</span></th>
+          <th><span lang="zh">v9.5/v9.6 物理升速 v<sub>y</sub>(y)</span><span lang="en">v9.5/v9.6 Rise Speed v<sub>y</sub>(y)</span></th>
           <th><span lang="zh">相对脱离晶核体积膨胀 V(y)/V<sub>0</sub></span><span lang="en">Volume Expansion V(y)/V<sub>0</sub></span></th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class='mono'>0.8 mm (Cavity Birth)</td><td class='mono'>10,000</td><td class='mono'>0.104 mm</td><td class='mono'>[0.090, 0.118] mm</td><td class='mono'>3.8 mm/s</td><td class='mono'>1.0×</td></tr>
-        <tr><td class='mono'>3.2 mm</td><td class='mono'>9,064</td><td class='mono'>0.104 mm</td><td class='mono'>[0.090, 0.118] mm</td><td class='mono'>4.5 mm/s</td><td class='mono'>1.0×</td></tr>
-<tr><td class='mono'>9.8 mm</td><td class='mono'>8,927</td><td class='mono'>0.178 mm</td><td class='mono'>[0.158, 0.207] mm</td><td class='mono'>7.5 mm/s</td><td class='mono'>6.1×</td></tr>
-<tr><td class='mono'>16.2 mm</td><td class='mono'>7,995</td><td class='mono'>0.285 mm</td><td class='mono'>[0.248, 0.325] mm</td><td class='mono'>11.9 mm/s</td><td class='mono'>24.9×</td></tr>
-<tr><td class='mono'>22.8 mm</td><td class='mono'>7,334</td><td class='mono'>0.387 mm</td><td class='mono'>[0.340, 0.434] mm</td><td class='mono'>16.6 mm/s</td><td class='mono'>62.4×</td></tr>
-<tr><td class='mono'>29.2 mm</td><td class='mono'>6,853</td><td class='mono'>0.483 mm</td><td class='mono'>[0.426, 0.540] mm</td><td class='mono'>20.6 mm/s</td><td class='mono'>122.2×</td></tr>
-<tr><td class='mono'>35.8 mm</td><td class='mono'>6,433</td><td class='mono'>0.574 mm</td><td class='mono'>[0.501, 0.647] mm</td><td class='mono'>24.0 mm/s</td><td class='mono'>206.3×</td></tr>
-<tr><td class='mono'>42.2 mm</td><td class='mono'>6,039</td><td class='mono'>0.651 mm</td><td class='mono'>[0.560, 0.743] mm</td><td class='mono'>26.7 mm/s</td><td class='mono'>303.0×</td></tr>
-<tr><td class='mono'>48.8 mm</td><td class='mono'>5,722</td><td class='mono'>0.716 mm</td><td class='mono'>[0.607, 0.827] mm</td><td class='mono'>28.1 mm/s</td><td class='mono'>407.6×</td></tr>
+        <tr><td class='mono'>0.9 mm (Cavity Birth)</td><td class='mono'>10,000</td><td class='mono'>0.116 mm</td><td class='mono'>[0.094, 0.122] mm</td><td class='mono'>12.5 mm/s</td><td class='mono'>1.0×</td></tr>
+        <tr><td class='mono'>3.2 mm</td><td class='mono'>8,021</td><td class='mono'>0.117 mm</td><td class='mono'>[0.103, 0.131] mm</td><td class='mono'>3.6 mm/s</td><td class='mono'>1.0×</td></tr>
+<tr><td class='mono'>9.8 mm</td><td class='mono'>8,084</td><td class='mono'>0.425 mm</td><td class='mono'>[0.400, 0.516] mm</td><td class='mono'>36.0 mm/s</td><td class='mono'>70.4×</td></tr>
+<tr><td class='mono'>16.2 mm</td><td class='mono'>8,433</td><td class='mono'>0.582 mm</td><td class='mono'>[0.525, 0.726] mm</td><td class='mono'>60.5 mm/s</td><td class='mono'>188.6×</td></tr>
+<tr><td class='mono'>22.8 mm</td><td class='mono'>7,900</td><td class='mono'>0.731 mm</td><td class='mono'>[0.598, 0.872] mm</td><td class='mono'>82.5 mm/s</td><td class='mono'>333.5×</td></tr>
+<tr><td class='mono'>29.2 mm</td><td class='mono'>7,539</td><td class='mono'>0.824 mm</td><td class='mono'>[0.648, 0.986] mm</td><td class='mono'>97.5 mm/s</td><td class='mono'>477.1×</td></tr>
+<tr><td class='mono'>35.8 mm</td><td class='mono'>7,222</td><td class='mono'>0.887 mm</td><td class='mono'>[0.676, 1.076] mm</td><td class='mono'>107.8 mm/s</td><td class='mono'>609.6×</td></tr>
+<tr><td class='mono'>42.2 mm</td><td class='mono'>6,905</td><td class='mono'>0.935 mm</td><td class='mono'>[0.694, 1.154] mm</td><td class='mono'>115.6 mm/s</td><td class='mono'>733.7×</td></tr>
+<tr><td class='mono'>48.8 mm</td><td class='mono'>6,564</td><td class='mono'>0.971 mm</td><td class='mono'>[0.704, 1.218] mm</td><td class='mono'>118.9 mm/s</td><td class='mono'>845.5×</td></tr>
       </tbody>
     </table>
   </div>
 
   <h2 id="verif-sec">
-    <span lang="zh">4. 六联定量物理验证（水下连续体积生长曲线、全杯多层非流形切片与 10⁻¹⁵ 显式通量守恒）</span>
-    <span lang="en">4. Six-Panel Quantitative Verification: Continuous Volume Growth, Full-Cup Multi-Layer Slices &amp; 10⁻¹⁵ Conservation</span>
+    <span lang="zh">4. 六联定量物理验证（水下连续体积生长曲线、全杯非流形切片与 10⁻¹⁵ 显式通量守恒）</span>
+    <span lang="en">4. Six-Panel Quantitative Verification: Continuous Volume Growth, Full-Cup Non-Manifold Slices &amp; 10⁻¹⁵ Conservation</span>
   </h2>
   <figure class="media">
     <a href="./Cup60_511k_Effervescent_Foam_Verification.png" target="_blank" title="点击在新标签页打开高清原图"><img src="./Cup60_511k_Effervescent_Foam_Verification.png" alt="6-panel quantitative verification of underwater micro-to-macro volume growth, full-cup multi-layer polyhedral slices, and explicit-flux conservation"></a>
   </figure>
   <p class="caption">
-    <span lang="zh"><strong>图 4 · 511,000 气泡珠链缓升线性生长与多层非流形泡沫六联定量验证：</strong><code>(a)</code> 水下 <code>0 → 52 mm</code> 上浮高度上气泡直径 <math><mn>2</mn><mi>R</mi><mo>(</mo><mi>y</mi><mo>)</mo></math> 均匀线性生长与体积膨胀比 <math><mi>V</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>/</mo><msub><mi>V</mi><mn>0</mn></msub></math> 实测拉格朗日穿越曲线（零底部奇异暴胀）；<code>(b)–(c)</code> <code>t = 7.2 s</code> 全杯水平截面与 1:1 等比例多层竖直截面膜厚分布；<code>(d)</code> 薄膜–液脊–杯池三库显式通量液量交换；<code>(e)</code> 主脉络多面体胞腔与 50 万微泡白沫及微泡–微泡聚并演化；<code>(f)</code> 机器精度显式通量三库残差（全程 <math><mo>≤</mo><mrow><mn>6.05e-16</mn></mrow></math>）与泡沫层平顺增厚曲线 · <a href="./Cup60_511k_Effervescent_Foam_Verification.pdf" target="_blank">Vector PDF ↗</a> · <a href="./cup_nonmanifold_foam_summary.json" target="_blank">JSON Ledger ↗</a>。</span>
-    <span lang="en"><strong>Figure 4 · Six-Panel Quantitative Verification:</strong> <code>(a)</code> Measured Lagrangian linear bubble diameter growth <math><mn>2</mn><mi>R</mi><mo>(</mo><mi>y</mi><mo>)</mo></math> and volume expansion <math><mi>V</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>/</mo><msub><mi>V</mi><mn>0</mn></msub></math> across <code>0 → 52 mm</code>; <code>(b)–(c)</code> 1:1-scale horizontal and vertical multi-layer non-manifold slices at <code>t = 7.2 s</code>; <code>(d)</code> explicit-flux three-reservoir liquid budget; <code>(e)</code> two-stage macro/micro population and coalescence evolution; <code>(f)</code> machine-precision explicit-flux residual (<math><mo>≤</mo><mrow><mn>6.05e-16</mn></mrow></math>) and multi-layer foam height · <a href="./Cup60_511k_Effervescent_Foam_Verification.pdf" target="_blank">Vector PDF ↗</a> · <a href="./cup_nonmanifold_foam_summary.json" target="_blank">JSON Ledger ↗</a>.</span>
+    <span lang="zh"><strong>图 4 · v9.5/v9.6 严格对齐 511,000 气泡生长与非流形泡沫六联定量验证：</strong><code>(a)</code> 水下 <code>0 → 52 mm</code> 上浮高度上气泡直径 <math><mn>2</mn><mi>R</mi><mo>(</mo><mi>y</mi><mo>)</mo></math> 平滑生长与体积膨胀比 <math><mi>V</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>/</mo><msub><mi>V</mi><mn>0</mn></msub></math> 实测拉格朗日穿越曲线；<code>(b)–(c)</code> <code>t = 2.0 s</code> 全杯水平截面与 1:1 等比例竖直截面膜厚分布；<code>(d)</code> 薄膜–液脊–杯池三库显式通量液量交换；<code>(e)</code> 主脉络多面体胞腔与 50 万微泡白沫及微泡–微泡聚并演化；<code>(f)</code> 机器精度显式通量三库残差（全程 <math><mo>≤</mo><mrow><mn>1.13e-15</mn></mrow></math>）与泡沫层增厚曲线 · <a href="./Cup60_511k_Effervescent_Foam_Verification.pdf" target="_blank">Vector PDF ↗</a> · <a href="./cup_nonmanifold_foam_summary.json" target="_blank">JSON Ledger ↗</a>。</span>
+    <span lang="en"><strong>Figure 4 · Six-Panel Quantitative Verification:</strong> <code>(a)</code> Measured Lagrangian bubble diameter growth <math><mn>2</mn><mi>R</mi><mo>(</mo><mi>y</mi><mo>)</mo></math> and volume expansion <math><mi>V</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>/</mo><msub><mi>V</mi><mn>0</mn></msub></math> across <code>0 → 52 mm</code>; <code>(b)–(c)</code> 1:1-scale horizontal and vertical non-manifold slices at <code>t = 2.0 s</code>; <code>(d)</code> explicit-flux three-reservoir liquid budget; <code>(e)</code> two-stage macro/micro population and coalescence evolution; <code>(f)</code> machine-precision explicit-flux residual (<math><mo>≤</mo><mrow><mn>1.13e-15</mn></mrow></math>) and foam height · <a href="./Cup60_511k_Effervescent_Foam_Verification.pdf" target="_blank">Vector PDF ↗</a> · <a href="./cup_nonmanifold_foam_summary.json" target="_blank">JSON Ledger ↗</a>.</span>
   </p>
 
   <h3>
-    <span lang="zh">4.1 0–7,200 ms（7.2 s，144 帧 @ 24 fps）两阶段 511,000 气泡全周期定量台账</span>
-    <span lang="en">4.1 0–7,200 ms (7.2 s, 144 Frames @ 24 fps) Two-Stage 511,000-Bubble Telemetry Ledger</span>
+    <span lang="zh">4.1 0–2,000 ms（2.0 s，101 帧 @ 15 fps）两阶段 511,000 气泡全周期定量台账</span>
+    <span lang="en">4.1 0–2,000 ms (2.0 s, 101 Frames @ 15 fps) Two-Stage 511,000-Bubble Telemetry Ledger</span>
   </h3>
   <div class="table-scroll">
     <table>
       <thead>
         <tr>
           <th>t</th>
-          <th><span lang="zh">累计成核 / 在途长大主泡</span><span lang="en">Nucleated / Rising Macro</span></th>
+          <th><span lang="zh">累计成核 / 水下在途主泡</span><span lang="en">Nucleated / Submerged Macro</span></th>
           <th><span lang="zh">多面体主泡 (共享隔膜)</span><span lang="en">Polyhedral Cells (Septa)</span></th>
           <th>H<sub>foam</sub></th>
           <th><span lang="zh">浮面 / 上浮微泡 (500k)</span><span lang="en">Floating / Rising Micro</span></th>
@@ -313,21 +322,21 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td class='mono'>0 ms</td><td class='mono'>0 / 880</td><td class='mono'>0 (0)</td><td class='mono'>0.00 mm</td><td class='mono'>0 / 25,000</td><td class='mono'>0 / 0</td><td class='mono'>0</td><td class='mono'>0.000 / 0.000 mm³</td><td class='mono'>+0.00e+00</td></tr>
-<tr><td class='mono'>1208 ms</td><td class='mono'>1,677 / 1,951</td><td class='mono'>418 (890)</td><td class='mono'>2.45 mm</td><td class='mono'>2,082 / 99,756</td><td class='mono'>110 / 78</td><td class='mono'>986</td><td class='mono'>0.285 / 0.279 mm³</td><td class='mono'>-3.11e-16</td></tr>
-<tr><td class='mono'>2417 ms</td><td class='mono'>3,354 / 3,368</td><td class='mono'>438 (1,299)</td><td class='mono'>3.04 mm</td><td class='mono'>7,927 / 167,978</td><td class='mono'>254 / 174</td><td class='mono'>10,048</td><td class='mono'>0.126 / 0.447 mm³</td><td class='mono'>-7.96e-17</td></tr>
-<tr><td class='mono'>3625 ms</td><td class='mono'>5,029 / 4,518</td><td class='mono'>723 (2,644)</td><td class='mono'>3.27 mm</td><td class='mono'>21,931 / 211,804</td><td class='mono'>398 / 270</td><td class='mono'>26,705</td><td class='mono'>0.354 / 0.864 mm³</td><td class='mono'>-2.76e-16</td></tr>
-<tr><td class='mono'>4834 ms</td><td class='mono'>6,710 / 4,614</td><td class='mono'>2,068 (8,577)</td><td class='mono'>3.39 mm</td><td class='mono'>41,432 / 237,630</td><td class='mono'>542 / 366</td><td class='mono'>45,431</td><td class='mono'>0.631 / 2.185 mm³</td><td class='mono'>+2.46e-16</td></tr>
-<tr><td class='mono'>6042 ms</td><td class='mono'>8,388 / 4,613</td><td class='mono'>3,507 (12,110)</td><td class='mono'>2.94 mm</td><td class='mono'>75,845 / 235,545</td><td class='mono'>686 / 462</td><td class='mono'>64,272</td><td class='mono'>0.687 / 2.941 mm³</td><td class='mono'>+3.80e-16</td></tr>
-<tr><td class='mono'>7200 ms</td><td class='mono'>10,000 / 4,607</td><td class='mono'>4,895 (13,174)</td><td class='mono'>3.11 mm</td><td class='mono'>91,700 / 234,007</td><td class='mono'>824 / 554</td><td class='mono'>81,752</td><td class='mono'>0.581 / 2.949 mm³</td><td class='mono'>-8.34e-17</td></tr>
+        <tr><td class='mono'>0 ms</td><td class='mono'>0 / 880</td><td class='mono'>0 (0)</td><td class='mono'>0.00 mm</td><td class='mono'>0 / 36,000</td><td class='mono'>0 / 0</td><td class='mono'>0</td><td class='mono'>0.000 / 0.000 mm³</td><td class='mono'>+0.00e+00</td></tr>
+<tr><td class='mono'>320 ms</td><td class='mono'>1,602 / 2,250</td><td class='mono'>201 (184)</td><td class='mono'>2.20 mm</td><td class='mono'>7,523 / 96,678</td><td class='mono'>22 / 9</td><td class='mono'>2,367</td><td class='mono'>0.439 / 0.063 mm³</td><td class='mono'>+1.13e-15</td></tr>
+<tr><td class='mono'>660 ms</td><td class='mono'>3,214 / 3,632</td><td class='mono'>317 (471)</td><td class='mono'>2.19 mm</td><td class='mono'>50,365 / 118,099</td><td class='mono'>85 / 60</td><td class='mono'>11,507</td><td class='mono'>0.445 / 0.249 mm³</td><td class='mono'>+3.06e-16</td></tr>
+<tr><td class='mono'>1000 ms</td><td class='mono'>4,988 / 4,203</td><td class='mono'>1,210 (3,683)</td><td class='mono'>3.10 mm</td><td class='mono'>107,205 / 114,923</td><td class='mono'>268 / 187</td><td class='mono'>20,285</td><td class='mono'>2.213 / 1.800 mm³</td><td class='mono'>+7.66e-17</td></tr>
+<tr><td class='mono'>1340 ms</td><td class='mono'>6,704 / 4,102</td><td class='mono'>2,098 (5,109)</td><td class='mono'>2.89 mm</td><td class='mono'>157,632 / 119,744</td><td class='mono'>721 / 663</td><td class='mono'>28,054</td><td class='mono'>1.833 / 2.045 mm³</td><td class='mono'>+8.13e-16</td></tr>
+<tr><td class='mono'>1680 ms</td><td class='mono'>8,380 / 3,861</td><td class='mono'>2,826 (7,343)</td><td class='mono'>3.04 mm</td><td class='mono'>206,585 / 125,296</td><td class='mono'>1265 / 1308</td><td class='mono'>35,559</td><td class='mono'>1.737 / 3.118 mm³</td><td class='mono'>+7.81e-16</td></tr>
+<tr><td class='mono'>2000 ms</td><td class='mono'>10,000 / 3,850</td><td class='mono'>3,337 (9,748)</td><td class='mono'>3.63 mm</td><td class='mono'>255,804 / 127,136</td><td class='mono'>1777 / 1916</td><td class='mono'>42,580</td><td class='mono'>1.583 / 4.488 mm³</td><td class='mono'>+7.66e-16</td></tr>
       </tbody>
     </table>
   </div>
 </main>
 
 <footer>
-  <span lang="zh">VEIL 多尺度液膜与非流形泡沫研究归档 · 511,000 气泡微腔成核连续生长与两阶段 CUDA 耦合求解 · RTX 5090 OptiX</span>
-  <span lang="en">VEIL Multiscale Interfacial Lamellae Archive · 511,000-Bubble Effervescent Growth &amp; Two-Stage CUDA Coupling · RTX 5090 OptiX</span>
+  <span lang="zh">VEIL 多尺度液膜与非流形泡沫研究归档 · v9.5/v9.6 基线严格对齐 · 511,000 气泡成核生长与两阶段 CUDA 耦合求解 · RTX 5090 OptiX</span>
+  <span lang="en">VEIL Multiscale Interfacial Lamellae Archive · Strict v9.5/v9.6 Baseline Alignment · 511,000-Bubble Effervescent Growth &amp; CUDA Coupling · RTX 5090 OptiX</span>
 </footer>
 
 <script>
