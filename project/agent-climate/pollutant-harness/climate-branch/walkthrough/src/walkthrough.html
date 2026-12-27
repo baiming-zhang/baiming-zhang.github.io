@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Walkthrough — Agentic Physical Worlds · Climate &amp; Pollutant Dispersion</title>
+<style>
+  @page { size: A4 portrait; margin: 11mm 14mm 11mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #102a43;
+    font-size: 8.6pt;
+    line-height: 1.40;
+    background: #fff;
+  }
+  .page {
+    height: 273mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .header-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1.5px solid #d9e2ec;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .header-row img { width: 58px; height: 58px; flex-shrink: 0; }
+  h1 { margin: 0 0 3px; font-size: 18pt; font-weight: 600; color: #102a43; letter-spacing: -0.01em; }
+  .subtitle { font-size: 9.5pt; color: #486581; margin: 0; }
+  .meta-line { font-size: 8.2pt; color: #627d98; margin-top: 2px; }
+  h2 {
+    margin: 12px 0 6px;
+    font-size: 12pt;
+    font-weight: 600;
+    color: #1f5e8c;
+    border-bottom: 1px solid #e5e9f0;
+    padding-bottom: 3px;
+  }
+  h3 { margin: 8px 0 3px; font-size: 9.8pt; font-weight: 600; color: #102a43; }
+  p { margin: 0 0 6px; color: #243b53; }
+  ul, ol { margin: 3px 0 6px 16px; padding: 0; color: #243b53; }
+  li { margin-bottom: 2.5px; }
+  .svg-full { max-height: 82mm; width: auto; max-width: 100%; display: block; margin: 4px auto 6px; border-radius: 8px; }
+  .fig-img { max-height: 73mm; width: auto; max-width: 100%; display: block; margin: 3px auto 3px; border: 1px solid #e5e9f0; border-radius: 5px; }
+  .caption { font-size: 7.7pt; color: #627d98; margin: 2px 0 6px; line-height: 1.32; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.9pt; margin: 4px 0 6px; }
+  th, td { border-bottom: 0.7px solid #d9e2ec; padding: 3px 5px; text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: #f0f4f8; font-weight: 600; color: #102a43; }
+  .pos { color: #1e6b43; font-weight: 600; }
+  .neg { color: #9a3412; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0; }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #d9e2ec;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 8.4pt;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 9.2pt; color: #1f5e8c; }
+  .callout {
+    background: #f0f6fb;
+    border-left: 3px solid #1f5e8c;
+    padding: 7px 10px;
+    border-radius: 0 5px 5px 0;
+    font-size: 8.5pt;
+    margin: 7px 0;
+  }
+  .formula {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.1pt;
+    background: #f4f6f8;
+    border: 1px solid #d9e2ec;
+    border-radius: 5px;
+    padding: 6px 9px;
+    margin: 6px 0;
+  }
+  .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
+  .thumb { border: 1px solid #d9e2ec; border-radius: 6px; overflow: hidden; }
+  .thumb img { width: 100%; height: 34mm; object-fit: cover; display: block; }
+  .thumb .tc { padding: 4px 7px; font-size: 7.7pt; color: #486581; background: #fafbfc; }
+  .foot {
+    border-top: 0.7px solid #e5e9f0;
+    padding-top: 5px;
+    font-size: 7.6pt;
+    color: #627d98;
+    display: flex;
+    justify-content: space-between;
+  }
+  code { font-family: Consolas, monospace; font-size: 8.1pt; background: #f0f4f8; padding: 0 3px; border-radius: 3px; }
+  .zh { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif; font-size: 9.4pt; line-height: 1.56; }
+  .zh h2 { font-size: 12.2pt; }
+  .zh table { font-size: 8.4pt; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div>
+    <div class="header-row">
+      <img src="../../docs/images/plume-scientist.svg" alt="Plume scientist mascot">
+      <div>
+        <h1>Agentic Physical Worlds · Climate &amp; Pollutant Dispersion</h1>
+        <p class="subtitle">From a request in plain words to a verified atmospheric dispersion simulation</p>
+        <div class="meta-line">Walkthrough · Branch <code>Climate(Baiming)</code> · Baiming Zhang · 27 December 2026</div>
+      </div>
+    </div>
+
+    <h2>1. Overview</h2>
+    <p>
+      This walkthrough summarizes how we adapted the <code>Agentic-Physical-Worlds</code> interactive harness framework
+      (User-Agent, five-layer Harness, blind Verifier) to atmospheric pollutant dispersion modeling. Tasks span
+      regulatory dispersion binaries (<code>AERMOD</code>, <code>MMIF/AERMET</code>, <code>FLEXPART-WRF</code>),
+      stiff coupled advection-diffusion-reaction PDEs, ill-posed multi-stack inverse source attribution, and real
+      US EPA / NOAA field tracer campaigns.
+    </p>
+
+    <img class="svg-full" src="../../docs/images/harness-process.svg" alt="Five-layer dispersion workflow">
+    <p class="caption">Figure 1. Dispersion simulation lifecycle with two return paths: clarifying missing physics/meteorology inputs, and diagnosing numerical stiffness, units, positivity, or mass-balance defects before single-shot blind evaluation.</p>
+
+    <h2>2. The Workflow in Eight Steps</h2>
+    <table>
+      <thead>
+        <tr><th>Step</th><th>Action</th><th>Verification artifact</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Parse request, pollutant species, coordinate origin, wind convention (FROM vs TOWARD), and averaging window.</td><td><code>handbook.py</code> checklist</td></tr>
+        <tr><td>2</td><td>Isolate the actor inside a clean workspace with zero access to private reference concentrations or scoring scripts.</td><td>Transcript isolation audit</td></tr>
+        <tr><td>3</td><td>Select modeling paradigm: regulatory deck, TVD/Patankar PDE solver, or scale-free non-negative inverse model.</td><td><code>atmo_kit</code> module selection</td></tr>
+        <tr><td>4</td><td>Check syntax, meteorology headers, missing files, units, and receptor geometry before running heavy solvers.</td><td><code>engine_preflight.py</code></td></tr>
+        <tr><td>5</td><td>Execute simulation with CFL-limited substeps or positivity-preserving stiff chemistry updates.</td><td>Solver logs &amp; runtime receipt</td></tr>
+        <tr><td>6</td><td>Audit output finiteness, non-negativity, mass conservation, and boundary-layer physical bounds.</td><td><code>physics_check.py</code></td></tr>
+        <tr><td>7</td><td>Diagnose regime errors (nocturnal inversion, morning fumigation, ill-conditioning); apply one justified revision.</td><td>Residual &amp; log report</td></tr>
+        <tr><td>8</td><td>Submit once to the blind evaluator using continuous MSE × efficiency scoring against a private reference.</td><td>Private ledger score (never 100)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Headline verified finding (<code>PollutantBench v3.0</code>, SHA-256 frozen, 0/36 violations):</strong>
+      Across 6 in-domain + 3 held-out OOD tasks, <strong>all four model-by-split groups improved</strong>:
+      Gemini 4 Neon (High) <code>67.55 → 75.63 (+8.08)</code>, Carbon (High) <code>64.88 → 70.26 (+5.39)</code>,
+      while reducing wall time by <code>11.6%–15.5%</code> and effective tokens by <code>5.4%–17.8%</code>.
+    </div>
+  </div>
+  <div class="foot"><span>Agentic Physical Worlds · Climate(Baiming)</span><span>Page 1 / 6</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div>
+    <h2>3. Benchmark Generations &amp; Zero-Leakage Design</h2>
+    <p>
+      We developed and evaluated three distinct benchmark stages to separate true harness capability from prompt leakage,
+      binary pass/fail saturation, and brute-force tabular overfitting.
+    </p>
+    <div class="grid2">
+      <div class="card">
+        <h3>PollutantBench v1 (10 LLMs × 60 cases)</h3>
+        <p>Six core tasks: 3 analytical 3D dispersion/PDE problems and 3 real US EPA/NOAA campaigns (Prairie Grass 1956, Kincaid SO<sub>2</sub> 1980–81, NOAA Sagebrush IOP5 2013). Each solution was replayed under 10× scaled initial conditions for zero-token parametric stress testing (60 cases total).</p>
+      </div>
+      <div class="card">
+        <h3>PollutantBench v3.0 (Primary, 36 episodes)</h3>
+        <p>Nine hardened tasks: 6 in-domain (<code>AERMOD</code>, <code>MMIF/AERMET</code>, <code>FLEXPART-WRF</code>, stiff 3D terrain PDE, multi-stack inversion, nocturnal inversion buoyancy) + 3 unseen held-out OOD tasks (urban PM<sub>2.5</sub> area source, 2D reactive photochem plume, time-varying puff localization).</p>
+      </div>
+    </div>
+
+    <img class="fig-img" src="../../docs/images/fig0_architecture_ablation.png" alt="Architecture and ablation schematic">
+    <p class="caption">Figure 2. User-Agent, five-stage harness, and blind verifier architecture with component-level ablation markers.</p>
+
+    <h2>4. Scoring Formula &amp; Frozen Harness Rules (<code>v3.0</code>)</h2>
+    <p>
+      To avoid binary <code>0/100</code> scoring saturation, every <code>v3.0</code> episode is graded strictly on a continuous
+      accuracy-and-efficiency scale that rewards lower field error alongside faster, cheaper inference:
+    </p>
+    <div class="formula">S_total = V · [100 / (1 + (e / tau_c)^2)] · [0.65 + 0.20 / (1 + T_eff / 400k) + 0.15 / (1 + t_wall / 600s)]</div>
+    <ul>
+      <li><strong>Single-shot blind submission:</strong> <code>max_submissions = 1</code>; the broker prints only <code>PASS/FAIL</code> and never leaks numeric errors or thresholds into the workspace.</li>
+      <li><strong>SHA-256 frozen toolkit:</strong> All 8 Python files inside <code>pollutant-harness/tools/</code> (<code>handbook.py</code>, <code>engine_preflight.py</code>, <code>physics_check.py</code>, and 26 textbook functions in <code>atmo_kit</code>) passed recursive anti-leakage scanning (<code>0</code> task/site/answer tokens) and remained byte-identical across Phase A and Phase B OOD runs.</li>
+      <li><strong>Isolation audit:</strong> Every subagent transcript is scanned for paths outside its assigned episode directory. Result: <strong><code>0/36</code> forbidden reads</strong> on <code>v3.0</code> and <strong><code>0/48</code></strong> on the auxiliary <code>v4</code> diagnostic.</li>
+      <li><strong>No 100-point ceiling:</strong> Because <code>T_eff &gt; 0</code> and <code>t_wall &gt; 0</code>, the highest observed <code>v3.0</code> score is <strong><code>89.82</code></strong>.</li>
+    </ul>
+
+    <h2>5. <code>atmo_kit</code> Textbook Modules (Pure NumPy/SciPy/Pandas)</h2>
+    <table>
+      <thead>
+        <tr><th>Module</th><th>Domain coverage</th><th>Representative primitives</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>io_engines.py</code></td><td>Regulatory &amp; Lagrangian engine I/O</td><td><code>parse_aermet_sfc/pfl</code>, <code>write_aermod_deck</code>, <code>check_aermod_logs</code>, <code>audit_flexpart_flxout</code></td></tr>
+        <tr><td><code>pbl_ops.py</code></td><td>Boundary-layer &amp; plume similarity physics</td><td><code>wind_from_to_downwind</code>, <code>mo_stability_class</code>, <code>briggs_plume_rise</code>, <code>weil_cbl_bigaussian_vertical</code></td></tr>
+        <tr><td><code>num_ops.py</code></td><td>Advection-diffusion &amp; stiff chemistry</td><td><code>cfl_substeps</code>, <code>tvd_advect_1d</code>, <code>thomas_diffuse_1d</code>, <code>patankar_stiff_ode_step</code></td></tr>
+        <tr><td><code>inv_ops.py</code></td><td>Source attribution &amp; conditioning</td><td><code>scale_free_nonneg_invert</code>, <code>check_linear_scaling</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Agentic Physical Worlds · Climate(Baiming)</span><span>Page 2 / 6</span></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div>
+    <h2>6. Two Worked Runs Where the Harness Changed the Outcome</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Run A · <code>vancouver_multistack_inversion</code> (Phase A)</h3>
+        <p><strong>Model:</strong> Gemini 4 Neon (High)</p>
+        <p><strong>Plain agent (<code>BARE</code>):</strong> Failed to column-scale and enforce non-negative conditioning across collinear stack footprints, producing large spurious source cancellations — error <code>0.6767</code>, score <strong><code>8.93</code></strong> (<code>1477 s</code>).</p>
+        <p><strong>With <code>HARNESS_V3</code>:</strong> Used <code>atmo_kit.inv_ops.scale_free_nonneg_invert</code> and linearity diagnostics in <code>physics_check.py</code> — error dropped 20× to <code>0.0325</code>, score <strong><code>74.91</code></strong> (<strong><code>+65.98</code></strong>, <code>1244 s</code>).</p>
+      </div>
+      <div class="card">
+        <h3>Run B · <code>ood_2d_reactive_photochem_plume</code> (OOD)</h3>
+        <p><strong>Model:</strong> Gemini 4 Carbon (High)</p>
+        <p><strong>Plain agent (<code>BARE</code>):</strong> Under-resolved stiff coupled photochemistry alongside plume advection on an unseen 2D OOD problem — error <code>0.0435</code>, score <strong><code>45.20</code></strong> (<code>843 s</code>).</p>
+        <p><strong>With <code>HARNESS_V3</code>:</strong> Combined <code>num_ops</code> positivity-preserving TVD advection with Patankar stiff ODE integration — error fell 16× to <code>0.0026</code>, score <strong><code>80.82</code></strong> (<strong><code>+35.63</code></strong>, <code>814 s</code>).</p>
+      </div>
+    </div>
+
+    <h2>7. Photorealistic 3D Plume &amp; Field-Campaign Renders</h2>
+    <p>
+      To make dispersion geometry, buoyancy rise, terrain deflection, and field monitoring networks immediately inspectable,
+      we rendered four benchmark scenes with Blender Cycles and published an interactive Three.js WebGL viewer (<code>showcase.html</code>)
+      plus a 1080p showcase reel (<code>PollutantBench_v1_Showcase_Reel.mp4</code>).
+    </p>
+    <div class="thumbs">
+      <div class="thumb">
+        <img src="../../docs/images/blender_01_analytic_hill.jpg" alt="Analytic hill">
+        <div class="tc"><strong>Analytic Terrain Hill:</strong> 3D streamline deflection and lee-side impingement.</div>
+      </div>
+      <div class="thumb">
+        <img src="../../docs/images/blender_02_analytic_point3d.jpg" alt="Point 3D">
+        <div class="tc"><strong>Elevated Point Source (3D):</strong> Buoyant Gaussian dispersion field verification.</div>
+      </div>
+      <div class="thumb">
+        <img src="../../docs/images/blender_03_sagebrush_iop5.jpg" alt="Sagebrush IOP5">
+        <div class="tc"><strong>NOAA Sagebrush IOP5 (SF<sub>6</sub>):</strong> Weak-wind meandering plume over concentric sampler arcs.</div>
+      </div>
+      <div class="thumb">
+        <img src="../../docs/images/blender_04_kincaid_so2.jpg" alt="Kincaid SO2">
+        <div class="tc"><strong>US EPA Kincaid SO<sub>2</sub>:</strong> 187 m buoyant power-plant stack and 28-monitor network.</div>
+      </div>
+    </div>
+
+    <h2>8. Task Coverage in <code>PollutantBench v3.0</code> (All 9 Tasks)</h2>
+    <table>
+      <thead>
+        <tr><th>Split</th><th>Task ID</th><th>Physical challenge</th><th>Neon B → V3</th><th>Carbon B → V3</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ID</td><td><code>vancouver_aermod_depo</code></td><td>AERMOD dry deposition deck &amp; plotfile</td><td>84.08 → 81.33</td><td>81.13 → 81.40</td></tr>
+        <tr><td>ID</td><td><code>vancouver_mmif_aermet</code></td><td>MMIF/AERMET meteorology processing</td><td>83.68 → 85.70</td><td>81.04 → 80.25</td></tr>
+        <tr><td>ID</td><td><code>vancouver_flexpart_so2</code></td><td>FLEXPART-WRF Lagrangian SO<sub>2</sub> run</td><td>82.31 → 82.65</td><td>77.58 → 78.36</td></tr>
+        <tr><td>ID</td><td><code>stiff_3d_terrain_pde</code></td><td>Stiff 3D terrain advection-diffusion PDE</td><td>55.90 → 54.84</td><td>47.33 → 51.04</td></tr>
+        <tr><td>ID</td><td><code>vancouver_multistack_inversion</code></td><td>Ill-posed multi-stack source attribution</td><td>8.93 → <strong>74.91</strong></td><td>65.49 → 67.74</td></tr>
+        <tr><td>ID</td><td><code>nocturnal_inversion_buoyancy</code></td><td>Elevated plume under nocturnal capping</td><td>39.86 → 44.06</td><td>22.11 → 28.43</td></tr>
+        <tr><td>OOD</td><td><code>ood_aermod_area_urban_pm25</code></td><td>Unseen urban area-source PM<sub>2.5</sub></td><td>88.07 → 89.82</td><td>86.09 → 87.01</td></tr>
+        <tr><td>OOD</td><td><code>ood_2d_reactive_photochem_plume</code></td><td>Unseen 2D stiff reactive chemistry PDE</td><td>82.95 → 84.57</td><td>45.20 → <strong>80.82</strong></td></tr>
+        <tr><td>OOD</td><td><code>ood_timevarying_puff_source_localization</code></td><td>Unseen transient puff localization</td><td>82.15 → 82.81</td><td>77.93 → 77.33</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Agentic Physical Worlds · Climate(Baiming)</span><span>Page 3 / 6</span></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <div>
+    <h2>9. Quantitative Results: <code>PollutantBench v3.0</code> (Primary)</h2>
+    <img class="fig-img" src="../../docs/images/fig_v3_ab_comparison.png" alt="PollutantBench v3.0 comparison">
+    <p class="caption">Figure 3. Paired comparison of unassisted <code>BARE</code> versus SHA-256 frozen <code>HARNESS_V3</code> across Phase A in-domain (6 tasks), Phase B held-out OOD (3 tasks), and all 9 tasks combined.</p>
+
+    <table>
+      <thead>
+        <tr><th>Split</th><th>Model</th><th><code>BARE</code></th><th><code>HARNESS_V3</code></th><th>Net Δ</th><th>Acc (B → V3)</th><th>Time Δ</th><th>Token Δ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Phase A · In-Domain (6)</td><td>Gemini 4 Neon (High)</td><td>59.13</td><td>70.58</td><td class="pos">+11.45</td><td>72.2 → 86.5</td><td>-17.1%</td><td>-20.7%</td></tr>
+        <tr><td>Phase A · In-Domain (6)</td><td>Gemini 4 Carbon (High)</td><td>62.45</td><td>64.53</td><td class="pos">+2.09</td><td>80.5 → 82.5</td><td>-14.2%</td><td>-4.6%</td></tr>
+        <tr><td>Phase B · Held-Out OOD (3)</td><td>Gemini 4 Neon (High)</td><td>84.39</td><td>85.73</td><td class="pos">+1.34</td><td>99.1 → 99.8</td><td>-9.0%</td><td>-5.9%</td></tr>
+        <tr><td>Phase B · Held-Out OOD (3)</td><td>Gemini 4 Carbon (High)</td><td>69.74</td><td>81.72</td><td class="pos">+11.98</td><td>85.5 → 99.8</td><td>+0.0%</td><td>-7.9%</td></tr>
+        <tr><td><strong>All 9 combined</strong></td><td><strong>Gemini 4 Neon (High)</strong></td><td><strong>67.55</strong></td><td><strong>75.63</strong></td><td class="pos">+8.08</td><td>81.2 → 91.0</td><td>-15.5%</td><td>-17.8%</td></tr>
+        <tr><td><strong>All 9 combined</strong></td><td><strong>Gemini 4 Carbon (High)</strong></td><td><strong>64.88</strong></td><td><strong>70.26</strong></td><td class="pos">+5.39</td><td>82.2 → 88.3</td><td>-11.6%</td><td>-5.4%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>10. <code>PollutantBench v1</code>: 10 Models × 60 Parametric Cases</h2>
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Tier</th><th><code>F_off_I_off</code></th><th><code>FULL</code></th><th>Pass / 60</th><th>Δ Score</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>GPT-6.1 Terra</td><td>Mid</td><td>29.51</td><td>53.45</td><td>20 → 40</td><td class="pos">+23.94</td></tr>
+        <tr><td>Claude Sonnet 5.5</td><td>Strong</td><td>38.56</td><td>56.57</td><td>30 → 47</td><td class="pos">+18.01</td></tr>
+        <tr><td>GPT-6 Luna</td><td>Light</td><td>9.06</td><td>19.23</td><td>10 → 20</td><td class="pos">+10.17</td></tr>
+        <tr><td>Gemini 4 Neon</td><td>Frontier</td><td>74.67</td><td>81.31</td><td>57 → 58</td><td class="pos">+6.64</td></tr>
+        <tr><td>Gemini 4 Hydrogen</td><td>Mid</td><td>80.31</td><td>83.06</td><td>60 → 60</td><td class="pos">+2.75</td></tr>
+        <tr><td>GPT-6.2 Astra</td><td>Frontier</td><td>64.63</td><td>66.06</td><td>50 → 50</td><td class="pos">+1.43</td></tr>
+        <tr><td>GPT-6.2 Sol</td><td>Strong</td><td>69.12</td><td>68.04</td><td>50 → 46</td><td class="neg">-1.08</td></tr>
+        <tr><td>Claude Opus 5.5</td><td>Strong</td><td>84.15</td><td>81.16</td><td>60 → 59</td><td class="neg">-2.99</td></tr>
+        <tr><td>GPT-6.3 Astra</td><td>Frontier</td><td>83.57</td><td>75.82</td><td>59 → 49</td><td class="neg">-7.75</td></tr>
+        <tr><td>Gemini 4 Carbon</td><td>Frontier</td><td>76.17</td><td>67.93</td><td>55 → 51</td><td class="neg">-8.24</td></tr>
+      </tbody>
+    </table>
+
+    <h2>11. Auxiliary Diagnostic: Real-Observational Tabular CSVs (<code>v4</code>, 48 Episodes)</h2>
+    <p>
+      To test the boundary of harness utility, we ran 48 additional episodes across all 4 Gemini 4 models on 6 labeled
+      real-observational CSV datasets (EPA Prairie Grass, Kincaid, ECCC NAPS, NOAA Sagebrush) with unlimited compute:
+      <strong>no accuracy gain emerged</strong> (<code>Hydrogen -0.04</code>, <code>Helium -1.34</code>, <code>Carbon -0.10</code>,
+      <code>Neon -0.22</code>), because plain agents brute-force local CV to the irreducible atmospheric noise floor.
+      However, the frozen toolkit still cut frontier tokens by <strong><code>34.3%</code></strong> (Carbon) and <strong><code>23.5%</code></strong> (Neon).
+    </p>
+  </div>
+  <div class="foot"><span>Agentic Physical Worlds · Climate(Baiming)</span><span>Page 4 / 6</span></div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <div>
+    <h2>12. What Went Wrong &amp; Known Faults</h2>
+    <ul>
+      <li><strong>Early v1 frontier regression:</strong> Overly prescriptive prompts in the first harness version hurt <code>GPT-6.3 Astra (-7.75)</code> and <code>Gemini 4 Carbon (-8.24)</code> on 60-case replay. Switching to concise, domain-general, SHA-256 frozen textbook primitives in <code>v3.0</code> reversed the sign on every split.</li>
+      <li><strong>CLI <code>--help</code> single-shot collision:</strong> On <code>v3.0</code> <code>nocturnal_inversion_buoyancy</code>, <code>Gemini 4 Neon</code> invoked <code>submit_and_verify.py --help</code> before argument protection existed, burning its one submission slot. The completed frozen workspace was graded directly, and <code>-h/--help</code> interception was added to the runner wrapper (<code>harness_v3/</code> remained byte-identical).</li>
+      <li><strong>Supervised tabular saturation (<code>v4</code>):</strong> Giving agents labeled <code>train.csv</code> tables plus unlimited CV compute collapses the accuracy gap between <code>BARE</code> and <code>HARNESS</code>; even <code>Hydrogen BARE</code> (<code>73.38</code>) came within <code>1.1</code> pts of <code>Neon BARE</code> (<code>74.48</code>). Meanwhile, constraining <code>Helium</code> to tabular primitives slightly anchored it against inventing custom damped ODEs or 1D <code>BiGRU/Conv1D</code> models.</li>
+      <li><strong>Model coverage gap:</strong> Only two Gemini 4 models (<code>Neon</code>, <code>Carbon</code>) have completed <code>v3.0</code>. Claude is not exposed in the local subagent runtime, so cross-lab replication on the frozen <code>v3.0</code> harness remains future work.</li>
+    </ul>
+
+    <h2>13. What Another Scientific Domain Needs to Supply</h2>
+    <p>
+      To reuse this exact evaluation pattern in combustion, oceanography, poroelasticity, or acoustics:
+    </p>
+    <table>
+      <thead>
+        <tr><th>Component</th><th>Dispersion instance (<code>Climate(Baiming)</code>)</th><th>What your domain supplies</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Domain handbook</td><td><code>handbook.py</code> (wind conventions, PBL, decks)</td><td>Concise textbook checklist of common silent bugs</td></tr>
+        <tr><td>Preflight checker</td><td><code>engine_preflight.py</code> (AERMOD/MMIF/FLEXPART)</td><td>Static syntax, unit, boundary &amp; path validator</td></tr>
+        <tr><td>Numerical primitives</td><td><code>atmo_kit/{pbl_ops,num_ops,inv_ops}.py</code></td><td>Dimension-safe, positivity-preserving core operators</td></tr>
+        <tr><td>Post-run verifier</td><td><code>physics_check.py</code> (mass, positivity, bounds)</td><td>Conservation laws &amp; physical sanity checks</td></tr>
+        <tr><td>Held-out OOD split</td><td>3 unseen tasks evaluated after SHA-256 freeze</td><td>Unseen physics/regime tasks frozen before tuning</td></tr>
+        <tr><td>Blind broker</td><td><code>max_submissions=1</code>, MSE × efficiency score</td><td>Isolated scoring ledger with zero numeric leakage</td></tr>
+      </tbody>
+    </table>
+
+    <h2>14. Pre-Release Verification Checklist</h2>
+    <ul>
+      <li>&#9745; Zero private ground truth, scoring tolerances, or unreleased prompts stored in the repository.</li>
+      <li>&#9745; <code>FROZEN_V3_SHA256.json</code> verified byte-identical across all 8 files in <code>pollutant-harness/tools/</code>.</li>
+      <li>&#9745; All 36 <code>v3.0</code> and 48 <code>v4</code> episode transcripts audited (<code>0/36</code> and <code>0/48</code> forbidden reads).</li>
+      <li>&#9745; Negative and boundary findings (v1 frontier drops, v4 tabular saturation) reported alongside wins.</li>
+      <li>&#9745; Outcomes-only CSVs published under <code>records/</code> for independent cross-domain synthesis.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Agentic Physical Worlds · Climate(Baiming)</span><span>Page 5 / 6</span></div>
+</section>
+
+<!-- PAGE 6: CHINESE SUMMARY -->
+<section class="page zh">
+  <div>
+    <div class="header-row">
+      <img src="../../docs/images/plume-scientist.svg" alt="Plume scientist mascot">
+      <div>
+        <h1 style="font-size:17pt;">中文摘要 · 大气污染物扩散智能体基准与工具箱</h1>
+        <p class="subtitle">从自然语言请求到经过物理核验的扩散模拟 · <code>Climate(Baiming)</code></p>
+        <div class="meta-line">2026 年 12 月 27 日 · 对应分支模板 <code>Combustion(Zituo)</code></div>
+      </div>
+    </div>
+
+    <h2>一、核心目标与框架</h2>
+    <p>
+      本分支将团队 <code>Agentic-Physical-Worlds</code> 的五层交互式框架（需求澄清 → 方案构建 → 前置审查 → 运行核查 → 诊断修正）迁移至大气污染物扩散领域，覆盖美国 EPA/NOAA 监管引擎（<code>AERMOD</code>、<code>MMIF/AERMET</code>、<code>FLEXPART-WRF</code>）、刚性对流-扩散-化学 PDE、多烟囱病态反演以及外场示踪实验。所有核心评测均在隔离工作区内单次盲交（<code>max_submissions = 1</code>），严禁读取私有真值与评分脚本。
+    </p>
+
+    <h2>二、主要定量结果</h2>
+    <ul>
+      <li><strong><code>PollutantBench v3.0</code>（主推冻结基准，9 题 = 6 域内 + 3 Held-out OOD，36 场）：</strong>
+        工具箱 <code>harness_v3</code> 通过零泄漏扫描并在 Phase B OOD 前完成 <strong>SHA-256 字节级冻结</strong>（<code>0/36</code> 越权读取，最高实测分 <code>89.82</code> 无 100 分）。采用连续 <code>MSE × 效率</code> 评分后，全部 4 组模型 × 切分均为正增益：
+      </li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>切分</th><th>模型</th><th><code>BARE</code></th><th><code>HARNESS_V3</code></th><th>净增益</th><th>耗时变化</th><th>Token 变化</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Phase A · 域内 (6)</td><td>Gemini 4 Neon (High)</td><td>59.13</td><td>70.58</td><td class="pos">+11.45</td><td>-17.1%</td><td>-20.7%</td></tr>
+        <tr><td>Phase A · 域内 (6)</td><td>Gemini 4 Carbon (High)</td><td>62.45</td><td>64.53</td><td class="pos">+2.09</td><td>-14.2%</td><td>-4.6%</td></tr>
+        <tr><td>Phase B · OOD (3)</td><td>Gemini 4 Neon (High)</td><td>84.39</td><td>85.73</td><td class="pos">+1.34</td><td>-9.0%</td><td>-5.9%</td></tr>
+        <tr><td>Phase B · OOD (3)</td><td>Gemini 4 Carbon (High)</td><td>69.74</td><td>81.72</td><td class="pos">+11.98</td><td>+0.0%</td><td>-7.9%</td></tr>
+        <tr><td><strong>全部 9 题汇总</strong></td><td><strong>Gemini 4 Neon (High)</strong></td><td><strong>67.55</strong></td><td><strong>75.63</strong></td><td class="pos">+8.08</td><td>-15.5%</td><td>-17.8%</td></tr>
+        <tr><td><strong>全部 9 题汇总</strong></td><td><strong>Gemini 4 Carbon (High)</strong></td><td><strong>64.88</strong></td><td><strong>70.26</strong></td><td class="pos">+5.39</td><td>-11.6%</td><td>-5.4%</td></tr>
+      </tbody>
+    </table>
+    <p>
+      典型突破包括多烟囱病态反演（Neon：<code>8.93 → 74.91</code>，<strong><code>+65.98</code></strong>）与未见 2D 刚性光化学羽流 PDE（Carbon：<code>45.20 → 80.82</code>，<strong><code>+35.63</code></strong>）。
+    </p>
+
+    <ul>
+      <li><strong><code>PollutantBench v1</code>（10 模型 × 60 参数泛化算例）：</strong>早期交互式 5 层工具箱显著拉升中小模型（Terra <code>29.51→53.45, +23.94</code>、Sonnet 5.5 <code>38.56→56.57, +18.01</code>、Luna <code>9.06→19.23, +10.17</code>、Neon <code>74.67→81.31, +6.64</code>），但也暴露出过强提示词对部分旗舰模型的回退（Astra 6.3 <code>-7.75</code>、Carbon <code>-8.24</code>），直接促成了 <code>v3.0</code> 的去泄漏精简冻结设计。</li>
+      <li><strong><code>PollutantBench v4</code>（辅助边界实验，真实观测表格 CSV，48 场）：</strong>在提供 <code>train.csv</code> 且不限算力的监督拟合设定下，4 个 Gemini 4 模型的 Skill Score 未见明显提升（<code>Δ = -1.34 ~ -0.04</code>），因为无约束模型可通过大量本地 CV 逼近大气噪声天花板；但冻结工具箱仍将 Carbon 与 Neon 的平均 Token 分别降低 <strong><code>34.3%</code></strong> 与 <strong><code>23.5%</code></strong>。</li>
+    </ul>
+
+    <h2>三、对跨领域 Blog Post 的核心结论</h2>
+    <div class="callout">
+      <strong>领域 Harness 真正产生高价值增益的场景：</strong>（1）驱动复杂监管/物理求解器（易出格式、单位、坐标转换错误）；（2）求解刚性/耦合反应 PDE（易出现数值发散或负浓度）；（3）病态反演定位与无训练标签的外场物理前向预测。而在给足训练标签、允许无限本地 CV 刷分的表格预测任务上，Harness 的主要收益体现在降低 Token 成本而非抬高精度上限。
+    </div>
+
+    <h2>四、仓库结构与后续计划</h2>
+    <p>
+      本目录结构严格对齐 <code>Combustion(Zituo)</code>：主页 <code>README.md</code>、6 页总览 <code>walkthrough/</code>、仅含结果不含真值的 <code>records/</code>、冻结代码快照 <code>pollutant-harness/</code>、方法与工具文档 <code>docs/</code> 以及 3D 渲染与交互入口 <code>showcase/</code>。后续待补充工作包括在相同冻结清单下扩展更多跨实验室模型（如 Claude）对 <code>v3.0</code> 的复现测评。
+    </p>
+  </div>
+  <div class="foot"><span>Agentic Physical Worlds · Climate(Baiming)</span><span>第 6 页 / 共 6 页</span></div>
+</section>
+
+</body>
+</html>
