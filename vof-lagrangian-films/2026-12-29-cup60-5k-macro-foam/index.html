@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纯 5,000 颗大泡（0 微泡）三维 120° 非流形多面体泡沫模拟 · VEIL</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f172a; color: #f1f5f9; font: 15.5px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  main { max-width: 1380px; margin: auto; padding: 28px 22px 72px; }
+  h1 { font-size: 25px; margin: 4px 0 10px; color: #fef3c7; }
+  h2 { font-size: 20px; margin: 32px 0 12px; color: #93c5fd; border-top: 1px solid #334155; padding-top: 18px; }
+  a { color: #5eead4; }
+  .audit { background: #1e293b; border: 1px solid #475569; border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+  .audit ul { margin: 8px 0; padding-left: 20px; }
+  .audit li { margin: 6px 0; }
+  .strip { width: 100%; border-radius: 8px; border: 1px solid #475569; display: block; }
+  .vgrid { display: grid; grid-template-columns: 0.58fr 1.42fr; gap: 18px; align-items: start; margin: 16px 0; }
+  .fcard { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin: 20px 0; }
+  .fhead { font-size: 15.5px; margin-bottom: 12px; color: #fde68a; }
+  .fgrid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 16px; align-items: start; }
+  .fgrid img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #475569; display: block; }
+  .cap { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+  code { background: #0f172a; padding: 2px 6px; border-radius: 4px; color: #a7f3d0; font-size: 13px; }
+  @media (max-width: 900px) { .fgrid, .vgrid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div><a href="../2026-12-25-cup60-511k-effervescent-foam/preview-check/">← 对比含微泡版检查页</a> · <a href="../">返回 VEIL 项目主页</a></div>
+  <h1>纯 5,000 颗大泡（彻底去掉微泡 = 0 颗）三维 120° 非流形多面体泡沫模拟（t = 0 → 1,200 ms）</h1>
+
+  <div class="audit">
+    <strong style="color:#a7f3d0">算例设定与严格物理守恒指标（100% 去掉微泡，仅保留 5,000 颗三维解析大泡）：</strong>
+    <ul>
+      <li><strong>气泡构成：</strong>微泡数 <code>N_micro = 0</code>（彻底移除全部点实例微泡）；大泡总数严格 <code>5,000</code> 颗 = <code>1,000</code> 颗 <code>v9.6</code> 原版 Cirrus-PLIC 三维变形 VOF 大泡 + <code>4,000</code> 颗底/壁微腔成核对流传质长大上浮大泡（抵面直径 <code>D ∈ [1.04, 1.92] mm</code>，在 <code>912×1744</code> 画面中单泡宽达 <strong><code>14–25 像素</code></strong>，颗颗分明）。</li>
+      <li><strong>严格锁定 <code>v9.5 / v9.6</code> 第一性原理物理：</strong><code>μ_L = 1.80 mPa·s</code>、<code>ρ_L = 1005 kg/m³</code>、<code>σ = 0.048 N/m</code>、<code>ω = 0</code>（零随机旋转）；<code>66×56×66</code> 圆柱交错 MAC 不可压缩流场（<code>∇·u = 0</code>）+ <code>t &gt; 0</code> 100% 固体底/壁 420 微腔成核 + 新浮大泡严格自泡沫层底面 <code>y_bot(x,z,t)</code> 顶入托举老泡并按阿基米德浮力向下吃水增厚。</li>
+      <li><strong>三维非流形 <code>120°</code> 多面体泡沫几何与纯薄液膜光学：</strong>所有贴靠大泡在三维非流形四面体网格上经 GPU Brakke 体积守恒松弛 + 二维薄液膜/一维三重线分离无收缩 Taubin 曲率平滑，形成零间隙共享隔膜 <code>Σ_{k,j}</code> 与光滑 <code>120.0°</code> Y 字形 Plateau 液脊通道，三储库显式通量排液守恒残差 <code>~10⁻¹⁶</code>；全程零漫反射 BSDF、零体积散射雾。</li>
+    </ul>
+  </div>
+
+  
+  <h2>1. 完整连续演化视频（t = 0 → 1200 ms，61 帧 @ 15 fps，无尾帧停顿）</h2>
+  <div class="vgrid">
+    <div class="fcard" style="margin:0">
+      <div class="fhead"><strong>实景木桌无筷子近景视频（912×1744）</strong></div>
+      <video controls autoplay loop muted playsinline preload="metadata" src="./Pure_5k_Macro_Restaurant_Scene.mp4" style="width:100%;max-height:760px;border-radius:8px;background:#000"></video>
+    </div>
+    <div class="fcard" style="margin:0">
+      <div class="fhead"><strong>v9.6 全杯侧视 + 48° 杯口俯视同步双视角视频（1920×960）</strong></div>
+      <video controls autoplay loop muted playsinline preload="metadata" src="./Pure_5k_Macro_Dual_View.mp4" style="width:100%;border-radius:8px;background:#000"></video>
+    </div>
+  </div>
+
+
+  <h2>2. 六帧演化横向总览（t = 0, 100, 240, 480, 800, 1,200 ms 实景木桌视角）</h2>
+  <a href="./Pure_5k_Macro_Bubbles_Check.png" target="_blank"><img class="strip" src="./Pure_5k_Macro_Bubbles_Check.png" alt="Pure 5,000 macro-bubbles 6-frame strip"></a>
+
+  <h2>3. 逐帧双场景 + 148 mm 微距高清原图核验（点击任意图片查看全分辨率大图）</h2>
+  
+        <div class="fcard">
+          <div class="fhead"><strong>Frame 000 · t = 0 ms</strong> — 初始倒酒水柱态：0 微泡，清亮琥珀金酒柱中 v9.6 PLIC-VOF 与初生大泡连续上浮 · <code>表面 120° 多面体大泡 = 0</code> · <code>共享隔膜 = 0</code> · <code>水下上浮大泡 = 2680</code> · <code>微泡 = 0</code> · <code>H_foam = 0.00 mm</code> · <code>吃水 = -0.05 mm</code></div>
+          <div class="fgrid">
+            <div>
+              <a href="./photo_0000.png" target="_blank"><img src="./photo_0000.png" alt="Restaurant frame 0"></a>
+              <div class="cap">实景木桌无筷子视角 912×1744 原图（点击放大）</div>
+            </div>
+            <div>
+              <a href="./wide_0000.png" target="_blank"><img src="./wide_0000.png" alt="v9.6 wide frame 0"></a>
+              <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
+              <a href="./macro_0000.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0000.png" alt="v9.6 macro frame 0"></a>
+              <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="fcard">
+          <div class="fhead"><strong>Frame 005 · t = 100 ms</strong> — 首批 1.04–1.90 mm 大泡自底界面 y_bot 抵面，聚拢结成无间隙 120° 湿泡筏 · <code>表面 120° 多面体大泡 = 645</code> · <code>共享隔膜 = 929</code> · <code>水下上浮大泡 = 2240</code> · <code>微泡 = 0</code> · <code>H_foam = 2.61 mm</code> · <code>吃水 = -0.87 mm</code></div>
+          <div class="fgrid">
+            <div>
+              <a href="./photo_0005.png" target="_blank"><img src="./photo_0005.png" alt="Restaurant frame 5"></a>
+              <div class="cap">实景木桌无筷子视角 912×1744 原图（点击放大）</div>
+            </div>
+            <div>
+              <a href="./wide_0005.png" target="_blank"><img src="./wide_0005.png" alt="v9.6 wide frame 5"></a>
+              <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
+              <a href="./macro_0005.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0005.png" alt="v9.6 macro frame 5"></a>
+              <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="fcard">
+          <div class="fhead"><strong>Frame 012 · t = 240 ms</strong> — 树枝状 120° 共享隔膜泡群扩张，弯月面环领成形，单泡完整圆润顶帽清晰可辨 · <code>表面 120° 多面体大泡 = 1381</code> · <code>共享隔膜 = 2662</code> · <code>水下上浮大泡 = 1714</code> · <code>微泡 = 0</code> · <code>H_foam = 3.43 mm</code> · <code>吃水 = -1.16 mm</code></div>
+          <div class="fgrid">
+            <div>
+              <a href="./photo_0012.png" target="_blank"><img src="./photo_0012.png" alt="Restaurant frame 12"></a>
+              <div class="cap">实景木桌无筷子视角 912×1744 原图（点击放大）</div>
+            </div>
+            <div>
+              <a href="./wide_0012.png" target="_blank"><img src="./wide_0012.png" alt="v9.6 wide frame 12"></a>
+              <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
+              <a href="./macro_0012.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0012.png" alt="v9.6 macro frame 12"></a>
+              <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
+              <a href="./zoom_0012.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0012.png" alt="148mm zoom frame 12"></a><div class="cap">148 mm 微距特写：0 微泡下纯粹的三维 120° 共享薄液膜隔膜、光滑 C² Y 字 Plateau 液脊与完整圆润湿泡帽（点击放大）</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="fcard">
+          <div class="fhead"><strong>Frame 024 · t = 480 ms</strong> — 首层 ~1,650 颗大泡铺满 60 mm 液面，新浮大泡自底面 y_bot 顶托开启多层堆积 · <code>表面 120° 多面体大泡 = 2017</code> · <code>共享隔膜 = 4642</code> · <code>水下上浮大泡 = 1439</code> · <code>微泡 = 0</code> · <code>H_foam = 3.56 mm</code> · <code>吃水 = -1.12 mm</code></div>
+          <div class="fgrid">
+            <div>
+              <a href="./photo_0024.png" target="_blank"><img src="./photo_0024.png" alt="Restaurant frame 24"></a>
+              <div class="cap">实景木桌无筷子视角 912×1744 原图（点击放大）</div>
+            </div>
+            <div>
+              <a href="./wide_0024.png" target="_blank"><img src="./wide_0024.png" alt="v9.6 wide frame 24"></a>
+              <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
+              <a href="./macro_0024.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0024.png" alt="v9.6 macro frame 24"></a>
+              <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
+              <a href="./zoom_0024.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0024.png" alt="148mm zoom frame 24"></a><div class="cap">148 mm 微距特写：0 微泡下纯粹的三维 120° 共享薄液膜隔膜、光滑 C² Y 字 Plateau 液脊与完整圆润湿泡帽（点击放大）</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="fcard">
+          <div class="fhead"><strong>Frame 040 · t = 800 ms</strong> — 双层至三层三维 120° 多面体泡沫层向下吃水增厚 + 前壁多排蜂窝泡窗贴壁成形 · <code>表面 120° 多面体大泡 = 2486</code> · <code>共享隔膜 = 6701</code> · <code>水下上浮大泡 = 1344</code> · <code>微泡 = 0</code> · <code>H_foam = 3.73 mm</code> · <code>吃水 = -1.07 mm</code></div>
+          <div class="fgrid">
+            <div>
+              <a href="./photo_0040.png" target="_blank"><img src="./photo_0040.png" alt="Restaurant frame 40"></a>
+              <div class="cap">实景木桌无筷子视角 912×1744 原图（点击放大）</div>
+            </div>
+            <div>
+              <a href="./wide_0040.png" target="_blank"><img src="./wide_0040.png" alt="v9.6 wide frame 40"></a>
+              <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
+              <a href="./macro_0040.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0040.png" alt="v9.6 macro frame 40"></a>
+              <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
+              <a href="./zoom_0040.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0040.png" alt="148mm zoom frame 40"></a><div class="cap">148 mm 微距特写：0 微泡下纯粹的三维 120° 共享薄液膜隔膜、光滑 C² Y 字 Plateau 液脊与完整圆润湿泡帽（点击放大）</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="fcard">
+          <div class="fhead"><strong>Frame 060 · t = 1200 ms</strong> — 多层无间隙 120° 多面体纯大泡湿泡沫头（0 微泡粉尘干扰，颗颗分明） · <code>表面 120° 多面体大泡 = 3215</code> · <code>共享隔膜 = 10258</code> · <code>水下上浮大泡 = 818</code> · <code>微泡 = 0</code> · <code>H_foam = 4.13 mm</code> · <code>吃水 = -1.29 mm</code></div>
+          <div class="fgrid">
+            <div>
+              <a href="./photo_0060.png" target="_blank"><img src="./photo_0060.png" alt="Restaurant frame 60"></a>
+              <div class="cap">实景木桌无筷子视角 912×1744 原图（点击放大）</div>
+            </div>
+            <div>
+              <a href="./wide_0060.png" target="_blank"><img src="./wide_0060.png" alt="v9.6 wide frame 60"></a>
+              <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
+              <a href="./macro_0060.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0060.png" alt="v9.6 macro frame 60"></a>
+              <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
+              <a href="./zoom_0060.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0060.png" alt="148mm zoom frame 60"></a><div class="cap">148 mm 微距特写：0 微泡下纯粹的三维 120° 共享薄液膜隔膜、光滑 C² Y 字 Plateau 液脊与完整圆润湿泡帽（点击放大）</div>
+            </div>
+          </div>
+        </div>
+        
+</main>
+</body>
+</html>
