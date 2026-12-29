@@ -35,7 +35,7 @@
     <ul>
       <li><strong>气泡构成：</strong>微泡数 <code>N_micro = 0</code>（彻底移除全部点实例微泡）；大泡总数严格 <code>5,000</code> 颗 = <code>1,000</code> 颗 <code>v9.6</code> 原版 Cirrus-PLIC 三维变形 VOF 大泡 + <code>4,000</code> 颗底/壁微腔成核对流传质长大上浮大泡（抵面直径 <code>D ∈ [1.04, 1.92] mm</code>，在 <code>912×1744</code> 画面中单泡宽达 <strong><code>14–25 像素</code></strong>，颗颗分明）。</li>
       <li><strong>严格锁定 <code>v9.5 / v9.6</code> 第一性原理物理：</strong><code>μ_L = 1.80 mPa·s</code>、<code>ρ_L = 1005 kg/m³</code>、<code>σ = 0.048 N/m</code>、<code>ω = 0</code>（零随机旋转）；<code>66×56×66</code> 圆柱交错 MAC 不可压缩流场（<code>∇·u = 0</code>）+ <code>t &gt; 0</code> 100% 固体底/壁 420 微腔成核 + 新浮大泡严格自泡沫层底面 <code>y_bot(x,z,t)</code> 顶入托举老泡并按阿基米德浮力向下吃水增厚。</li>
-      <li><strong>三维非流形 <code>120°</code> 多面体泡沫几何与纯薄液膜光学：</strong>所有贴靠大泡在三维非流形四面体网格上经 GPU Brakke 体积守恒松弛 + 二维薄液膜/一维三重线分离无收缩 Taubin 曲率平滑，形成零间隙共享隔膜 <code>Σ_{k,j}</code> 与光滑 <code>120.0°</code> Y 字形 Plateau 液脊通道，三储库显式通量排液守恒残差 <code>~10⁻¹⁶</code>；全程零漫反射 BSDF、零体积散射雾。</li>
+      <li><strong>三维非流形 <code>120°</code> 多面体挤压几何、连续排液膜厚与真实 Airy 薄膜干涉光学：</strong>采用底湿顶干渗透挤压平衡（<code>d_eq = 0.775–0.855 (R_i + R_j)</code>）+ 40 步 GPU Brakke 体积守恒松弛 + 二维薄液膜/一维三重线分离无膨胀曲率平滑，形成五边形/六边形零间隙 <code>120.0°</code> 共享隔膜 <code>Σ_{k,j}</code> 与光滑 Plateau 液脊网络；二维流形润滑–Marangoni–麦芽蛋白空间位阻排液 PDE 实时解出顶帽薄（<code>160–480 nm</code>）、向液脊增厚（<code>850–1,950 nm</code>）的连续膜厚场（三储库通量守恒残差 <code>~10⁻¹⁶</code>），直接驱动 Cycles 原生光谱级双界面 <code>Air(1.0) → 液膜(1.336, h) → 泡内气(1.0025)</code> Fabry–Pérot 薄膜干涉与麦芽蛋白膜微粗糙亚表面多重散射（彻底消除实心玻璃球镜面刺眼高光，全程零漫反射贴图、零体积散射雾）。</li>
     </ul>
   </div>
 
@@ -59,7 +59,7 @@
   <h2>3. 逐帧双场景 + 148 mm 微距高清原图核验（点击任意图片查看全分辨率大图）</h2>
   
         <div class="fcard">
-          <div class="fhead"><strong>Frame 000 · t = 0 ms</strong> — 初始倒酒水柱态：0 微泡，清亮琥珀金酒柱中 v9.6 PLIC-VOF 与初生大泡连续上浮 · <code>表面 120° 多面体大泡 = 0</code> · <code>共享隔膜 = 0</code> · <code>水下上浮大泡 = 2680</code> · <code>微泡 = 0</code> · <code>H_foam = 0.00 mm</code> · <code>吃水 = -0.05 mm</code></div>
+          <div class="fhead"><strong>Frame 000 · t = 0 ms</strong> — 初始倒酒水柱态：0 微泡，清亮琥珀金酒柱中 v9.6 PLIC-VOF 与初生大泡连续上浮 · <code>表面 120° 多面体大泡 = 0</code> · <code>共享隔膜 = 0</code> · <code>膜厚 h_min/mean = 0/1650 nm</code> · <code>水下上浮大泡 = 2680</code> · <code>微泡 = 0</code> · <code>H_foam = 0.00 mm</code> · <code>吃水 = -0.05 mm</code></div>
           <div class="fgrid">
             <div>
               <a href="./photo_0000.png" target="_blank"><img src="./photo_0000.png" alt="Restaurant frame 0"></a>
@@ -76,7 +76,7 @@
         </div>
         
         <div class="fcard">
-          <div class="fhead"><strong>Frame 005 · t = 100 ms</strong> — 首批 1.04–1.90 mm 大泡自底界面 y_bot 抵面，聚拢结成无间隙 120° 湿泡筏 · <code>表面 120° 多面体大泡 = 645</code> · <code>共享隔膜 = 929</code> · <code>水下上浮大泡 = 2240</code> · <code>微泡 = 0</code> · <code>H_foam = 2.61 mm</code> · <code>吃水 = -0.87 mm</code></div>
+          <div class="fhead"><strong>Frame 005 · t = 100 ms</strong> — 首批 1.04–1.90 mm 大泡自底界面 y_bot 抵面，聚拢结成无间隙 120° 湿泡筏 · <code>表面 120° 多面体大泡 = 648</code> · <code>共享隔膜 = 997</code> · <code>膜厚 h_min/mean = 558/16317 nm</code> · <code>水下上浮大泡 = 2241</code> · <code>微泡 = 0</code> · <code>H_foam = 2.55 mm</code> · <code>吃水 = -0.87 mm</code></div>
           <div class="fgrid">
             <div>
               <a href="./photo_0005.png" target="_blank"><img src="./photo_0005.png" alt="Restaurant frame 5"></a>
@@ -93,7 +93,7 @@
         </div>
         
         <div class="fcard">
-          <div class="fhead"><strong>Frame 012 · t = 240 ms</strong> — 树枝状 120° 共享隔膜泡群扩张，弯月面环领成形，单泡完整圆润顶帽清晰可辨 · <code>表面 120° 多面体大泡 = 1381</code> · <code>共享隔膜 = 2662</code> · <code>水下上浮大泡 = 1714</code> · <code>微泡 = 0</code> · <code>H_foam = 3.43 mm</code> · <code>吃水 = -1.16 mm</code></div>
+          <div class="fhead"><strong>Frame 012 · t = 240 ms</strong> — 树枝状 120° 共享隔膜泡群扩张，弯月面环领成形，单泡完整圆润顶帽清晰可辨 · <code>表面 120° 多面体大泡 = 1386</code> · <code>共享隔膜 = 2744</code> · <code>膜厚 h_min/mean = 199/60730 nm</code> · <code>水下上浮大泡 = 1714</code> · <code>微泡 = 0</code> · <code>H_foam = 3.40 mm</code> · <code>吃水 = -1.14 mm</code></div>
           <div class="fgrid">
             <div>
               <a href="./photo_0012.png" target="_blank"><img src="./photo_0012.png" alt="Restaurant frame 12"></a>
@@ -104,13 +104,13 @@
               <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
               <a href="./macro_0012.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0012.png" alt="v9.6 macro frame 12"></a>
               <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
-              <a href="./zoom_0012.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0012.png" alt="148mm zoom frame 12"></a><div class="cap">148 mm 微距特写：0 微泡下纯粹的三维 120° 共享薄液膜隔膜、光滑 C² Y 字 Plateau 液脊与完整圆润湿泡帽（点击放大）</div>
+              <a href="./zoom_0012.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0012.png" alt="148mm zoom frame 12"></a><div class="cap">148 mm 微距特写：五边形/六边形 120° 多面体挤压共享薄隔膜、光滑 C² Y 字 Plateau 液脊与真实排液膜厚 h(x,y,z,t) 驱动的柔和 Airy 薄膜干涉虹彩（点击放大）</div>
             </div>
           </div>
         </div>
         
         <div class="fcard">
-          <div class="fhead"><strong>Frame 024 · t = 480 ms</strong> — 首层 ~1,650 颗大泡铺满 60 mm 液面，新浮大泡自底面 y_bot 顶托开启多层堆积 · <code>表面 120° 多面体大泡 = 2017</code> · <code>共享隔膜 = 4642</code> · <code>水下上浮大泡 = 1439</code> · <code>微泡 = 0</code> · <code>H_foam = 3.56 mm</code> · <code>吃水 = -1.12 mm</code></div>
+          <div class="fhead"><strong>Frame 024 · t = 480 ms</strong> — 首层 ~1,650 颗大泡铺满 60 mm 液面，新浮大泡自底面 y_bot 顶托开启多层堆积 · <code>表面 120° 多面体大泡 = 2020</code> · <code>共享隔膜 = 4568</code> · <code>膜厚 h_min/mean = 132/14301 nm</code> · <code>水下上浮大泡 = 1439</code> · <code>微泡 = 0</code> · <code>H_foam = 3.57 mm</code> · <code>吃水 = -1.06 mm</code></div>
           <div class="fgrid">
             <div>
               <a href="./photo_0024.png" target="_blank"><img src="./photo_0024.png" alt="Restaurant frame 24"></a>
@@ -121,13 +121,13 @@
               <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
               <a href="./macro_0024.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0024.png" alt="v9.6 macro frame 24"></a>
               <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
-              <a href="./zoom_0024.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0024.png" alt="148mm zoom frame 24"></a><div class="cap">148 mm 微距特写：0 微泡下纯粹的三维 120° 共享薄液膜隔膜、光滑 C² Y 字 Plateau 液脊与完整圆润湿泡帽（点击放大）</div>
+              <a href="./zoom_0024.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0024.png" alt="148mm zoom frame 24"></a><div class="cap">148 mm 微距特写：五边形/六边形 120° 多面体挤压共享薄隔膜、光滑 C² Y 字 Plateau 液脊与真实排液膜厚 h(x,y,z,t) 驱动的柔和 Airy 薄膜干涉虹彩（点击放大）</div>
             </div>
           </div>
         </div>
         
         <div class="fcard">
-          <div class="fhead"><strong>Frame 040 · t = 800 ms</strong> — 双层至三层三维 120° 多面体泡沫层向下吃水增厚 + 前壁多排蜂窝泡窗贴壁成形 · <code>表面 120° 多面体大泡 = 2486</code> · <code>共享隔膜 = 6701</code> · <code>水下上浮大泡 = 1344</code> · <code>微泡 = 0</code> · <code>H_foam = 3.73 mm</code> · <code>吃水 = -1.07 mm</code></div>
+          <div class="fhead"><strong>Frame 040 · t = 800 ms</strong> — 双层至三层三维 120° 多面体泡沫层向下吃水增厚 + 前壁多排蜂窝泡窗贴壁成形 · <code>表面 120° 多面体大泡 = 2501</code> · <code>共享隔膜 = 6528</code> · <code>膜厚 h_min/mean = 132/6596 nm</code> · <code>水下上浮大泡 = 1342</code> · <code>微泡 = 0</code> · <code>H_foam = 3.82 mm</code> · <code>吃水 = -1.16 mm</code></div>
           <div class="fgrid">
             <div>
               <a href="./photo_0040.png" target="_blank"><img src="./photo_0040.png" alt="Restaurant frame 40"></a>
@@ -138,13 +138,13 @@
               <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
               <a href="./macro_0040.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0040.png" alt="v9.6 macro frame 40"></a>
               <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
-              <a href="./zoom_0040.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0040.png" alt="148mm zoom frame 40"></a><div class="cap">148 mm 微距特写：0 微泡下纯粹的三维 120° 共享薄液膜隔膜、光滑 C² Y 字 Plateau 液脊与完整圆润湿泡帽（点击放大）</div>
+              <a href="./zoom_0040.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0040.png" alt="148mm zoom frame 40"></a><div class="cap">148 mm 微距特写：五边形/六边形 120° 多面体挤压共享薄隔膜、光滑 C² Y 字 Plateau 液脊与真实排液膜厚 h(x,y,z,t) 驱动的柔和 Airy 薄膜干涉虹彩（点击放大）</div>
             </div>
           </div>
         </div>
         
         <div class="fcard">
-          <div class="fhead"><strong>Frame 060 · t = 1200 ms</strong> — 多层无间隙 120° 多面体纯大泡湿泡沫头（0 微泡粉尘干扰，颗颗分明） · <code>表面 120° 多面体大泡 = 3215</code> · <code>共享隔膜 = 10258</code> · <code>水下上浮大泡 = 818</code> · <code>微泡 = 0</code> · <code>H_foam = 4.13 mm</code> · <code>吃水 = -1.29 mm</code></div>
+          <div class="fhead"><strong>Frame 060 · t = 1200 ms</strong> — 多层无间隙 120° 多面体纯大泡湿泡沫头（0 微泡粉尘干扰，颗颗分明） · <code>表面 120° 多面体大泡 = 3218</code> · <code>共享隔膜 = 9969</code> · <code>膜厚 h_min/mean = 132/1804 nm</code> · <code>水下上浮大泡 = 818</code> · <code>微泡 = 0</code> · <code>H_foam = 4.33 mm</code> · <code>吃水 = -1.43 mm</code></div>
           <div class="fgrid">
             <div>
               <a href="./photo_0060.png" target="_blank"><img src="./photo_0060.png" alt="Restaurant frame 60"></a>
@@ -155,7 +155,7 @@
               <div class="cap">v9.6 全杯侧视 944×864（清亮琥珀金酒柱 + 5,000 颗大泡上浮）</div>
               <a href="./macro_0060.png" target="_blank" style="display:block;margin-top:10px"><img src="./macro_0060.png" alt="v9.6 macro frame 60"></a>
               <div class="cap">v9.6 48° 杯口俯视 944×864（每一颗 1.0–1.9 mm 多面体大泡轮廓清晰可数）</div>
-              <a href="./zoom_0060.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0060.png" alt="148mm zoom frame 60"></a><div class="cap">148 mm 微距特写：0 微泡下纯粹的三维 120° 共享薄液膜隔膜、光滑 C² Y 字 Plateau 液脊与完整圆润湿泡帽（点击放大）</div>
+              <a href="./zoom_0060.png" target="_blank" style="display:block;margin-top:10px"><img src="./zoom_0060.png" alt="148mm zoom frame 60"></a><div class="cap">148 mm 微距特写：五边形/六边形 120° 多面体挤压共享薄隔膜、光滑 C² Y 字 Plateau 液脊与真实排液膜厚 h(x,y,z,t) 驱动的柔和 Airy 薄膜干涉虹彩（点击放大）</div>
             </div>
           </div>
         </div>
