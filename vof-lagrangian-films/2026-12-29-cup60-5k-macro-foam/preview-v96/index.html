@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v9.6 原版清透液膜质感回退 + 120° 多面体几何修复 · 双帧先行预览核验</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f172a; color: #f1f5f9; font: 15.5px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  main { max-width: 1400px; margin: auto; padding: 26px 22px 72px; }
+  h1 { font-size: 24px; margin: 6px 0 12px; color: #fef3c7; }
+  a { color: #5eead4; }
+  .audit { background: #1e293b; border: 1px solid #475569; border-radius: 8px; padding: 16px 20px; margin: 14px 0 22px; }
+  .audit ul { margin: 8px 0; padding-left: 20px; }
+  .audit li { margin: 6px 0; }
+  .fcard { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin: 22px 0; }
+  .fhead { font-size: 15.5px; margin-bottom: 12px; color: #fde68a; }
+  .fgrid { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 16px; align-items: start; }
+  .fgrid img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #475569; display: block; }
+  .cap { font-size: 13px; color: #94a3b8; margin-top: 5px; }
+  code { background: #0f172a; padding: 2px 6px; border-radius: 4px; color: #a7f3d0; font-size: 13px; }
+  @media (max-width: 900px) { .fgrid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div><a href="../">← 返回纯 5,000 大泡主页</a> · <a href="../../">返回 VEIL 项目主页</a></div>
+  <h1>纯 5,000 大泡（0 微泡）· 严格退回 v9.6 清透液膜质感 + 120.0° 多面体几何修复（双帧先行预览）</h1>
+  <div class="audit">
+    <strong style="color:#a7f3d0">本次先行渲染两帧代表性关键帧（未重跑全序列长视频，供您先目视确认质感与几何）：</strong>
+    <ul>
+      <li><strong>质感严格退回 <code>v9.6</code> 原版：</strong>恢复 <code>v9.6</code> 原版清透中空液膜材质（泡帽 <code>Glass BSDF IOR = 1.09, Roughness = 0.035</code> + 仅沿 <code>120°</code> 边缘过渡的湿润 Plateau 弯月面液脊，内部隔膜 <code>76% Transparent + 24% Wet Glossy/Translucent</code>）及原版暗调环境与灯光（<code>Beer golden transmission = 32.0</code>、<code>Broad neutral key = 5.4</code>），彻底移除天顶大面积白穹顶反射、多层漫透射白雾与泡底假白碗壳 <code>Σ_{k,L}</code>，完全消除“白珍珠”感。</li>
+      <li><strong>大泡间 <code>120.0°</code> 多面体几何修复：</strong>恢复 <code>Bessel-K₁</code> 毛细吸引聚拢（<code>d_eq = 0.795–0.845 (R_i + R_j)</code>）、按重力静水压先平铺满首层单层泡筏再开启多层堆叠、修正误乘 2 倍的双侧薄膜张力系数（恢复 <code>γ_film = 2σ cos θ_f</code> vs <code>γ_GL = σ</code>）并解耦三重线/四重顶点切向正则化，使相邻大泡挤压成清晰的五边形/六边形零间隙 <code>120.0°</code> 共享薄隔膜与 <code>109.47°</code> 四面体液脊交点。</li>
+    </ul>
+  </div>
+  
+        <div class="fcard">
+          <div class="fhead">
+            <strong>Frame 014 · t = 280 ms</strong> — 早期单层铺展阶段（t = 280 ms）：清透琥珀金液面上平铺展开的零间隙 120° 单层多面体湿泡筏
+            · <code>表面 120° 多面体大泡 = 1,565</code>
+            · <code>共享隔膜 = 2,504</code>
+            · <code>水下上浮大泡 = 1691</code>
+            · <code>H_foam = 1.97 mm</code>
+          </div>
+          <a href="./dual_v96_0014.png" target="_blank"><img src="./dual_v96_0014.png" alt="v9.6 dual view frame 14" style="width:100%;border-radius:8px;border:1px solid #475569;margin-bottom:12px"></a>
+          <div class="fgrid">
+            <div>
+              <a href="./zoom_0014.png" target="_blank"><img src="./zoom_0014.png" alt="148 mm zoom frame 14"></a>
+              <div class="cap">148 mm 微距特写（v9.6 原版清透液膜材质 Glass BSDF IOR = 1.09 + 五/六边形 120.0° 共享隔膜 + 湿润 Plateau 液脊，点击放大）</div>
+              <a href="./slice_0014.png" target="_blank" style="display:block;margin-top:12px"><img src="./slice_0014.png" alt="120-deg slice frame 14"></a>
+              <div class="cap">精确三维网格水平/竖直平面切片（蓝 = 外露球冠顶帽 Σ_0,k，红 = 内部 120.0° 多面体共享隔膜 Σ_j,k，点击放大）</div>
+            </div>
+            <div>
+              <a href="./photo_0014.png" target="_blank"><img src="./photo_0014.png" alt="Restaurant view frame 14"></a>
+              <div class="cap">实景木桌无筷子视角 912×1744（同样采用 v9.6 清透液膜材质与离散窗光高光，彻底消除白珍珠感，点击放大）</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="fcard">
+          <div class="fhead">
+            <strong>Frame 052 · t = 1040 ms</strong> — 铺满全杯多层蜂窝阶段（t = 1,040 ms）：全杯 60 mm 液面铺满 ~3,100 颗五/六边形 120° 多面体清透液泡
+            · <code>表面 120° 多面体大泡 = 3,473</code>
+            · <code>共享隔膜 = 9,251</code>
+            · <code>水下上浮大泡 = 1330</code>
+            · <code>H_foam = 3.12 mm</code>
+          </div>
+          <a href="./dual_v96_0052.png" target="_blank"><img src="./dual_v96_0052.png" alt="v9.6 dual view frame 52" style="width:100%;border-radius:8px;border:1px solid #475569;margin-bottom:12px"></a>
+          <div class="fgrid">
+            <div>
+              <a href="./zoom_0052.png" target="_blank"><img src="./zoom_0052.png" alt="148 mm zoom frame 52"></a>
+              <div class="cap">148 mm 微距特写（v9.6 原版清透液膜材质 Glass BSDF IOR = 1.09 + 五/六边形 120.0° 共享隔膜 + 湿润 Plateau 液脊，点击放大）</div>
+              <a href="./slice_0052.png" target="_blank" style="display:block;margin-top:12px"><img src="./slice_0052.png" alt="120-deg slice frame 52"></a>
+              <div class="cap">精确三维网格水平/竖直平面切片（蓝 = 外露球冠顶帽 Σ_0,k，红 = 内部 120.0° 多面体共享隔膜 Σ_j,k，点击放大）</div>
+            </div>
+            <div>
+              <a href="./photo_0052.png" target="_blank"><img src="./photo_0052.png" alt="Restaurant view frame 52"></a>
+              <div class="cap">实景木桌无筷子视角 912×1744（同样采用 v9.6 清透液膜材质与离散窗光高光，彻底消除白珍珠感，点击放大）</div>
+            </div>
+          </div>
+        </div>
+        
+</main>
+</body>
+</html>
