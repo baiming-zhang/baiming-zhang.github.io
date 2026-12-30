@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>纯 Glass BSDF 96次多重散射硬算雪白厚沫 + 灵动微泡羽流 · 高杯先行双帧核验</title>
+<title>去块状化重构 · 纯 Glass BSDF 96次多重散射无序多分散泡沫 + 翻涌 MAC 微泡云（三帧先行核验）</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #0b1120; color: #f1f5f9; font: 15.5px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
   main { max-width: 1440px; margin: auto; padding: 26px 22px 72px; }
   h1 { font-size: 24px; margin: 6px 0 12px; color: #fef3c7; }
-  h2 { font-size: 19px; margin: 26px 0 10px; color: #93c5fd; }
   a { color: #5eead4; }
   .audit { background: #1e293b; border: 1px solid #475569; border-radius: 8px; padding: 16px 20px; margin: 14px 0 22px; }
   .audit ul { margin: 8px 0; padding-left: 20px; }
@@ -26,42 +25,41 @@
 <body>
 <main>
   <div><a href="../">← 返回 VEIL 项目主页</a></div>
-  <h1>同款高身小麦啤杯 + 纯黑/深青反光台面 · 100% 纯 Glass BSDF 96次折射/全反射硬算雪白厚沫与灵动微泡（双帧先行预览）</h1>
+  <h1>去“一块一块”重构 · 7级无序多分散气泡雕琢液膜 + 3D MAC 翻涌微泡云（三阶段先行预览）</h1>
   <div class="audit">
-    <strong style="color:#a7f3d0">根因诊断与本次纯物理实现（零漫反射、零次表面散射、零体积散射雾，100% 实打实离散气泡光追）：</strong>
+    <strong style="color:#a7f3d0">本次针对“一块一块、不够灵动、不像泡沫”的四项物理重构（依旧 100% 纯 <code>Glass BSDF + Volume Absorption</code>，零漫反射/零SSS/零体积雾）：</strong>
     <ul>
-      <li><strong>为什么 Blender 完全能硬算出强多重散射雪白厚沫（无需假材质）？</strong>真实湿泡沫是连续薄酒液膜基质（<code>IOR = 1.335</code>）包裹海量不重叠气泡空腔（液→气相对折射率 <code>IOR = 1.000 / 1.335 = 0.7491</code>）。光线在液膜内撞击每颗气腔时有 <code>43.9%</code> 迎光面积（入射角 <code>&gt; 48.5°</code>）发生 <strong>100% 无损全反射（TIR）</strong>；将 Cycles 弹射上限提升至 <code>max_bounces = 96</code>（解除默认 8–12 次弹射截断变黑与 <code>Translucent</code> 3 次漫射截断发灰）并填入 <strong><code>6,079,424</code> 颗严格零重叠三维气腔</strong>后，纯 <code>ShaderNodeBsdfGlass</code> 自动收敛出真实的奶油雪白高反照率。</li>
-      <li><strong>为什么之前的微泡“像霉菌且像固定死了一样”？</strong>① 旧版浮面微泡是孤立裸露在空气中的亚像素 <code>Translucent BSDF</code> 干粉颗粒，3 次弹射后被 Cycles 截断为灰黑斑块，形如霉斑；改为连续湿液膜包络内嵌 <code>IOR = 0.7491</code> 气腔后表层自带真实湿润液体光泽与内部无损雪白散射。② 旧版水下微泡直径被压在 <code>56–140 μm</code>（Stokes 上浮速度仅 <code>1.5–5 mm/s</code>，2 秒只走 3 像素）且表面阻尼 <code>jam_mob_m = 0.0038</code> 把泡沫层锁死；新版微泡自杯底 16 处蚀刻微腔热点簇与杯壁成核后经 Sherwood 对流传质长至 <code>0.22–0.66 mm</code>（Tomiyama 终端上浮速度 <code>28–102 mm/s</code>），与 <code>56×56×88</code> 三维不可压缩 MAC 流场（<code>∇·u = 0</code>）双向浮力耦合形成灵动翻涌的金色微泡帷幕羽流。</li>
+      <li><strong>废除光滑高斯外皮与周期性 FCC 晶格 → 7级 GPU 无序多分散堆叠 + 气泡雕琢 <code>0.30 mm</code> 液膜：</strong>先将 <code>2.2–3.6 mm</code> 大泡穹顶贴合自由表面放置，再逐级用小泡填充凹陷 Plateau 沟谷（总计 <code>589,240</code>–<code>601,288</code> 颗严格零重叠无序气腔），并用 GPU 空间哈希平滑并集（<code>k_PB = 0.28 mm</code>）由气泡直接雕琢出真实鼓包与凹槽，彻底消除石膏块状切面与晶格纹路。</li>
+      <li><strong>废除解析硬挖椭圆孔 → 二维曲面宾汉粘塑性指状流挂与自发排液破孔 PDE：</strong>在 <code>384×320</code> GPU 曲面网格上耦合重力屈服流、表面张力圆润化与重力排液破膜回缩，自发长出圆润饱满的悬链状挂壁丝束与 <code>4,007</code> 颗同心湿膜残泡。</li>
+      <li><strong>废除水平平切面 → <code>8 mm</code> 起伏湿泡沫过渡乳层 + <code>92k–135k</code> 翻涌微泡云：</strong>将 3D 交错网格不可压缩 Navier-Stokes（<code>56×56×88</code>，Smagorinsky LES + 88 轮 Red-Black SOR 压力投影）与非对称蚀刻杯底微腔气泡云双向浮力耦合（删除所有正弦扰动硬编码），驱动起伏的酒–泡过渡面与明暗相间的金色微泡翻涌云团。</li>
+      <li><strong>废除 360° 均质背光 → 左上后 3/4 暗场定向棚拍透射光：</strong>恢复气泡穹顶、Plateau 凹谷与泡沫冠右侧的自然立体阴影与半透象牙边，并关闭侧柔光板透射以消除酒液内矩形反光鬼影。</li>
     </ul>
   </div>
 
   <div class="fcard">
-    <div class="fhead"><strong>先行预览帧 1（对应参考视频 00:12 立杯满冠阶段）：</strong><code>4,945,419</code> 颗离散不重叠泡沫气腔 + <code>30,700</code> 颗三维 MAC 羽流上浮/贴壁 <code>CO₂</code> 微泡</div>
+    <div class="fhead"><strong>阶段 1（t = 3.5 s，对应 00:12 立杯满冠）：</strong><code>589,240</code> 颗无序气腔 + <code>111,632</code> 颗水下翻涌云团与过渡乳层微泡</div>
     <a href="./compare_01_full_crown.png" target="_blank"><img src="./compare_01_full_crown.png" alt="Comparison 01 full crown"></a>
     <div class="fgrid">
-      <div>
-        <a href="./weizen_full_0001.png" target="_blank"><img src="./weizen_full_0001.png" alt="Full standing Weizen frame 1"></a>
-        <div class="cap">900×900 全杯棚拍原图（点击放大）</div>
-      </div>
-      <div>
-        <a href="./weizen_closeup_0001.png" target="_blank"><img src="./weizen_closeup_0001.png" alt="Closeup frame 1"></a>
-        <div class="cap">135 mm 微距：酒–泡交界面处翻涌汇入的微泡帷幕与纯 Glass BSDF 96次散射算出的雪白绵密泡沫层（点击放大）</div>
-      </div>
+      <div><a href="./weizen_full_0001.png" target="_blank"><img src="./weizen_full_0001.png" alt="Full frame 1"></a><div class="cap">900×900 全杯棚拍原图</div></div>
+      <div><a href="./weizen_closeup_0001.png" target="_blank"><img src="./weizen_closeup_0001.png" alt="Closeup frame 1"></a><div class="cap">135 mm 微距：起伏湿泡沫过渡带与气泡雕琢的雪白穹顶（零矩形柔光板鬼影）</div></div>
     </div>
   </div>
 
   <div class="fcard">
-    <div class="fhead"><strong>先行预览帧 2（对应参考视频 00:22 左壁溢泡流挂与拉丝孔洞阶段）：</strong><code>6,079,424</code> 颗离散不重叠泡沫气腔 + 左壁粘塑性流挂破膜孔洞 + 深青反光台面积泡</div>
-    <a href="./compare_02_left_overflow.png" target="_blank"><img src="./compare_02_left_overflow.png" alt="Comparison 02 left overflow"></a>
+    <div class="fhead"><strong>阶段 2（t = 7.5 s，对应 00:14 翻口漫溢舌流）：</strong><code>612,253</code> 颗无序气腔 + Huppert 指状溢泡前沿</div>
+    <a href="./compare_02_rim_rollover.png" target="_blank"><img src="./compare_02_rim_rollover.png" alt="Comparison 02 rim rollover"></a>
     <div class="fgrid">
-      <div>
-        <a href="./weizen_full_0002.png" target="_blank"><img src="./weizen_full_0002.png" alt="Full standing Weizen frame 2"></a>
-        <div class="cap">900×900 全杯左壁溢泡流挂原图（点击放大）</div>
-      </div>
-      <div>
-        <a href="./weizen_closeup_0002.png" target="_blank"><img src="./weizen_closeup_0002.png" alt="Closeup frame 2"></a>
-        <div class="cap">135 mm 微距：薄排液区自然透出琥珀酒色与离散大泡孔洞，厚流挂脊与冠顶自动多重散射成纯白奶油沫（点击放大）</div>
-      </div>
+      <div><a href="./weizen_full_0002.png" target="_blank"><img src="./weizen_full_0002.png" alt="Full frame 2"></a><div class="cap">900×900 全杯翻口漫溢原图</div></div>
+      <div><a href="./weizen_closeup_0002.png" target="_blank"><img src="./weizen_closeup_0002.png" alt="Closeup frame 2"></a><div class="cap">135 mm 微距：饱满圆润的溢泡舌头前缘与多尺度表面气泡鼓包</div></div>
+    </div>
+  </div>
+
+  <div class="fcard">
+    <div class="fhead"><strong>阶段 3（t = 12.5 s，对应 00:22 排液拉丝与残泡）：</strong><code>601,288</code> 颗无序气腔 + <code>4,007</code> 颗同心薄膜挂壁残泡</div>
+    <a href="./compare_03_left_overflow.png" target="_blank"><img src="./compare_03_left_overflow.png" alt="Comparison 03 left overflow"></a>
+    <div class="fgrid">
+      <div><a href="./weizen_full_0003.png" target="_blank"><img src="./weizen_full_0003.png" alt="Full frame 3"></a><div class="cap">900×900 全杯排液拉丝与台面积泡原图</div></div>
+      <div><a href="./weizen_closeup_0003.png" target="_blank"><img src="./weizen_closeup_0003.png" alt="Closeup frame 3"></a><div class="cap">135 mm 微距：自发排液破孔形成的悬链丝束与单层湿润残泡</div></div>
     </div>
   </div>
 </main>
