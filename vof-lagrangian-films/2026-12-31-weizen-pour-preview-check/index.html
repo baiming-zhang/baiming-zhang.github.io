@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五帧先行核验 · 高身啤杯顶注倒酒卷气 + CO2 上浮成泡漫溢（快速球形质点版对照预览）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #090e1a; color: #f1f5f9; font: 15px/1.7 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  main { max-width: 1380px; margin: auto; padding: 24px 20px 68px; }
+  h1 { font-size: 22px; color: #fef3c7; margin: 8px 0 12px; }
+  a { color: #5eead4; }
+  .warn { background: #291d12; border: 1px solid #d97706; border-radius: 8px; padding: 14px 18px; margin: 14px 0 20px; color: #fef3c7; }
+  .card { background: #131c2e; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin: 18px 0; }
+  .hdr { color: #fde68a; margin-bottom: 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #475569; display: block; }
+  .cap { font-size: 13px; color: #94a3b8; margin-top: 5px; }
+  code { background: #0b1120; padding: 2px 6px; border-radius: 4px; color: #a7f3d0; font-size: 13px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div><a href="../">← 返回 VEIL 项目主页</a></div>
+  <h1>五帧先行预览核验 · 高身小麦啤杯顶注倒酒、空气卷入、自发 CO₂ 成核与漫溢</h1>
+  <div class="warn">
+    <strong>物理模型透明度说明（待确认路线）：</strong>本快速预览版（计算耗时 6.5 分钟）沿用了 <code>v9.6</code> 的流体常数、Tomiyama (1998) 曳力、附加质量力、<code>56×56×96</code> 三维不可压缩 MAC 双向动量耦合以及 100% 纯 <code>Glass BSDF</code> 96 次多重散射光学，但<strong>水下大尺寸气泡与液面泡沫气腔均降阶为球形拉格朗日质点，尚未启用 <code>veil_cup60_r1_mvof_gpu.cu</code> 的 Cirrus-PLIC + GigaVoxel 三维 VOF 变形大泡网格与液面 <code>120°</code> 非流形多面体共享隔膜求解器</strong>。待您目视确认是升级至全三维 VOF 大泡 + 多面体大泡（路线 A），还是基于当前版本渲染完整动态视频（路线 B）。
+  </div>
+  <div class="card">
+    <div class="hdr"><strong>五阶段全景演化横条（t = 0.44 s → 5.83 s）</strong></div>
+    <a href="./Weizen_Pour_5Frame_Strip.png" target="_blank"><img src="./Weizen_Pour_5Frame_Strip.png" alt="5-stage strip"></a>
+  </div>
+  <div class="card">
+    <div class="hdr"><strong>阶段 1 (t = 0.44 s)：顶注金黄酒柱 + 70 mm 深层卷吸空气泡锥 + 自发 CO₂ 成核</strong> · <code>z_beer = 123.8 mm</code> · <code>H_foam = 22.2 mm</code> · 水下气泡 <code>95,156</code> · 泡沫气腔 <code>274,749</code></div>
+    <div class="grid2">
+      <div><a href="./weizen_full_0008.png" target="_blank"><img src="./weizen_full_0008.png" alt="Full fi=8"></a><div class="cap">全景立杯视角 (fi=008)</div></div>
+      <div><a href="./weizen_closeup_0008.png" target="_blank"><img src="./weizen_closeup_0008.png" alt="Macro fi=8"></a><div class="cap">135 mm 微距追踪视角 (fi=008)</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hdr"><strong>阶段 2 (t = 2.67 s)：气泡自底向上托举泡沫层漫过 194 mm 杯口 + 倒酒渐停</strong> · <code>z_beer = 157.8 mm</code> · <code>H_foam = 41.5 mm</code> · 水下气泡 <code>97,546</code> · 泡沫气腔 <code>652,698</code></div>
+    <div class="grid2">
+      <div><a href="./weizen_full_0048.png" target="_blank"><img src="./weizen_full_0048.png" alt="Full fi=48"></a><div class="cap">全景立杯视角 (fi=048)</div></div>
+      <div><a href="./weizen_closeup_0048.png" target="_blank"><img src="./weizen_closeup_0048.png" alt="Macro fi=48"></a><div class="cap">135 mm 微距追踪视角 (fi=048)</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hdr"><strong>阶段 3 (t = 3.33 s)：停注回平 + 左前唇奶油状泡沫舌翻口漫溢</strong> · <code>z_beer = 157.9 mm</code> · <code>H_foam = 41.5 mm</code> · 水下气泡 <code>83,072</code> · 泡沫气腔 <code>691,258</code></div>
+    <div class="grid2">
+      <div><a href="./weizen_full_0060.png" target="_blank"><img src="./weizen_full_0060.png" alt="Full fi=60"></a><div class="cap">全景立杯视角 (fi=060)</div></div>
+      <div><a href="./weizen_closeup_0060.png" target="_blank"><img src="./weizen_closeup_0060.png" alt="Macro fi=60"></a><div class="cap">135 mm 微距追踪视角 (fi=060)</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hdr"><strong>阶段 4 (t = 4.67 s)：左前壁宾汉粘塑性 Huppert 自然指状流挂与上段排液开窗</strong> · <code>z_beer = 157.9 mm</code> · <code>H_foam = 41.5 mm</code> · 水下气泡 <code>75,572</code> · 泡沫气腔 <code>662,208</code></div>
+    <div class="grid2">
+      <div><a href="./weizen_full_0084.png" target="_blank"><img src="./weizen_full_0084.png" alt="Full fi=84"></a><div class="cap">全景立杯视角 (fi=084)</div></div>
+      <div><a href="./weizen_closeup_0084.png" target="_blank"><img src="./weizen_closeup_0084.png" alt="Macro fi=84"></a><div class="cap">135 mm 微距追踪视角 (fi=084)</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="hdr"><strong>阶段 5 (t = 5.83 s)：绵密雪白满冠 + 左壁排液透窗与左杯脚奶油积泡</strong> · <code>z_beer = 157.9 mm</code> · <code>H_foam = 41.5 mm</code> · 水下气泡 <code>73,837</code> · 泡沫气腔 <code>591,204</code></div>
+    <div class="grid2">
+      <div><a href="./weizen_full_0105.png" target="_blank"><img src="./weizen_full_0105.png" alt="Full fi=105"></a><div class="cap">全景立杯视角 (fi=105)</div></div>
+      <div><a href="./weizen_closeup_0105.png" target="_blank"><img src="./weizen_closeup_0105.png" alt="Macro fi=105"></a><div class="cap">135 mm 微距追踪视角 (fi=105)</div></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
