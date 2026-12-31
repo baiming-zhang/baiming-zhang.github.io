@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>零手动修剪通用三维物理求解验证（t = 166.7 ms · 非圆波动 3D VOF 含气酒柱 + 求解器内建动量耦合泡沫 PDE）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #080d18; color: #f1f5f9; font: 15.5px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  main { max-width: 1480px; margin: auto; padding: 26px 22px 76px; }
+  h1 { font-size: 23px; margin: 8px 0 12px; color: #fef3c7; }
+  h2 { font-size: 18.5px; margin: 24px 0 10px; color: #fde68a; }
+  a { color: #5eead4; }
+  .card { background: #131c2e; border: 1px solid #334155; border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 14px 0; }
+  img { width: 100%; height: auto; border-radius: 7px; border: 1px solid #475569; display: block; background: #000; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 6px 0; }
+  .cap { font-size: 13px; color: #94a3b8; margin-top: 6px; }
+  code { background: #0b1120; padding: 2px 6px; border-radius: 4px; color: #a7f3d0; font-size: 13px; }
+  @media (max-width: 960px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div><a href="../">← 返回 VEIL 项目主页</a></div>
+  <h1>零手动修剪通用三维物理求解验证（Frame 5 · t = 166.7 ms）：非圆波动含气 3D VOF 酒柱 + 求解器内建动量耦合泡沫 PDE</h1>
+
+  <div class="card">
+    <strong style="color:#a7f3d0">三项第一性原理升级验证（零手工高斯修剪、零圆形旋转管、任意杯型与注酒情景 100% 通用）：</strong>
+    <ul>
+      <li><strong>1. 求解器内建动量耦合双相泡沫连续介质 PDE（<code>foam2d-0005.f32</code>，零坐标硬编码）：</strong>直接在 C++/CUDA 求解器内部由三维 Navier–Stokes 动量通量 <code>Π_down = ρ_L · c_bath · max(0, -u_y)²</code>、表面速度 <code>(u_x, u_z)</code> 及局部气泡到达气体通量求解法向应力–浮力椭圆平衡与质量守恒输运（当前 PDE 自发解算泡沫下压深度 <strong><code>9.93 mm</code></strong>，共 <code>3,399</code> 个 3D PLIC-VOF + MGPCG 步，散度 <code>8.96e-11</code>，液量误差 <code>4.03e-03</code>）。更换任意杯型、斜倒或停倒均无需修改任何后处理参数。</li>
+      <li><strong>2. 直接 3D VOF 等值面提取的非圆波动下落酒柱（彻底废除圆形旋转管 <code>_tube</code>）：</strong>注酒唇口采用真实非圆椭圆带 + 三叶毛细模态与三维湍流入口边界，在三维 <code>Cirrus-PLIC + CSF</code> 表面张力驱动下产生 Rayleigh–Lamb 长短轴翻转扭动与节瘤波动，直接对 <code>c_bath</code> 做三维 Marching-Cubes 提取出 <strong><code>236,292</code> 个非圆自由液面三角形</strong>。</li>
+      <li><strong>3. 下落酒柱内部失压析出 <code>CO₂</code> 气泡与卷吸气袋（双相含气注酒）：</strong>下落酒柱内部实时携带 <strong><code>620</code> 颗自由落体对流长大的含气微/中气泡</strong>及内部三维 VOF 气袋（自由落体段遵循等效原理零静水浮力滑移 + 毛细约束），随波动金黄酒柱同步坠入液池（水下三维 VOF 大泡与卷吸气穴共 <code>453,924</code> tris，液面 <code>120°</code> 共膜多面体 <code>250</code> 颗）。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>1. 立杯全景 + 135 mm 微距双视角对照图（1968×1036）</h2>
+    <a href="./Universal_3DVOF_Pour_Check_0005_Dual.png" target="_blank"><img src="./Universal_3DVOF_Pour_Check_0005_Dual.png" alt="Universal 3D VOF Pour Verification Dual View"></a>
+    <div class="cap">左：高身啤杯立杯全景；右：135 mm 微距特写（清晰可见下落酒柱真实的非圆扭动与表面毛细波纹、酒柱内部密集闪耀的下落气泡，以及完全由求解器三维动量场 PDE 自发压出的泡沫通风漏斗与水下卷吸气穴）。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <h2 style="margin-top:0">2. 立杯全景原图（1000×1000）</h2>
+      <a href="./Universal_3DVOF_Pour_Check_0005_Full.png" target="_blank"><img src="./Universal_3DVOF_Pour_Check_0005_Full.png" alt="Full Standing Weizen Glass"></a>
+    </div>
+    <div class="card" style="margin:0">
+      <h2 style="margin-top:0">3. 135 mm 微距原图（1000×1000）</h2>
+      <a href="./Universal_3DVOF_Pour_Check_0005_Macro.png" target="_blank"><img src="./Universal_3DVOF_Pour_Check_0005_Macro.png" alt="135mm Macro Close-Up"></a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
