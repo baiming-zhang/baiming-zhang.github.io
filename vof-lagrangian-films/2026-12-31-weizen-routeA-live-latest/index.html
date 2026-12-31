@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路线 A 实时最新断点帧渲染（Frame 6/97 · t = 200.0 ms · 3D Cirrus-PLIC + R1 Multi-VOF + 120° 多面体泡沫）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #080d18; color: #f1f5f9; font: 15.5px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  main { max-width: 1460px; margin: auto; padding: 26px 22px 76px; }
+  h1 { font-size: 23px; margin: 8px 0 12px; color: #fef3c7; }
+  h2 { font-size: 18.5px; margin: 24px 0 10px; color: #fde68a; }
+  a { color: #5eead4; }
+  .card { background: #131c2e; border: 1px solid #334155; border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 14px 0; }
+  img { width: 100%; height: auto; border-radius: 7px; border: 1px solid #475569; display: block; background: #000; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 6px 0; }
+  .cap { font-size: 13px; color: #94a3b8; margin-top: 6px; }
+  code { background: #0b1120; padding: 2px 6px; border-radius: 4px; color: #a7f3d0; font-size: 13px; }
+  @media (max-width: 960px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div><a href="../">← 返回 VEIL 项目主页</a></div>
+  <h1>路线 A 实时运行最新断点帧渲染检查：Frame 6/97（t = 200.0 ms · C++/CUDA 3D Cirrus-PLIC + GigaVoxel + R1 Multi-VOF + 120° 多面体泡沫）</h1>
+
+  <div class="card">
+    <strong style="color:#a7f3d0">当前最新断点帧实测物理几何规模（后台 GPU 求解器零抢占，纯 CPU 提取网格 + Cycles 96 次纯 Glass BSDF 硬算）：</strong>
+    <ul>
+      <li><strong>时间步与液量守恒：</strong>物理时刻 <code>t = 200.0 ms</code>（<code>4,663</code> 个 3D PLIC-VOF + MGPCG 步），顶注 <code>Q = 62.5 mL/s</code> 真实三维 VOF 金黄酒柱（<code>64,512</code> 个三角形等值面）已将酒液面推升至 <code>z_beer = 127.55 mm</code>，最大散度 <code>1.06e-10</code>，液量相对误差 <code>1.27e-3</code>。</li>
+      <li><strong>水下真实 3D 可变形 R1-PLIC VOF 大气泡（<code>h_f = 78.1–156.2 μm</code>）：</strong>共重构出 <strong><code>630,108</code> 个三维变形等值面三角形</strong>（涵盖初态 <code>v9.6</code> 大泡、俯冲射流剪切袋动态卷吸空气大泡、以及杯底/新浸润内壁 Sherwood 对流长大晋升的 <code>CO₂</code> 大泡）。</li>
+      <li><strong>液面底部托举 <code>120°</code> 非流形多面体大泡 + 奶油微泡冠：</strong>抵达底界面的大泡重构为 <strong><code>220</code> 颗 <code>120°</code> 零空隙共膜多面体气室（<code>304,912</code> 个三角形）</strong>，周围包覆 <code>72,722</code> 颗互不重叠微泡腔与水下 <code>164,949</code> 颗双向耦合亚格子微泡。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>1. 立杯全景 + 135 mm 微距双视角对照图（1848×976）</h2>
+    <a href="./Weizen_RouteA_Live_Frame_0006_Dual.png" target="_blank"><img src="./Weizen_RouteA_Live_Frame_0006_Dual.png" alt="Route-A Live Latest Frame Dual View"></a>
+    <div class="cap">左：高身小麦啤杯立杯全景（3D VOF 顶注金黄酒柱冲入液池）；右：135 mm 微距特写（清晰可见水下非球形变形 3D R1-PLIC VOF 大泡、俯冲卷吸气泡云以及酒–泡底界面的 120° 多面体共膜大泡与奶油微泡冠）。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <h2 style="margin-top:0">2. 立杯全景原图（900×900）</h2>
+      <a href="./Weizen_RouteA_Live_Frame_0006_Full.png" target="_blank"><img src="./Weizen_RouteA_Live_Frame_0006_Full.png" alt="Full Standing Weizen Glass"></a>
+    </div>
+    <div class="card" style="margin:0">
+      <h2 style="margin-top:0">3. 135 mm 微距原图（900×900）</h2>
+      <a href="./Weizen_RouteA_Live_Frame_0006_Macro.png" target="_blank"><img src="./Weizen_RouteA_Live_Frame_0006_Macro.png" alt="135mm Macro Close-Up"></a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
