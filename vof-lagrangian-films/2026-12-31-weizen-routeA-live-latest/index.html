@@ -29,9 +29,9 @@
   <div class="card">
     <strong style="color:#a7f3d0">当前最新断点帧实测物理几何规模（后台 GPU 求解器零抢占，纯 CPU 提取网格 + Cycles 96 次纯 Glass BSDF 硬算）：</strong>
     <ul>
-      <li><strong>时间步与液量守恒：</strong>物理时刻 <code>t = 500.0 ms</code>（<code>4,663</code> 个 3D PLIC-VOF + MGPCG 步），顶注 <code>Q = 62.5 mL/s</code> 真实三维 VOF 金黄酒柱（<code>63,504</code> 个三角形等值面）已将酒液面推升至 <code>z_beer = 129.15 mm</code>，最大散度 <code>1.06e-10</code>，液量相对误差 <code>1.27e-3</code>。</li>
-      <li><strong>水下真实 3D 可变形 R1-PLIC VOF 大气泡（<code>h_f = 78.1–156.2 μm</code>）：</strong>共重构出 <strong><code>628,390</code> 个三维变形等值面三角形</strong>（涵盖初态 <code>v9.6</code> 大泡、俯冲射流剪切袋动态卷吸空气大泡、以及杯底/新浸润内壁 Sherwood 对流长大晋升的 <code>CO₂</code> 大泡）。</li>
-      <li><strong>液面底部托举 <code>120°</code> 非流形多面体大泡 + 奶油微泡冠：</strong>抵达底界面的大泡重构为 <strong><code>220</code> 颗 <code>120°</code> 零空隙共膜多面体气室（<code>469,148</code> 个三角形）</strong>，周围包覆 <code>75,033</code> 颗互不重叠微泡腔与水下 <code>151,199</code> 颗双向耦合亚格子微泡。</li>
+      <li><strong>时间步与液量守恒：</strong>物理时刻 <code>t = 500.0 ms</code>（<code>14,687</code> 个 3D PLIC-VOF + MGPCG 步），顶注 <code>Q = 62.5 mL/s</code> 三维 VOF 金黄酒柱（<code>62,496</code> 个三角形等值面）已将静水当量液位推升至 <code>z_beer = 129.15 mm</code>，最大散度 <code>9.30e-12</code>，液量相对误差 <code>2.32e-03</code>。</li>
+      <li><strong>俯冲射流下压泡沫漏斗与 3D VOF 动态空气卷吸：</strong>高速下落的酒柱将顶部泡沫冠下压拉出宽口通风卷吸漏斗，同时在冲击区下方将酒–泡底界面下压约 <code>16.2 mm</code> 形成两相泡沫俯冲锥并带动外圈环形回流隆起；水下直接由 <code>c_bath</code> 等值面提取出真实 3D Cirrus-PLIC VOF 卷吸气袋与 Hinze 剪切卷吸气泡羽流（累计已动态卷吸 <code>710</code> 颗 3D VOF 空气大泡、自发晋升 <code>510</code> 颗 <code>CO₂</code> VOF 大泡）。</li>
+      <li><strong>水下真实 3D 可变形 R1-PLIC VOF 大气泡 + 液面 <code>120°</code> 多面体共膜泡沫：</strong>水下重构出 <strong><code>522,824</code> 个三维变形气穴/大泡等值面三角形</strong>；液面与下压俯冲领口重构出 <strong><code>256</code> 颗 <code>120°</code> 零空隙共膜多面体气室（<code>547,912</code> 个三角形）</strong>，周围包覆 <code>93,116</code> 颗互不重叠微泡腔与水下 <code>146,390</code> 颗亚格子微泡。</li>
     </ul>
   </div>
 
