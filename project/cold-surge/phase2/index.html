@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cold Surge Phase-2 research showcase: unified survival law, E0-matched 2-layer QG shear and tilt dynamics, Northern Hemisphere 3D vortex attribution, WRF-ARW acc_phy_tend online closure, and +3 K PGW adiabatic cancellation.">
+<title>Cold Surge · Phase-2 Visual Summary · Baiming Zhang</title>
+<style>
+:root{
+  --ink:#1b242c;
+  --muted:#5a6772;
+  --line:#d6dde3;
+  --soft:#f5f7f9;
+  --accent:#2b5d82;
+  --teal:#2f7d7a;
+  --amber:#a86a2a;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:26px 28px 54px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+a:hover{border-bottom-color:var(--accent)}
+.eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:24px 0 8px}
+h1{font:34px/1.18 Georgia,serif;margin:0 0 12px;max-width:960px;font-weight:400}
+h2{font:24px/1.25 Georgia,serif;margin:0 0 8px;font-weight:400}
+h3{font:16px/1.35 Georgia,serif;margin:0 0 6px;font-weight:400;color:var(--ink)}
+.meta{color:var(--muted);font-size:13px;margin:0 0 16px}
+.lead{font-size:16px;max-width:860px;margin:0 0 18px;color:#2c3842}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.btn{font-size:13px;border:1px solid #b6c2cc;background:#fff;color:var(--accent);padding:8px 14px;border-radius:4px;display:inline-block;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn:hover{opacity:0.9}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 30px;background:var(--soft)}
+.metric{padding:14px 14px}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric .val{font:24px/1.15 Georgia,serif;color:var(--accent);display:block;margin-bottom:4px}
+.metric .lbl{font-size:12px;color:var(--muted);line-height:1.4}
+.section{border-top:1px solid var(--line);margin-top:34px;padding-top:24px}
+.section-sub{color:var(--muted);margin:0 0 16px;max-width:820px}
+.fig-card{border:1px solid var(--line);border-radius:6px;background:#fff;padding:12px;margin:14px 0}
+.fig-card img,.fig-card video{display:block;width:100%;height:auto;border-radius:3px;background:#fff}
+.fig-card img{cursor:zoom-in}
+.fig-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid #edf0f3}
+.fig-meta p{margin:0;font-size:13px;color:var(--muted);flex:1 1 520px;line-height:1.5}
+.dl{font-size:12px;white-space:nowrap;color:var(--teal);border:1px solid #b9d1cf;padding:3px 9px;border-radius:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.tab{font-size:13px;padding:7px 14px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:4px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{display:none}
+.panel.active{display:block}
+.takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.tk{background:var(--soft);border-left:3px solid var(--accent);padding:12px 14px;border-radius:0 4px 4px 0;font-size:13.5px}
+.tk.teal{border-left-color:var(--teal)}
+.tk.amber{border-left-color:var(--amber)}
+.tk strong{display:block;margin-bottom:4px;color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11.5px;background:#e8f1f6;color:var(--accent)}
+.tag.ok{background:#e7f3f1;color:var(--teal)}
+.tag.flip{background:#f7efe4;color:var(--amber)}
+footer{margin-top:42px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted)}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(15,23,30,0.88);z-index:1000;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:94vh;background:#fff;border-radius:4px}
+@media(max-width:860px){
+  main{padding:18px 16px 40px}
+  h1{font-size:27px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric+.metric{border-left:0;border-top:1px solid var(--line)}
+  .grid2,.takeaways{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <a href="../">← Cold Surge Overview</a>
+  <a href="#framework">Framework</a>
+  <a href="#videos">Animations</a>
+  <a href="#qg">QG Dynamics</a>
+  <a href="#era5">NH ERA5</a>
+  <a href="#wrf">WRF Closure &amp; PGW</a>
+  <a href="#roadmap">Evidence &amp; Roadmap</a>
+</nav>
+
+<p class="eyebrow">Cold Surge · Phase-2 Research Synthesis · Nature Climate Change Track</p>
+<h1>Vortex structure, Rossby dispersion, and adiabatic cancellation govern cold-surge persistence under warming</h1>
+<p class="meta">Baiming Zhang · Shiying Xiong · Zhejiang University · Updated January 2027</p>
+<p class="lead">
+  While greenhouse warming weakens short-duration temperature drops, multi-day cold-surge persistence depends on the coupling between free-tropospheric vortex dynamics, terrain-dependent adiabatic warming, and radiative recovery. This page collects our Phase-2 visual synthesis: publication figures, animated simulations, analytical phase diagrams, and verified references.
+</p>
+
+<div class="actions">
+  <a class="btn primary" href="#videos">Watch 4 Animations</a>
+  <a class="btn" href="#framework">Concept Flowchart</a>
+  <a class="btn" href="./assets/verified_references.bib" download>Verified BibTeX (27/27)</a>
+  <a class="btn" href="../">Previous Manuscript Page</a>
+</div>
+
+<div class="metrics" aria-label="Headline Phase-2 findings">
+  <div class="metric">
+    <span class="val">97.8%</span>
+    <span class="lbl">WRF online 150 hPa heat-budget closure in North China (acc_phy_tend = 1, 1–5 h)</span>
+  </div>
+  <div class="metric">
+    <span class="val">+0.042</span>
+    <span class="lbl">Direct PGW +3 K shift in North China adiabatic cancellation χ (81% of FrozSub bound)</span>
+  </div>
+  <div class="metric">
+    <span class="val">p = 0.001</span>
+    <span class="lbl">Multi-winter paired NC − SC contrast in χ (+0.88, Wilcoxon one-sided)</span>
+  </div>
+  <div class="metric">
+    <span class="val">0.0%</span>
+    <span class="lbl">E/W &amp; south rim contact in periodic NH 3D PV vortex tracking (0/112 steps)</span>
+  </div>
+  <div class="metric">
+    <span class="val">27 / 27</span>
+    <span class="lbl">Dual-source verified DOIs (Crossref &amp; OpenAlex, zero retractions)</span>
+  </div>
+</div>
+
+<section id="framework" class="section">
+  <h2>Unified Physical Framework &amp; Survival Law</h2>
+  <p class="section-sub">A single dimensionless survival law connects upper-level vortex morphology, latitude-dependent adiabatic cancellation, and warming-era persistence — separating multi-day duration from short-term cooling rate.</p>
+
+  <div class="fig-card">
+    <img src="./assets/fig_concept_flowchart.png" alt="Unified concept flowchart linking three physical knobs and three evidence tiers" onclick="openBox(this.src)">
+    <div class="fig-meta">
+      <p>Three coupled physical knobs (3D vortex topology and dispersion, terrain-coupled adiabatic cancellation χ, and warming-era survival law R &gt; 1) linked across idealized QG, Northern Hemisphere ERA5, and WRF-PGW / CMIP6 evidence tiers.</p>
+      <a class="dl" href="./assets/fig_concept_flowchart.pdf" target="_blank">Vector PDF</a>
+    </div>
+  </div>
+
+  <div class="fig-card">
+    <img src="./assets/fig_unified_survival_law.png" alt="Unified survival law phase diagram and intensity vs persistence decoupling" onclick="openBox(this.src)">
+    <div class="fig-meta">
+      <p>(a) Smooth Gaussian wave-packet (η, β) survival plane with the R = 1 cliff, convexity-flip curve β<sub>c</sub>(η), boxcar η = ln 2 limit, and North vs South China regimes. (b) Uniform warming leaves short-duration ΔT<sub>24</sub> invariant (2.75 × 10<sup>−14</sup> K residual) while eroding fixed-threshold persistence Y differently for deep vs marginal surges.</p>
+      <a class="dl" href="./assets/fig_unified_survival_law.pdf" target="_blank">Vector PDF</a>
+    </div>
+  </div>
+</section>
+
+<section id="videos" class="section">
+  <h2>Interactive Animations Gallery</h2>
+  <p class="section-sub">All four H.264 animations play directly in the browser. Click any figure below to zoom in at full resolution.</p>
+
+  <div class="grid2">
+    <div class="fig-card">
+      <video controls autoplay loop muted playsinline preload="metadata">
+        <source src="./assets/anim_qg_shear_reversal.mp4" type="video/mp4">
+      </video>
+      <div class="fig-meta">
+        <p><strong>E<sub>0</sub>-matched QG shear dynamics.</strong> Merged (d/R = 3.0) vs split (d/R = 4.8) vortices under weak (U<sub>s</sub> = 0) and baroclinic shear (U<sub>s</sub>/U<sub>s,crit</sub> = 1.4), showing lower-layer T′ (red/blue), upper-layer q<sub>1</sub> contours, min T′(t), and energy growth E(t)/E<sub>0</sub>.</p>
+      </div>
+    </div>
+
+    <div class="fig-card">
+      <video controls autoplay loop muted playsinline preload="metadata">
+        <source src="./assets/anim_qg_separatrix_pulsing.mp4" type="video/mp4">
+      </video>
+      <div class="fig-meta">
+        <p><strong>Merger separatrix &amp; orbital pulsing.</strong> Subcritical spiral merger (d/R = 4.25, −18% enstrophy loss) vs supercritical orbiting binary (d/R = 4.45, 4× pulsing amplitude in min T′).</p>
+      </div>
+    </div>
+
+    <div class="fig-card">
+      <video controls autoplay loop muted playsinline preload="metadata">
+        <source src="./assets/anim_nh_3d_vortex_surge.mp4" type="video/mp4">
+      </video>
+      <div class="fig-meta">
+        <p><strong>Northern Hemisphere 3D PV cold surges.</strong> Periodic 0–360°E view across the 1985, 1986, 2016, and 2021 super-surges: 300 hPa Ertel PV anomaly, 500 hPa height contours, upper/mid vortex centroids with tilt vector, and T<sub>2m</sub> cold tongue.</p>
+      </div>
+    </div>
+
+    <div class="fig-card">
+      <video controls autoplay loop muted playsinline preload="metadata">
+        <source src="./assets/anim_wrf_2021_budget.mp4" type="video/mp4">
+      </video>
+      <div class="fig-meta">
+        <p><strong>Hourly WRF online heat budget (2021 surge).</strong> T<sub>2m</sub> with smooth Gaussian moving box alongside layer-matched 150 hPa horizontal advection, adiabatic subsidence warming, and online diabatic heating (acc_phy_tend = 1).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="qg" class="section">
+  <h2>Idealized 2-Layer QG: What Reverses, and Why?</h2>
+  <p class="section-sub">Strict energy matching (|ΔE<sub>0</sub>|/E<sub>0</sub> &lt; 5 × 10<sup>−16</sup>) and enstrophy matching (|ΔZ<sub>1,0</sub>|/Z<sub>1,0</sub> &lt; 10<sup>−11</sup>) on an RTX 5090 float64 solver cleanly separate Rossby dispersion (β), baroclinic shear (U<sub>s</sub>), and pure vortex topology.</p>
+
+  <div class="takeaways">
+    <div class="tk flip">
+      <strong>β flips merged vs split</strong>
+      Switching β from 0 to 0.5 at zero shear immediately reverses the winner: merged (3.0) beats split (4.8) by 4.53 K (−10.42 vs −5.89 K). Rossby dispersion, not U<sub>s</sub>, drives the merger-state reversal.
+    </div>
+    <div class="tk">
+      <strong>U<sub>s</sub> flips vertical-tilt preference</strong>
+      At strictly matched E<sub>0</sub>, eastward tilt (τ<sub>z</sub> = −0.6) wins at U<sub>s</sub> = 0 (−12.10 vs −6.69 K), whereas westward tilt (+0.6) wins under shear (−22.64 vs −15.70 K; 29.9× energy growth).
+    </div>
+    <div class="tk teal">
+      <strong>Topology drives 4× orbital pulsing</strong>
+      Even against a Z<sub>1,0</sub>-matched ellipse (+19% higher E<sub>0</sub>), an unmerged binary amplifies pulsing std 4× (0.25 → 1.04 K) and raises extreme-tail retention Y(+2 K)/Y(0) 3.7× across d<sub>c</sub>/R = 4.365.
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" onclick="showTab('qg-tab-1', this)">2D Shear Phase Diagram</button>
+    <button class="tab" onclick="showTab('qg-tab-2', this)">Vertical Tilt &amp; Z<sub>1,0</sub> Controls</button>
+  </div>
+
+  <div id="qg-tab-1" class="panel active">
+    <div class="fig-card">
+      <img src="./assets/fig_qg_shear_phase.png" alt="Strict E0-matched 2D QG shear phase diagram" onclick="openBox(this.src)">
+      <div class="fig-meta">
+        <p>11 × 12 E<sub>0</sub>-matched phase diagram in (U<sub>s</sub>/U<sub>s,crit</sub>, d/R) with β = 0.5, slices at U<sub>s</sub>/U<sub>s,crit</sub> = 0.0, 0.75, 1.4, conservative orbital pulsing vs cold-degree-time, and tail retention. Verified at 192² within 0.03% on E<sub>max</sub>/E<sub>0</sub>.</p>
+        <a class="dl" href="./assets/fig_qg_shear_phase.pdf" target="_blank">Vector PDF</a>
+      </div>
+    </div>
+  </div>
+  <div id="qg-tab-2" class="panel">
+    <div class="fig-card">
+      <img src="./assets/fig_qg_tilt_and_controls.png" alt="Vertical tilt factorial and Z1_0-matched controls" onclick="openBox(this.src)">
+      <div class="fig-meta">
+        <p>E<sub>0</sub>-matched vertical tilt factorial (τ<sub>z</sub> ∈ {−0.6, 0, +0.6}) showing genuine shear-driven flip from eastward to westward tilt preference, paired with Z<sub>1,0</sub>-matched ellipse controls for pulsing and deep-tail survival.</p>
+        <a class="dl" href="./assets/fig_qg_tilt_and_controls.pdf" target="_blank">Vector PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="era5" class="section">
+  <h2>Northern Hemisphere ERA5: Zero-Rim Tracking &amp; Latitudinal χ Shift</h2>
+  <p class="section-sub">Upgraded to WeatherBench2 1.5° NH (0–90°N, 0–360°E) with computed Ertel PV, periodic longitude tracking, Tibetan Plateau masking (SP &lt; 700 hPa), and combined 850–1000 hPa attribution. Sample covers 48 unbiased 2D chunks across 44 winters and 14 complete 3D chunks across 13 winters (including 1985, 1986, 2016, 2021 super-surges).</p>
+
+  <div class="grid2">
+    <div class="fig-card">
+      <img src="./assets/fig_44w_intensity_persistence_chi.png" alt="44-winter intensity vs persistence and NC/YZ/SC adiabatic cancellation" onclick="openBox(this.src)">
+      <div class="fig-meta">
+        <p>(a) Stratified 44-winter T<sub>2m</sub>, |ΔT<sub>24</sub>|, and P(&lt;p<sub>10</sub>) series. (b) Multi-winter adiabatic cancellation shifts sharply south: NC mean +0.80 (median +0.69) → YZ +0.31 → SC −0.01 (paired NC − SC = +0.88, Wilcoxon p = 0.00098). (d) Real events on the (η, β) survival plane.</p>
+        <a class="dl" href="./assets/fig_44w_intensity_persistence_chi.pdf" target="_blank">Vector PDF</a>
+      </div>
+    </div>
+
+    <div class="fig-card">
+      <img src="./assets/fig_nh_vortex_attribution_multi.png" alt="Periodic NH 3D PV vortex tracks and zero-parameter QG attribution" onclick="openBox(this.src)">
+      <div class="fig-meta">
+        <p>(a) Periodic 0–360°E vortex centroids eliminate lateral rim contact (0.0% E/W and south). (b) Free-tropospheric PV (200–850 hPa) drives +92.3% of EA cold advection (lateral rim −1.0%, combined 850–1000 hPa −22.9%). (c–d) Preliminary shear × topology stratification across n = 14 chunks.</p>
+        <a class="dl" href="./assets/fig_nh_vortex_attribution_multi.pdf" target="_blank">Vector PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wrf" class="section">
+  <h2>WRF-ARW Online Heat-Budget Closure &amp; +3 K PGW Δχ Test</h2>
+  <p class="section-sub">Enabling built-in WRF 4.7.1 <code>acc_phy_tend = 1</code> with <code>grid_fdda = 0</code> achieves &gt;95% online heat-budget closure with zero recompilation and removes integer-snapping sawtooth via a smooth Gaussian moving control volume. A paired +3.0 K constant-RH PGW run (matching <code>USE_THETA_M = 1</code> and mass-coupled lateral boundaries, Hour-0 ΔT<sub>2</sub> = +3.0000 K) directly measures Δχ over 1–4 h post-spinup.</p>
+
+  <div class="fig-card">
+    <img src="./assets/fig_wrf_online_closure.png" alt="WRF online acc_phy_tend heat-budget closure and PGW delta chi" onclick="openBox(this.src)">
+    <div class="fig-meta">
+      <p>(a) Moving Gaussian 150 hPa closure leaps from −55.4% (adiabatic only) to 96.6% online (NC 97.8%, EC 96.9%, YZ 96.6%, SC 96.0% over 1–4 h). (b) Layer-matched diabatic terms (PBL dominates +6.1 to +7.8 K d<sup>−1</sup>). (c) In North China, χ rises from 0.749 to 0.791 (Δχ = +0.0421, 80.9% toward FrozSub) as static stability growth (+3.3%) offsets weaker subsidence. (d) Hour-4 surface ΔT<sub>2</sub> − 3 K.</p>
+      <a class="dl" href="./assets/fig_wrf_online_closure.pdf" target="_blank">Vector PDF</a>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" class="section">
+  <h2>Verification Snapshot &amp; Next Phase</h2>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Status</th><th>Key Verified Metric</th><th>Next Step (Overnight / Phase 3)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2-Layer QG Phase Diagram</td>
+        <td><span class="tag ok">Pass</span></td>
+        <td>|ΔE<sub>0</sub>|/E<sub>0</sub> ≤ 4.8 × 10<sup>−16</sup>, CFL ≤ 0.35, 192² ΔE<sub>max</sub> ≤ 0.03%</td>
+        <td>Primitive-equation / dry-core check beyond QG</td>
+      </tr>
+      <tr>
+        <td>WB2 1.5° NH ERA5 Archive</td>
+        <td><span class="tag ok">Pass</span></td>
+        <td>374 valid chunks (534 MB), 0 Inf, ascending lat/p, Ertel PV computed</td>
+        <td>Resume overnight backfill (~8.5 h) to unlock 44 full winters &amp; τ<sub>rad</sub></td>
+      </tr>
+      <tr>
+        <td>WRF Online Closure &amp; PGW</td>
+        <td><span class="tag ok">Gate 2 Pass</span></td>
+        <td>NC 97.8%, EC 96.9%, Moving Gauss 96.6%; PGW Δχ<sub>NC</sub> = +0.042 (1–4 h)</td>
+        <td>Run multi-day PGW ensemble at dt = 60–90 s separating GHG vs AER</td>
+      </tr>
+      <tr>
+        <td>NH 3D Vortex &amp; χ Budget</td>
+        <td><span class="tag ok">Verified</span></td>
+        <td>0.0% E/W rim contact; NC − SC χ = +0.88 (p = 0.00098); 200–850 hPa +92.3%</td>
+        <td>Scale to ≥50 cataloged surges to power shear × topology test</td>
+      </tr>
+      <tr>
+        <td>Literature &amp; CMIP6 Inventory</td>
+        <td><span class="tag ok">Pass</span></td>
+        <td>27/27 HTTP 200 DOIs; 10 Amon DAMIP lineages (8,666 yr piControl)</td>
+        <td>Pull daily DAMIP/PAMIP from ESGF (Pangeo lacks daily DAMIP)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  Cold Surge · Phase-2 visual showcase (generated 2027-01-01). All figures exported as regular-weight vector PDFs (zero bold text/math) with frameless legends; all videos encoded H.264 yuv420p for direct browser playback.
+  <a href="./assets/verified_references.bib" download>Download verified_references.bib</a>
+</footer>
+</main>
+
+<div id="lightbox" class="lightbox" onclick="closeBox()">
+  <img id="lightbox-img" src="" alt="Zoomed figure">
+</div>
+
+<script>
+function showTab(id, btn){
+  const sec = btn.closest('section');
+  sec.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  sec.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function openBox(src){
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeBox(){
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeBox(); });
+</script>
+</body>
+</html>
