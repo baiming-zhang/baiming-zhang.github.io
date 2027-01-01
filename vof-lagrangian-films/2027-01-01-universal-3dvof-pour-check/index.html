@@ -29,9 +29,9 @@
   <div class="card">
     <strong style="color:#a7f3d0">三项第一性原理升级验证（零手工高斯修剪、零圆形旋转管、任意杯型与注酒情景 100% 通用）：</strong>
     <ul>
-      <li><strong>1. 求解器内建动量耦合双相泡沫连续介质 PDE（<code>foam2d-0005.f32</code>，零坐标硬编码）：</strong>直接在 C++/CUDA 求解器内部由三维 Navier–Stokes 动量通量 <code>Π_down = ρ_L · c_bath · max(0, -u_y)²</code>、表面速度 <code>(u_x, u_z)</code> 及局部气泡到达气体通量求解法向应力–浮力椭圆平衡与质量守恒输运（当前 PDE 自发解算泡沫下压深度 <strong><code>9.93 mm</code></strong>，共 <code>3,399</code> 个 3D PLIC-VOF + MGPCG 步，散度 <code>8.96e-11</code>，液量误差 <code>4.03e-03</code>）。更换任意杯型、斜倒或停倒均无需修改任何后处理参数。</li>
-      <li><strong>2. 直接 3D VOF 等值面提取的非圆波动下落酒柱（彻底废除圆形旋转管 <code>_tube</code>）：</strong>注酒唇口采用真实非圆椭圆带 + 三叶毛细模态与三维湍流入口边界，在三维 <code>Cirrus-PLIC + CSF</code> 表面张力驱动下产生 Rayleigh–Lamb 长短轴翻转扭动与节瘤波动，直接对 <code>c_bath</code> 做三维 Marching-Cubes 提取出 <strong><code>236,292</code> 个非圆自由液面三角形</strong>。</li>
-      <li><strong>3. 下落酒柱内部失压析出 <code>CO₂</code> 气泡与卷吸气袋（双相含气注酒）：</strong>下落酒柱内部实时携带 <strong><code>620</code> 颗自由落体对流长大的含气微/中气泡</strong>及内部三维 VOF 气袋（自由落体段遵循等效原理零静水浮力滑移 + 毛细约束），随波动金黄酒柱同步坠入液池（水下三维 VOF 大泡与卷吸气穴共 <code>453,924</code> tris，液面 <code>120°</code> 共膜多面体 <code>250</code> 颗）。</li>
+      <li><strong>1. 求解器内建动量耦合双相泡沫连续介质 PDE（<code>foam2d-0005.f32</code>，零坐标硬编码）：</strong>直接在 C++/CUDA 求解器内部由三维 Navier–Stokes 动量通量 <code>Π_down = ρ_L · c_bath · max(0, -u_y)²</code>、表面速度 <code>(u_x, u_z)</code> 及局部气泡到达气体通量求解法向应力–浮力椭圆平衡与质量守恒输运（当前 PDE 自发解算泡沫下压深度 <strong><code>10.57 mm</code></strong>，共 <code>3,399</code> 个 3D PLIC-VOF + MGPCG 步，散度 <code>8.96e-11</code>，液量误差 <code>4.03e-03</code>）。更换任意杯型、斜倒或停倒均无需修改任何后处理参数。</li>
+      <li><strong>2. 直接 3D VOF 等值面提取的非圆波动下落酒柱（彻底废除圆形旋转管 <code>_tube</code>）：</strong>注酒唇口采用真实非圆椭圆带 + 三叶毛细模态与三维湍流入口边界，在三维 <code>Cirrus-PLIC + CSF</code> 表面张力驱动下产生 Rayleigh–Lamb 长短轴翻转扭动与节瘤波动，直接对 <code>c_bath</code> 做三维 Marching-Cubes 提取出 <strong><code>233,592</code> 个非圆自由液面三角形</strong>。</li>
+      <li><strong>3. 下落酒柱内部失压析出 <code>CO₂</code> 气泡与卷吸气袋（双相含气注酒）：</strong>下落酒柱内部实时携带 <strong><code>620</code> 颗自由落体对流长大的含气微/中气泡</strong>及内部三维 VOF 气袋（自由落体段遵循等效原理零静水浮力滑移 + 毛细约束），随波动金黄酒柱同步坠入液池（水下三维 VOF 大泡与卷吸气穴共 <code>453,552</code> tris，液面 <code>120°</code> 共膜多面体 <code>250</code> 颗）。</li>
     </ul>
   </div>
 
